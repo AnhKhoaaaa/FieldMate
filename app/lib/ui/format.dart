@@ -1,0 +1,24 @@
+import '../data/models.dart';
+import '../domain/rules.dart';
+import '../l10n/app_localizations.dart';
+
+/// "1/10": Vietnamese day/month.
+String dm(DateTime d) => '${d.day}/${d.month}';
+
+/// Vietnamese number style, reusing the rule layer's formatter so screens and notifications print the same.
+String vnNum(num v, {int decimals = 1}) => v is int ? '$v' : formatValue(double.parse(v.toStringAsFixed(decimals)));
+
+/// One "công" in the Mekong Delta is 1,000 m² [unverified: some places use a transplanting công of 1,296 m²].
+const m2PerCong = 1000.0;
+
+String haText(double m2) => vnNum(m2 / 10000, decimals: 2);
+String congText(double m2) => vnNum(m2 / m2PerCong, decimals: 1);
+
+/// Shortest "why the app warns" sentence for a disease: favorable days so far, else the forecast,
+/// else the plant protection bulletin, else the season where it is common.
+String diseaseReasonLine(AppLocalizations l, DiseaseRisk r) {
+  if (r.daysInCondition > 0) return l.diseaseDays(r.daysInCondition);
+  if ((r.forecastDays ?? 0) > 0) return l.diseaseForecastDays(r.forecastDays!);
+  if (r.bulletinIssued case final issued?) return l.diseaseBulletin(dm(issued));
+  return l.diseaseSeasonOnly;
+}
