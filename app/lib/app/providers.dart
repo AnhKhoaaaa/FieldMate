@@ -4,8 +4,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../ai/ai_client.dart';
-import '../ai/gemini_client.dart';
 import '../ai/plan_composer.dart';
 import '../core/clock.dart';
 import '../data/choice_store.dart';
@@ -18,6 +16,8 @@ import '../data/task_log.dart';
 import '../demo/demo_source.dart';
 import '../demo/event_days.dart';
 import '../demo/scrubber.dart';
+import '../domain/decision.dart';
+import '../domain/rotation_engine.dart';
 import '../domain/season_history.dart';
 import '../domain/update_engine.dart';
 import '../knowledge/catalog.dart';
@@ -241,22 +241,6 @@ class ChoicesNotifier extends AsyncNotifier<Map<String, Choice>> {
 
 final choicesProvider = AsyncNotifierProvider<ChoicesNotifier, Map<String, Choice>>(ChoicesNotifier.new);
 
-/// Gemini key and model id, passed at build time: --dart-define-from-file=.env (see app/.env.example).
-/// A key inside the APK can be extracted: demo use only (app/README.md).
-const aiApiKey = String.fromEnvironment('AI_API_KEY');
-const aiModel = String.fromEnvironment('AI_MODEL', defaultValue: 'gemini-2.0-flash');
-
-final aiSystemPromptProvider = FutureProvider<String>((ref) => rootBundle.loadString('assets/ai/soan-3-cach-lam.txt'));
-
-/// Null when there is no key: the composer goes straight to the stored result or fixed templates.
-final aiClientProvider = FutureProvider<AiClient?>((ref) async => aiApiKey.isEmpty
-    ? null
-    : GeminiAiClient(apiKey: aiApiKey, model: aiModel, systemPrompt: await ref.watch(aiSystemPromptProvider.future)));
-
-/// Writes the 3 plans at the decision milestone (§4.4): AI, check 6 rules, redraft up to 2 times, then fallback.
-final planComposerProvider =
-    FutureProvider<PlanComposer>((ref) async => PlanComposer(client: await ref.watch(aiClientProvider.future)));
-
 /// The demo keeps the field in memory, like choices and the task log: every demo launch starts from setup
 /// (opening scene at the Trà Cú sample field), and the demo field never leaks into the real app.
 final fieldProfileStoreProvider = Provider<FieldProfileStore>(
@@ -317,35 +301,32 @@ final seasonHistoryProvider = FutureProvider<SeasonHistory?>((ref) async {
   );
 });
 
-/// 3 plans for the open decision milestone (§4.4). Null before the milestone.
-/// Drafted only when the 3-plans screen opens, discarded when it closes (autoDispose).
-/// Reads the day's result once (read, not watch): picking a plan recomputes the day,
-/// but must not trigger another AI draft.
+/// 3 plans for the next season, computed by code every day of the year (domain/rotation_engine.dart). Inside the
+/// decision milestone they are the real choice; before it they are a preview from the data up to today, marked
+/// [PlanOptions.isSimulationPreview]. Changing the priority ranks again at once. Null when the indices file has no
+/// crop yet, or the knowledge base has no strategy for it.
 final planProvider = FutureProvider.autoDispose<ComposeResult?>((ref) async {
-  final result = await ref.read(todayResultProvider.future);
-  final data = result.indices, crop = data?.season?.crop, decision = result.decision;
-  if (data == null || crop == null || decision == null) return null;
-  final profile = await ref.read(fieldProfileProvider.future);
-  // Reopening the screen within the same app session reuses the draft for this milestone: the wording does not
-  // change between views and no extra AI call is spent. Template drafts (when the AI failed) are not kept,
-  // so the AI is tried again next time. Changing the priority redrafts because the ranking changes.
-  final cache = ref.read(planCacheProvider);
-  final key = (decision.harvestOn, profile.priority);
-  if (cache[key] case final cached?) return cached;
-  final composer = await ref.watch(planComposerProvider.future);
-  final composed = await composer.compose(
-    catalog: await ref.watch(catalogProvider.future),
+  final result = await ref.watch(todayResultProvider.future);
+  final data = result.indices;
+  if (data == null) return null;
+  final catalog = await ref.watch(catalogProvider.future);
+  final profile = await ref.watch(fieldProfileProvider.future);
+  // A resting field plans from its last season's crop, with the next season starting now.
+  final crop = data.season?.crop ?? data.seasonHistory.lastOrNull?.crop;
+  if (crop == null || !catalog.crops.containsKey(crop)) return null;
+  final harvestOn =
+      result.decision?.harvestOn ?? milestoneFor(data.season, leadDays: catalog.decisionLeadDays)?.harvestOn ?? result.day;
+  final plan = composeRotationPlan(
+    catalog: catalog,
     data: data,
     currentCrop: crop,
-    decisionDate: result.day,
+    today: result.day,
+    harvestOn: harvestOn,
     priority: profile.priority,
+    preview: result.decision == null,
   );
-  if (composed.plan != null && composed.source != PlanSource.template) cache[key] = composed;
-  return composed;
+  return ComposeResult(plan: plan);
 });
-
-/// 3 plans drafted in this app session, keyed by (current season's harvest date, priority).
-final planCacheProvider = Provider<Map<(DateTime, String), ComposeResult>>((ref) => {});
 
 /// Reschedule background work for the bulletin time (on app open and when the farmer changes it).
 Future<void> scheduleBackground(ProviderContainer container, {int? previousBriefMinutes}) async {

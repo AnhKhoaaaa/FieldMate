@@ -70,7 +70,6 @@ flutter:
   assets:
     - assets/sample/
     - assets/knowledge/
-    - assets/ai/
     # 365-day demo pack (pipeline-goi-demo). Flutter does not include subfolders, so list each folder.
     - assets/demo/
     - assets/demo/fields/thua-mau/

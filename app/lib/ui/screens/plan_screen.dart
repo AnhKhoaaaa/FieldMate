@@ -111,7 +111,6 @@ class _PlanViewState extends ConsumerState<_PlanView> {
       maxWidth: wide ? AppWidth.plans : AppWidth.content,
       children: [
         Text(l.planRankedBy(priority == 'loi_nhieu' ? l.priorityProfit : l.prioritySafe), style: AppText.label),
-        if (widget.result.source != PlanSource.ai) DotChip(color: AppColors.info, label: l.planFromTemplate),
         if (wide)
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -219,7 +218,7 @@ class _PlanViewState extends ConsumerState<_PlanView> {
     final record = option.toDecisionRecord(
       harvestOn: harvestOn,
       chosenOn: ref.read(clockProvider).today(),
-      source: (widget.result.source ?? PlanSource.template).name,
+      source: widget.result.source.name,
     );
     if (record == null) return;
     await saveDecision(ref, record);

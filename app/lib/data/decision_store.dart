@@ -24,7 +24,7 @@ class DecisionRecord {
   /// Date from the shared clock.
   final DateTime chosenOn;
 
-  /// Where the plan came from: "ai", "stored" or "template" (PlanSource).
+  /// Where the plan came from (PlanSource): "engine" since the team decision of 14/11/2026; older records may say "ai", "stored" or "template".
   final String source;
 }
 

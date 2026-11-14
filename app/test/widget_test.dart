@@ -396,7 +396,7 @@ void main() {
     expect(find.text('Chưa tới lúc chọn cách làm vụ tới. Mốc mở khoảng 9/11.'), findsOneWidget);
   });
 
-  testWidgets('tới mốc: nút giữa mở 3 cách làm (mẫu câu khi chưa có AI), chọn được và lưu', (tester) async {
+  testWidgets('tới mốc: nút giữa mở 3 cách làm do code xếp hạng, chọn được và lưu', (tester) async {
     _phone(tester);
     final decisions = MemoryDecisionStore();
     await tester.pumpWidget(_app(sampleData: false, day: DateTime(2026, 11, 10), decisions: decisions));
@@ -405,7 +405,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('3 cách làm'), findsOneWidget);
-    expect(find.text('AI chưa dùng được, đây là mẫu câu soạn sẵn'), findsOneWidget);
+    expect(find.text('AI chưa dùng được, đây là mẫu câu soạn sẵn'), findsNothing);
     final choose = find.text('Chọn cách A');
     await _scrollTo(tester, choose);
     await tester.tap(choose);
