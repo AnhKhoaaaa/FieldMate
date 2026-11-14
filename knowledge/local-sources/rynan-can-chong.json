@@ -1,0 +1,3427 @@
+{
+  "publisher": "Mekong Rynan",
+  "source_url": "https://rynantech.vn",
+  "verified": false,
+  "simulated": true,
+  "station": {
+    "id": "can-chong",
+    "name": "cống Cần Chông",
+    "lat": 9.7,
+    "lon": 106.25
+  },
+  "max_distance_km": 15,
+  "max_age_days": 3,
+  "fresh_days": 1,
+  "units": {
+    "salinity_canal": "‰",
+    "tide_level": "cm",
+    "ph_canal": "pH",
+    "ec_canal": "dS/m",
+    "alkalinity_canal": "mg/L CaCO3",
+    "bph_light_trap": "con/bẫy/đêm"
+  },
+  "readings": [
+    {
+      "date": "2019-08-20",
+      "salinity_canal": 0.15,
+      "tide_level": 122.0,
+      "ph_canal": 7.03,
+      "ec_canal": 0.63,
+      "alkalinity_canal": 70.4,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2019-08-21",
+      "salinity_canal": 0.11,
+      "tide_level": 131.5,
+      "ph_canal": 7.02,
+      "ec_canal": 0.58,
+      "alkalinity_canal": 69.5,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2019-08-22",
+      "salinity_canal": 0.1,
+      "tide_level": 141.0,
+      "ph_canal": 7.01,
+      "ec_canal": 0.52,
+      "alkalinity_canal": 66.8,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2019-08-23",
+      "salinity_canal": 0.11,
+      "tide_level": 150.6,
+      "ph_canal": 7.01,
+      "ec_canal": 0.5,
+      "alkalinity_canal": 64.4,
+      "bph_light_trap": 37
+    },
+    {
+      "date": "2019-08-24",
+      "salinity_canal": 0.15,
+      "tide_level": 156.9,
+      "ph_canal": 7.01,
+      "ec_canal": 0.54,
+      "alkalinity_canal": 65.0,
+      "bph_light_trap": 27
+    },
+    {
+      "date": "2019-08-25",
+      "salinity_canal": 0.19,
+      "tide_level": 155.3,
+      "ph_canal": 7.01,
+      "ec_canal": 0.63,
+      "alkalinity_canal": 68.0,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2019-08-26",
+      "salinity_canal": 0.24,
+      "tide_level": 143.8,
+      "ph_canal": 7.03,
+      "ec_canal": 0.74,
+      "alkalinity_canal": 71.6,
+      "bph_light_trap": 33
+    },
+    {
+      "date": "2019-08-27",
+      "salinity_canal": 0.28,
+      "tide_level": 125.8,
+      "ph_canal": 7.04,
+      "ec_canal": 0.8,
+      "alkalinity_canal": 72.9,
+      "bph_light_trap": 46
+    },
+    {
+      "date": "2019-08-28",
+      "salinity_canal": 0.3,
+      "tide_level": 107.9,
+      "ph_canal": 7.05,
+      "ec_canal": 0.79,
+      "alkalinity_canal": 71.2,
+      "bph_light_trap": 59
+    },
+    {
+      "date": "2019-08-29",
+      "salinity_canal": 0.29,
+      "tide_level": 95.7,
+      "ph_canal": 7.07,
+      "ec_canal": 0.73,
+      "alkalinity_canal": 68.2,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2019-08-30",
+      "salinity_canal": 0.27,
+      "tide_level": 90.5,
+      "ph_canal": 7.09,
+      "ec_canal": 0.69,
+      "alkalinity_canal": 66.9,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2019-08-31",
+      "salinity_canal": 0.22,
+      "tide_level": 89.8,
+      "ph_canal": 7.1,
+      "ec_canal": 0.65,
+      "alkalinity_canal": 67.7,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2019-09-01",
+      "salinity_canal": 0.25,
+      "tide_level": 89.4,
+      "ph_canal": 7.13,
+      "ec_canal": 0.75,
+      "alkalinity_canal": 72.0,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2019-09-02",
+      "salinity_canal": 0.28,
+      "tide_level": 91.9,
+      "ph_canal": 7.15,
+      "ec_canal": 0.8,
+      "alkalinity_canal": 72.8,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2019-09-03",
+      "salinity_canal": 0.3,
+      "tide_level": 100.8,
+      "ph_canal": 7.17,
+      "ec_canal": 0.78,
+      "alkalinity_canal": 70.8,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2019-09-04",
+      "salinity_canal": 0.29,
+      "tide_level": 116.7,
+      "ph_canal": 7.19,
+      "ec_canal": 0.72,
+      "alkalinity_canal": 67.9,
+      "bph_light_trap": 52
+    },
+    {
+      "date": "2019-09-05",
+      "salinity_canal": 0.26,
+      "tide_level": 135.7,
+      "ph_canal": 7.2,
+      "ec_canal": 0.68,
+      "alkalinity_canal": 66.8,
+      "bph_light_trap": 38
+    },
+    {
+      "date": "2019-09-06",
+      "salinity_canal": 0.21,
+      "tide_level": 150.8,
+      "ph_canal": 7.21,
+      "ec_canal": 0.65,
+      "alkalinity_canal": 67.9,
+      "bph_light_trap": 28
+    },
+    {
+      "date": "2019-09-07",
+      "salinity_canal": 0.16,
+      "tide_level": 157.1,
+      "ph_canal": 7.21,
+      "ec_canal": 0.63,
+      "alkalinity_canal": 69.9,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2019-09-08",
+      "salinity_canal": 0.12,
+      "tide_level": 154.1,
+      "ph_canal": 7.21,
+      "ec_canal": 0.6,
+      "alkalinity_canal": 70.1,
+      "bph_light_trap": 32
+    },
+    {
+      "date": "2019-09-09",
+      "salinity_canal": 0.1,
+      "tide_level": 145.8,
+      "ph_canal": 7.2,
+      "ec_canal": 0.55,
+      "alkalinity_canal": 68.0,
+      "bph_light_trap": 45
+    },
+    {
+      "date": "2019-09-10",
+      "salinity_canal": 0.1,
+      "tide_level": 136.4,
+      "ph_canal": 7.2,
+      "ec_canal": 0.5,
+      "alkalinity_canal": 65.2,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2019-09-11",
+      "salinity_canal": 0.13,
+      "tide_level": 127.3,
+      "ph_canal": 7.19,
+      "ec_canal": 0.51,
+      "alkalinity_canal": 64.3,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2019-09-12",
+      "salinity_canal": 0.17,
+      "tide_level": 116.9,
+      "ph_canal": 7.18,
+      "ec_canal": 0.59,
+      "alkalinity_canal": 66.5,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2019-09-13",
+      "salinity_canal": 0.22,
+      "tide_level": 104.0,
+      "ph_canal": 7.16,
+      "ec_canal": 0.7,
+      "alkalinity_canal": 70.2,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2019-09-14",
+      "salinity_canal": 0.27,
+      "tide_level": 90.4,
+      "ph_canal": 7.15,
+      "ec_canal": 0.79,
+      "alkalinity_canal": 72.8,
+      "bph_light_trap": 38
+    },
+    {
+      "date": "2019-09-15",
+      "salinity_canal": 0.29,
+      "tide_level": 81.4,
+      "ph_canal": 7.13,
+      "ec_canal": 0.8,
+      "alkalinity_canal": 72.2,
+      "bph_light_trap": 27
+    },
+    {
+      "date": "2019-09-16",
+      "salinity_canal": 0.3,
+      "tide_level": 81.9,
+      "ph_canal": 7.11,
+      "ec_canal": 0.76,
+      "alkalinity_canal": 69.5,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2019-09-17",
+      "salinity_canal": 0.28,
+      "tide_level": 92.6,
+      "ph_canal": 7.09,
+      "ec_canal": 0.7,
+      "alkalinity_canal": 67.2,
+      "bph_light_trap": 33
+    },
+    {
+      "date": "2019-09-18",
+      "salinity_canal": 0.24,
+      "tide_level": 109.1,
+      "ph_canal": 7.07,
+      "ec_canal": 0.66,
+      "alkalinity_canal": 67.1,
+      "bph_light_trap": 46
+    },
+    {
+      "date": "2019-09-19",
+      "salinity_canal": 0.19,
+      "tide_level": 124.9,
+      "ph_canal": 7.05,
+      "ec_canal": 0.64,
+      "alkalinity_canal": 68.9,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2019-09-20",
+      "salinity_canal": 0.15,
+      "tide_level": 136.3,
+      "ph_canal": 7.03,
+      "ec_canal": 0.63,
+      "alkalinity_canal": 70.4,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2019-09-21",
+      "salinity_canal": 0.11,
+      "tide_level": 143.3,
+      "ph_canal": 7.02,
+      "ec_canal": 0.58,
+      "alkalinity_canal": 69.5,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2019-09-22",
+      "salinity_canal": 0.1,
+      "tide_level": 148.3,
+      "ph_canal": 7.01,
+      "ec_canal": 0.52,
+      "alkalinity_canal": 66.8,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2019-09-23",
+      "salinity_canal": 0.11,
+      "tide_level": 152.1,
+      "ph_canal": 7.01,
+      "ec_canal": 0.5,
+      "alkalinity_canal": 64.4,
+      "bph_light_trap": 37
+    },
+    {
+      "date": "2019-09-24",
+      "salinity_canal": 0.15,
+      "tide_level": 152.4,
+      "ph_canal": 7.01,
+      "ec_canal": 0.54,
+      "alkalinity_canal": 65.0,
+      "bph_light_trap": 27
+    },
+    {
+      "date": "2019-09-25",
+      "salinity_canal": 0.19,
+      "tide_level": 145.5,
+      "ph_canal": 7.01,
+      "ec_canal": 0.63,
+      "alkalinity_canal": 68.0,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2019-09-26",
+      "salinity_canal": 0.24,
+      "tide_level": 130.5,
+      "ph_canal": 7.03,
+      "ec_canal": 0.74,
+      "alkalinity_canal": 71.6,
+      "bph_light_trap": 33
+    },
+    {
+      "date": "2019-09-27",
+      "salinity_canal": 0.28,
+      "tide_level": 111.3,
+      "ph_canal": 7.04,
+      "ec_canal": 0.8,
+      "alkalinity_canal": 72.9,
+      "bph_light_trap": 46
+    },
+    {
+      "date": "2019-09-28",
+      "salinity_canal": 0.3,
+      "tide_level": 94.6,
+      "ph_canal": 7.05,
+      "ec_canal": 0.79,
+      "alkalinity_canal": 71.2,
+      "bph_light_trap": 59
+    },
+    {
+      "date": "2019-09-29",
+      "salinity_canal": 0.29,
+      "tide_level": 85.9,
+      "ph_canal": 7.07,
+      "ec_canal": 0.73,
+      "alkalinity_canal": 68.2,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2019-09-30",
+      "salinity_canal": 0.27,
+      "tide_level": 86.0,
+      "ph_canal": 7.09,
+      "ec_canal": 0.69,
+      "alkalinity_canal": 66.9,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2019-10-01",
+      "salinity_canal": 0.25,
+      "tide_level": 89.4,
+      "ph_canal": 7.13,
+      "ec_canal": 0.75,
+      "alkalinity_canal": 72.0,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2019-10-02",
+      "salinity_canal": 0.28,
+      "tide_level": 91.9,
+      "ph_canal": 7.15,
+      "ec_canal": 0.8,
+      "alkalinity_canal": 72.8,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2019-10-03",
+      "salinity_canal": 0.3,
+      "tide_level": 100.8,
+      "ph_canal": 7.17,
+      "ec_canal": 0.78,
+      "alkalinity_canal": 70.8,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2019-10-04",
+      "salinity_canal": 0.29,
+      "tide_level": 116.7,
+      "ph_canal": 7.19,
+      "ec_canal": 0.72,
+      "alkalinity_canal": 67.9,
+      "bph_light_trap": 52
+    },
+    {
+      "date": "2019-10-05",
+      "salinity_canal": 0.26,
+      "tide_level": 135.7,
+      "ph_canal": 7.2,
+      "ec_canal": 0.68,
+      "alkalinity_canal": 66.8,
+      "bph_light_trap": 38
+    },
+    {
+      "date": "2019-10-06",
+      "salinity_canal": 0.21,
+      "tide_level": 150.8,
+      "ph_canal": 7.21,
+      "ec_canal": 0.65,
+      "alkalinity_canal": 67.9,
+      "bph_light_trap": 28
+    },
+    {
+      "date": "2019-10-07",
+      "salinity_canal": 0.16,
+      "tide_level": 157.1,
+      "ph_canal": 7.21,
+      "ec_canal": 0.63,
+      "alkalinity_canal": 69.9,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2019-10-08",
+      "salinity_canal": 0.12,
+      "tide_level": 154.1,
+      "ph_canal": 7.21,
+      "ec_canal": 0.6,
+      "alkalinity_canal": 70.1,
+      "bph_light_trap": 32
+    },
+    {
+      "date": "2019-10-09",
+      "salinity_canal": 0.1,
+      "tide_level": 145.8,
+      "ph_canal": 7.2,
+      "ec_canal": 0.55,
+      "alkalinity_canal": 68.0,
+      "bph_light_trap": 45
+    },
+    {
+      "date": "2019-10-10",
+      "salinity_canal": 0.1,
+      "tide_level": 136.4,
+      "ph_canal": 7.2,
+      "ec_canal": 0.5,
+      "alkalinity_canal": 65.2,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2019-10-11",
+      "salinity_canal": 0.13,
+      "tide_level": 127.3,
+      "ph_canal": 7.19,
+      "ec_canal": 0.51,
+      "alkalinity_canal": 64.3,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2019-10-12",
+      "salinity_canal": 0.17,
+      "tide_level": 116.9,
+      "ph_canal": 7.18,
+      "ec_canal": 0.59,
+      "alkalinity_canal": 66.5,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2019-10-13",
+      "salinity_canal": 0.22,
+      "tide_level": 104.0,
+      "ph_canal": 7.16,
+      "ec_canal": 0.7,
+      "alkalinity_canal": 70.2,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2019-10-14",
+      "salinity_canal": 0.27,
+      "tide_level": 90.4,
+      "ph_canal": 7.15,
+      "ec_canal": 0.79,
+      "alkalinity_canal": 72.8,
+      "bph_light_trap": 38
+    },
+    {
+      "date": "2019-10-15",
+      "salinity_canal": 0.29,
+      "tide_level": 81.4,
+      "ph_canal": 7.13,
+      "ec_canal": 0.8,
+      "alkalinity_canal": 72.2,
+      "bph_light_trap": 27
+    },
+    {
+      "date": "2019-10-16",
+      "salinity_canal": 0.3,
+      "tide_level": 81.9,
+      "ph_canal": 7.11,
+      "ec_canal": 0.76,
+      "alkalinity_canal": 69.5,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2019-10-17",
+      "salinity_canal": 0.28,
+      "tide_level": 92.6,
+      "ph_canal": 7.09,
+      "ec_canal": 0.7,
+      "alkalinity_canal": 67.2,
+      "bph_light_trap": 33
+    },
+    {
+      "date": "2019-10-18",
+      "salinity_canal": 0.24,
+      "tide_level": 109.1,
+      "ph_canal": 7.07,
+      "ec_canal": 0.66,
+      "alkalinity_canal": 67.1,
+      "bph_light_trap": 66
+    },
+    {
+      "date": "2019-10-19",
+      "salinity_canal": 0.19,
+      "tide_level": 124.9,
+      "ph_canal": 7.05,
+      "ec_canal": 0.64,
+      "alkalinity_canal": 68.9,
+      "bph_light_trap": 126
+    },
+    {
+      "date": "2019-10-20",
+      "salinity_canal": 0.15,
+      "tide_level": 136.3,
+      "ph_canal": 7.03,
+      "ec_canal": 0.63,
+      "alkalinity_canal": 70.4,
+      "bph_light_trap": 170
+    },
+    {
+      "date": "2019-10-21",
+      "salinity_canal": 0.11,
+      "tide_level": 143.3,
+      "ph_canal": 7.02,
+      "ec_canal": 0.58,
+      "alkalinity_canal": 69.5,
+      "bph_light_trap": 214
+    },
+    {
+      "date": "2019-10-22",
+      "salinity_canal": 0.1,
+      "tide_level": 148.3,
+      "ph_canal": 7.01,
+      "ec_canal": 0.52,
+      "alkalinity_canal": 66.8,
+      "bph_light_trap": 176
+    },
+    {
+      "date": "2019-10-23",
+      "salinity_canal": 0.11,
+      "tide_level": 152.1,
+      "ph_canal": 7.01,
+      "ec_canal": 0.5,
+      "alkalinity_canal": 64.4,
+      "bph_light_trap": 110
+    },
+    {
+      "date": "2019-10-24",
+      "salinity_canal": 0.15,
+      "tide_level": 152.4,
+      "ph_canal": 7.01,
+      "ec_canal": 0.54,
+      "alkalinity_canal": 65.0,
+      "bph_light_trap": 77
+    },
+    {
+      "date": "2019-10-25",
+      "salinity_canal": 0.19,
+      "tide_level": 145.5,
+      "ph_canal": 7.01,
+      "ec_canal": 0.63,
+      "alkalinity_canal": 68.0,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2019-10-26",
+      "salinity_canal": 0.24,
+      "tide_level": 130.5,
+      "ph_canal": 7.03,
+      "ec_canal": 0.74,
+      "alkalinity_canal": 71.6,
+      "bph_light_trap": 33
+    },
+    {
+      "date": "2019-10-27",
+      "salinity_canal": 0.28,
+      "tide_level": 111.3,
+      "ph_canal": 7.04,
+      "ec_canal": 0.8,
+      "alkalinity_canal": 72.9,
+      "bph_light_trap": 46
+    },
+    {
+      "date": "2019-10-28",
+      "salinity_canal": 0.3,
+      "tide_level": 94.6,
+      "ph_canal": 7.05,
+      "ec_canal": 0.79,
+      "alkalinity_canal": 71.2,
+      "bph_light_trap": 59
+    },
+    {
+      "date": "2019-10-29",
+      "salinity_canal": 0.29,
+      "tide_level": 85.9,
+      "ph_canal": 7.07,
+      "ec_canal": 0.73,
+      "alkalinity_canal": 68.2,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2019-10-30",
+      "salinity_canal": 0.27,
+      "tide_level": 86.0,
+      "ph_canal": 7.09,
+      "ec_canal": 0.69,
+      "alkalinity_canal": 66.9,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2019-10-31",
+      "salinity_canal": 0.22,
+      "tide_level": 91.3,
+      "ph_canal": 7.1,
+      "ec_canal": 0.65,
+      "alkalinity_canal": 67.7,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2019-11-01",
+      "salinity_canal": 0.25,
+      "tide_level": 96.7,
+      "ph_canal": 7.13,
+      "ec_canal": 0.75,
+      "alkalinity_canal": 72.0,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2019-11-02",
+      "salinity_canal": 0.28,
+      "tide_level": 103.7,
+      "ph_canal": 7.15,
+      "ec_canal": 0.8,
+      "alkalinity_canal": 72.8,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2019-11-03",
+      "salinity_canal": 0.3,
+      "tide_level": 115.1,
+      "ph_canal": 7.17,
+      "ec_canal": 0.78,
+      "alkalinity_canal": 70.8,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2019-11-04",
+      "salinity_canal": 0.29,
+      "tide_level": 131.0,
+      "ph_canal": 7.19,
+      "ec_canal": 0.72,
+      "alkalinity_canal": 67.9,
+      "bph_light_trap": 52
+    },
+    {
+      "date": "2019-11-05",
+      "salinity_canal": 0.26,
+      "tide_level": 147.4,
+      "ph_canal": 7.2,
+      "ec_canal": 0.68,
+      "alkalinity_canal": 66.8,
+      "bph_light_trap": 38
+    },
+    {
+      "date": "2019-11-06",
+      "salinity_canal": 0.21,
+      "tide_level": 158.1,
+      "ph_canal": 7.21,
+      "ec_canal": 0.65,
+      "alkalinity_canal": 67.9,
+      "bph_light_trap": 28
+    },
+    {
+      "date": "2019-11-07",
+      "salinity_canal": 0.16,
+      "tide_level": 158.6,
+      "ph_canal": 7.21,
+      "ec_canal": 0.63,
+      "alkalinity_canal": 69.9,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2019-11-08",
+      "salinity_canal": 0.12,
+      "tide_level": 149.6,
+      "ph_canal": 7.21,
+      "ec_canal": 0.6,
+      "alkalinity_canal": 70.1,
+      "bph_light_trap": 32
+    },
+    {
+      "date": "2019-11-09",
+      "salinity_canal": 0.1,
+      "tide_level": 136.0,
+      "ph_canal": 7.2,
+      "ec_canal": 0.55,
+      "alkalinity_canal": 68.0,
+      "bph_light_trap": 45
+    },
+    {
+      "date": "2019-11-10",
+      "salinity_canal": 0.1,
+      "tide_level": 123.1,
+      "ph_canal": 7.2,
+      "ec_canal": 0.5,
+      "alkalinity_canal": 65.2,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2019-11-11",
+      "salinity_canal": 0.13,
+      "tide_level": 112.7,
+      "ph_canal": 7.19,
+      "ec_canal": 0.51,
+      "alkalinity_canal": 64.3,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2019-11-12",
+      "salinity_canal": 0.17,
+      "tide_level": 103.6,
+      "ph_canal": 7.18,
+      "ec_canal": 0.59,
+      "alkalinity_canal": 66.5,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2019-11-13",
+      "salinity_canal": 0.22,
+      "tide_level": 94.2,
+      "ph_canal": 7.16,
+      "ec_canal": 0.7,
+      "alkalinity_canal": 70.2,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2019-11-14",
+      "salinity_canal": 0.27,
+      "tide_level": 85.9,
+      "ph_canal": 7.15,
+      "ec_canal": 0.79,
+      "alkalinity_canal": 72.8,
+      "bph_light_trap": 38
+    },
+    {
+      "date": "2019-11-15",
+      "salinity_canal": 0.28,
+      "tide_level": 82.9,
+      "ph_canal": 7.13,
+      "ec_canal": 0.78,
+      "alkalinity_canal": 72.0,
+      "bph_light_trap": 27
+    },
+    {
+      "date": "2019-11-16",
+      "salinity_canal": 0.26,
+      "tide_level": 89.2,
+      "ph_canal": 7.11,
+      "ec_canal": 0.71,
+      "alkalinity_canal": 68.8,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2019-11-17",
+      "salinity_canal": 0.26,
+      "tide_level": 104.4,
+      "ph_canal": 7.09,
+      "ec_canal": 0.68,
+      "alkalinity_canal": 66.8,
+      "bph_light_trap": 33
+    },
+    {
+      "date": "2019-11-18",
+      "salinity_canal": 0.3,
+      "tide_level": 123.3,
+      "ph_canal": 7.07,
+      "ec_canal": 0.74,
+      "alkalinity_canal": 68.1,
+      "bph_light_trap": 46
+    },
+    {
+      "date": "2019-11-19",
+      "salinity_canal": 0.37,
+      "tide_level": 139.2,
+      "ph_canal": 7.06,
+      "ec_canal": 0.87,
+      "alkalinity_canal": 72.1,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2019-11-20",
+      "salinity_canal": 0.44,
+      "tide_level": 148.1,
+      "ph_canal": 7.05,
+      "ec_canal": 1.0,
+      "alkalinity_canal": 75.7,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2019-11-21",
+      "salinity_canal": 0.46,
+      "tide_level": 150.5,
+      "ph_canal": 7.04,
+      "ec_canal": 1.02,
+      "alkalinity_canal": 75.8,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2019-11-22",
+      "salinity_canal": 0.45,
+      "tide_level": 149.8,
+      "ph_canal": 7.03,
+      "ec_canal": 0.96,
+      "alkalinity_canal": 73.1,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2019-11-23",
+      "salinity_canal": 0.43,
+      "tide_level": 147.6,
+      "ph_canal": 7.03,
+      "ec_canal": 0.9,
+      "alkalinity_canal": 70.2,
+      "bph_light_trap": 37
+    },
+    {
+      "date": "2019-11-24",
+      "salinity_canal": 0.46,
+      "tide_level": 142.7,
+      "ph_canal": 7.03,
+      "ec_canal": 0.93,
+      "alkalinity_canal": 70.6,
+      "bph_light_trap": 27
+    },
+    {
+      "date": "2019-11-25",
+      "salinity_canal": 0.53,
+      "tide_level": 132.2,
+      "ph_canal": 7.03,
+      "ec_canal": 1.06,
+      "alkalinity_canal": 74.1,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2019-11-26",
+      "salinity_canal": 0.6,
+      "tide_level": 116.0,
+      "ph_canal": 7.05,
+      "ec_canal": 1.19,
+      "alkalinity_canal": 78.1,
+      "bph_light_trap": 33
+    },
+    {
+      "date": "2019-11-27",
+      "salinity_canal": 0.64,
+      "tide_level": 98.0,
+      "ph_canal": 7.06,
+      "ec_canal": 1.25,
+      "alkalinity_canal": 79.4,
+      "bph_light_trap": 46
+    },
+    {
+      "date": "2019-11-28",
+      "salinity_canal": 0.63,
+      "tide_level": 84.9,
+      "ph_canal": 7.07,
+      "ec_canal": 1.2,
+      "alkalinity_canal": 77.2,
+      "bph_light_trap": 59
+    },
+    {
+      "date": "2019-11-29",
+      "salinity_canal": 0.61,
+      "tide_level": 81.5,
+      "ph_canal": 7.09,
+      "ec_canal": 1.13,
+      "alkalinity_canal": 74.0,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2019-11-30",
+      "salinity_canal": 0.63,
+      "tide_level": 87.5,
+      "ph_canal": 7.11,
+      "ec_canal": 1.14,
+      "alkalinity_canal": 73.4,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2019-12-01",
+      "salinity_canal": 0.75,
+      "tide_level": 96.7,
+      "ph_canal": 7.16,
+      "ec_canal": 1.38,
+      "alkalinity_canal": 81.0,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2019-12-02",
+      "salinity_canal": 0.78,
+      "tide_level": 103.7,
+      "ph_canal": 7.18,
+      "ec_canal": 1.42,
+      "alkalinity_canal": 81.8,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2019-12-03",
+      "salinity_canal": 0.77,
+      "tide_level": 115.1,
+      "ph_canal": 7.2,
+      "ec_canal": 1.37,
+      "alkalinity_canal": 79.3,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2019-12-04",
+      "salinity_canal": 0.75,
+      "tide_level": 131.0,
+      "ph_canal": 7.21,
+      "ec_canal": 1.3,
+      "alkalinity_canal": 76.2,
+      "bph_light_trap": 52
+    },
+    {
+      "date": "2019-12-05",
+      "salinity_canal": 0.77,
+      "tide_level": 147.4,
+      "ph_canal": 7.23,
+      "ec_canal": 1.31,
+      "alkalinity_canal": 76.0,
+      "bph_light_trap": 38
+    },
+    {
+      "date": "2019-12-06",
+      "salinity_canal": 0.83,
+      "tide_level": 158.1,
+      "ph_canal": 7.24,
+      "ec_canal": 1.42,
+      "alkalinity_canal": 79.1,
+      "bph_light_trap": 28
+    },
+    {
+      "date": "2019-12-07",
+      "salinity_canal": 0.91,
+      "tide_level": 158.6,
+      "ph_canal": 7.25,
+      "ec_canal": 1.57,
+      "alkalinity_canal": 83.4,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2019-12-08",
+      "salinity_canal": 0.95,
+      "tide_level": 149.6,
+      "ph_canal": 7.25,
+      "ec_canal": 1.64,
+      "alkalinity_canal": 85.1,
+      "bph_light_trap": 32
+    },
+    {
+      "date": "2019-12-09",
+      "salinity_canal": 0.95,
+      "tide_level": 136.0,
+      "ph_canal": 7.25,
+      "ec_canal": 1.61,
+      "alkalinity_canal": 83.3,
+      "bph_light_trap": 45
+    },
+    {
+      "date": "2019-12-10",
+      "salinity_canal": 0.93,
+      "tide_level": 123.1,
+      "ph_canal": 7.24,
+      "ec_canal": 1.54,
+      "alkalinity_canal": 80.1,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2019-12-11",
+      "salinity_canal": 0.94,
+      "tide_level": 112.7,
+      "ph_canal": 7.23,
+      "ec_canal": 1.53,
+      "alkalinity_canal": 78.9,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2019-12-12",
+      "salinity_canal": 0.99,
+      "tide_level": 103.6,
+      "ph_canal": 7.22,
+      "ec_canal": 1.61,
+      "alkalinity_canal": 81.2,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2019-12-13",
+      "salinity_canal": 1.06,
+      "tide_level": 94.2,
+      "ph_canal": 7.21,
+      "ec_canal": 1.75,
+      "alkalinity_canal": 85.3,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2019-12-14",
+      "salinity_canal": 1.12,
+      "tide_level": 85.9,
+      "ph_canal": 7.2,
+      "ec_canal": 1.85,
+      "alkalinity_canal": 88.1,
+      "bph_light_trap": 38
+    },
+    {
+      "date": "2019-12-15",
+      "salinity_canal": 1.2,
+      "tide_level": 82.9,
+      "ph_canal": 7.18,
+      "ec_canal": 1.93,
+      "alkalinity_canal": 88.6,
+      "bph_light_trap": 27
+    },
+    {
+      "date": "2019-12-16",
+      "salinity_canal": 1.24,
+      "tide_level": 89.2,
+      "ph_canal": 7.17,
+      "ec_canal": 1.94,
+      "alkalinity_canal": 86.5,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2019-12-17",
+      "salinity_canal": 1.28,
+      "tide_level": 104.4,
+      "ph_canal": 7.15,
+      "ec_canal": 1.95,
+      "alkalinity_canal": 85.2,
+      "bph_light_trap": 33
+    },
+    {
+      "date": "2019-12-18",
+      "salinity_canal": 1.3,
+      "tide_level": 123.3,
+      "ph_canal": 7.13,
+      "ec_canal": 1.99,
+      "alkalinity_canal": 86.1,
+      "bph_light_trap": 46
+    },
+    {
+      "date": "2019-12-19",
+      "salinity_canal": 1.31,
+      "tide_level": 139.2,
+      "ph_canal": 7.11,
+      "ec_canal": 2.04,
+      "alkalinity_canal": 89.0,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2019-12-20",
+      "salinity_canal": 1.31,
+      "tide_level": 148.1,
+      "ph_canal": 7.1,
+      "ec_canal": 2.08,
+      "alkalinity_canal": 91.3,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2019-12-21",
+      "salinity_canal": 1.32,
+      "tide_level": 150.5,
+      "ph_canal": 7.09,
+      "ec_canal": 2.09,
+      "alkalinity_canal": 91.3,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2019-12-22",
+      "salinity_canal": 1.34,
+      "tide_level": 149.8,
+      "ph_canal": 7.08,
+      "ec_canal": 2.07,
+      "alkalinity_canal": 89.1,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2019-12-23",
+      "salinity_canal": 1.36,
+      "tide_level": 147.6,
+      "ph_canal": 7.08,
+      "ec_canal": 2.06,
+      "alkalinity_canal": 86.9,
+      "bph_light_trap": 37
+    },
+    {
+      "date": "2019-12-24",
+      "salinity_canal": 1.41,
+      "tide_level": 142.7,
+      "ph_canal": 7.08,
+      "ec_canal": 2.12,
+      "alkalinity_canal": 87.7,
+      "bph_light_trap": 27
+    },
+    {
+      "date": "2019-12-25",
+      "salinity_canal": 1.47,
+      "tide_level": 132.2,
+      "ph_canal": 7.09,
+      "ec_canal": 2.23,
+      "alkalinity_canal": 91.1,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2019-12-26",
+      "salinity_canal": 1.54,
+      "tide_level": 116.0,
+      "ph_canal": 7.1,
+      "ec_canal": 2.36,
+      "alkalinity_canal": 95.0,
+      "bph_light_trap": 33
+    },
+    {
+      "date": "2019-12-27",
+      "salinity_canal": 1.62,
+      "tide_level": 98.0,
+      "ph_canal": 7.12,
+      "ec_canal": 2.47,
+      "alkalinity_canal": 97.0,
+      "bph_light_trap": 46
+    },
+    {
+      "date": "2019-12-28",
+      "salinity_canal": 1.71,
+      "tide_level": 84.9,
+      "ph_canal": 7.13,
+      "ec_canal": 2.55,
+      "alkalinity_canal": 96.6,
+      "bph_light_trap": 59
+    },
+    {
+      "date": "2019-12-29",
+      "salinity_canal": 1.79,
+      "tide_level": 81.5,
+      "ph_canal": 7.16,
+      "ec_canal": 2.6,
+      "alkalinity_canal": 95.2,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2019-12-30",
+      "salinity_canal": 1.86,
+      "tide_level": 87.5,
+      "ph_canal": 7.18,
+      "ec_canal": 2.68,
+      "alkalinity_canal": 95.5,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2019-12-31",
+      "salinity_canal": 1.92,
+      "tide_level": 98.6,
+      "ph_canal": 7.2,
+      "ec_canal": 2.78,
+      "alkalinity_canal": 98.3,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2020-01-01",
+      "salinity_canal": 1.96,
+      "tide_level": 108.5,
+      "ph_canal": 7.23,
+      "ec_canal": 2.89,
+      "alkalinity_canal": 102.8,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2020-01-02",
+      "salinity_canal": 1.98,
+      "tide_level": 117.9,
+      "ph_canal": 7.25,
+      "ec_canal": 2.92,
+      "alkalinity_canal": 103.4,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-01-03",
+      "salinity_canal": 1.99,
+      "tide_level": 129.3,
+      "ph_canal": 7.27,
+      "ec_canal": 2.89,
+      "alkalinity_canal": 101.2,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-01-04",
+      "salinity_canal": 2.0,
+      "tide_level": 142.7,
+      "ph_canal": 7.29,
+      "ec_canal": 2.86,
+      "alkalinity_canal": 98.7,
+      "bph_light_trap": 52
+    },
+    {
+      "date": "2020-01-05",
+      "salinity_canal": 2.01,
+      "tide_level": 154.7,
+      "ph_canal": 7.3,
+      "ec_canal": 2.86,
+      "alkalinity_canal": 98.3,
+      "bph_light_trap": 38
+    },
+    {
+      "date": "2020-01-06",
+      "salinity_canal": 2.02,
+      "tide_level": 159.6,
+      "ph_canal": 7.31,
+      "ec_canal": 2.91,
+      "alkalinity_canal": 100.5,
+      "bph_light_trap": 28
+    },
+    {
+      "date": "2020-01-07",
+      "salinity_canal": 2.04,
+      "tide_level": 154.1,
+      "ph_canal": 7.32,
+      "ec_canal": 2.98,
+      "alkalinity_canal": 103.7,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2020-01-08",
+      "salinity_canal": 2.08,
+      "tide_level": 139.8,
+      "ph_canal": 7.32,
+      "ec_canal": 3.05,
+      "alkalinity_canal": 105.4,
+      "bph_light_trap": 32
+    },
+    {
+      "date": "2020-01-09",
+      "salinity_canal": 2.14,
+      "tide_level": 122.7,
+      "ph_canal": 7.32,
+      "ec_canal": 3.1,
+      "alkalinity_canal": 104.8,
+      "bph_light_trap": 45
+    },
+    {
+      "date": "2020-01-10",
+      "salinity_canal": 2.21,
+      "tide_level": 108.5,
+      "ph_canal": 7.32,
+      "ec_canal": 3.14,
+      "alkalinity_canal": 103.1,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2020-01-11",
+      "salinity_canal": 2.29,
+      "tide_level": 99.4,
+      "ph_canal": 7.31,
+      "ec_canal": 3.21,
+      "alkalinity_canal": 103.2,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-01-12",
+      "salinity_canal": 2.37,
+      "tide_level": 93.9,
+      "ph_canal": 7.3,
+      "ec_canal": 3.34,
+      "alkalinity_canal": 106.1,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-01-13",
+      "salinity_canal": 2.46,
+      "tide_level": 89.7,
+      "ph_canal": 7.29,
+      "ec_canal": 3.5,
+      "alkalinity_canal": 110.5,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2020-01-14",
+      "salinity_canal": 2.53,
+      "tide_level": 87.4,
+      "ph_canal": 7.28,
+      "ec_canal": 3.61,
+      "alkalinity_canal": 113.5,
+      "bph_light_trap": 38
+    },
+    {
+      "date": "2020-01-15",
+      "salinity_canal": 2.35,
+      "tide_level": 90.2,
+      "ph_canal": 7.25,
+      "ec_canal": 3.37,
+      "alkalinity_canal": 109.3,
+      "bph_light_trap": 27
+    },
+    {
+      "date": "2020-01-16",
+      "salinity_canal": 2.39,
+      "tide_level": 101.0,
+      "ph_canal": 7.23,
+      "ec_canal": 3.37,
+      "alkalinity_canal": 107.2,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2020-01-17",
+      "salinity_canal": 2.46,
+      "tide_level": 118.6,
+      "ph_canal": 7.22,
+      "ec_canal": 3.43,
+      "alkalinity_canal": 106.4,
+      "bph_light_trap": 33
+    },
+    {
+      "date": "2020-01-18",
+      "salinity_canal": 2.56,
+      "tide_level": 137.5,
+      "ph_canal": 7.2,
+      "ec_canal": 3.56,
+      "alkalinity_canal": 108.8,
+      "bph_light_trap": 46
+    },
+    {
+      "date": "2020-01-19",
+      "salinity_canal": 2.67,
+      "tide_level": 151.0,
+      "ph_canal": 7.19,
+      "ec_canal": 3.74,
+      "alkalinity_canal": 113.5,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2020-01-20",
+      "salinity_canal": 2.8,
+      "tide_level": 155.3,
+      "ph_canal": 7.18,
+      "ec_canal": 3.95,
+      "alkalinity_canal": 118.1,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-01-21",
+      "salinity_canal": 2.93,
+      "tide_level": 152.1,
+      "ph_canal": 7.18,
+      "ec_canal": 4.1,
+      "alkalinity_canal": 120.2,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-01-22",
+      "salinity_canal": 3.07,
+      "tide_level": 145.3,
+      "ph_canal": 7.18,
+      "ec_canal": 4.24,
+      "alkalinity_canal": 120.2,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2020-01-23",
+      "salinity_canal": 3.21,
+      "tide_level": 137.9,
+      "ph_canal": 7.18,
+      "ec_canal": 4.37,
+      "alkalinity_canal": 120.2,
+      "bph_light_trap": 37
+    },
+    {
+      "date": "2020-01-24",
+      "salinity_canal": 3.34,
+      "tide_level": 129.4,
+      "ph_canal": 7.19,
+      "ec_canal": 4.53,
+      "alkalinity_canal": 122.4,
+      "bph_light_trap": 27
+    },
+    {
+      "date": "2020-01-25",
+      "salinity_canal": 3.47,
+      "tide_level": 117.7,
+      "ph_canal": 7.2,
+      "ec_canal": 4.73,
+      "alkalinity_canal": 127.1,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2020-01-26",
+      "salinity_canal": 3.59,
+      "tide_level": 102.7,
+      "ph_canal": 7.22,
+      "ec_canal": 4.93,
+      "alkalinity_canal": 131.9,
+      "bph_light_trap": 33
+    },
+    {
+      "date": "2020-01-27",
+      "salinity_canal": 3.7,
+      "tide_level": 88.2,
+      "ph_canal": 7.23,
+      "ec_canal": 5.07,
+      "alkalinity_canal": 134.5,
+      "bph_light_trap": 46
+    },
+    {
+      "date": "2020-01-28",
+      "salinity_canal": 3.8,
+      "tide_level": 80.4,
+      "ph_canal": 7.25,
+      "ec_canal": 5.16,
+      "alkalinity_canal": 134.2,
+      "bph_light_trap": 59
+    },
+    {
+      "date": "2020-01-29",
+      "salinity_canal": 3.89,
+      "tide_level": 83.0,
+      "ph_canal": 7.28,
+      "ec_canal": 5.23,
+      "alkalinity_canal": 133.0,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-01-30",
+      "salinity_canal": 3.97,
+      "tide_level": 94.8,
+      "ph_canal": 7.3,
+      "ec_canal": 5.31,
+      "alkalinity_canal": 133.5,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-01-31",
+      "salinity_canal": 4.05,
+      "tide_level": 110.3,
+      "ph_canal": 7.32,
+      "ec_canal": 5.44,
+      "alkalinity_canal": 136.7,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2020-02-01",
+      "salinity_canal": 4.2,
+      "tide_level": 122.7,
+      "ph_canal": 7.36,
+      "ec_canal": 5.69,
+      "alkalinity_canal": 143.1,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2020-02-02",
+      "salinity_canal": 4.37,
+      "tide_level": 132.2,
+      "ph_canal": 7.39,
+      "ec_canal": 5.91,
+      "alkalinity_canal": 146.4,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-02-03",
+      "salinity_canal": 4.53,
+      "tide_level": 141.1,
+      "ph_canal": 7.42,
+      "ec_canal": 6.07,
+      "alkalinity_canal": 147.0,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-02-04",
+      "salinity_canal": 4.69,
+      "tide_level": 150.0,
+      "ph_canal": 7.44,
+      "ec_canal": 6.22,
+      "alkalinity_canal": 147.1,
+      "bph_light_trap": 52
+    },
+    {
+      "date": "2020-02-05",
+      "salinity_canal": 4.83,
+      "tide_level": 156.2,
+      "ph_canal": 7.46,
+      "ec_canal": 6.39,
+      "alkalinity_canal": 149.1,
+      "bph_light_trap": 38
+    },
+    {
+      "date": "2020-02-06",
+      "salinity_canal": 4.97,
+      "tide_level": 155.1,
+      "ph_canal": 7.48,
+      "ec_canal": 6.6,
+      "alkalinity_canal": 153.6,
+      "bph_light_trap": 28
+    },
+    {
+      "date": "2020-02-07",
+      "salinity_canal": 5.09,
+      "tide_level": 144.3,
+      "ph_canal": 7.49,
+      "ec_canal": 6.8,
+      "alkalinity_canal": 158.6,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2020-02-08",
+      "salinity_canal": 5.2,
+      "tide_level": 126.5,
+      "ph_canal": 7.5,
+      "ec_canal": 6.95,
+      "alkalinity_canal": 161.6,
+      "bph_light_trap": 32
+    },
+    {
+      "date": "2020-02-09",
+      "salinity_canal": 5.3,
+      "tide_level": 108.2,
+      "ph_canal": 7.5,
+      "ec_canal": 7.05,
+      "alkalinity_canal": 161.6,
+      "bph_light_trap": 45
+    },
+    {
+      "date": "2020-02-10",
+      "salinity_canal": 5.4,
+      "tide_level": 95.2,
+      "ph_canal": 7.5,
+      "ec_canal": 7.12,
+      "alkalinity_canal": 160.6,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2020-02-11",
+      "salinity_canal": 5.5,
+      "tide_level": 89.7,
+      "ph_canal": 7.5,
+      "ec_canal": 7.23,
+      "alkalinity_canal": 161.0,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-02-12",
+      "salinity_canal": 5.61,
+      "tide_level": 89.4,
+      "ph_canal": 7.49,
+      "ec_canal": 7.39,
+      "alkalinity_canal": 164.4,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-02-13",
+      "salinity_canal": 5.72,
+      "tide_level": 91.3,
+      "ph_canal": 7.48,
+      "ec_canal": 7.57,
+      "alkalinity_canal": 169.2,
+      "bph_light_trap": 115
+    },
+    {
+      "date": "2020-02-14",
+      "salinity_canal": 5.84,
+      "tide_level": 94.7,
+      "ph_canal": 7.47,
+      "ec_canal": 7.75,
+      "alkalinity_canal": 173.1,
+      "bph_light_trap": 160
+    },
+    {
+      "date": "2020-02-15",
+      "salinity_canal": 5.98,
+      "tide_level": 102.0,
+      "ph_canal": 7.46,
+      "ec_canal": 7.91,
+      "alkalinity_canal": 174.6,
+      "bph_light_trap": 200
+    },
+    {
+      "date": "2020-02-16",
+      "salinity_canal": 6.13,
+      "tide_level": 115.2,
+      "ph_canal": 7.44,
+      "ec_canal": 8.05,
+      "alkalinity_canal": 174.5,
+      "bph_light_trap": 165
+    },
+    {
+      "date": "2020-02-17",
+      "salinity_canal": 6.29,
+      "tide_level": 132.9,
+      "ph_canal": 7.43,
+      "ec_canal": 8.21,
+      "alkalinity_canal": 175.3,
+      "bph_light_trap": 105
+    },
+    {
+      "date": "2020-02-18",
+      "salinity_canal": 6.47,
+      "tide_level": 149.3,
+      "ph_canal": 7.43,
+      "ec_canal": 8.45,
+      "alkalinity_canal": 179.2,
+      "bph_light_trap": 60
+    },
+    {
+      "date": "2020-02-19",
+      "salinity_canal": 6.66,
+      "tide_level": 158.2,
+      "ph_canal": 7.42,
+      "ec_canal": 8.73,
+      "alkalinity_canal": 185.3,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2020-02-20",
+      "salinity_canal": 6.9,
+      "tide_level": 156.8,
+      "ph_canal": 7.42,
+      "ec_canal": 9.07,
+      "alkalinity_canal": 191.9,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-02-21",
+      "salinity_canal": 6.96,
+      "tide_level": 147.6,
+      "ph_canal": 7.41,
+      "ec_canal": 9.14,
+      "alkalinity_canal": 192.8,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-02-22",
+      "salinity_canal": 6.85,
+      "tide_level": 135.6,
+      "ph_canal": 7.4,
+      "ec_canal": 8.96,
+      "alkalinity_canal": 188.3,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2020-02-23",
+      "salinity_canal": 6.72,
+      "tide_level": 124.6,
+      "ph_canal": 7.38,
+      "ec_canal": 8.76,
+      "alkalinity_canal": 183.4,
+      "bph_light_trap": 37
+    },
+    {
+      "date": "2020-02-24",
+      "salinity_canal": 6.59,
+      "tide_level": 114.8,
+      "ph_canal": 7.38,
+      "ec_canal": 8.59,
+      "alkalinity_canal": 180.9,
+      "bph_light_trap": 27
+    },
+    {
+      "date": "2020-02-25",
+      "salinity_canal": 6.46,
+      "tide_level": 104.4,
+      "ph_canal": 7.37,
+      "ec_canal": 8.47,
+      "alkalinity_canal": 180.9,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2020-02-26",
+      "salinity_canal": 6.35,
+      "tide_level": 92.9,
+      "ph_canal": 7.37,
+      "ec_canal": 8.38,
+      "alkalinity_canal": 181.6,
+      "bph_light_trap": 33
+    },
+    {
+      "date": "2020-02-27",
+      "salinity_canal": 6.26,
+      "tide_level": 83.7,
+      "ph_canal": 7.38,
+      "ec_canal": 8.27,
+      "alkalinity_canal": 180.5,
+      "bph_light_trap": 46
+    },
+    {
+      "date": "2020-02-28",
+      "salinity_canal": 6.19,
+      "tide_level": 81.9,
+      "ph_canal": 7.39,
+      "ec_canal": 8.15,
+      "alkalinity_canal": 177.2,
+      "bph_light_trap": 59
+    },
+    {
+      "date": "2020-02-29",
+      "salinity_canal": 6.14,
+      "tide_level": 90.2,
+      "ph_canal": 7.4,
+      "ec_canal": 8.04,
+      "alkalinity_canal": 173.5,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-03-01",
+      "salinity_canal": 6.25,
+      "tide_level": 108.5,
+      "ph_canal": 7.48,
+      "ec_canal": 8.25,
+      "alkalinity_canal": 180.0,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2020-03-02",
+      "salinity_canal": 6.23,
+      "tide_level": 117.9,
+      "ph_canal": 7.49,
+      "ec_canal": 8.23,
+      "alkalinity_canal": 179.9,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-03-03",
+      "salinity_canal": 6.19,
+      "tide_level": 129.3,
+      "ph_canal": 7.51,
+      "ec_canal": 8.14,
+      "alkalinity_canal": 176.8,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-03-04",
+      "salinity_canal": 6.13,
+      "tide_level": 142.7,
+      "ph_canal": 7.52,
+      "ec_canal": 8.02,
+      "alkalinity_canal": 173.1,
+      "bph_light_trap": 52
+    },
+    {
+      "date": "2020-03-05",
+      "salinity_canal": 6.05,
+      "tide_level": 154.7,
+      "ph_canal": 7.53,
+      "ec_canal": 7.91,
+      "alkalinity_canal": 171.0,
+      "bph_light_trap": 38
+    },
+    {
+      "date": "2020-03-06",
+      "salinity_canal": 5.94,
+      "tide_level": 159.6,
+      "ph_canal": 7.53,
+      "ec_canal": 7.81,
+      "alkalinity_canal": 171.1,
+      "bph_light_trap": 28
+    },
+    {
+      "date": "2020-03-07",
+      "salinity_canal": 5.82,
+      "tide_level": 154.1,
+      "ph_canal": 7.53,
+      "ec_canal": 7.71,
+      "alkalinity_canal": 171.7,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2020-03-08",
+      "salinity_canal": 5.69,
+      "tide_level": 139.8,
+      "ph_canal": 7.53,
+      "ec_canal": 7.56,
+      "alkalinity_canal": 170.4,
+      "bph_light_trap": 32
+    },
+    {
+      "date": "2020-03-09",
+      "salinity_canal": 5.56,
+      "tide_level": 122.7,
+      "ph_canal": 7.52,
+      "ec_canal": 7.37,
+      "alkalinity_canal": 166.3,
+      "bph_light_trap": 45
+    },
+    {
+      "date": "2020-03-10",
+      "salinity_canal": 5.44,
+      "tide_level": 108.5,
+      "ph_canal": 7.5,
+      "ec_canal": 7.17,
+      "alkalinity_canal": 161.3,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2020-03-11",
+      "salinity_canal": 5.34,
+      "tide_level": 99.4,
+      "ph_canal": 7.49,
+      "ec_canal": 7.03,
+      "alkalinity_canal": 158.1,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-03-12",
+      "salinity_canal": 5.27,
+      "tide_level": 93.9,
+      "ph_canal": 7.47,
+      "ec_canal": 6.96,
+      "alkalinity_canal": 158.3,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-03-13",
+      "salinity_canal": 5.21,
+      "tide_level": 89.7,
+      "ph_canal": 7.45,
+      "ec_canal": 6.93,
+      "alkalinity_canal": 160.0,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2020-03-14",
+      "salinity_canal": 5.18,
+      "tide_level": 87.4,
+      "ph_canal": 7.43,
+      "ec_canal": 6.92,
+      "alkalinity_canal": 161.2,
+      "bph_light_trap": 38
+    },
+    {
+      "date": "2020-03-15",
+      "salinity_canal": 5.16,
+      "tide_level": 90.2,
+      "ph_canal": 7.41,
+      "ec_canal": 6.88,
+      "alkalinity_canal": 159.8,
+      "bph_light_trap": 27
+    },
+    {
+      "date": "2020-03-16",
+      "salinity_canal": 5.15,
+      "tide_level": 101.0,
+      "ph_canal": 7.39,
+      "ec_canal": 6.82,
+      "alkalinity_canal": 156.8,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2020-03-17",
+      "salinity_canal": 5.14,
+      "tide_level": 118.6,
+      "ph_canal": 7.37,
+      "ec_canal": 6.78,
+      "alkalinity_canal": 154.6,
+      "bph_light_trap": 33
+    },
+    {
+      "date": "2020-03-18",
+      "salinity_canal": 5.11,
+      "tide_level": 137.5,
+      "ph_canal": 7.35,
+      "ec_canal": 6.75,
+      "alkalinity_canal": 154.7,
+      "bph_light_trap": 46
+    },
+    {
+      "date": "2020-03-19",
+      "salinity_canal": 5.06,
+      "tide_level": 151.0,
+      "ph_canal": 7.33,
+      "ec_canal": 6.73,
+      "alkalinity_canal": 156.5,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2020-03-20",
+      "salinity_canal": 5.0,
+      "tide_level": 155.3,
+      "ph_canal": 7.31,
+      "ec_canal": 6.7,
+      "alkalinity_canal": 157.7,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-03-21",
+      "salinity_canal": 4.91,
+      "tide_level": 152.1,
+      "ph_canal": 7.29,
+      "ec_canal": 6.58,
+      "alkalinity_canal": 155.9,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-03-22",
+      "salinity_canal": 4.8,
+      "tide_level": 145.3,
+      "ph_canal": 7.28,
+      "ec_canal": 6.4,
+      "alkalinity_canal": 151.4,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2020-03-23",
+      "salinity_canal": 4.67,
+      "tide_level": 137.9,
+      "ph_canal": 7.27,
+      "ec_canal": 6.2,
+      "alkalinity_canal": 146.5,
+      "bph_light_trap": 37
+    },
+    {
+      "date": "2020-03-24",
+      "salinity_canal": 4.54,
+      "tide_level": 129.4,
+      "ph_canal": 7.26,
+      "ec_canal": 6.03,
+      "alkalinity_canal": 144.0,
+      "bph_light_trap": 27
+    },
+    {
+      "date": "2020-03-25",
+      "salinity_canal": 4.41,
+      "tide_level": 117.7,
+      "ph_canal": 7.26,
+      "ec_canal": 5.91,
+      "alkalinity_canal": 144.0,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2020-03-26",
+      "salinity_canal": 4.3,
+      "tide_level": 102.7,
+      "ph_canal": 7.26,
+      "ec_canal": 5.81,
+      "alkalinity_canal": 144.7,
+      "bph_light_trap": 33
+    },
+    {
+      "date": "2020-03-27",
+      "salinity_canal": 4.21,
+      "tide_level": 88.2,
+      "ph_canal": 7.26,
+      "ec_canal": 5.71,
+      "alkalinity_canal": 143.6,
+      "bph_light_trap": 46
+    },
+    {
+      "date": "2020-03-28",
+      "salinity_canal": 4.14,
+      "tide_level": 80.4,
+      "ph_canal": 7.27,
+      "ec_canal": 5.59,
+      "alkalinity_canal": 140.3,
+      "bph_light_trap": 59
+    },
+    {
+      "date": "2020-03-29",
+      "salinity_canal": 4.09,
+      "tide_level": 83.0,
+      "ph_canal": 7.29,
+      "ec_canal": 5.48,
+      "alkalinity_canal": 136.6,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-03-30",
+      "salinity_canal": 4.06,
+      "tide_level": 94.8,
+      "ph_canal": 7.3,
+      "ec_canal": 5.43,
+      "alkalinity_canal": 135.1,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-03-31",
+      "salinity_canal": 4.05,
+      "tide_level": 110.3,
+      "ph_canal": 7.32,
+      "ec_canal": 5.44,
+      "alkalinity_canal": 136.7,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2020-04-01",
+      "salinity_canal": 4.09,
+      "tide_level": 122.7,
+      "ph_canal": 7.35,
+      "ec_canal": 5.55,
+      "alkalinity_canal": 141.1,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2020-04-02",
+      "salinity_canal": 4.0,
+      "tide_level": 132.2,
+      "ph_canal": 7.37,
+      "ec_canal": 5.45,
+      "alkalinity_canal": 139.7,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-04-03",
+      "salinity_canal": 3.89,
+      "tide_level": 141.1,
+      "ph_canal": 7.38,
+      "ec_canal": 5.27,
+      "alkalinity_canal": 135.4,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-04-04",
+      "salinity_canal": 3.79,
+      "tide_level": 150.0,
+      "ph_canal": 7.39,
+      "ec_canal": 5.1,
+      "alkalinity_canal": 130.9,
+      "bph_light_trap": 52
+    },
+    {
+      "date": "2020-04-05",
+      "salinity_canal": 3.69,
+      "tide_level": 156.2,
+      "ph_canal": 7.4,
+      "ec_canal": 4.96,
+      "alkalinity_canal": 128.5,
+      "bph_light_trap": 38
+    },
+    {
+      "date": "2020-04-06",
+      "salinity_canal": 3.62,
+      "tide_level": 155.1,
+      "ph_canal": 7.4,
+      "ec_canal": 4.91,
+      "alkalinity_canal": 129.3,
+      "bph_light_trap": 28
+    },
+    {
+      "date": "2020-04-07",
+      "salinity_canal": 3.57,
+      "tide_level": 144.3,
+      "ph_canal": 7.4,
+      "ec_canal": 4.9,
+      "alkalinity_canal": 131.2,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2020-04-08",
+      "salinity_canal": 3.54,
+      "tide_level": 126.5,
+      "ph_canal": 7.4,
+      "ec_canal": 4.87,
+      "alkalinity_canal": 131.7,
+      "bph_light_trap": 32
+    },
+    {
+      "date": "2020-04-09",
+      "salinity_canal": 3.52,
+      "tide_level": 108.2,
+      "ph_canal": 7.4,
+      "ec_canal": 4.82,
+      "alkalinity_canal": 129.6,
+      "bph_light_trap": 45
+    },
+    {
+      "date": "2020-04-10",
+      "salinity_canal": 3.52,
+      "tide_level": 95.2,
+      "ph_canal": 7.39,
+      "ec_canal": 4.77,
+      "alkalinity_canal": 126.7,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2020-04-11",
+      "salinity_canal": 3.5,
+      "tide_level": 89.7,
+      "ph_canal": 7.38,
+      "ec_canal": 4.73,
+      "alkalinity_canal": 125.0,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-04-12",
+      "salinity_canal": 3.47,
+      "tide_level": 89.4,
+      "ph_canal": 7.37,
+      "ec_canal": 4.71,
+      "alkalinity_canal": 125.9,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-04-13",
+      "salinity_canal": 3.42,
+      "tide_level": 91.3,
+      "ph_canal": 7.35,
+      "ec_canal": 4.7,
+      "alkalinity_canal": 127.8,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2020-04-14",
+      "salinity_canal": 3.34,
+      "tide_level": 94.7,
+      "ph_canal": 7.32,
+      "ec_canal": 4.62,
+      "alkalinity_canal": 128.1,
+      "bph_light_trap": 38
+    },
+    {
+      "date": "2020-04-15",
+      "salinity_canal": 3.24,
+      "tide_level": 102.0,
+      "ph_canal": 7.3,
+      "ec_canal": 4.48,
+      "alkalinity_canal": 125.3,
+      "bph_light_trap": 27
+    },
+    {
+      "date": "2020-04-16",
+      "salinity_canal": 3.13,
+      "tide_level": 115.2,
+      "ph_canal": 7.27,
+      "ec_canal": 4.3,
+      "alkalinity_canal": 120.5,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2020-04-17",
+      "salinity_canal": 3.03,
+      "tide_level": 132.9,
+      "ph_canal": 7.25,
+      "ec_canal": 4.14,
+      "alkalinity_canal": 116.7,
+      "bph_light_trap": 33
+    },
+    {
+      "date": "2020-04-18",
+      "salinity_canal": 2.94,
+      "tide_level": 149.3,
+      "ph_canal": 7.22,
+      "ec_canal": 4.04,
+      "alkalinity_canal": 115.7,
+      "bph_light_trap": 46
+    },
+    {
+      "date": "2020-04-19",
+      "salinity_canal": 2.88,
+      "tide_level": 158.2,
+      "ph_canal": 7.2,
+      "ec_canal": 4.01,
+      "alkalinity_canal": 117.3,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2020-04-20",
+      "salinity_canal": 2.84,
+      "tide_level": 156.8,
+      "ph_canal": 7.19,
+      "ec_canal": 4.0,
+      "alkalinity_canal": 118.9,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-04-21",
+      "salinity_canal": 2.82,
+      "tide_level": 147.6,
+      "ph_canal": 7.17,
+      "ec_canal": 3.97,
+      "alkalinity_canal": 118.3,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-04-22",
+      "salinity_canal": 2.81,
+      "tide_level": 135.6,
+      "ph_canal": 7.17,
+      "ec_canal": 3.91,
+      "alkalinity_canal": 115.6,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2020-04-23",
+      "salinity_canal": 2.8,
+      "tide_level": 124.6,
+      "ph_canal": 7.16,
+      "ec_canal": 3.86,
+      "alkalinity_canal": 112.9,
+      "bph_light_trap": 37
+    },
+    {
+      "date": "2020-04-24",
+      "salinity_canal": 2.78,
+      "tide_level": 114.8,
+      "ph_canal": 7.16,
+      "ec_canal": 3.83,
+      "alkalinity_canal": 112.3,
+      "bph_light_trap": 27
+    },
+    {
+      "date": "2020-04-25",
+      "salinity_canal": 2.74,
+      "tide_level": 104.4,
+      "ph_canal": 7.16,
+      "ec_canal": 3.82,
+      "alkalinity_canal": 113.9,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2020-04-26",
+      "salinity_canal": 2.67,
+      "tide_level": 92.9,
+      "ph_canal": 7.16,
+      "ec_canal": 3.78,
+      "alkalinity_canal": 115.3,
+      "bph_light_trap": 33
+    },
+    {
+      "date": "2020-04-27",
+      "salinity_canal": 2.58,
+      "tide_level": 83.7,
+      "ph_canal": 7.17,
+      "ec_canal": 3.67,
+      "alkalinity_canal": 114.3,
+      "bph_light_trap": 46
+    },
+    {
+      "date": "2020-04-28",
+      "salinity_canal": 2.48,
+      "tide_level": 81.9,
+      "ph_canal": 7.18,
+      "ec_canal": 3.51,
+      "alkalinity_canal": 110.5,
+      "bph_light_trap": 59
+    },
+    {
+      "date": "2020-04-29",
+      "salinity_canal": 2.37,
+      "tide_level": 90.2,
+      "ph_canal": 7.19,
+      "ec_canal": 3.33,
+      "alkalinity_canal": 105.7,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-04-30",
+      "salinity_canal": 2.28,
+      "tide_level": 106.5,
+      "ph_canal": 7.2,
+      "ec_canal": 3.2,
+      "alkalinity_canal": 103.1,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-05-01",
+      "salinity_canal": 2.38,
+      "tide_level": 122.7,
+      "ph_canal": 6.75,
+      "ec_canal": 3.42,
+      "alkalinity_canal": 110.4,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2020-05-02",
+      "salinity_canal": 2.29,
+      "tide_level": 132.2,
+      "ph_canal": 6.77,
+      "ec_canal": 3.31,
+      "alkalinity_canal": 108.9,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-05-03",
+      "salinity_canal": 2.19,
+      "tide_level": 141.1,
+      "ph_canal": 6.54,
+      "ec_canal": 3.14,
+      "alkalinity_canal": 104.8,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-05-04",
+      "salinity_canal": 2.08,
+      "tide_level": 150.0,
+      "ph_canal": 6.27,
+      "ec_canal": 2.96,
+      "alkalinity_canal": 100.2,
+      "bph_light_trap": 52
+    },
+    {
+      "date": "2020-05-05",
+      "salinity_canal": 1.99,
+      "tide_level": 156.2,
+      "ph_canal": 6.21,
+      "ec_canal": 2.84,
+      "alkalinity_canal": 97.9,
+      "bph_light_trap": 38
+    },
+    {
+      "date": "2020-05-06",
+      "salinity_canal": 1.91,
+      "tide_level": 155.1,
+      "ph_canal": 6.42,
+      "ec_canal": 2.77,
+      "alkalinity_canal": 98.5,
+      "bph_light_trap": 28
+    },
+    {
+      "date": "2020-05-07",
+      "salinity_canal": 1.86,
+      "tide_level": 144.3,
+      "ph_canal": 6.7,
+      "ec_canal": 2.76,
+      "alkalinity_canal": 100.5,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2020-05-08",
+      "salinity_canal": 1.83,
+      "tide_level": 126.5,
+      "ph_canal": 6.8,
+      "ec_canal": 2.74,
+      "alkalinity_canal": 100.9,
+      "bph_light_trap": 32
+    },
+    {
+      "date": "2020-05-09",
+      "salinity_canal": 1.82,
+      "tide_level": 108.2,
+      "ph_canal": 6.62,
+      "ec_canal": 2.7,
+      "alkalinity_canal": 99.0,
+      "bph_light_trap": 45
+    },
+    {
+      "date": "2020-05-10",
+      "salinity_canal": 1.81,
+      "tide_level": 95.2,
+      "ph_canal": 6.34,
+      "ec_canal": 2.64,
+      "alkalinity_canal": 95.9,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2020-05-11",
+      "salinity_canal": 1.8,
+      "tide_level": 89.7,
+      "ph_canal": 6.2,
+      "ec_canal": 2.6,
+      "alkalinity_canal": 94.4,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-05-12",
+      "salinity_canal": 1.77,
+      "tide_level": 89.4,
+      "ph_canal": 6.34,
+      "ec_canal": 2.59,
+      "alkalinity_canal": 95.3,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-05-13",
+      "salinity_canal": 1.71,
+      "tide_level": 91.3,
+      "ph_canal": 6.63,
+      "ec_canal": 2.56,
+      "alkalinity_canal": 97.0,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2020-05-14",
+      "salinity_canal": 1.63,
+      "tide_level": 94.7,
+      "ph_canal": 6.8,
+      "ec_canal": 2.49,
+      "alkalinity_canal": 97.3,
+      "bph_light_trap": 38
+    },
+    {
+      "date": "2020-05-15",
+      "salinity_canal": 1.53,
+      "tide_level": 102.0,
+      "ph_canal": 6.7,
+      "ec_canal": 2.35,
+      "alkalinity_canal": 94.5,
+      "bph_light_trap": 27
+    },
+    {
+      "date": "2020-05-16",
+      "salinity_canal": 1.45,
+      "tide_level": 115.2,
+      "ph_canal": 6.41,
+      "ec_canal": 2.2,
+      "alkalinity_canal": 90.2,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2020-05-17",
+      "salinity_canal": 1.37,
+      "tide_level": 132.9,
+      "ph_canal": 6.21,
+      "ec_canal": 2.06,
+      "alkalinity_canal": 86.8,
+      "bph_light_trap": 33
+    },
+    {
+      "date": "2020-05-18",
+      "salinity_canal": 1.35,
+      "tide_level": 149.3,
+      "ph_canal": 6.27,
+      "ec_canal": 2.05,
+      "alkalinity_canal": 87.0,
+      "bph_light_trap": 46
+    },
+    {
+      "date": "2020-05-19",
+      "salinity_canal": 1.35,
+      "tide_level": 158.2,
+      "ph_canal": 6.54,
+      "ec_canal": 2.09,
+      "alkalinity_canal": 89.7,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2020-05-20",
+      "salinity_canal": 1.35,
+      "tide_level": 156.8,
+      "ph_canal": 6.77,
+      "ec_canal": 2.13,
+      "alkalinity_canal": 92.0,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-05-21",
+      "salinity_canal": 1.31,
+      "tide_level": 147.6,
+      "ph_canal": 6.75,
+      "ec_canal": 2.08,
+      "alkalinity_canal": 91.1,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-05-22",
+      "salinity_canal": 1.23,
+      "tide_level": 135.6,
+      "ph_canal": 6.5,
+      "ec_canal": 1.94,
+      "alkalinity_canal": 87.1,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2020-05-23",
+      "salinity_canal": 1.15,
+      "tide_level": 124.6,
+      "ph_canal": 6.25,
+      "ec_canal": 1.8,
+      "alkalinity_canal": 83.2,
+      "bph_light_trap": 37
+    },
+    {
+      "date": "2020-05-24",
+      "salinity_canal": 1.11,
+      "tide_level": 114.8,
+      "ph_canal": 6.23,
+      "ec_canal": 1.74,
+      "alkalinity_canal": 82.3,
+      "bph_light_trap": 27
+    },
+    {
+      "date": "2020-05-25",
+      "salinity_canal": 1.11,
+      "tide_level": 104.4,
+      "ph_canal": 6.46,
+      "ec_canal": 1.78,
+      "alkalinity_canal": 84.6,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2020-05-26",
+      "salinity_canal": 1.11,
+      "tide_level": 92.9,
+      "ph_canal": 7.08,
+      "ec_canal": 1.83,
+      "alkalinity_canal": 87.3,
+      "bph_light_trap": 33
+    },
+    {
+      "date": "2020-05-27",
+      "salinity_canal": 1.08,
+      "tide_level": 83.7,
+      "ph_canal": 7.08,
+      "ec_canal": 1.8,
+      "alkalinity_canal": 87.3,
+      "bph_light_trap": 46
+    },
+    {
+      "date": "2020-05-28",
+      "salinity_canal": 1.01,
+      "tide_level": 81.9,
+      "ph_canal": 7.09,
+      "ec_canal": 1.68,
+      "alkalinity_canal": 84.0,
+      "bph_light_trap": 59
+    },
+    {
+      "date": "2020-05-29",
+      "salinity_canal": 0.92,
+      "tide_level": 90.2,
+      "ph_canal": 7.11,
+      "ec_canal": 1.52,
+      "alkalinity_canal": 79.6,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-05-30",
+      "salinity_canal": 0.87,
+      "tide_level": 106.5,
+      "ph_canal": 7.12,
+      "ec_canal": 1.44,
+      "alkalinity_canal": 77.7,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-05-31",
+      "salinity_canal": 0.86,
+      "tide_level": 124.6,
+      "ph_canal": 7.14,
+      "ec_canal": 1.45,
+      "alkalinity_canal": 79.3,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2020-06-01",
+      "salinity_canal": 0.88,
+      "tide_level": 136.9,
+      "ph_canal": 7.17,
+      "ec_canal": 1.54,
+      "alkalinity_canal": 83.4,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2020-06-02",
+      "salinity_canal": 0.85,
+      "tide_level": 143.9,
+      "ph_canal": 7.19,
+      "ec_canal": 1.51,
+      "alkalinity_canal": 83.0,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-06-03",
+      "salinity_canal": 0.77,
+      "tide_level": 148.3,
+      "ph_canal": 7.2,
+      "ec_canal": 1.37,
+      "alkalinity_canal": 79.3,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-06-04",
+      "salinity_canal": 0.69,
+      "tide_level": 151.5,
+      "ph_canal": 7.21,
+      "ec_canal": 1.22,
+      "alkalinity_canal": 75.1,
+      "bph_light_trap": 52
+    },
+    {
+      "date": "2020-06-05",
+      "salinity_canal": 0.64,
+      "tide_level": 151.7,
+      "ph_canal": 7.22,
+      "ec_canal": 1.15,
+      "alkalinity_canal": 73.6,
+      "bph_light_trap": 38
+    },
+    {
+      "date": "2020-06-06",
+      "salinity_canal": 0.63,
+      "tide_level": 145.4,
+      "ph_canal": 7.23,
+      "ec_canal": 1.17,
+      "alkalinity_canal": 75.5,
+      "bph_light_trap": 28
+    },
+    {
+      "date": "2020-06-07",
+      "salinity_canal": 0.64,
+      "tide_level": 131.0,
+      "ph_canal": 7.24,
+      "ec_canal": 1.23,
+      "alkalinity_canal": 78.5,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2020-06-08",
+      "salinity_canal": 0.62,
+      "tide_level": 112.0,
+      "ph_canal": 7.24,
+      "ec_canal": 1.22,
+      "alkalinity_canal": 79.1,
+      "bph_light_trap": 32
+    },
+    {
+      "date": "2020-06-09",
+      "salinity_canal": 0.55,
+      "tide_level": 94.9,
+      "ph_canal": 7.23,
+      "ec_canal": 1.11,
+      "alkalinity_canal": 76.1,
+      "bph_light_trap": 45
+    },
+    {
+      "date": "2020-06-10",
+      "salinity_canal": 0.47,
+      "tide_level": 85.5,
+      "ph_canal": 7.22,
+      "ec_canal": 0.96,
+      "alkalinity_canal": 71.8,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2020-06-11",
+      "salinity_canal": 0.4,
+      "tide_level": 85.2,
+      "ph_canal": 7.2,
+      "ec_canal": 0.85,
+      "alkalinity_canal": 69.2,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-06-12",
+      "salinity_canal": 0.39,
+      "tide_level": 90.9,
+      "ph_canal": 7.19,
+      "ec_canal": 0.86,
+      "alkalinity_canal": 70.4,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-06-13",
+      "salinity_canal": 0.4,
+      "tide_level": 98.5,
+      "ph_canal": 7.17,
+      "ec_canal": 0.92,
+      "alkalinity_canal": 73.5,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2020-06-14",
+      "salinity_canal": 0.39,
+      "tide_level": 106.4,
+      "ph_canal": 7.16,
+      "ec_canal": 0.94,
+      "alkalinity_canal": 75.0,
+      "bph_light_trap": 38
+    },
+    {
+      "date": "2020-06-15",
+      "salinity_canal": 0.18,
+      "tide_level": 116.2,
+      "ph_canal": 7.12,
+      "ec_canal": 0.66,
+      "alkalinity_canal": 70.2,
+      "bph_light_trap": 27
+    },
+    {
+      "date": "2020-06-16",
+      "salinity_canal": 0.21,
+      "tide_level": 129.4,
+      "ph_canal": 7.11,
+      "ec_canal": 0.65,
+      "alkalinity_canal": 67.9,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2020-06-17",
+      "salinity_canal": 0.24,
+      "tide_level": 144.6,
+      "ph_canal": 7.09,
+      "ec_canal": 0.65,
+      "alkalinity_canal": 66.4,
+      "bph_light_trap": 33
+    },
+    {
+      "date": "2020-06-18",
+      "salinity_canal": 0.26,
+      "tide_level": 156.6,
+      "ph_canal": 7.07,
+      "ec_canal": 0.69,
+      "alkalinity_canal": 67.4,
+      "bph_light_trap": 46
+    },
+    {
+      "date": "2020-06-19",
+      "salinity_canal": 0.28,
+      "tide_level": 159.8,
+      "ph_canal": 7.05,
+      "ec_canal": 0.76,
+      "alkalinity_canal": 70.5,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2020-06-20",
+      "salinity_canal": 0.3,
+      "tide_level": 152.4,
+      "ph_canal": 7.04,
+      "ec_canal": 0.82,
+      "alkalinity_canal": 73.1,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-06-21",
+      "salinity_canal": 0.3,
+      "tide_level": 137.8,
+      "ph_canal": 7.03,
+      "ec_canal": 0.82,
+      "alkalinity_canal": 72.9,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-06-22",
+      "salinity_canal": 0.3,
+      "tide_level": 122.3,
+      "ph_canal": 7.02,
+      "ec_canal": 0.77,
+      "alkalinity_canal": 70.4,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2020-06-23",
+      "salinity_canal": 0.28,
+      "tide_level": 110.1,
+      "ph_canal": 7.02,
+      "ec_canal": 0.71,
+      "alkalinity_canal": 67.5,
+      "bph_light_trap": 37
+    },
+    {
+      "date": "2020-06-24",
+      "salinity_canal": 0.26,
+      "tide_level": 101.5,
+      "ph_canal": 7.02,
+      "ec_canal": 0.68,
+      "alkalinity_canal": 67.0,
+      "bph_light_trap": 27
+    },
+    {
+      "date": "2020-06-25",
+      "salinity_canal": 0.23,
+      "tide_level": 94.6,
+      "ph_canal": 7.02,
+      "ec_canal": 0.68,
+      "alkalinity_canal": 68.7,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2020-06-26",
+      "salinity_canal": 0.21,
+      "tide_level": 88.4,
+      "ph_canal": 7.02,
+      "ec_canal": 0.7,
+      "alkalinity_canal": 71.1,
+      "bph_light_trap": 33
+    },
+    {
+      "date": "2020-06-27",
+      "salinity_canal": 0.18,
+      "tide_level": 85.3,
+      "ph_canal": 7.03,
+      "ec_canal": 0.67,
+      "alkalinity_canal": 71.1,
+      "bph_light_trap": 46
+    },
+    {
+      "date": "2020-06-28",
+      "salinity_canal": 0.15,
+      "tide_level": 89.2,
+      "ph_canal": 7.05,
+      "ec_canal": 0.6,
+      "alkalinity_canal": 68.5,
+      "bph_light_trap": 59
+    },
+    {
+      "date": "2020-06-29",
+      "salinity_canal": 0.13,
+      "tide_level": 102.0,
+      "ph_canal": 7.06,
+      "ec_canal": 0.53,
+      "alkalinity_canal": 65.3,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-06-30",
+      "salinity_canal": 0.11,
+      "tide_level": 120.8,
+      "ph_canal": 7.08,
+      "ec_canal": 0.49,
+      "alkalinity_canal": 64.0,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-07-01",
+      "salinity_canal": 0.3,
+      "tide_level": 136.9,
+      "ph_canal": 7.14,
+      "ec_canal": 0.82,
+      "alkalinity_canal": 72.9,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2020-07-02",
+      "salinity_canal": 0.28,
+      "tide_level": 143.9,
+      "ph_canal": 7.15,
+      "ec_canal": 0.8,
+      "alkalinity_canal": 72.8,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-07-03",
+      "salinity_canal": 0.26,
+      "tide_level": 148.3,
+      "ph_canal": 7.17,
+      "ec_canal": 0.73,
+      "alkalinity_canal": 70.1,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-07-04",
+      "salinity_canal": 0.24,
+      "tide_level": 151.5,
+      "ph_canal": 7.19,
+      "ec_canal": 0.66,
+      "alkalinity_canal": 67.0,
+      "bph_light_trap": 52
+    },
+    {
+      "date": "2020-07-05",
+      "salinity_canal": 0.21,
+      "tide_level": 151.7,
+      "ph_canal": 7.2,
+      "ec_canal": 0.61,
+      "alkalinity_canal": 65.9,
+      "bph_light_trap": 38
+    },
+    {
+      "date": "2020-07-06",
+      "salinity_canal": 0.18,
+      "tide_level": 145.4,
+      "ph_canal": 7.2,
+      "ec_canal": 0.61,
+      "alkalinity_canal": 67.4,
+      "bph_light_trap": 28
+    },
+    {
+      "date": "2020-07-07",
+      "salinity_canal": 0.15,
+      "tide_level": 131.0,
+      "ph_canal": 7.21,
+      "ec_canal": 0.62,
+      "alkalinity_canal": 69.7,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2020-07-08",
+      "salinity_canal": 0.13,
+      "tide_level": 112.0,
+      "ph_canal": 7.21,
+      "ec_canal": 0.61,
+      "alkalinity_canal": 70.3,
+      "bph_light_trap": 32
+    },
+    {
+      "date": "2020-07-09",
+      "salinity_canal": 0.11,
+      "tide_level": 94.9,
+      "ph_canal": 7.2,
+      "ec_canal": 0.56,
+      "alkalinity_canal": 68.2,
+      "bph_light_trap": 45
+    },
+    {
+      "date": "2020-07-10",
+      "salinity_canal": 0.1,
+      "tide_level": 85.5,
+      "ph_canal": 7.2,
+      "ec_canal": 0.5,
+      "alkalinity_canal": 65.2,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2020-07-11",
+      "salinity_canal": 0.1,
+      "tide_level": 85.2,
+      "ph_canal": 7.19,
+      "ec_canal": 0.48,
+      "alkalinity_canal": 63.8,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-07-12",
+      "salinity_canal": 0.11,
+      "tide_level": 90.9,
+      "ph_canal": 7.17,
+      "ec_canal": 0.51,
+      "alkalinity_canal": 65.4,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-07-13",
+      "salinity_canal": 0.13,
+      "tide_level": 98.5,
+      "ph_canal": 7.16,
+      "ec_canal": 0.58,
+      "alkalinity_canal": 68.6,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2020-07-14",
+      "salinity_canal": 0.15,
+      "tide_level": 106.4,
+      "ph_canal": 7.14,
+      "ec_canal": 0.64,
+      "alkalinity_canal": 70.7,
+      "bph_light_trap": 38
+    },
+    {
+      "date": "2020-07-15",
+      "salinity_canal": 0.18,
+      "tide_level": 116.2,
+      "ph_canal": 7.12,
+      "ec_canal": 0.66,
+      "alkalinity_canal": 70.2,
+      "bph_light_trap": 27
+    },
+    {
+      "date": "2020-07-16",
+      "salinity_canal": 0.21,
+      "tide_level": 129.4,
+      "ph_canal": 7.11,
+      "ec_canal": 0.65,
+      "alkalinity_canal": 67.9,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2020-07-17",
+      "salinity_canal": 0.24,
+      "tide_level": 144.6,
+      "ph_canal": 7.09,
+      "ec_canal": 0.65,
+      "alkalinity_canal": 66.4,
+      "bph_light_trap": 33
+    },
+    {
+      "date": "2020-07-18",
+      "salinity_canal": 0.26,
+      "tide_level": 156.6,
+      "ph_canal": 7.07,
+      "ec_canal": 0.69,
+      "alkalinity_canal": 67.4,
+      "bph_light_trap": 46
+    },
+    {
+      "date": "2020-07-19",
+      "salinity_canal": 0.28,
+      "tide_level": 159.8,
+      "ph_canal": 7.05,
+      "ec_canal": 0.76,
+      "alkalinity_canal": 70.5,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2020-07-20",
+      "salinity_canal": 0.3,
+      "tide_level": 152.4,
+      "ph_canal": 7.04,
+      "ec_canal": 0.82,
+      "alkalinity_canal": 73.1,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-07-21",
+      "salinity_canal": 0.3,
+      "tide_level": 137.8,
+      "ph_canal": 7.03,
+      "ec_canal": 0.82,
+      "alkalinity_canal": 72.9,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-07-22",
+      "salinity_canal": 0.3,
+      "tide_level": 122.3,
+      "ph_canal": 7.02,
+      "ec_canal": 0.77,
+      "alkalinity_canal": 70.4,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2020-07-23",
+      "salinity_canal": 0.28,
+      "tide_level": 110.1,
+      "ph_canal": 7.02,
+      "ec_canal": 0.71,
+      "alkalinity_canal": 67.5,
+      "bph_light_trap": 37
+    },
+    {
+      "date": "2020-07-24",
+      "salinity_canal": 0.26,
+      "tide_level": 101.5,
+      "ph_canal": 7.02,
+      "ec_canal": 0.68,
+      "alkalinity_canal": 67.0,
+      "bph_light_trap": 27
+    },
+    {
+      "date": "2020-07-25",
+      "salinity_canal": 0.23,
+      "tide_level": 94.6,
+      "ph_canal": 7.02,
+      "ec_canal": 0.68,
+      "alkalinity_canal": 68.7,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2020-07-26",
+      "salinity_canal": 0.21,
+      "tide_level": 88.4,
+      "ph_canal": 7.02,
+      "ec_canal": 0.7,
+      "alkalinity_canal": 71.1,
+      "bph_light_trap": 33
+    },
+    {
+      "date": "2020-07-27",
+      "salinity_canal": 0.18,
+      "tide_level": 85.3,
+      "ph_canal": 7.03,
+      "ec_canal": 0.67,
+      "alkalinity_canal": 71.1,
+      "bph_light_trap": 46
+    },
+    {
+      "date": "2020-07-28",
+      "salinity_canal": 0.15,
+      "tide_level": 89.2,
+      "ph_canal": 7.05,
+      "ec_canal": 0.6,
+      "alkalinity_canal": 68.5,
+      "bph_light_trap": 59
+    },
+    {
+      "date": "2020-07-29",
+      "salinity_canal": 0.13,
+      "tide_level": 102.0,
+      "ph_canal": 7.06,
+      "ec_canal": 0.53,
+      "alkalinity_canal": 65.3,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-07-30",
+      "salinity_canal": 0.11,
+      "tide_level": 120.8,
+      "ph_canal": 7.08,
+      "ec_canal": 0.49,
+      "alkalinity_canal": 64.0,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-07-31",
+      "salinity_canal": 0.1,
+      "tide_level": 138.8,
+      "ph_canal": 7.1,
+      "ec_canal": 0.5,
+      "alkalinity_canal": 65.6,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2020-08-01",
+      "salinity_canal": 0.3,
+      "tide_level": 148.7,
+      "ph_canal": 7.14,
+      "ec_canal": 0.82,
+      "alkalinity_canal": 72.9,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2020-08-02",
+      "salinity_canal": 0.28,
+      "tide_level": 151.2,
+      "ph_canal": 7.15,
+      "ec_canal": 0.8,
+      "alkalinity_canal": 72.8,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-08-03",
+      "salinity_canal": 0.26,
+      "tide_level": 149.9,
+      "ph_canal": 7.17,
+      "ec_canal": 0.73,
+      "alkalinity_canal": 70.1,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-08-04",
+      "salinity_canal": 0.24,
+      "tide_level": 147.0,
+      "ph_canal": 7.19,
+      "ec_canal": 0.66,
+      "alkalinity_canal": 67.0,
+      "bph_light_trap": 52
+    },
+    {
+      "date": "2020-08-05",
+      "salinity_canal": 0.21,
+      "tide_level": 142.0,
+      "ph_canal": 7.2,
+      "ec_canal": 0.61,
+      "alkalinity_canal": 65.9,
+      "bph_light_trap": 38
+    },
+    {
+      "date": "2020-08-06",
+      "salinity_canal": 0.18,
+      "tide_level": 132.1,
+      "ph_canal": 7.2,
+      "ec_canal": 0.61,
+      "alkalinity_canal": 67.4,
+      "bph_light_trap": 28
+    },
+    {
+      "date": "2020-08-07",
+      "salinity_canal": 0.15,
+      "tide_level": 116.5,
+      "ph_canal": 7.21,
+      "ec_canal": 0.62,
+      "alkalinity_canal": 69.7,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2020-08-08",
+      "salinity_canal": 0.13,
+      "tide_level": 98.7,
+      "ph_canal": 7.21,
+      "ec_canal": 0.61,
+      "alkalinity_canal": 70.3,
+      "bph_light_trap": 32
+    },
+    {
+      "date": "2020-08-09",
+      "salinity_canal": 0.11,
+      "tide_level": 85.1,
+      "ph_canal": 7.2,
+      "ec_canal": 0.56,
+      "alkalinity_canal": 68.2,
+      "bph_light_trap": 45
+    },
+    {
+      "date": "2020-08-10",
+      "salinity_canal": 0.1,
+      "tide_level": 81.0,
+      "ph_canal": 7.2,
+      "ec_canal": 0.5,
+      "alkalinity_canal": 65.2,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2020-08-11",
+      "salinity_canal": 0.1,
+      "tide_level": 86.7,
+      "ph_canal": 7.19,
+      "ec_canal": 0.48,
+      "alkalinity_canal": 63.8,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-08-12",
+      "salinity_canal": 0.11,
+      "tide_level": 98.2,
+      "ph_canal": 7.17,
+      "ec_canal": 0.51,
+      "alkalinity_canal": 65.4,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-08-13",
+      "salinity_canal": 0.13,
+      "tide_level": 110.3,
+      "ph_canal": 7.16,
+      "ec_canal": 0.58,
+      "alkalinity_canal": 68.6,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2020-08-14",
+      "salinity_canal": 0.15,
+      "tide_level": 120.7,
+      "ph_canal": 7.14,
+      "ec_canal": 0.64,
+      "alkalinity_canal": 70.7,
+      "bph_light_trap": 38
+    },
+    {
+      "date": "2020-08-15",
+      "salinity_canal": 0.18,
+      "tide_level": 130.4,
+      "ph_canal": 7.12,
+      "ec_canal": 0.66,
+      "alkalinity_canal": 70.2,
+      "bph_light_trap": 27
+    },
+    {
+      "date": "2020-08-16",
+      "salinity_canal": 0.21,
+      "tide_level": 141.2,
+      "ph_canal": 7.11,
+      "ec_canal": 0.65,
+      "alkalinity_canal": 67.9,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2020-08-17",
+      "salinity_canal": 0.24,
+      "tide_level": 151.9,
+      "ph_canal": 7.09,
+      "ec_canal": 0.65,
+      "alkalinity_canal": 66.4,
+      "bph_light_trap": 33
+    },
+    {
+      "date": "2020-08-18",
+      "salinity_canal": 0.26,
+      "tide_level": 158.1,
+      "ph_canal": 7.07,
+      "ec_canal": 0.69,
+      "alkalinity_canal": 67.4,
+      "bph_light_trap": 46
+    },
+    {
+      "date": "2020-08-19",
+      "salinity_canal": 0.28,
+      "tide_level": 155.3,
+      "ph_canal": 7.05,
+      "ec_canal": 0.76,
+      "alkalinity_canal": 70.5,
+      "bph_light_trap": 58
+    },
+    {
+      "date": "2020-08-20",
+      "salinity_canal": 0.3,
+      "tide_level": 142.6,
+      "ph_canal": 7.04,
+      "ec_canal": 0.82,
+      "alkalinity_canal": 73.1,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-08-21",
+      "salinity_canal": 0.3,
+      "tide_level": 124.5,
+      "ph_canal": 7.03,
+      "ec_canal": 0.82,
+      "alkalinity_canal": 72.9,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-08-22",
+      "salinity_canal": 0.3,
+      "tide_level": 107.7,
+      "ph_canal": 7.02,
+      "ec_canal": 0.77,
+      "alkalinity_canal": 70.4,
+      "bph_light_trap": 51
+    },
+    {
+      "date": "2020-08-23",
+      "salinity_canal": 0.28,
+      "tide_level": 96.8,
+      "ph_canal": 7.02,
+      "ec_canal": 0.71,
+      "alkalinity_canal": 67.5,
+      "bph_light_trap": 37
+    },
+    {
+      "date": "2020-08-24",
+      "salinity_canal": 0.26,
+      "tide_level": 91.8,
+      "ph_canal": 7.02,
+      "ec_canal": 0.68,
+      "alkalinity_canal": 67.0,
+      "bph_light_trap": 27
+    },
+    {
+      "date": "2020-08-25",
+      "salinity_canal": 0.23,
+      "tide_level": 90.1,
+      "ph_canal": 7.02,
+      "ec_canal": 0.68,
+      "alkalinity_canal": 68.7,
+      "bph_light_trap": 25
+    },
+    {
+      "date": "2020-08-26",
+      "salinity_canal": 0.21,
+      "tide_level": 89.9,
+      "ph_canal": 7.02,
+      "ec_canal": 0.7,
+      "alkalinity_canal": 71.1,
+      "bph_light_trap": 33
+    },
+    {
+      "date": "2020-08-27",
+      "salinity_canal": 0.18,
+      "tide_level": 92.5,
+      "ph_canal": 7.03,
+      "ec_canal": 0.67,
+      "alkalinity_canal": 71.1,
+      "bph_light_trap": 46
+    },
+    {
+      "date": "2020-08-28",
+      "salinity_canal": 0.15,
+      "tide_level": 101.0,
+      "ph_canal": 7.05,
+      "ec_canal": 0.6,
+      "alkalinity_canal": 68.5,
+      "bph_light_trap": 59
+    },
+    {
+      "date": "2020-08-29",
+      "salinity_canal": 0.13,
+      "tide_level": 116.3,
+      "ph_canal": 7.06,
+      "ec_canal": 0.53,
+      "alkalinity_canal": 65.3,
+      "bph_light_trap": 65
+    },
+    {
+      "date": "2020-08-30",
+      "salinity_canal": 0.11,
+      "tide_level": 135.0,
+      "ph_canal": 7.08,
+      "ec_canal": 0.49,
+      "alkalinity_canal": 64.0,
+      "bph_light_trap": 62
+    },
+    {
+      "date": "2020-08-31",
+      "salinity_canal": 0.1,
+      "tide_level": 150.6,
+      "ph_canal": 7.1,
+      "ec_canal": 0.5,
+      "alkalinity_canal": 65.6,
+      "bph_light_trap": 51
+    }
+  ]
+}

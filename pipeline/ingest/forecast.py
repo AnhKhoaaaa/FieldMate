@@ -144,4 +144,4 @@ def write_archive(arch: dict, path: Path) -> None:
     lines = [f"  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False, separators=(',', ':'))}" for k, v in arch["issues"].items()]
     text = json.dumps(head, ensure_ascii=False, indent=1)[:-2] + ',\n "issues": {\n' + ",\n".join(lines) + "\n }\n}\n"
     assert json.loads(text) == arch
-    path.write_text(text, encoding="utf-8")
+    path.write_text(text, encoding="utf-8", newline="\n")  # LF on Windows too (committed file)

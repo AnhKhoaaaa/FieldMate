@@ -10,6 +10,17 @@ so far plus the consecutive favorable forecast days reach `days_for_chuan_bi`, t
 A provincial plant protection (BVTV) bulletin reporting the disease raises the level by one more step (at least "prepare"), up to `bulletin_raises_to`;
 without a bulletin the level is capped at `max_level_without_bulletin`.
 
+Brown planthopper surge at the light trap (Mekong Rynan station, `bph_surge_ratio`, ingest/rynan.py): tonight's catch divided by
+the mean of the 7 nights before. The Agronomy spec (docs/02-nghien-cuu/rynan-iot-specs-tra-cu.md section 4.2) uses this relative
+surge instead of absolute counts, which do not convert to field density. When a disease in knowledge/benh.json has
+`"risk_rule": {..., "light_trap_rule": {"theo_doi_from": 2.0, "chuan_bi_from": 3.5}}` (inside `risk_rule`; e.g. viruses
+spread by brown planthoppers; `khan_from` is also accepted), a surge at or above a threshold during a susceptible stage sets
+the level to at least that step (still capped by `max_level_without_bulletin`). Without that rule in the knowledge base the
+surge does nothing: the pipeline does not invent thresholds (hard rule 2).
+
+The greenness gap with same-crop fields nearby (`peer_ndvi_gap`) raises confidence by one step, except for fields under
+`peer_min_area_ha` (0.5 ha): their 30 m pixels all touch the dikes, so the gap is not trusted for disease warnings.
+
 Only data up to [day] is used (hard rule 5). Confidence reasons are written in words farmers understand (hard rule 9).
 All thresholds live in knowledge/benh.json and are [unverified] (hard rule 2)."""
 
@@ -54,6 +65,7 @@ WEATHER_REASON = "tính từ thời tiết cả vùng, chưa biết ruộng nhà
 FORECAST_REASON = "dự báo mấy ngày tới trời còn thuận cho bệnh"
 SEASON_REASON = "mới dựa vào mùa hay gặp bệnh này, trời chưa thuận cho bệnh"
 PEER_REASON = "ảnh vệ tinh thấy ruộng mình kém xanh hơn ruộng cùng cây quanh đây"
+TRAP_REASON = "rầy nâu vào bẫy đèn của trạm gần ruộng tăng gấp {x} lần so với trung bình 7 đêm trước"
 SYNTHETIC_REASON = "tính từ số giả để thử app, không phải số đo thật"
 
 
@@ -134,13 +146,17 @@ def disease_risk(
     bulletin: Bulletin | None = None,
     peer_gap: float | None = None,
     peer_gap_warn: float | None = None,
+    field_area_ha: float | None = None,
+    peer_min_area_ha: float | None = None,
+    bph_surge: float | None = None,
 ) -> list[dict]:
     """Diseases at watch level or above, highest level first. Low levels are not listed (the app does not mention them).
 
     [forecast]: the `forecast` block for [day] (the release issued on [day]). [bulletin]: the latest BVTV bulletin
     of the field's province, signed up to [day]. [peer_gap]: the `peer_ndvi_gap` indicator (indices/peers.py), this field's greenness
     minus that of same-crop, same-wave fields nearby; at or below [peer_gap_warn] the field is doing worse on its own,
-    which raises confidence by one step (idea doc §9.4: "the field's greenness drops abnormally")."""
+    which raises confidence by one step (idea doc §9.4: "the field's greenness drops abnormally"), unless [field_area_ha] is below
+    [peer_min_area_ha]. [bph_surge]: the trusted `bph_surge_ratio` of the nearest station, or None."""
     if day < sow:
         return []
     diseases = load_diseases() if diseases is None else diseases
@@ -149,6 +165,8 @@ def disease_risk(
     soon = {params.stage_at(day_in_season + i) for i in range(1, UPCOMING_DAYS + 1)}
     season = season_of(sow)
     fake = any(s.source.startswith(synthetic.SOURCE) for s in table.values())
+    small = field_area_ha is not None and peer_min_area_ha is not None and field_area_ha < peer_min_area_ha
+    use_peer = peer_gap is not None and peer_gap_warn is not None and not small
     out = []
     for item in diseases:
         rule = item.get("risk_rule")
@@ -171,6 +189,14 @@ def disease_risk(
             level = "theo_doi"
         elif in_season and (in_stage or upcoming):
             level = "theo_doi"
+        trap_rule = rule.get("light_trap_rule")
+        by_trap = False
+        if trap_rule and bph_surge is not None and in_stage:
+            for step, key in (("khan", "khan_from"), ("chuan_bi", "chuan_bi_from"), ("theo_doi", "theo_doi_from")):
+                if key in trap_rule and bph_surge >= trap_rule[key]:
+                    by_trap = LEVELS.index(step) > LEVELS.index(level)
+                    level = _at_least(level, step)
+                    break
         by_forecast = in_stage and ahead > 0 and LEVELS.index(level) < LEVELS.index("chuan_bi") and n + ahead >= rule["days_for_chuan_bi"]
         if by_forecast:
             level = "chuan_bi"
@@ -186,15 +212,17 @@ def disease_risk(
         if fake:
             reasons = [SYNTHETIC_REASON]
         else:
-            reasons = [WEATHER_REASON] if weather else ([] if reported else [SEASON_REASON])
+            reasons = [WEATHER_REASON] if weather else ([] if reported or by_trap else [SEASON_REASON])
             if by_forecast:
                 reasons.append(FORECAST_REASON)
+            if by_trap:
+                reasons.append(TRAP_REASON.format(x=f"{bph_surge:.1f}".rstrip("0").rstrip(".").replace(".", ",")))
         if reported:
             reasons.append(bulletin_reason(bulletin))
         # POWER is a regional grid cell (idea doc §9.4): weather alone gives "medium"; with a BVTV bulletin it is "high".
         # Season alone gives "low".
-        conf = "cao" if weather and reported else ("vua" if weather or reported else "thap")
-        weaker = peer_gap is not None and peer_gap_warn is not None and peer_gap <= peer_gap_warn and in_stage
+        conf = "cao" if weather and reported else ("vua" if weather or reported or by_trap else "thap")
+        weaker = use_peer and peer_gap <= peer_gap_warn and in_stage
         if weaker:
             conf = {"thap": "vua", "vua": "cao"}.get(conf, conf)
             reasons.append(PEER_REASON)

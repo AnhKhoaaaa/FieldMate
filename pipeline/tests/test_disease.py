@@ -305,3 +305,54 @@ def test_ruong_kem_xanh_hon_ruong_ben_canh_thi_tang_do_tin_cay():
     # Not used outside the susceptible stage.
     day = SOW + timedelta(days=5)
     assert disease.disease_risk(_table(SOW, day), sow=SOW, day=day, params=PARAMS, diseases=_rule(), peer_gap=-0.3, peer_gap_warn=-0.1)[0]["confidence"]["level"] == "thap"
+
+
+def test_thua_nho_khong_dung_chenh_do_xanh_de_bao_benh():
+    """Fields under 0.5 ha: every 30 m pixel touches the dikes, so the greenness gap does not raise disease confidence."""
+    table = _table(SOW, DAY, wet=_wet(DAY, 3))
+    kw = dict(sow=SOW, day=DAY, params=PARAMS, diseases=_rule(), peer_gap=-0.3, peer_gap_warn=-0.1, peer_min_area_ha=0.5)
+    small = disease.disease_risk(table, field_area_ha=0.27, **kw)[0]
+    big = disease.disease_risk(table, field_area_ha=1.2, **kw)[0]
+    assert small["confidence"]["level"] == "vua" and disease.PEER_REASON not in small["confidence"]["reason"]
+    assert big["confidence"]["level"] == "cao" and disease.PEER_REASON in big["confidence"]["reason"]
+
+
+def test_bay_den_chi_nang_muc_khi_kho_tri_thuc_co_nguong():
+    """The light-trap surge (tonight / mean of 7 nights before, Agronomy spec section 4.2) raises the level only with a
+    light_trap_rule in the knowledge base (no invented thresholds)."""
+    table = _table(SOW, DAY)  # dry weather: in season and in stage → "watch"
+    base = disease.disease_risk(table, sow=SOW, day=DAY, params=PARAMS, diseases=_rule())[0]
+    assert disease.disease_risk(table, sow=SOW, day=DAY, params=PARAMS, diseases=_rule(), bph_surge=9.0)[0] == base
+    rule = _rule(light_trap_rule={"theo_doi_from": 2.0, "chuan_bi_from": 3.5})
+    mid = disease.disease_risk(table, sow=SOW, day=DAY, params=PARAMS, diseases=rule, bph_surge=4.1)[0]
+    assert mid["level"] == "chuan_bi" and "tăng gấp 4,1 lần so với trung bình 7 đêm trước" in mid["confidence"]["reason"]
+    assert disease.SEASON_REASON not in mid["confidence"]["reason"] and mid["confidence"]["level"] == "vua"
+    low = disease.disease_risk(table, sow=SOW, day=DAY, params=PARAMS, diseases=rule, bph_surge=1.5)[0]
+    assert low == disease.disease_risk(table, sow=SOW, day=DAY, params=PARAMS, diseases=rule)[0]
+    # Out of the usual season the base level is "low" (not listed): a surge of 2 lifts it to "watch".
+    off = _rule(light_trap_rule={"theo_doi_from": 2.0, "chuan_bi_from": 3.5}, seasons=[])
+    assert disease.disease_risk(table, sow=SOW, day=DAY, params=PARAMS, diseases=off) == []
+    watch = disease.disease_risk(table, sow=SOW, day=DAY, params=PARAMS, diseases=off, bph_surge=2.0)[0]
+    assert watch["level"] == "theo_doi" and "gấp 2 lần" in watch["confidence"]["reason"]
+    # khan_from is accepted, and the level is still capped without a bulletin.
+    strong = _rule(light_trap_rule={"chuan_bi_from": 3.5, "khan_from": 6.0})
+    assert disease.disease_risk(table, sow=SOW, day=DAY, params=PARAMS, diseases=strong, bph_surge=6.0)[0]["level"] == "khan"
+    capped = _rule(light_trap_rule={"chuan_bi_from": 3.5, "khan_from": 6.0}, max_level_without_bulletin="chuan_bi")
+    assert disease.disease_risk(table, sow=SOW, day=DAY, params=PARAMS, diseases=capped, bph_surge=8.0)[0]["level"] == "chuan_bi"
+    # Outside the susceptible stage the trap does nothing.
+    early = SOW + timedelta(days=5)
+    assert disease.disease_risk(_table(SOW, early), sow=SOW, day=early, params=PARAMS, diseases=rule, bph_surge=8.0)[0]["level"] == "theo_doi"
+
+
+def test_vang_lun_trong_kho_tri_thuc_dung_ty_le_ray_vao_bay():
+    """knowledge/benh.json: vàng lùn (spread by brown planthoppers) has light_trap_rule 2.0 / 3.5 from the Rynan spec; without a
+    BVTV bulletin it stays at "watch" (max_level_without_bulletin)."""
+    vang_lun = tuple(d for d in disease.load_diseases() if d["id"] == "vang_lun")
+    assert vang_lun[0]["risk_rule"]["light_trap_rule"] == {"theo_doi_from": 2.0, "chuan_bi_from": 3.5}
+    table = _table(SOW, DAY)
+    kw = dict(sow=SOW, day=DAY, params=PARAMS, diseases=vang_lun)
+    assert disease.disease_risk(table, **kw) == []
+    assert disease.disease_risk(table, bph_surge=1.9, **kw) == []
+    watch = disease.disease_risk(table, bph_surge=2.0, **kw)[0]
+    assert watch["level"] == "theo_doi" and "gấp 2 lần" in watch["confidence"]["reason"]
+    assert disease.disease_risk(table, bph_surge=4.1, **kw)[0]["level"] == "theo_doi"

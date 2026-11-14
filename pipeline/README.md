@@ -18,7 +18,8 @@ ingest/ (one reader per source) → core/series.py (shared table) → indices/ (
 | `ingest/appeears.py` | Dev1 | Download finished AppEEARS tasks (`python -m ingest.appeears`); read HLS, MODIS and ECOSTRESS GeoTIFFs into daily series with QA cloud masking; read SMAP point CSVs |
 | `ingest/imerg.py` | Dev1 | IMERG Final rain for one cell via OPeNDAP, or a Giovanni CSV (kept for reference; rain currently comes from POWER only) |
 | `ingest/opera_rtc.py` | Dev1 | OPERA RTC-S1 radar (VH, VV): search, download, clip to the field box, read as dB series |
-| `ingest/dem.py` | Dev1 | NASADEM relative elevation of the field versus its neighbors |
+| `ingest/dem.py` | Dev1 | NASADEM relative elevation; no longer used by the field computation (meter-level error, measured in 2000; replaced by `flood_frequency`) |
+| `ingest/rynan.py` | Dev1 | Mekong Rynan station readings at the sluice gate (`salinity_canal`, `tide_level`, `ph_canal`, `ec_canal` in dS/m, `alkalinity_canal`, `bph_light_trap`, and `bph_surge_ratio` = tonight / mean of the 7 nights before) from `knowledge/local-sources/rynan-*.json`, units per `docs/02-nghien-cuu/rynan-iot-specs-tra-cu.md`; null until Agronomy adds the station file |
 | `ingest/forecast.py` | Dev1 | Open-Meteo forecast for live runs; simulated forecast archive (observations plus noise) for the demo |
 | `ingest/bulletin.py` | Dev1 | Provincial plant protection (BVTV) bulletins from `knowledge/local-sources/` |
 | `ingest/firestore_fields.py` | Dev1 | Field files uploaded by the app to Cloud Firestore |
@@ -26,7 +27,7 @@ ingest/ (one reader per source) → core/series.py (shared table) → indices/ (
 | `ingest/geo.py`, `ingest/synthetic.py` | Dev1 | Field box and grid cells; synthetic weather for tests |
 | `indices/weather.py`, `stage.py`, `climate.py` | Dev2 | Accumulated heat, water deficit, rain and hot days versus normal; growth stage and progress lag; rainy-season onset and soil moisture anomaly |
 | `indices/water.py`, `soil_log.py`, `neighbors.py` | Dev2 | Field water and flooding events; soil ledger (seasons, fallow days, cash-crop seasons, sowing date from satellite); small-field rule and surrounding flooded fields |
-| `indices/crop_type.py`, `peers.py` | Dev2 | Crop-group detection from satellite (tier 1 rules); comparison with same-crop neighbors |
+| `indices/crop_type.py`, `peers.py` | Dev2 | Crop-group detection from satellite (tier 1 rules); comparison with the same-crop field area within 500 m and sowing synchrony (`peer_sync_sow_pct`), in hectares, not "fields" |
 | `indices/disease.py`, `ecostress.py` | Dev2 | Daily rice disease risk from weather, forecast and bulletins; ECOSTRESS water stress for cash crops |
 | `indices/knowledge.py`, `rules.py`, `config/` | Dev2 | Thresholds read from `knowledge/` first, then the `[unverified]` samples in `config/`; `config/action_hash_table.json` is the rule table the app also uses |
 | `export/daily.py`, `export/fcm.py` | Dev2 | Daily file and `latest.json` on the Firebase Hosting paths; FCM `data_updated` message |
@@ -68,7 +69,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt    # once
 # demo package for the Tra Cu field (full command and data notes at the top of demo/build_year.py)
 .venv/bin/python -m demo.build_year --start 2019-09-01 --end 2020-08-31 --source power \
   --sat-dir data/raw/tra-cu/appeears-A-evi --radar-dir data/raw/tra-cu/rtc-s1-thua/clip \
-  --smap-dir data/raw/tra-cu/appeears-C --dem data/raw/tra-cu/nasadem/n09e106.hgt \
+  --smap-dir data/raw/tra-cu/appeears-C \
   --forecast-archive demo/du-bao/tra-cu-2019-2020.json --out demo/goi/tra-cu-2019-2020
 ```
 

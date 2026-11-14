@@ -90,7 +90,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt # cài m�
 .venv/bin/python run_day.py --date 2026-10-01 --sow-date 2026-08-27 --source synthetic # một ngày, dữ liệu giả
 .venv/bin/python run_day.py --date 2026-10-31 --sow-date 2026-08-27 --source power # một ngày, NASA POWER thật
 .venv/bin/python -m demo.build_year --start 2026-08-27 --end 2027-08-26 --sow-date 2026-08-27 --sow-date 2026-12-15 --sow-date 2027-04-20 --source synthetic # gói demo 365 ngày, dữ liệu giả, mỗi vụ một --sow-date
-.venv/bin/python -m demo.build_year --start 2019-09-01 --end 2020-08-31 --source power --sat-dir data/raw/tra-cu/appeears-A-evi --radar-dir data/raw/tra-cu/rtc-s1-thua/clip --smap-dir data/raw/tra-cu/appeears-C --dem data/raw/tra-cu/nasadem/n09e106.hgt --forecast-archive demo/du-bao/tra-cu-2019-2020.json # gói demo thửa Trà Cú, ngày gieo và nhóm cây từ vệ tinh (dữ liệu: đầu file demo/build_year.py)
+.venv/bin/python -m demo.build_year --start 2019-09-01 --end 2020-08-31 --source power --sat-dir data/raw/tra-cu/appeears-A-evi --radar-dir data/raw/tra-cu/rtc-s1-thua/clip --smap-dir data/raw/tra-cu/appeears-C --forecast-archive demo/du-bao/tra-cu-2019-2020.json # gói demo thửa Trà Cú, ngày gieo và nhóm cây từ vệ tinh (dữ liệu: đầu file demo/build_year.py)
 ```
 
 Kho dự báo mô phỏng của gói demo (quan trắc POWER cộng sai số, mục 11.1), dựng một lần, có commit: `.venv/bin/python -m demo.forecast_archive --start 2019-09-01 --end 2020-08-31 --out demo/du-bao/tra-cu-2019-2020.json`. Chạy `run_day.py --source power` cho đúng hôm nay thì tự lấy dự báo Open-Meteo. Bản tin sâu bệnh BVTV đọc từ `knowledge/local-sources/bvtv-*.json`.

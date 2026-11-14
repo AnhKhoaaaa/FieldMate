@@ -139,7 +139,8 @@ def rain_onset(rain: Series, day: date, *, rules: dict | None = None) -> dict[st
     return out
 
 
-SMAP_REASON = "vệ tinh đo ẩm đất theo ô rộng 9 km, là độ ẩm đất của cả vùng, không đo riêng ruộng nhà mình"
+# SMAP L4 is a 9 km grid (8,100 ha per cell): a district-wide dryness signal only, never wet/dry for one diked field.
+SMAP_REASON = "vệ tinh đo ẩm đất theo ô rộng 9 km, chỉ cho biết cả vùng đang khô hay ẩm hơn mọi năm, không đo riêng ruộng nhà mình"
 
 
 def soil_moisture_anomaly(sm: Series, day: date, *, window: int = 7, years: int = 10) -> Indicator:

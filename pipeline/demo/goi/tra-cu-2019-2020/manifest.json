@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "daily_schema_version": "0.1.1",
+  "daily_schema_version": "0.1.2",
   "field_id": "thua-mau",
   "start": "2019-09-01",
   "end": "2020-08-31",

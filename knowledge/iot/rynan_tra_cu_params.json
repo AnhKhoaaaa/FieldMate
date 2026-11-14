@@ -1,0 +1,182 @@
+{
+  "_note": "Bảng tham số chuẩn hóa trạm quan trắc IoT Rynan & Cống Cần Chông (Trà Cú, Trà Vinh) phục vụ Luồng B (Demo Replay 365 ngày) và Luồng C (Quy tắc sinh nhiệm vụ đồng hành).",
+  "_sources": {
+    "qd829": "Bộ NN&PTNT (04/03/2021). Quyết định 829/QĐ-BNN-TCTL ban hành Quy trình vận hành hệ thống thủy lợi Nam Măng Thít.",
+    "fao29": "Ayers & Westcot (1985). FAO Irrigation and Drainage Paper 29 Rev. 1 (Water quality for agriculture).",
+    "qcvn39": "Bộ TN&MT. QCVN 39:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dùng cho tưới tiêu.",
+    "nsw_dpi": "NSW Department of Primary Industries. Water quality for irrigation (Alkalinity criteria).",
+    "lao_dong_2020": "Báo Lao Động (20/02/2020). Trà Vinh: Hơn 6.000 nông hộ có lúa bị thiệt hại do hạn mặn (độ mặn đỉnh triều các vàm sông 6.6–12.9‰).",
+    "rynan_tech": "Rynan Technologies (2022). Giám sát sâu rầy thông minh & trạm quan trắc nước mặt IoT."
+  },
+
+  "can_chong_sluice_gate": {
+    "gate_name": "Cống Cần Chông (Tiểu vùng ngọt hóa Trà Cú)",
+    "waterway": "Sông Hậu - Kênh 3/2",
+    "legal_regulation": "QĐ 829/QĐ-BNN-TCTL Điều 8, 9",
+    "operational_rules": {
+      "open_freshwater_intake_threshold_ppt": 1.0,
+      "close_salinity_block_threshold_ppt": 1.0,
+      "navigation_sluice_timing": "Giao thoa giữa nước lớn và nước ròng ban ngày"
+    },
+    "historical_salinity_peaks_2020": {
+      "peak_date": "2020-02-20",
+      "observed_points": [
+        { "station": "Vàm Trà Vinh", "salinity_ppt": 12.9 },
+        { "station": "Vàm Láng Thé", "salinity_ppt": 11.7 },
+        { "station": "Vàm Đức Mỹ", "salinity_ppt": 7.0 },
+        { "station": "Vàm Bông Bót", "salinity_ppt": 6.93 },
+        { "station": "Vàm Tân Dinh", "salinity_ppt": 6.62 }
+      ],
+      "data_tier": "historical_observation"
+    }
+  },
+
+  "water_quality_thresholds": {
+    "ph": {
+      "optimal_min": 6.5,
+      "optimal_max": 8.4,
+      "qcvn_min": 5.5,
+      "qcvn_max": 9.0,
+      "alert_acidic_risk": 5.5,
+      "unit": "pH",
+      "source": "FAO-29; QCVN 39:2011/BTNMT"
+    },
+    "alkalinity": {
+      "low_risk_max": 90.0,
+      "moderate_risk_max": 335.0,
+      "high_risk_min": 335.0,
+      "unit": "mg/L CaCO3",
+      "source": "NSW DPI"
+    },
+    "ec_w": {
+      "safe_max_dsm": 0.7,
+      "moderate_restriction_max_dsm": 3.0,
+      "severe_restriction_min_dsm": 3.0,
+      "unit": "dS/m",
+      "source": "FAO-29 Table 1"
+    }
+  },
+
+  "bph_pest_monitoring": {
+    "detection_method": "AI Smart Light Trap (Camera đếm tự động ban đêm)",
+    "algorithm": "Relative Surge Detection (So sánh với trung bình 7 đêm liền trước)",
+    "thresholds": {
+      "normal_surge_ratio": 2.0,
+      "warning_surge_ratio": 3.5,
+      "critical_outbreak_ratio": 3.5
+    },
+    "actions": {
+      "normal": "Theo dõi mật độ nền định kỳ",
+      "warning": "Xuất hiện lứa bướm rầy mới; kiểm tra gốc lúa, giữ thiên địch, không phun thuốc bừa bãi",
+      "critical": "BÁO ĐỘNG RẦY DI TRÚ RỘ; điều chỉnh lịch gieo sạ né rầy đồng loạt 'né rầy gieo sạ tập trung'"
+    },
+    "note": "Cục BVTV cảnh báo: Không lấy mật độ ruộng con/m2 quy đổi trực tiếp sang con/bẫy/đêm."
+  },
+
+  "companion_happy_path_tasks": [
+    {
+      "step": 1,
+      "id": "sa_dong_loat_ne_ray",
+      "crop": "lua",
+      "stages": ["nay_mam"],
+      "days_in_season": [0, 3],
+      "level": "chuan_bi",
+      "title": "Sạ hàng né rầy & Rút ráo nước mặt",
+      "trigger": "bph_surge_ratio < 2.0 and canal_salinity < 1.0",
+      "reason": "Bẫy đèn thông minh Rynan báo đợt rầy di trú đã lắng xuống, nước ngoài cống ngọt dưới 1‰. Bà con tranh thủ xuống giống né rầy đồng loạt và tháo cạn nước mặt để mầm bám rễ.",
+      "action_options": ["Sạ hôm nay và mở rãnh thoát nước", "Để vài hôm nữa mới sạ", "Không làm lần này"],
+      "verification": "Sentinel-1 RTC: field_water == false"
+    },
+    {
+      "step": 2,
+      "id": "bon_thuc_2_va_canh_bao_ray",
+      "crop": "lua",
+      "stages": ["de_nhanh"],
+      "days_in_season": [18, 22],
+      "level": "chuan_bi",
+      "title": "Bón thúc đợt 2 theo bảng màu LCC & Kiểm tra rầy",
+      "trigger": "bph_surge_ratio >= 2.0 or stage == 'de_nhanh'",
+      "reason": "Lúa đẻ nhánh rộ (ngày 20 sau sạ). Bẫy đèn có dấu hiệu rầy tăng nhẹ. Bác Ba bón thúc đạm cân đối theo bảng so màu lá LCC, thăm đồng vạch gốc lúa kiểm tra rầy cám; CẤM xịt thuốc trừ sâu sớm trước 40 ngày để bảo vệ nhện và thiên địch.",
+      "action_options": ["Bón thúc cân đối và thăm đồng", "Chờ vài hôm nữa", "Không làm lần này"],
+      "verification": "HLS NDVI: 0.40 - 0.55"
+    },
+    {
+      "step": 3,
+      "id": "rut_nuoc_phoi_ruong_awd",
+      "crop": "lua",
+      "stages": ["de_nhanh"],
+      "days_in_season": [30, 35],
+      "level": "chuan_bi",
+      "title": "Rút nước phơi ruộng nứt chân chim (AWD)",
+      "trigger": "gdd >= 500 and field_water == true and canal_salinity < 1.0",
+      "reason": "Lúa đã đẻ đủ chồi hữu hiệu. Tháo cạn nước phơi ruộng 5–7 ngày nứt chân chim (tưới ngập-khô xen kẽ AWD theo QĐ 4043) để rễ ăn sâu, giải độc khí H2S và cứng cây chống đổ ngã.",
+      "action_options": ["Rút nước phơi ruộng 5–7 ngày", "Để nước xem lại sau", "Không làm lần này"],
+      "verification": "Sentinel-1 RTC: water_down"
+    },
+    {
+      "step": 4,
+      "id": "bon_don_dong_ngua_dao_on",
+      "crop": "lua",
+      "stages": ["lam_dong"],
+      "days_in_season": [40, 45],
+      "level": "chuan_bi",
+      "title": "Bón đón đòng tim đèn 1mm & Cảnh báo Đạo ôn lá",
+      "trigger": "gdd >= 680 and rh2m >= 90",
+      "reason": "Lúa tượng khối sơ khởi (tim đèn 1mm). Trạm thời tiết báo 3 ngày sương mù độ ẩm trên 90%. Bác Ba bón đón đòng tăng Kali giảm Urê, kiểm tra vết chấm kim đạo ôn trên lá đòng.",
+      "action_options": ["Bón đón đòng và phun ngừa đạo ôn chiều mát", "Để sau vài ngày", "Không làm lần này"],
+      "verification": "HLS NDVI đạt đỉnh tán"
+    },
+    {
+      "step": 5,
+      "id": "dong_cong_tru_ngot_dao_on_co_bong",
+      "crop": "lua",
+      "stages": ["tro_bong"],
+      "days_in_season": [60, 65],
+      "level": "khan",
+      "title": "Đóng cống trữ nước ngọt & Phòng đạo ôn cổ bông",
+      "trigger": "canal_salinity >= 1.0 or stage == 'tro_bong'",
+      "reason": "ĐIỂM NÓNG HẠN MẶN: Mặn sông Hậu đạt trên 1‰, cống Cần Chông đóng kín. Lúa đang trổ lẹt xẹt 5% rất sợ thiếu nước và nấm đạo ôn cổ bông. Bơm trữ nước ngọt 3–5 cm giữ ấm đồng, phun ngừa đạo ôn cổ bông sau 15:00.",
+      "action_options": ["Đóng cống trữ ngọt và phun ngừa cổ bông", "Theo dõi thêm", "Không làm lần này"],
+      "verification": "Cống Cần Chông: DONG_CONG_NGAN_MAN"
+    },
+    {
+      "step": 6,
+      "id": "giu_nuoc_chong_soc_nhiet",
+      "crop": "lua",
+      "stages": ["tro_bong"],
+      "days_in_season": [70, 75],
+      "level": "chuan_bi",
+      "title": "Giữ nước mát ruộng khi trổ gặp nắng nóng >= 35°C",
+      "trigger": "heat_days_35c >= 1 and stage == 'tro_bong'",
+      "reason": "NASA POWER dự báo nhiệt độ cực đại trên 35°C lúc lúa đang thụ phấn. Bác Ba giữ nước ngọt 3–5 cm hạ nhiệt vi khí hậu tán lá; CẤM lội ruộng hoặc xịt thuốc từ 8:00 đến 12:00 trưa lúc lúa phơi màu thụ phấn.",
+      "action_options": ["Giữ nước hạ nhiệt tán lúa", "Để nước tự nhiên", "Không làm lần này"],
+      "verification": "NASA POWER T2M_MAX >= 35"
+    },
+    {
+      "step": 7,
+      "id": "thao_can_nuoc_truoc_gat",
+      "crop": "lua",
+      "stages": ["chin"],
+      "days_in_season": [80, 85],
+      "level": "chuan_bi",
+      "title": "Tháo cạn nước trước thu hoạch (Xiết nước)",
+      "trigger": "days_to_harvest <= 10 and stage == 'chin'",
+      "reason": "Lúa đỏ đuôi, hạt chắc vàng trên 85%. Tháo kiệt nước 7–10 ngày trước cắt để lúa chín đồng loạt, vỏ trấu vàng sáng và chân ruộng khô cứng cho máy gặt đập liên hợp vào không bị lún.",
+      "action_options": ["Tháo cạn nước hôm nay", "Để vài hôm nữa mới tháo", "Không làm lần này"],
+      "verification": "Sentinel-1 RTC: water_down"
+    },
+    {
+      "step": 8,
+      "id": "thu_hoach_va_chuan_bi_luan_canh",
+      "crop": "lua",
+      "stages": ["sau_gat"],
+      "days_in_season": [90, 95],
+      "level": "chuan_bi",
+      "title": "Thu hoạch & Kích hoạt lên liếp đón vụ Đậu xanh né mặn",
+      "trigger": "stage == 'sau_gat' or day_in_season >= 90",
+      "reason": "Gặt lúa xong! Động cơ MCDA kích hoạt phương án Đậu xanh để né mặn đỉnh điểm tháng 2. Bác Ba dọn rơm rạ, cày xới lên liếp cao 20–30 cm và xẻ rãnh thoát nước quanh bờ chuẩn bị gieo đậu xanh.",
+      "action_options": ["Lên liếp xẻ rãnh đón vụ đậu xanh", "Để đất nghỉ phơi ải", "Không làm lần này"],
+      "verification": "HLS NDVI: bare_ndvi <= 0.35"
+    }
+  ]
+}

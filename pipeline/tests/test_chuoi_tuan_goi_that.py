@@ -23,7 +23,7 @@ def test_moi_ngay_cua_goi_that_dung_schema_moi():
     assert len(DAYS) == 366
     for doc in _docs():
         jsonschema.validate(doc, SCHEMA)
-        assert doc["schema_version"] == "0.1.1"
+        assert doc["schema_version"] == "0.1.2"
 
 
 def test_chuoi_tuan_toi_ngay_cuoi_power_co_so_va_khop_gdd():

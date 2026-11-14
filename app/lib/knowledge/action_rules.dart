@@ -75,7 +75,7 @@ class RuleSet {
 /// Indices with no source in the app yet (SIWRR salinity forecast, §2.1): in trigger conditions, "salinity below threshold"
 /// leaves count as met, noted as "salinity not checked" with lower confidence (like the rotation table). "Salinity at or
 /// above threshold" leaves never count as met without a value: no trigger, no block, no escalation.
-const pendingSalinityIndices = {'salinity_forecast_max', 'canal_salinity_now', 'soil_salinity'};
+const pendingSalinityIndices = {'salinity_forecast_max', 'canal_salinity_now', 'salinity_canal', 'soil_salinity'};
 
 /// Table stage → app stage: pre-season and post-harvest both mean the field is resting.
 const _stageAlias = {'truoc_vu': TaskTemplate.restStage, 'sau_gat': TaskTemplate.restStage};
@@ -131,6 +131,9 @@ Object? resolveRuleIndex(String index, DailyIndices data) {
       'bulletin_active' => r?.bulletinIssued != null,
       _ => null,
     };
+  }
+  if (index == 'canal_salinity_now') {
+    return data['salinity_canal']?.value ?? data['canal_salinity_now']?.value;
   }
   return data[index]?.value;
 }

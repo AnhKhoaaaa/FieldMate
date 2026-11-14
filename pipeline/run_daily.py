@@ -78,12 +78,12 @@ def run_field(path: Path, day: date, *, out: Path, source: str, cache_dir: Path,
     crop, sow = crop_and_sow(field)
     if crop is None:
         return FieldRun(fid, False, "chưa biết cây đang trồng")
-    sat_dir = radar_dir = smap_dir = dem_path = None
+    sat_dir = radar_dir = smap_dir = None
     sat_note = ""
     if sat_root is not None:
         data, sat_note = satellite_data(field, day, sat_root)
         if data is not None:
-            sat_dir, radar_dir, smap_dir, dem_path = data.sat_dir, data.radar_dir, data.smap_dir, data.dem_path
+            sat_dir, radar_dir, smap_dir = data.sat_dir, data.radar_dir, data.smap_dir
     if sow is None and sat_dir is None:
         return FieldRun(fid, False, "chưa có ngày gieo, và chưa có ảnh vệ tinh để tìm ngày gieo" + (f" ({sat_note})" if sat_note else ""))
     try:
@@ -103,8 +103,6 @@ def run_field(path: Path, day: date, *, out: Path, source: str, cache_dir: Path,
             argv += ["--radar-dir", str(radar_dir)]
         if smap_dir is not None:
             argv += ["--smap-dir", str(smap_dir)]
-        if dem_path is not None and sat_dir is not None:
-            argv += ["--dem", str(dem_path)]
         written = run_day.main(argv)
     except Exception as e:  # noqa: BLE001 — one failing field does not stop the others
         return FieldRun(fid, False, f"lỗi khi tính: {e}")

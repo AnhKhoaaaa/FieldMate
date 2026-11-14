@@ -7,12 +7,13 @@ Real build for the Tra Cu field, demo year 9/2019 – 8/2020, sowing dates taken
 behind the committed package in demo/goi/tra-cu-2019-2020/; tests/test_khoa_goi_demo.py checks that it matches):
     .venv/bin/python -m demo.build_year --start 2019-09-01 --end 2020-08-31 --source power \
         --sat-dir data/raw/tra-cu/appeears-A-evi --radar-dir data/raw/tra-cu/rtc-s1-thua/clip \
-        --smap-dir data/raw/tra-cu/appeears-C --dem data/raw/tra-cu/nasadem/n09e106.hgt \
+        --smap-dir data/raw/tra-cu/appeears-C \
         --forecast-archive demo/du-bao/tra-cu-2019-2020.json
 Data for this command: appeears-A-evi holds AppEEARS requests A1–A4 resubmitted with the EVI layer
 (docs/huong-dan-lay-du-lieu-earthdata.md section 4, downloaded with `python -m ingest.appeears`, then the appeears-A
 folder renamed); rtc-s1-thua/clip holds VH, VV and mask radar for 4/2016–8/2020 fetched with ingest/field_sat.sync_radar using
-the box of contracts/field.example.json; nasadem/n09e106.hgt is fetched with ingest/field_sat.sync_dem.
+the box of contracts/field.example.json. NASADEM is no longer used (meter-level error, measured in 2000; replaced by the
+field's flood history `flood_frequency`). Mekong Rynan station readings come from knowledge/local-sources/rynan-*.json.
 Rain comes from NASA POWER only, so --imerg-cache is not needed. The simulated forecast archive
 (observations plus noise, idea doc §11.1) is built once with demo.forecast_archive and kept outside the package folder.
 
@@ -82,7 +83,6 @@ def build(
     out_dir: Path,
     sat_dir: Path | None = None,
     radar_dir: Path | None = None,
-    dem_path: Path | None = None,
     crop: str = "lua",
     season_length: int = 95,
     forecast_archive: dict | None = None,
@@ -123,7 +123,6 @@ def build(
             synthetic_data=synthetic_data,
             sat_dir=sat_dir,
             radar_dir=radar_dir,
-            dem_path=dem_path,
             forecast_archive=forecast_archive,
         )
         if doc.get("season", {}).get("sow_date"):
@@ -160,7 +159,7 @@ def build(
         manifest["_note"] = "Dữ liệu giả, không dùng cho bài nộp."
     path = out_dir / "manifest.json"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     return path
 
 
@@ -181,7 +180,6 @@ def main(argv: list[str] | None = None) -> Path:
     ap.add_argument("--cache-dir", type=Path, default=PIPELINE_DIR / "data" / "cache")
     ap.add_argument("--sat-dir", type=Path, default=None, help="Thư mục ảnh AppEEARS; có thì tính chỉ số vệ tinh, và lấy ngày gieo từ vệ tinh khi không ghi --sow-date")
     ap.add_argument("--radar-dir", type=Path, default=None, help="Thư mục bản cắt OPERA RTC-S1")
-    ap.add_argument("--dem", type=Path, default=None, help="File ô NASADEM (.hgt) chứa thửa, cho nhận diện nhóm cây")
     ap.add_argument("--imerg-cache", type=Path, default=None, help="File cache mưa IMERG. Hiện không dùng: mưa chỉ lấy từ POWER")
     ap.add_argument("--smap-dir", type=Path, default=None, help="Thư mục CSV SMAP của AppEEARS")
     ap.add_argument("--forecast-archive", type=Path, default=None, help="Kho dự báo theo ngày phát hành; dựng bằng demo.forecast_archive")
@@ -199,7 +197,7 @@ def main(argv: list[str] | None = None) -> Path:
     table = load_table(args.source, field, args.end, args.cache_dir, first_day=history_start(args.start), imerg_cache=args.imerg_cache, smap_dir=args.smap_dir)
     path = build(
         field=field, start=args.start, end=args.end, seasons=seasons, table=table, source=args.source, out_dir=args.out,
-        sat_dir=args.sat_dir, radar_dir=args.radar_dir, dem_path=args.dem, crop=args.crop, season_length=args.season_length,
+        sat_dir=args.sat_dir, radar_dir=args.radar_dir, crop=args.crop, season_length=args.season_length,
         forecast_archive=load_archive(args.forecast_archive) if args.forecast_archive else None,
     )
     if hasattr(sys.stdout, "reconfigure"):

@@ -47,15 +47,22 @@ def _vn(x: float) -> str:
     return f"{x:.2f}".rstrip("0").rstrip(".").replace(".", ",")
 
 
+def field_area_ha(field: dict) -> float:
+    """Field area: `area_ha` of the field file, otherwise the number of 30 m grid cells times the cell area."""
+    area = field.get("area_ha")
+    if area is not None:
+        return float(area)
+    size = float(field.get("grid", {}).get("cell_size_m", 30))
+    return len(field.get("grid", {}).get("cells", [])) * size * size / 10_000
+
+
 def measure_scope(field: dict, *, rules: dict | None = None) -> tuple[Indicator, list[dict]]:
     """Measure at field level or at cluster level. Returns (indicator, the usable clear cells)."""
     r = (rules or load_rules())["small_field"]
     cells = field.get("grid", {}).get("cells", [])
     size = float(field.get("grid", {}).get("cell_size_m", 30))
     clean = interior_cells(cells, size)
-    area = field.get("area_ha")
-    if area is None:
-        area = len(cells) * size * size / 10_000
+    area = field_area_ha(field)
     if area < r["min_area_ha"]:
         why = f"thửa {_vn(area)} ha, nhỏ hơn {_vn(r['min_area_ha'])} ha nên lấy số của cả cụm ruộng xung quanh"
         return Indicator("cum_ruong", "phạm vi", Confidence("vua", why)), clean

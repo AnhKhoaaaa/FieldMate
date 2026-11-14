@@ -76,7 +76,7 @@ void main() {
     });
 
     test('ruộng quanh ngập dưới 30%: mở bình thường; chưa có số mặn ở kênh thì hạ độ tin cậy', () {
-      final b = _branch(_data(set: {'neighbor_flooded_pct': 25}), 'dau_xanh');
+      final b = _branch(_data(set: {'neighbor_flooded_pct': 25}, remove: ['salinity_canal']), 'dau_xanh');
       expect(b.status, BranchStatus.open);
       expect(b.prepNotes, isEmpty);
       expect(b.missingIndices, ['salinity_canal']);

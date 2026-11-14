@@ -4,7 +4,9 @@ challenge Resources tab).
 NASADEM_HGT v001 (NASA LP DAAC, doi:10.5067/MEASURES/NASADEM/NASADEM_HGT.001): 1 arc-second cells (about 30 m), the DEM layer
 is elevation in meters, integer. Measured once in 2000 with meter-level vertical error, and the Mekong Delta has subsided since, so
 only the **difference** between the field and nearby fields is used, never absolute elevation, and no meters are shown to farmers.
-Used only as secondary evidence for crop-group detection (indices/crop_type.py)."""
+Not used by the field computation since 14/11/2026: integer meters with meter-level error, while high and low fields in the
+Mekong Delta differ by only 15–30 cm. Crop-group detection uses the field's flood history (`flood_frequency`) instead.
+Kept for reference and for ingest/field_sat.sync_dem."""
 
 from __future__ import annotations
 
