@@ -53,7 +53,13 @@ class StatusTab extends ConsumerWidget {
         ('water_deficit_7d', Icons.opacity_rounded, l.waterDeficit7d, l.mm),
         ('salinity_forecast_max', Icons.waves_rounded, l.salinityForecast, l.perMille),
       ])
-        StatColumn(icon: icon, label: label, value: value(key, unit), confidence: conf(key)),
+        StatColumn(
+          icon: icon,
+          label: label,
+          value: value(key, unit),
+          confidence: conf(key),
+          source: sourceLabel(l, data[key]?.sources ?? const []),
+        ),
     ];
     // Chart cards always show; without data they say "Chưa có số" and draw no fake numbers.
     final charts = <Widget>[
@@ -127,6 +133,7 @@ class StatusTab extends ConsumerWidget {
                     : (lag == 0 ? l.onTime : l.lagDays(lag > 0 ? '+${vnNum(lag)}' : '−${vnNum(lag.abs())}')),
                 valueColor: lag != null && lag < 0 ? AppColors.watch : null,
                 confidence: conf('progress_lag_days'),
+                source: sourceLabel(l, data['progress_lag_days']?.sources ?? const []),
               ),
             ),
             const SizedBox(width: 8),
@@ -141,6 +148,7 @@ class StatusTab extends ConsumerWidget {
                 sub: [l.unitGdd, if (normal('gdd', (v) => v) case final n?) n].join(' · '),
                 value: value('gdd', (v) => v),
                 confidence: conf('gdd'),
+                source: sourceLabel(l, data['gdd']?.sources ?? const []),
               ),
             ),
             const SizedBox(width: 8),
@@ -150,6 +158,7 @@ class StatusTab extends ConsumerWidget {
                 sub: normal('heat_days_35c', l.daysN),
                 value: value('heat_days_35c', l.daysN),
                 confidence: conf('heat_days_35c'),
+                source: sourceLabel(l, data['heat_days_35c']?.sources ?? const []),
               ),
             ),
           ],
@@ -157,6 +166,7 @@ class StatusTab extends ConsumerWidget {
         ...charts,
         _PeerCard(data: data, catalog: catalog),
         StatRow(columns: extra),
+
         _DiseaseCard(data: data, catalog: catalog),
         GlassCard(
           child: Column(

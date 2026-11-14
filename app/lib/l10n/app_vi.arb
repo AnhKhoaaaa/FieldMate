@@ -763,14 +763,14 @@
   },
   "rulesChecked": "Code đã kiểm 6/6 luật",
   "rulesPassed": "Đạt",
-  "rulesTapToSee": "AI soạn lời từ chỉ số. Bấm để xem 6 luật.",
-  "rulesExplain": "AI soạn lời, code kiểm. Sai thì AI soạn lại tối đa 2 lần, rồi dùng mẫu câu soạn sẵn.",
+  "rulesTapToSee": "Code tạo lời từ chỉ số. Bấm để xem 6 luật.",
+  "rulesExplain": "Lời và số do code tạo từ kho tri thức và chỉ số đã tính, rồi tự kiểm 6 luật trước khi hiện ra. Không dùng AI.",
   "rule1": "Cây đề xuất có trong kho cây",
   "rule2": "Chuyển cây hợp lệ theo bảng chuyển đổi",
   "rule3": "Ngày gieo, ngày gặt nằm trong thời vụ của cây",
   "rule4": "Mọi con số khớp chỉ số code đã tính",
   "rule5": "Cách A là cách đang làm",
-  "rule6": "Mỗi lý do gắn với một chỉ số, không có chữ khó",
+  "rule6": "Mỗi lý do gắn với một chỉ số; chữ khó có thẻ giải thích",
   "rollingPlanNote": "Chỉ vụ kế tiếp được chọn thật. Các vụ sau là tạm tính, tính lại ở mốc sau.",
   "composing": "Đang soạn 3 cách làm",
   "composingHint": "AI soạn từ số liệu của ruộng, code kiểm lại từng con số.",
@@ -877,6 +877,7 @@
   "pinWidget": "Đưa ra màn hình chính",
   "pinWidgetSub": "gắn ô trợ lý sau một lần bấm",
   "setupFinish": "Xong",
+  "setupHomeWebNote": "Thông báo và ô trợ lý trên màn hình chính có ở bản Android. Trên web, việc, cảnh báo và bệnh hiện ngay trong các tab.",
   "dataAsOfWeather": "Số liệu thời tiết tính đến {date}",
   "@dataAsOfWeather": {
     "placeholders": {
@@ -1091,5 +1092,156 @@
     }
   },
   "cancel": "Bỏ qua",
-  "ok": "Xong"
+  "ok": "Xong",
+  "planNotReady": "Chưa đủ số liệu để so 3 cách làm: chưa biết ruộng đang trồng cây gì.",
+  "planPreviewChip": "Xem trước theo số liệu tới hôm nay · mốc chọn thật từ {date}",
+  "@planPreviewChip": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "planPreviewChipNoDate": "Xem trước theo số liệu tới hôm nay",
+  "planOfficialChip": "Mốc chọn cách làm vụ tới",
+  "choosePreviewLocked": "Chọn được từ {date}, khi tới mốc",
+  "@choosePreviewLocked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "priorityQuick": "Ưu tiên của bạn",
+  "scoreTitle": "So 3 cách làm",
+  "scoreTotal": "Hợp với ưu tiên",
+  "scoreWater": "Nước cần cả vụ",
+  "scoreSalt": "Chịu mặn tới",
+  "scoreNitrogen": "Đạm để lại cho đất",
+  "scoreProfit": "Tiền lời",
+  "scoreSoil": "Lợi cho đất",
+  "scoreBest": "Hợp nhất",
+  "balanceProfit": "Lời nhiều",
+  "balanceProfitSub": "ưu tiên tiền lời của vụ tới",
+  "balanceSoil": "Tốt cho đất",
+  "balanceSoilSub": "ưu tiên đất khỏe cho các vụ sau",
+  "balanceAuto": "Tự chỉnh theo ruộng",
+  "balanceAutoSub": "app đọc số liệu ruộng mỗi ngày để chỉnh",
+  "weightsTitle": "Bạn coi trọng điều gì?",
+  "weightsHint": "Kéo thanh nào lên cao thì điều đó được tính nặng hơn khi xếp hạng các cách làm.",
+  "weightsAutoButton": "Tự chỉnh theo ruộng",
+  "weightsAutoOn": "Đang tự chỉnh theo ruộng",
+  "weightsManual": "Bạn đang tự chỉnh tay",
+  "weightsAutoNothing": "Ruộng chưa có dấu hiệu gì đặc biệt, giữ mức mặc định của Nông học.",
+  "weightsRank": "Hạng {rank}",
+  "@weightsRank": {
+    "placeholders": {
+      "rank": {
+        "type": "String"
+      }
+    }
+  },
+  "weightsLevel": "{level}/{max}",
+  "@weightsLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "rankingTitle": "Xếp hạng mọi cách làm",
+  "rankingHint": "Điểm theo 4 thanh ở trên, cao xếp trước. Cách B và C là 2 cách điểm cao nhất có đủ số. Cách lỡ lịch gieo hoặc bị khóa nằm cuối.",
+  "rankingLocked": "Bị khóa: {reason}",
+  "@rankingLocked": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "rankingWait": "Lỡ lịch gieo vụ này, phải chờ tới {date}",
+  "@rankingWait": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "rankingMissing": "Thiếu số: {axes}",
+  "@rankingMissing": {
+    "placeholders": {
+      "axes": {
+        "type": "String"
+      }
+    }
+  },
+  "rankingSameAsCurrent": "Cùng số với cách đang làm, chỉ khác lịch gieo",
+  "rankingPlan": "Cách {key}",
+  "@rankingPlan": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "restFromShort": "nghỉ {date}",
+  "@restFromShort": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "restToShort": "làm lại {date}",
+  "@restToShort": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreWaiting": "Đang chờ số: {axes}",
+  "@scoreWaiting": {
+    "placeholders": {
+      "axes": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreOutOf": "{score}/100",
+  "@scoreOutOf": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreNote": "Điểm 0–100 do công thức của app tính theo 4 thanh ưu tiên, không phải số đo. Số của từng cây lấy từ bảng luân canh của Nông học (FAO-56, FAO-29, Sở NN Trà Vinh); tiền lời và điểm cắt vòng sâu bệnh còn chờ xác minh.",
+  "scoreSources": "Nguồn: {sources}",
+  "@scoreSources": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "srcPower": "NASA POWER · ô ~50 km",
+  "srcImerg": "NASA GPM IMERG · ô ~10 km",
+  "forecastSource": "Nguồn dự báo: {source}",
+  "@forecastSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastSimulated": "Bản demo: dự báo mô phỏng, lấy số đo NASA POWER cộng thêm sai số; không phải bản dự báo thật đã phát hành ngày đó.",
+  "srcHls": "NASA HLS · 30 m, theo cụm ruộng",
+  "srcOpera": "NASA OPERA radar · 30 m",
+  "srcSmap": "NASA SMAP · ô 9 km, cả vùng",
+  "srcEcostress": "NASA ECOSTRESS · 70 m",
+  "srcDem": "NASA NASADEM · 30 m"
 }

@@ -29,6 +29,107 @@ class PlanCalendar {
   }
 }
 
+/// Criteria of the rotation score (MCDA): water need, salinity risk, soil benefit, profit.
+enum ScoreAxisId { water, salinity, soil, profit }
+
+/// One criterion of a plan's score. [score] is 0–100 (higher is better for the farmer), null when the data behind it
+/// is missing: the axis is then left out of the total and the remaining weights are rescaled.
+class ScoreAxis {
+  const ScoreAxis({
+    required this.id,
+    required this.weight,
+    this.score,
+    this.value,
+    this.unit,
+    this.source,
+  });
+
+  final ScoreAxisId id;
+
+  /// Weight of this axis for the farmer's priority, from the knowledge base ([tham số nhóm] until sourced).
+  final double weight;
+  final double? score;
+
+  /// The measured or sourced number behind the score (e.g. water need in m³/ha), for the comparison table.
+  final num? value;
+  final String? unit;
+
+  /// Where [value] comes from (knowledge base source, or the index's NASA/local source).
+  final String? source;
+
+  bool get missing => score == null;
+}
+
+/// Multi-criteria score of one plan, computed by code (domain/rotation_engine.dart), not measured. Every input number
+/// has a source or an [unverified] label in the knowledge base; [total] is null when no axis has data.
+class RotationScore {
+  const RotationScore({required this.total, required this.axes});
+
+  /// 0–100: weighted mean of the axes that have data.
+  final double? total;
+  final List<ScoreAxis> axes;
+
+  ScoreAxis? axis(ScoreAxisId id) => axes.where((a) => a.id == id).firstOrNull;
+  List<ScoreAxisId> get missingAxes => [for (final a in axes) if (a.missing) a.id];
+}
+
+/// The 4 sliders the plans were ranked with: a level 0–[maxLevel] per axis. [auto] is true when the levels come from
+/// "Tự chỉnh theo ruộng"; [reasons] then says, with the day's numbers, why each slider moved.
+class PriorityWeights {
+  const PriorityWeights({required this.levels, required this.maxLevel, this.auto = false, this.reasons = const []});
+
+  final Map<ScoreAxisId, int> levels;
+  final int maxLevel;
+  final bool auto;
+  final List<String> reasons;
+
+  int level(ScoreAxisId id) => levels[id] ?? 0;
+
+  /// Rank of [id] among the 4 sliders, 1 = highest level; equal levels share a rank.
+  int rankOf(ScoreAxisId id) => 1 + levels.values.where((v) => v > level(id)).length;
+}
+
+/// One candidate of the rotation table in the full ranking under the 3 plans: every strategy the engine looked at,
+/// best first, with the reason when it cannot be proposed.
+class RankedStrategy {
+  const RankedStrategy({
+    required this.strategyId,
+    required this.crop,
+    required this.title,
+    this.total,
+    this.planKey,
+    this.lockReasons = const [],
+    this.waitUntil,
+    this.missingAxes = const [],
+    this.sameNumbersAsCurrent = false,
+  });
+
+  final String strategyId;
+  final String crop;
+  final String title;
+
+  /// Score for the current sliders; null when locked or without data.
+  final double? total;
+
+  /// "A", "B" or "C" when the strategy is one of the 3 plans.
+  final String? planKey;
+
+  /// Why the rotation table locks this branch today; empty when open.
+  final List<String> lockReasons;
+
+  /// Earliest sowing day when the strategy misses its planting window this season (too far after the harvest).
+  final DateTime? waitUntil;
+  final List<ScoreAxisId> missingAxes;
+
+  /// A variety of the current crop without its own numbers: same score as plan A, only the calendar differs.
+  final bool sameNumbersAsCurrent;
+
+  /// Ranked with a place number: open, sowable this season.
+  bool get placed => !locked && waitUntil == null;
+
+  bool get locked => lockReasons.isNotEmpty;
+}
+
 class PlanOption {
   const PlanOption({
     required this.key,
@@ -43,9 +144,17 @@ class PlanOption {
     required this.infoGaps,
     required this.prep,
     required this.confidence,
+    this.strategyId,
+    this.score,
   });
 
   final String key;
+
+  /// Id of the candidate strategy in the knowledge base (e.g. "lua_nhu_cu", "dau_xanh").
+  final String? strategyId;
+
+  /// Multi-criteria score; null for plans read from JSON.
+  final RotationScore? score;
   final bool isCurrentPractice;
   final String crop;
   final String title;
@@ -98,13 +207,26 @@ class PlanOptions {
     required this.fromCrop,
     required this.options,
     this.nextSeasonName,
+    this.isSimulationPreview = false,
+    this.priority,
+    this.ranking = const [],
   });
 
   final String fieldId;
+
+  /// True before the decision milestone opens: the 3 plans are a preview computed from the data up to today,
+  /// to be computed again at the milestone (§6.1).
+  final bool isSimulationPreview;
   final DateTime? decisionDate;
   final String fromCrop;
   final String? nextSeasonName;
   final List<PlanOption> options;
+
+  /// Sliders the plans were ranked with; null for plans read from JSON.
+  final PriorityWeights? priority;
+
+  /// Every candidate strategy, best first, locked ones last.
+  final List<RankedStrategy> ranking;
 
   factory PlanOptions.fromJson(Map<String, dynamic> json) => PlanOptions(
         fieldId: (json['field_id'] ?? '').toString(),

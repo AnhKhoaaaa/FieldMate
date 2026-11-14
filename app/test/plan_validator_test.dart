@@ -56,8 +56,8 @@ void main() {
   });
 
   group('luật 2: bảng chuyển đổi', () {
-    test('nhánh đậu xanh bị khóa khi ruộng hay ngập (bảng luân canh: từ 0,15)', () {
-      final v = _check(_plan(), data: _data(set: {'flood_frequency': 0.2}));
+    test('nhánh đậu xanh bị khóa khi ruộng hay ngập (bảng luân canh: từ 0,5)', () {
+      final v = _check(_plan(), data: _data(set: {'flood_frequency': 0.5}));
       expect(v.where((x) => x.rule == PlanRule.validTransition).single.optionKey, 'C');
     });
 

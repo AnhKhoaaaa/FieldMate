@@ -62,7 +62,7 @@ import 'app_localizations_vi.dart';
 /// property.
 abstract class AppLocalizations {
   AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -85,11 +85,11 @@ abstract class AppLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('vi')];
@@ -1423,13 +1423,13 @@ abstract class AppLocalizations {
   /// No description provided for @rulesTapToSee.
   ///
   /// In vi, this message translates to:
-  /// **'AI soạn lời từ chỉ số. Bấm để xem 6 luật.'**
+  /// **'Code tạo lời từ chỉ số. Bấm để xem 6 luật.'**
   String get rulesTapToSee;
 
   /// No description provided for @rulesExplain.
   ///
   /// In vi, this message translates to:
-  /// **'AI soạn lời, code kiểm. Sai thì AI soạn lại tối đa 2 lần, rồi dùng mẫu câu soạn sẵn.'**
+  /// **'Lời và số do code tạo từ kho tri thức và chỉ số đã tính, rồi tự kiểm 6 luật trước khi hiện ra. Không dùng AI.'**
   String get rulesExplain;
 
   /// No description provided for @rule1.
@@ -1465,7 +1465,7 @@ abstract class AppLocalizations {
   /// No description provided for @rule6.
   ///
   /// In vi, this message translates to:
-  /// **'Mỗi lý do gắn với một chỉ số, không có chữ khó'**
+  /// **'Mỗi lý do gắn với một chỉ số; chữ khó có thẻ giải thích'**
   String get rule6;
 
   /// No description provided for @rollingPlanNote.
@@ -1737,6 +1737,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Xong'**
   String get setupFinish;
+
+  /// No description provided for @setupHomeWebNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thông báo và ô trợ lý trên màn hình chính có ở bản Android. Trên web, việc, cảnh báo và bệnh hiện ngay trong các tab.'**
+  String get setupHomeWebNote;
 
   /// No description provided for @dataAsOfWeather.
   ///
@@ -2199,6 +2205,306 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Xong'**
   String get ok;
+
+  /// No description provided for @planNotReady.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa đủ số liệu để so 3 cách làm: chưa biết ruộng đang trồng cây gì.'**
+  String get planNotReady;
+
+  /// No description provided for @planPreviewChip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem trước theo số liệu tới hôm nay · mốc chọn thật từ {date}'**
+  String planPreviewChip(String date);
+
+  /// No description provided for @planPreviewChipNoDate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem trước theo số liệu tới hôm nay'**
+  String get planPreviewChipNoDate;
+
+  /// No description provided for @planOfficialChip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mốc chọn cách làm vụ tới'**
+  String get planOfficialChip;
+
+  /// No description provided for @choosePreviewLocked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn được từ {date}, khi tới mốc'**
+  String choosePreviewLocked(String date);
+
+  /// No description provided for @priorityQuick.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ưu tiên của bạn'**
+  String get priorityQuick;
+
+  /// No description provided for @scoreTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'So 3 cách làm'**
+  String get scoreTitle;
+
+  /// No description provided for @scoreTotal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hợp với ưu tiên'**
+  String get scoreTotal;
+
+  /// No description provided for @scoreWater.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nước cần cả vụ'**
+  String get scoreWater;
+
+  /// No description provided for @scoreSalt.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chịu mặn tới'**
+  String get scoreSalt;
+
+  /// No description provided for @scoreNitrogen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đạm để lại cho đất'**
+  String get scoreNitrogen;
+
+  /// No description provided for @scoreProfit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiền lời'**
+  String get scoreProfit;
+
+  /// No description provided for @scoreSoil.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lợi cho đất'**
+  String get scoreSoil;
+
+  /// No description provided for @scoreBest.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hợp nhất'**
+  String get scoreBest;
+
+  /// No description provided for @balanceProfit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lời nhiều'**
+  String get balanceProfit;
+
+  /// No description provided for @balanceProfitSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'ưu tiên tiền lời của vụ tới'**
+  String get balanceProfitSub;
+
+  /// No description provided for @balanceSoil.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tốt cho đất'**
+  String get balanceSoil;
+
+  /// No description provided for @balanceSoilSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'ưu tiên đất khỏe cho các vụ sau'**
+  String get balanceSoilSub;
+
+  /// No description provided for @balanceAuto.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tự chỉnh theo ruộng'**
+  String get balanceAuto;
+
+  /// No description provided for @balanceAutoSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'app đọc số liệu ruộng mỗi ngày để chỉnh'**
+  String get balanceAutoSub;
+
+  /// No description provided for @weightsTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn coi trọng điều gì?'**
+  String get weightsTitle;
+
+  /// No description provided for @weightsHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kéo thanh nào lên cao thì điều đó được tính nặng hơn khi xếp hạng các cách làm.'**
+  String get weightsHint;
+
+  /// No description provided for @weightsAutoButton.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tự chỉnh theo ruộng'**
+  String get weightsAutoButton;
+
+  /// No description provided for @weightsAutoOn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tự chỉnh theo ruộng'**
+  String get weightsAutoOn;
+
+  /// No description provided for @weightsManual.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đang tự chỉnh tay'**
+  String get weightsManual;
+
+  /// No description provided for @weightsAutoNothing.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ruộng chưa có dấu hiệu gì đặc biệt, giữ mức mặc định của Nông học.'**
+  String get weightsAutoNothing;
+
+  /// No description provided for @weightsRank.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hạng {rank}'**
+  String weightsRank(String rank);
+
+  /// No description provided for @weightsLevel.
+  ///
+  /// In vi, this message translates to:
+  /// **'{level}/{max}'**
+  String weightsLevel(String level, String max);
+
+  /// No description provided for @rankingTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xếp hạng mọi cách làm'**
+  String get rankingTitle;
+
+  /// No description provided for @rankingHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Điểm theo 4 thanh ở trên, cao xếp trước. Cách B và C là 2 cách điểm cao nhất có đủ số. Cách lỡ lịch gieo hoặc bị khóa nằm cuối.'**
+  String get rankingHint;
+
+  /// No description provided for @rankingLocked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bị khóa: {reason}'**
+  String rankingLocked(String reason);
+
+  /// No description provided for @rankingWait.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lỡ lịch gieo vụ này, phải chờ tới {date}'**
+  String rankingWait(String date);
+
+  /// No description provided for @rankingMissing.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thiếu số: {axes}'**
+  String rankingMissing(String axes);
+
+  /// No description provided for @rankingSameAsCurrent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cùng số với cách đang làm, chỉ khác lịch gieo'**
+  String get rankingSameAsCurrent;
+
+  /// No description provided for @rankingPlan.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cách {key}'**
+  String rankingPlan(String key);
+
+  /// No description provided for @restFromShort.
+  ///
+  /// In vi, this message translates to:
+  /// **'nghỉ {date}'**
+  String restFromShort(String date);
+
+  /// No description provided for @restToShort.
+  ///
+  /// In vi, this message translates to:
+  /// **'làm lại {date}'**
+  String restToShort(String date);
+
+  /// No description provided for @scoreWaiting.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang chờ số: {axes}'**
+  String scoreWaiting(String axes);
+
+  /// No description provided for @scoreOutOf.
+  ///
+  /// In vi, this message translates to:
+  /// **'{score}/100'**
+  String scoreOutOf(String score);
+
+  /// No description provided for @scoreNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Điểm 0–100 do công thức của app tính theo 4 thanh ưu tiên, không phải số đo. Số của từng cây lấy từ bảng luân canh của Nông học (FAO-56, FAO-29, Sở NN Trà Vinh); tiền lời và điểm cắt vòng sâu bệnh còn chờ xác minh.'**
+  String get scoreNote;
+
+  /// No description provided for @scoreSources.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nguồn: {sources}'**
+  String scoreSources(String sources);
+
+  /// No description provided for @srcPower.
+  ///
+  /// In vi, this message translates to:
+  /// **'NASA POWER · ô ~50 km'**
+  String get srcPower;
+
+  /// No description provided for @srcImerg.
+  ///
+  /// In vi, this message translates to:
+  /// **'NASA GPM IMERG · ô ~10 km'**
+  String get srcImerg;
+
+  /// No description provided for @forecastSource.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nguồn dự báo: {source}'**
+  String forecastSource(String source);
+
+  /// No description provided for @forecastSimulated.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản demo: dự báo mô phỏng, lấy số đo NASA POWER cộng thêm sai số; không phải bản dự báo thật đã phát hành ngày đó.'**
+  String get forecastSimulated;
+
+  /// No description provided for @srcHls.
+  ///
+  /// In vi, this message translates to:
+  /// **'NASA HLS · 30 m, theo cụm ruộng'**
+  String get srcHls;
+
+  /// No description provided for @srcOpera.
+  ///
+  /// In vi, this message translates to:
+  /// **'NASA OPERA radar · 30 m'**
+  String get srcOpera;
+
+  /// No description provided for @srcSmap.
+  ///
+  /// In vi, this message translates to:
+  /// **'NASA SMAP · ô 9 km, cả vùng'**
+  String get srcSmap;
+
+  /// No description provided for @srcEcostress.
+  ///
+  /// In vi, this message translates to:
+  /// **'NASA ECOSTRESS · 70 m'**
+  String get srcEcostress;
+
+  /// No description provided for @srcDem.
+  ///
+  /// In vi, this message translates to:
+  /// **'NASA NASADEM · 30 m'**
+  String get srcDem;
 }
 
 class _AppLocalizationsDelegate
@@ -2226,9 +2532,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-    'an issue with the localizations generation tool. Please file an issue '
-    'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
-  );
+      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+      'an issue with the localizations generation tool. Please file an issue '
+      'on GitHub with a reproducible sample app and the gen-l10n configuration '
+      'that was used.');
 }

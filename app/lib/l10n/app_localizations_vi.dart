@@ -821,11 +821,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get rulesPassed => 'Đạt';
 
   @override
-  String get rulesTapToSee => 'AI soạn lời từ chỉ số. Bấm để xem 6 luật.';
+  String get rulesTapToSee => 'Code tạo lời từ chỉ số. Bấm để xem 6 luật.';
 
   @override
   String get rulesExplain =>
-      'AI soạn lời, code kiểm. Sai thì AI soạn lại tối đa 2 lần, rồi dùng mẫu câu soạn sẵn.';
+      'Lời và số do code tạo từ kho tri thức và chỉ số đã tính, rồi tự kiểm 6 luật trước khi hiện ra. Không dùng AI.';
 
   @override
   String get rule1 => 'Cây đề xuất có trong kho cây';
@@ -843,7 +843,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get rule5 => 'Cách A là cách đang làm';
 
   @override
-  String get rule6 => 'Mỗi lý do gắn với một chỉ số, không có chữ khó';
+  String get rule6 => 'Mỗi lý do gắn với một chỉ số; chữ khó có thẻ giải thích';
 
   @override
   String get rollingPlanNote =>
@@ -1004,6 +1004,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get setupFinish => 'Xong';
+
+  @override
+  String get setupHomeWebNote =>
+      'Thông báo và ô trợ lý trên màn hình chính có ở bản Android. Trên web, việc, cảnh báo và bệnh hiện ngay trong các tab.';
 
   @override
   String dataAsOfWeather(String date) {
@@ -1283,4 +1287,189 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get ok => 'Xong';
+
+  @override
+  String get planNotReady =>
+      'Chưa đủ số liệu để so 3 cách làm: chưa biết ruộng đang trồng cây gì.';
+
+  @override
+  String planPreviewChip(String date) {
+    return 'Xem trước theo số liệu tới hôm nay · mốc chọn thật từ $date';
+  }
+
+  @override
+  String get planPreviewChipNoDate => 'Xem trước theo số liệu tới hôm nay';
+
+  @override
+  String get planOfficialChip => 'Mốc chọn cách làm vụ tới';
+
+  @override
+  String choosePreviewLocked(String date) {
+    return 'Chọn được từ $date, khi tới mốc';
+  }
+
+  @override
+  String get priorityQuick => 'Ưu tiên của bạn';
+
+  @override
+  String get scoreTitle => 'So 3 cách làm';
+
+  @override
+  String get scoreTotal => 'Hợp với ưu tiên';
+
+  @override
+  String get scoreWater => 'Nước cần cả vụ';
+
+  @override
+  String get scoreSalt => 'Chịu mặn tới';
+
+  @override
+  String get scoreNitrogen => 'Đạm để lại cho đất';
+
+  @override
+  String get scoreProfit => 'Tiền lời';
+
+  @override
+  String get scoreSoil => 'Lợi cho đất';
+
+  @override
+  String get scoreBest => 'Hợp nhất';
+
+  @override
+  String get balanceProfit => 'Lời nhiều';
+
+  @override
+  String get balanceProfitSub => 'ưu tiên tiền lời của vụ tới';
+
+  @override
+  String get balanceSoil => 'Tốt cho đất';
+
+  @override
+  String get balanceSoilSub => 'ưu tiên đất khỏe cho các vụ sau';
+
+  @override
+  String get balanceAuto => 'Tự chỉnh theo ruộng';
+
+  @override
+  String get balanceAutoSub => 'app đọc số liệu ruộng mỗi ngày để chỉnh';
+
+  @override
+  String get weightsTitle => 'Bạn coi trọng điều gì?';
+
+  @override
+  String get weightsHint =>
+      'Kéo thanh nào lên cao thì điều đó được tính nặng hơn khi xếp hạng các cách làm.';
+
+  @override
+  String get weightsAutoButton => 'Tự chỉnh theo ruộng';
+
+  @override
+  String get weightsAutoOn => 'Đang tự chỉnh theo ruộng';
+
+  @override
+  String get weightsManual => 'Bạn đang tự chỉnh tay';
+
+  @override
+  String get weightsAutoNothing =>
+      'Ruộng chưa có dấu hiệu gì đặc biệt, giữ mức mặc định của Nông học.';
+
+  @override
+  String weightsRank(String rank) {
+    return 'Hạng $rank';
+  }
+
+  @override
+  String weightsLevel(String level, String max) {
+    return '$level/$max';
+  }
+
+  @override
+  String get rankingTitle => 'Xếp hạng mọi cách làm';
+
+  @override
+  String get rankingHint =>
+      'Điểm theo 4 thanh ở trên, cao xếp trước. Cách B và C là 2 cách điểm cao nhất có đủ số. Cách lỡ lịch gieo hoặc bị khóa nằm cuối.';
+
+  @override
+  String rankingLocked(String reason) {
+    return 'Bị khóa: $reason';
+  }
+
+  @override
+  String rankingWait(String date) {
+    return 'Lỡ lịch gieo vụ này, phải chờ tới $date';
+  }
+
+  @override
+  String rankingMissing(String axes) {
+    return 'Thiếu số: $axes';
+  }
+
+  @override
+  String get rankingSameAsCurrent =>
+      'Cùng số với cách đang làm, chỉ khác lịch gieo';
+
+  @override
+  String rankingPlan(String key) {
+    return 'Cách $key';
+  }
+
+  @override
+  String restFromShort(String date) {
+    return 'nghỉ $date';
+  }
+
+  @override
+  String restToShort(String date) {
+    return 'làm lại $date';
+  }
+
+  @override
+  String scoreWaiting(String axes) {
+    return 'Đang chờ số: $axes';
+  }
+
+  @override
+  String scoreOutOf(String score) {
+    return '$score/100';
+  }
+
+  @override
+  String get scoreNote =>
+      'Điểm 0–100 do công thức của app tính theo 4 thanh ưu tiên, không phải số đo. Số của từng cây lấy từ bảng luân canh của Nông học (FAO-56, FAO-29, Sở NN Trà Vinh); tiền lời và điểm cắt vòng sâu bệnh còn chờ xác minh.';
+
+  @override
+  String scoreSources(String sources) {
+    return 'Nguồn: $sources';
+  }
+
+  @override
+  String get srcPower => 'NASA POWER · ô ~50 km';
+
+  @override
+  String get srcImerg => 'NASA GPM IMERG · ô ~10 km';
+
+  @override
+  String forecastSource(String source) {
+    return 'Nguồn dự báo: $source';
+  }
+
+  @override
+  String get forecastSimulated =>
+      'Bản demo: dự báo mô phỏng, lấy số đo NASA POWER cộng thêm sai số; không phải bản dự báo thật đã phát hành ngày đó.';
+
+  @override
+  String get srcHls => 'NASA HLS · 30 m, theo cụm ruộng';
+
+  @override
+  String get srcOpera => 'NASA OPERA radar · 30 m';
+
+  @override
+  String get srcSmap => 'NASA SMAP · ô 9 km, cả vùng';
+
+  @override
+  String get srcEcostress => 'NASA ECOSTRESS · 70 m';
+
+  @override
+  String get srcDem => 'NASA NASADEM · 30 m';
 }

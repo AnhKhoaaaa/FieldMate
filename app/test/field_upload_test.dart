@@ -44,9 +44,9 @@ void main() {
     await save(_field.copyWith(setupDone: true, bigText: true));
     await save(_field.copyWith(setupDone: true, bigText: true, briefMinutes: 360));
     expect(uploads.uploads, hasLength(1));
-    await save(_field.copyWith(setupDone: true, priority: 'loi_nhieu'));
+    await save(_field.copyWith(setupDone: true, weights: const {'soil': 2, 'profit': 10}));
     expect(uploads.uploads, hasLength(2));
-    await save(_field.copyWith(setupDone: true, priority: 'loi_nhieu', corners: const [(1.0, 2.0), (1.0, 2.1), (1.1, 2.1)]));
+    await save(_field.copyWith(setupDone: true, weights: const {'soil': 2, 'profit': 10}, corners: const [(1.0, 2.0), (1.0, 2.1), (1.1, 2.1)]));
     expect(uploads.uploads, hasLength(3));
   });
 
@@ -79,7 +79,7 @@ void main() {
       await c.read(fieldProfileProvider.future);
       await c.read(fieldProfileProvider.notifier).save(_field.copyWith(setupDone: true));
       await Future<void>.delayed(Duration.zero);
-      await c.read(fieldProfileProvider.notifier).save(c.read(fieldProfileProvider).value!.copyWith(priority: 'loi_nhieu'));
+      await c.read(fieldProfileProvider.notifier).save(c.read(fieldProfileProvider).value!.copyWith(weights: const {'soil': 2, 'profit': 10}));
       await Future<void>.delayed(Duration.zero);
       expect(c.read(fieldProfileProvider).value?.fieldId, 'may-abc');
       expect(c.read(fieldProfileProvider).value?.priority, 'loi_nhieu');

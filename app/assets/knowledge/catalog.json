@@ -52,7 +52,39 @@
         85,
         110
       ],
-      "source": "Lịch Đông Xuân theo CV 2504/2026 [toàn văn]; Thu Đông theo Sở NN&MT Vĩnh Long TĐ 2026 [toàn văn]; Hè Thu và ngưỡng giai đoạn là [tham số nhóm]"
+      "source": "Lịch Đông Xuân theo CV 2504/2026 [toàn văn]; Thu Đông theo Sở NN&MT Vĩnh Long TĐ 2026 [toàn văn]; Hè Thu và ngưỡng giai đoạn là [tham số nhóm]",
+      "profile": {
+        "water_m3_ha": {
+          "value": 5500,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): nước cả vụ (ETc) 550 mm theo FAO-56 Bảng 12; 1 mm = 10 m³/ha",
+          "status": "nguon"
+        },
+        "nitrogen_kg_ha": {
+          "value": 0,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): đạm để lại cho đất (net N); Giller 2001 cho cây họ đậu",
+          "status": "nguon"
+        },
+        "profit_million_vnd_ha": {
+          "value": 3,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): lời ròng tham khảo; TB 640/TB-SNN-BVTV Trà Vinh, Viện Lúa ĐBSCL",
+          "status": "chua_xac_minh"
+        },
+        "cost_million_vnd_ha": {
+          "value": 22,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): tiền đầu tư tham khảo; TB 640/TB-SNN-BVTV Trà Vinh, Viện Lúa ĐBSCL",
+          "status": "chua_xac_minh"
+        },
+        "pest_break_score": {
+          "value": 10,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): điểm cắt vòng sâu bệnh của lúa do Nông học chấm",
+          "status": "chua_xac_minh"
+        },
+        "salt_tolerance_ppt": {
+          "value": 1.5,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): mặn ở kênh cây chịu được; FAO-29, Maas-Hoffman",
+          "status": "nguon"
+        }
+      }
     },
     "dau_xanh": {
       "name": "Đậu xanh",
@@ -89,7 +121,39 @@
         55,
         80
       ],
-      "source": "[chưa xác minh]"
+      "source": "[chưa xác minh]",
+      "profile": {
+        "water_m3_ha": {
+          "value": 3200,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): nước cả vụ (ETc) 320 mm theo FAO-56 Bảng 12; 1 mm = 10 m³/ha",
+          "status": "nguon"
+        },
+        "nitrogen_kg_ha": {
+          "value": 20,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): đạm để lại cho đất (net N); Giller 2001 cho cây họ đậu",
+          "status": "nguon"
+        },
+        "profit_million_vnd_ha": {
+          "value": 20,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): lời ròng tham khảo; quy trình IAS cho ĐBSCL, mô hình Cầu Ngang 2015",
+          "status": "chua_xac_minh"
+        },
+        "cost_million_vnd_ha": {
+          "value": 8,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): tiền đầu tư tham khảo; quy trình IAS cho ĐBSCL, mô hình Cầu Ngang 2015",
+          "status": "chua_xac_minh"
+        },
+        "pest_break_score": {
+          "value": 95,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): điểm cắt vòng sâu bệnh của lúa do Nông học chấm",
+          "status": "chua_xac_minh"
+        },
+        "salt_tolerance_ppt": {
+          "value": 1.5,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): mặn ở kênh cây chịu được; FAO-29, Maas-Hoffman",
+          "status": "nguon"
+        }
+      }
     },
     "bap": {
       "name": "Bắp",
@@ -126,7 +190,39 @@
         80,
         105
       ],
-      "source": "[chưa xác minh]"
+      "source": "[chưa xác minh]",
+      "profile": {
+        "water_m3_ha": {
+          "value": 4200,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): nước cả vụ (ETc) 420 mm theo FAO-56 Bảng 12; 1 mm = 10 m³/ha",
+          "status": "nguon"
+        },
+        "nitrogen_kg_ha": {
+          "value": 0,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): đạm để lại cho đất (net N); Giller 2001 cho cây họ đậu",
+          "status": "nguon"
+        },
+        "profit_million_vnd_ha": {
+          "value": 22,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): lời ròng tham khảo; Cục Trồng trọt, Sở NN Trà Vinh",
+          "status": "chua_xac_minh"
+        },
+        "cost_million_vnd_ha": {
+          "value": 16,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): tiền đầu tư tham khảo; Cục Trồng trọt, Sở NN Trà Vinh",
+          "status": "chua_xac_minh"
+        },
+        "pest_break_score": {
+          "value": 80,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): điểm cắt vòng sâu bệnh của lúa do Nông học chấm",
+          "status": "chua_xac_minh"
+        },
+        "salt_tolerance_ppt": {
+          "value": 2.0,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): mặn ở kênh cây chịu được; FAO-29, Maas-Hoffman",
+          "status": "nguon"
+        }
+      }
     },
     "dua_leo": {
       "name": "Dưa leo",
@@ -240,6 +336,110 @@
         80
       ],
       "source": "Giống VDM2, VDM10: 73–75 ngày trên đất xám Đồng Tháp Mười; gieo sớm ngay sau gặt lúa Đông Xuân cho năng suất cao hơn (thí nghiệm Hậu Giang); mô hình 2 vụ lúa 1 vụ mè (Tạp chí Khoa học ĐH Cần Thơ, ctujsvn.ctu.edu.vn) [chưa xác minh cho ĐBSCL]."
+    },
+    "dua_hau": {
+      "name": "Dưa hấu",
+      "stages": [
+        {
+          "id": "dang_trong",
+          "name": "Đang trồng",
+          "from_day": 0
+        }
+      ],
+      "sow_windows": [
+        {
+          "name": "Dưa Tết",
+          "from": "11-15",
+          "to": "12-05"
+        }
+      ],
+      "length_days": [
+        70,
+        70
+      ],
+      "profile": {
+        "water_m3_ha": {
+          "value": 3500,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): nước cả vụ (ETc) 350 mm theo FAO-56 Bảng 12; 1 mm = 10 m³/ha",
+          "status": "nguon"
+        },
+        "nitrogen_kg_ha": {
+          "value": 0,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): đạm để lại cho đất (net N); Giller 2001 cho cây họ đậu",
+          "status": "nguon"
+        },
+        "profit_million_vnd_ha": {
+          "value": 50,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): lời ròng tham khảo; TTXVN 03/10/2019, mô hình Cầu Ngang",
+          "status": "chua_xac_minh"
+        },
+        "cost_million_vnd_ha": {
+          "value": 35,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): tiền đầu tư tham khảo; TTXVN 03/10/2019, mô hình Cầu Ngang",
+          "status": "chua_xac_minh"
+        },
+        "pest_break_score": {
+          "value": 75,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): điểm cắt vòng sâu bệnh của lúa do Nông học chấm",
+          "status": "chua_xac_minh"
+        },
+        "salt_tolerance_ppt": {
+          "value": 1.2,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): mặn ở kênh cây chịu được; chưa có ngưỡng riêng trong Maas-Hoffman, ước tính ngoại suy",
+          "status": "chua_xac_minh"
+        }
+      },
+      "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): lịch gieo 15/11–05/12 để kịp Tết, vụ 70 ngày [chưa xác minh]."
+    },
+    "nghi_dat": {
+      "name": "Nghỉ đất",
+      "fallow": true,
+      "stages": [
+        {
+          "id": "nghi",
+          "name": "Nghỉ đất",
+          "from_day": 0
+        }
+      ],
+      "sow_windows": [
+        {
+          "name": "Mùa khô",
+          "from": "12-01",
+          "to": "04-30"
+        }
+      ],
+      "length_days": [
+        60,
+        60
+      ],
+      "profile": {
+        "water_m3_ha": {
+          "value": 0,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): không tưới nước",
+          "status": "nguon"
+        },
+        "nitrogen_kg_ha": {
+          "value": 0,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): đạm để lại cho đất (net N)",
+          "status": "nguon"
+        },
+        "profit_million_vnd_ha": {
+          "value": 0,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): không có thu hoạch",
+          "status": "nguon"
+        },
+        "cost_million_vnd_ha": {
+          "value": 0,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): không đầu tư",
+          "status": "nguon"
+        },
+        "pest_break_score": {
+          "value": 100,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): điểm cắt vòng sâu bệnh của lúa do Nông học chấm",
+          "status": "chua_xac_minh"
+        }
+      },
+      "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): nghỉ đất có quản lý (phơi đất, phủ rơm) trong mùa khô, QĐ 4043/QĐ-BNN-TT, khuyến cáo Sở NN&PTNT Trà Vinh mùa hạn mặn 2016 và 2020."
     }
   },
   "indicators": {
@@ -312,6 +512,30 @@
     },
     "crop_group": {
       "name": "Nhóm cây vệ tinh thấy"
+    },
+    "rain_onset": {
+      "name": "Ngày vào mùa mưa"
+    },
+    "rain_onset_lag_days": {
+      "name": "Mùa mưa về sớm hay muộn"
+    },
+    "rain_onset_15d_prob": {
+      "name": "Khả năng vào mùa mưa trong 15 ngày tới"
+    },
+    "soil_rest_status": {
+      "name": "Trạng thái đất"
+    },
+    "sow_date_estimate": {
+      "name": "Ngày gieo vệ tinh đoán"
+    },
+    "stage_by_heat": {
+      "name": "Giai đoạn theo nhiệt độ"
+    },
+    "upland_water_stress": {
+      "name": "Cây màu thiếu nước (ảnh nhiệt)"
+    },
+    "measure_scope": {
+      "name": "Phạm vi số liệu"
     }
   },
   "fallback_plan": {
@@ -498,6 +722,58 @@
           "prep": [
             "Giống mè, công làm đất ngay sau gặt."
           ]
+        },
+        {
+          "id": "dua_hau",
+          "crop": "dua_hau",
+          "title": "Trồng dưa hấu Tết rồi quay lại lúa",
+          "fallow_days": 7,
+          "length_days": 70,
+          "evidence": [
+            "consecutive_rice_seasons",
+            "neighbor_flooded_pct",
+            "rain_10d"
+          ],
+          "benefits": [
+            "Lời cao nếu bán kịp Tết."
+          ],
+          "soil_benefit": "Đất được nghỉ lúa một vụ, mặt liếp tơi xốp.",
+          "risks": [
+            "Phải gieo xong trước 05/12 mới kịp bán Tết.",
+            "Cần nước ngọt chủ động suốt vụ; nước kênh nhiễm mặn thì quả sượng, nứt.",
+            "Tiền đầu tư cao, mất mùa thì lỗ nặng."
+          ],
+          "info_gaps": [
+            "Giá dưa lúc Tết chưa biết chắc. Nên hỏi thương lái trong xã."
+          ],
+          "prep": [
+            "Lên liếp cao, trải màng phủ, chuẩn bị ao hoặc bồn trữ nước ngọt."
+          ]
+        },
+        {
+          "id": "nghi_dat",
+          "crop": "nghi_dat",
+          "title": "Cho đất nghỉ, phủ rơm",
+          "fallow_days": 1,
+          "length_days": 60,
+          "evidence": [
+            "consecutive_rice_seasons",
+            "soil_moisture_anomaly",
+            "rain_10d"
+          ],
+          "benefits": [
+            "Không tốn tiền đầu tư, giữ vốn trong năm hạn mặn.",
+            "Cắt nguồn rầy nâu và lúa cỏ."
+          ],
+          "soil_benefit": "Đất được thở, hết ngộp sau nhiều vụ lúa liền.",
+          "risks": [
+            "Vụ này không có thu nhập."
+          ],
+          "info_gaps": [],
+          "prep": [
+            "Rải rơm phủ đều mặt ruộng.",
+            "Đất phèn thì không cày sâu phơi nứt, chỉ phơi ẩm và phủ rơm."
+          ]
         }
       ]
     }
@@ -532,8 +808,15 @@
     {
       "from": "lua",
       "to": "lua",
-      "min_fallow_days": 20,
-      "locks": [],
+      "min_fallow_days": 14,
+      "locks": [
+        {
+          "index": "salinity_canal",
+          "op": ">=",
+          "value": 2.0,
+          "reason": "Mặn ở kênh đã từ 2‰: sạ lúa lúc này mạ dễ chết."
+        }
+      ],
       "cautions": [
         {
           "index": "rain_onset_15d_prob",
@@ -551,48 +834,72 @@
         "gain": "Cắt đứt mầm bệnh rầy nâu, tuyến trùng; cho đất có thời gian nghỉ ngơi phục hồi."
       },
       "note": "Sau Đông Xuân giữ khô tối thiểu 14 ngày (QĐ 4043/2025); Sở NN&MT Vĩnh Long khuyến cáo cách ly 2–3 tuần giữa các vụ.",
-      "source": "Bảng luân canh của Nông học: Viện Lúa ĐBSCL, Khuyến nông Quốc gia [chưa xác minh]. Cột 'Cảnh báo khi early_rain_prob ≥ 70' đọc bằng rain_onset_15d_prob (khả năng mùa mưa về trong 15 ngày, tính từ NASA POWER nhiều năm). Bỏ khóa 'salinity_forecast ≥ 4': app chưa có chỉ số mặn (chờ dự báo SIWRR). Bỏ 'hoặc nuôi tôm' trong lời gợi ý: kho cây chưa có tôm."
+      "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16), dòng Lúa → Lúa (Viện Lúa ĐBSCL, TB 640/TB-SNN Trà Vinh); nghỉ 14 ngày theo QĐ 4043. Cảnh báo mưa sớm giữ từ bảng cũ của Nông học [chưa xác minh]."
     },
     {
       "from": "lua",
       "to": "dau_xanh",
-      "min_fallow_days": 15,
+      "min_fallow_days": 7,
       "locks": [
         {
           "index": "flood_frequency",
           "op": ">=",
-          "value": 0.15,
-          "reason": "Ruộng trũng, hay ngập dù nhẹ: đậu dễ úng thối rễ nếu mưa trái mùa."
+          "value": 0.5,
+          "reason": "Ruộng trũng, hay ngập: đậu dễ úng thối rễ."
+        },
+        {
+          "index": "neighbor_flooded_pct",
+          "op": ">",
+          "value": 70,
+          "reason": "Ruộng xung quanh còn ngập nhiều: nước thấm sang làm đậu úng rễ."
+        },
+        {
+          "index": "salinity_canal",
+          "op": ">=",
+          "value": 1.5,
+          "reason": "Mặn ở kênh đã từ 1,5‰: tưới vào đậu sẽ cháy lá, thối rễ non."
         }
       ],
       "cautions": [
         {
           "index": "neighbor_flooded_pct",
           "op": ">=",
-          "value": 20,
+          "value": 30,
           "lower_confidence": true,
-          "prep": "Ruộng xung quanh còn giữ nước. Chọn giống chịu hạn tốt, lên luống cao, làm đất tơi xốp và làm cỏ kỹ lúc cây còn nhỏ."
+          "prep": "Ruộng xung quanh còn giữ nước. Lên liếp cao, đào rãnh thoát nước quanh bờ để nước ruộng bên không thấm sang."
         }
       ],
       "rotation_hint": {
         "index": "consecutive_rice_seasons",
         "op": ">=",
         "value": 2,
-        "text": "Vào cao điểm mùa khô, đổi sang trồng đậu tiết kiệm nước tưới và giúp đất màu mỡ trở lại.",
-        "gain": "Tiết kiệm 50–65% nước so với lúa. Rễ đậu giữ lại 30–60 kg đạm mỗi héc-ta, bồi đạm tự nhiên cho vụ lúa sau."
+        "text": "Vào mùa khô, đổi sang trồng đậu xanh đỡ tốn nước tưới và né đỉnh mặn tháng 3.",
+        "gain": "Đỡ tốn nước. Rễ đậu để lại đạm cho đất, vụ lúa sau bớt được phân đạm. Cắt nguồn rầy nâu."
       },
-      "source": "Bảng luân canh của Nông học: dòng 'Cây họ đậu (Đậu xanh, Đậu nành, Đậu phộng)', Bộ NN&PTNT; lời chuẩn bị và lời gợi ý lấy thêm từ dòng 'Cây họ đậu / Mè' (Bộ NN&PTNT, Dữ liệu canh tác ĐBSCL) [chưa xác minh]. Bỏ khóa 'salinity_forecast ≥ 2': app chưa có chỉ số mặn."
+      "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16), dòng Lúa → Cây họ đậu (IAS, Giller 2001)."
     },
     {
       "from": "lua",
       "to": "bap",
-      "min_fallow_days": 15,
+      "min_fallow_days": 7,
       "locks": [
         {
           "index": "flood_frequency",
           "op": ">=",
-          "value": 0.15,
+          "value": 0.5,
           "reason": "Ruộng hay ngập: bắp sợ úng, dễ thối rễ."
+        },
+        {
+          "index": "neighbor_flooded_pct",
+          "op": ">",
+          "value": 70,
+          "reason": "Ruộng xung quanh còn ngập nhiều: rễ bắp bị ngộp, thối thân."
+        },
+        {
+          "index": "salinity_canal",
+          "op": ">",
+          "value": 2.0,
+          "reason": "Mặn ở kênh đã trên 2‰: bắp trổ cờ sẽ lép hạt."
         }
       ],
       "cautions": [
@@ -611,7 +918,7 @@
         "text": "Trồng bắp một vụ để cắt đứt lây lan rầy nâu.",
         "gain": "Thân lá bắp vùi lại giúp cải tạo đất."
       },
-      "source": "Bảng luân canh của Nông học: dòng 'Lúa → Bắp (Ngô)', Viện Lúa ĐBSCL [chưa xác minh]."
+      "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16), dòng Lúa → Bắp (Viện Lúa ĐBSCL, Cục Trồng trọt)."
     },
     {
       "from": "dau_xanh",
@@ -786,6 +1093,51 @@
         "gain": "Tiết kiệm 50–65% nước so với lúa."
       },
       "source": "Bảng luân canh của Nông học: dòng 'Cây họ đậu / Mè', Bộ NN&PTNT, Dữ liệu canh tác ĐBSCL [chưa xác minh]. Bỏ câu bồi đạm của dòng này cho mè (mè không phải cây họ đậu); bỏ khóa mặn: app chưa có chỉ số mặn."
+    },
+    {
+      "from": "lua",
+      "to": "dua_hau",
+      "min_fallow_days": 7,
+      "locks": [
+        {
+          "index": "salinity_canal",
+          "op": ">=",
+          "value": 1.2,
+          "reason": "Mặn ở kênh đã từ 1,2‰: tưới vào dưa thì quả sượng, nứt, cháy dây."
+        }
+      ],
+      "cautions": [
+        {
+          "index": "neighbor_flooded_pct",
+          "op": ">=",
+          "value": 20,
+          "lower_confidence": true,
+          "prep": "Ruộng xung quanh còn giữ nước. Lên liếp cao mái vòm, trải màng phủ, giữ sẵn nước ngọt để tưới."
+        }
+      ],
+      "rotation_hint": {
+        "index": "consecutive_rice_seasons",
+        "op": ">=",
+        "value": 2,
+        "text": "Trồng dưa hấu Tết một vụ để có tiền Tết, chỉ làm khi chủ động được nước ngọt.",
+        "gain": "Lời cao nếu kịp Tết, cắt nguồn sâu bệnh của lúa."
+      },
+      "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16), dòng Lúa → Dưa hấu Tết (TTXVN mô hình Cầu Ngang 2019, FAO-56). Khóa khi gieo sau 05/12 nằm ở lịch gieo của cây; khóa khi không có nước ngọt chủ động chưa có chỉ số, ghi ở rủi ro."
+    },
+    {
+      "from": "lua",
+      "to": "nghi_dat",
+      "min_fallow_days": 1,
+      "locks": [],
+      "cautions": [],
+      "rotation_hint": {
+        "index": "consecutive_rice_seasons",
+        "op": ">=",
+        "value": 3,
+        "text": "Năm hạn mặn, không nên cố xuống giống thêm vụ. Cho đất nghỉ để giữ vốn và cho đất hồi lại.",
+        "gain": "Giữ vốn, đất hết ngộp sau nhiều vụ lúa, cắt nguồn rầy nâu và lúa cỏ."
+      },
+      "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16), dòng Lúa → Nghỉ đất có quản lý (QĐ 4043/QĐ-BNN-TT, Sở NN&PTNT Trà Vinh)."
     }
   ],
   "diseases": {
@@ -1363,19 +1715,128 @@
       {
         "min_consecutive_rice": 9,
         "label": "Đất làm liên tục lâu năm",
+        "code": "lam_lien_tuc_lau_nam",
         "level": "act"
       },
       {
         "min_consecutive_rice": 3,
         "label": "Đất làm liên tục",
+        "code": "lam_lien_tuc",
         "level": "watch"
       },
       {
         "min_consecutive_rice": 0,
         "label": "Đất được nghỉ đủ",
+        "code": "nghi_du",
         "level": "ok"
       }
     ],
-    "source": "Ngưỡng theo bản demo [chưa xác minh] (mục 3.1)"
+    "source": "Ngưỡng theo bản demo [chưa xác minh] (mục 3.1). Mã `code` trùng giá trị chỉ số soil_rest_status của pipeline (pipeline/indices/soil_log.py, xét cả số vụ lúa liền nhau và số ngày nghỉ); có chỉ số đó thì app hiện theo chỉ số, không có thì xếp theo số vụ lúa liền nhau."
+  },
+  "rotation_scoring": {
+    "_note": "Chấm điểm đa tiêu chí (MCDA) cho 3 cách làm, code ở app/lib/domain/rotation_engine.dart. Điểm 0–100 do công thức tính, không phải số đo. 4 trục: nước, mặn, đất, tiền lời; nông hộ kéo 4 thanh 0–10, trọng số = mức của trục / tổng mức. Thông số từng cây lấy từ bảng luân canh của Luồng A, đặt ở `profile` của cây, dạng {\"value\", \"source\", \"status\"}: water_m3_ha, nitrogen_kg_ha, salt_tolerance_ppt, profit_million_vnd_ha, cost_million_vnd_ha, pest_break_score. Thiếu số nào thì phần đó không tính và cách làm ghi rõ thiếu gì.",
+    "default_levels": {
+      "salinity": 5,
+      "water": 4,
+      "soil": 6,
+      "profit": 5
+    },
+    "max_level": 10,
+    "presets": {
+      "loi_nhieu": {
+        "salinity": 5,
+        "water": 4,
+        "soil": 2,
+        "profit": 10
+      },
+      "tot_cho_dat": {
+        "salinity": 5,
+        "water": 4,
+        "soil": 10,
+        "profit": 2
+      }
+    },
+    "auto": {
+      "_note": "Tự chỉnh theo ruộng: bắt đầu từ default_levels, mỗi luật đúng thì cộng delta vào thanh của trục (giữ trong 0–10). Ngưỡng và mức cộng là [tham số nhóm] [chưa xác minh], trừ ngưỡng mặn 1‰ (QĐ 829/QĐ-BNN-TCTL, ngưỡng đóng cống Cần Chông).",
+      "rules": [
+        {
+          "index": "salinity_canal",
+          "op": ">=",
+          "value": 1.0,
+          "axis": "salinity",
+          "delta": 4,
+          "reason": "Mặn ở kênh đang {salinity_canal}‰, từ 1‰ là cống phải đóng."
+        },
+        {
+          "index": "soil_moisture_anomaly",
+          "op": "<=",
+          "value": -10,
+          "axis": "water",
+          "delta": 3,
+          "reason": "Đất cả vùng khô hơn mọi năm ({soil_moisture_anomaly}% so với mọi năm)."
+        },
+        {
+          "index": "water_deficit_7d",
+          "op": ">=",
+          "value": 20,
+          "axis": "water",
+          "delta": 2,
+          "reason": "7 ngày qua ruộng thiếu {water_deficit_7d} mm nước."
+        },
+        {
+          "index": "consecutive_rice_seasons",
+          "op": ">=",
+          "value": 3,
+          "axis": "soil",
+          "delta": 3,
+          "reason": "Ruộng đã làm lúa {consecutive_rice_seasons} vụ liền."
+        },
+        {
+          "index": "soil_rest_status",
+          "op": "==",
+          "value": "lam_lien_tuc_lau_nam",
+          "axis": "soil",
+          "delta": 1,
+          "reason": "Cả năm qua đất gần như không được nghỉ."
+        },
+        {
+          "index": "consecutive_rice_seasons",
+          "op": "<",
+          "value": 2,
+          "axis": "profit",
+          "delta": 3,
+          "reason": "Đất mới đổi cây gần đây, có thể ưu tiên tiền lời."
+        }
+      ]
+    },
+    "salinity_index": "salinity_canal",
+    "salinity_reference": {
+      "value": 1.0,
+      "source": "QĐ 829/QĐ-BNN-TCTL: mặn 1‰ là ngưỡng đóng cống Cần Chông (Luồng A, knowledge/iot/rynan_tra_cu_params.json). Dùng khi ruộng chưa có số đo mặn.",
+      "status": "nguon"
+    },
+    "soil_mix": {
+      "nitrogen_rotation": 0.5,
+      "pest_break": 0.5
+    },
+    "profit_mix": {
+      "net_profit": 0.6,
+      "low_cost": 0.4
+    },
+    "caution_penalty": 10,
+    "nitrogen_points_per_kg": 0.5,
+    "nitrogen_max_points": 30,
+    "rotation_points": 20,
+    "max_wait_days": 90,
+    "axis_names": {
+      "water": "nhu cầu nước",
+      "salinity": "sức chịu mặn",
+      "soil": "lợi cho đất",
+      "profit": "tiền lời"
+    },
+    "missing_gap": "Chưa có số {axis} để so cách này với các cách khác; nên hỏi cán bộ khuyến nông xã.",
+    "salinity_risk": "Độ mặn đo ở cống đã tới mức cây này khó chịu được.",
+    "generic_title": "Đổi sang trồng {crop}",
+    "source": "Mức mặc định của 4 thanh lấy từ trọng số MCDA của Luồng A (mặn 25%, nước 20%, đất 15% + cắt vòng sâu bệnh 15%, lời 15% + an toàn vốn 10%). Cách gộp 6 tiêu chí của Luồng A thành 4 trục (soil_mix, profit_mix), điểm cộng, mức chờ lịch gieo và các bộ mức là [tham số nhóm] [chưa xác minh]."
   }
 }

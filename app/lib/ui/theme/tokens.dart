@@ -46,6 +46,9 @@ abstract final class AppColors {
   static const cropBitterMelon = Color(0xFF5FA86A);
   static const cropPeanut = Color(0xFFB0805A);
   static const cropSesame = Color(0xFFDCCB9E);
+  // Added with the agronomy lane's rotation table: Tết watermelon and managed fallow (straw-covered rest).
+  static const cropWatermelon = Color(0xFFE07A6E);
+  static const cropFallow = Color(0xFF9C8F7A);
 
   /// Color of a crop by its catalog code. Crops without their own color use the corn color.
   static Color crop(String id) => switch (id) {
@@ -55,6 +58,8 @@ abstract final class AppColors {
     'kho_qua' => cropBitterMelon,
     'dau_phong' => cropPeanut,
     'me' => cropSesame,
+    'dua_hau' => cropWatermelon,
+    'nghi_dat' => cropFallow,
     _ => cropCorn,
   };
 

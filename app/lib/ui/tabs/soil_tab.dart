@@ -172,7 +172,7 @@ class _SoilSheet extends ConsumerWidget {
 
   List<Widget> _content(AppLocalizations l, DailyIndices data, KnowledgeCatalog catalog) {
     final rice = data['consecutive_rice_seasons'];
-    final state = catalog.soilState(rice?.number);
+    final state = catalog.soilState(rice?.number, status: data['soil_rest_status']?.value?.toString());
     final neighbor = data['neighbor_flooded_pct']?.number;
     final flood = data['flood_frequency']?.number;
     // Soil ledger lines: name, index key in the file, source. With a value, show it with the reason; without,

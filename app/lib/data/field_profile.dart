@@ -13,7 +13,7 @@ class FieldProfile {
     this.reportedCrop,
     this.reportedSowDate,
     this.briefMinutes,
-    this.priority = 'an_toan',
+    this.weights,
     this.setupDone = false,
     this.bigText = false,
     this.fieldId,
@@ -40,8 +40,13 @@ class FieldProfile {
   /// Null uses the default time from the knowledge base (§7.2).
   final int? briefMinutes;
 
-  /// "an_toan" or "loi_nhieu" (§2.2), used to rank the 3 plans.
-  final String priority;
+  /// The farmer's 4 sliders that rank the 3 plans, a level 0–10 per criterion keyed `salinity`, `water`, `soil`,
+  /// `profit` (team decision 14/11/2026, replacing the "an_toan" / "loi_nhieu" choice of §2.2). Null: "Tự chỉnh theo
+  /// ruộng", the app sets the sliders from the day's indices (domain/rotation_engine.dart).
+  final Map<String, int>? weights;
+
+  /// Older two-way priority for the field contract: "loi_nhieu" when profit outweighs soil, "an_toan" otherwise.
+  String get priority => (weights?['profit'] ?? 0) > (weights?['soil'] ?? 0) ? 'loi_nhieu' : 'an_toan';
   final bool setupDone;
 
   /// Large text (N2): scales text across the app by 1.25.
@@ -59,7 +64,8 @@ class FieldProfile {
     String? reportedCrop,
     DateTime? reportedSowDate,
     int? briefMinutes,
-    String? priority,
+    Map<String, int>? weights,
+    bool autoWeights = false,
     bool? setupDone,
     bool? bigText,
     String? fieldId,
@@ -72,7 +78,7 @@ class FieldProfile {
         reportedCrop: reportedCrop ?? this.reportedCrop,
         reportedSowDate: reportedSowDate ?? this.reportedSowDate,
         briefMinutes: briefMinutes ?? this.briefMinutes,
-        priority: priority ?? this.priority,
+        weights: autoWeights ? null : (weights ?? this.weights),
         setupDone: setupDone ?? this.setupDone,
         bigText: bigText ?? this.bigText,
         fieldId: fieldId ?? this.fieldId,
@@ -86,7 +92,7 @@ class FieldProfile {
         'reported_crop': reportedCrop,
         'reported_sow_date': reportedSowDate?.toIso8601String().substring(0, 10),
         'brief_minutes': briefMinutes,
-        'priority': priority,
+        'weights': weights,
         'setup_done': setupDone,
         'big_text': bigText,
         'field_id': fieldId,
@@ -103,7 +109,9 @@ class FieldProfile {
         reportedCrop: j['reported_crop'] as String?,
         reportedSowDate: j['reported_sow_date'] is String ? DateTime.tryParse(j['reported_sow_date'] as String) : null,
         briefMinutes: (j['brief_minutes'] as num?)?.toInt(),
-        priority: (j['priority'] ?? 'an_toan').toString(),
+        weights: j['weights'] is Map
+            ? {for (final e in (j['weights'] as Map).entries) if (e.value is num) e.key.toString(): (e.value as num).round()}
+            : null,
         setupDone: j['setup_done'] == true,
         bigText: j['big_text'] == true,
         fieldId: j['field_id'] as String?,

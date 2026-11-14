@@ -715,7 +715,8 @@ String satelliteSawSince(AppLocalizations l, String date, String reason) {
   return '${l.setupCropGreenSince(date)}. $why.';
 }
 
-/// Step 3: priority, used to rank the 3 plans (§2.2).
+/// Step 3: how the farmer wants the 3 plans ranked: the app sets the 4 sliders from the field, or a named setting.
+/// The sliders themselves sit on the plan screen.
 class _PriorityStep extends ConsumerWidget {
   const _PriorityStep({required this.onDone});
 
@@ -725,27 +726,17 @@ class _PriorityStep extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final profile = ref.watch(fieldProfileProvider).value;
-    final priority = profile?.priority ?? 'an_toan';
-    Future<void> pick(String p) async {
+    final catalog = ref.watch(catalogProvider).value;
+    Future<void> pick(Map<String, int>? levels) async {
       final current = await ref.read(fieldProfileProvider.future);
-      await ref.read(fieldProfileProvider.notifier).save(current.copyWith(priority: p));
+      await ref.read(fieldProfileProvider.notifier).save(current.copyWith(weights: levels, autoWeights: levels == null));
     }
 
     return _StepPage(
       header: _StepHeader(step: 3, name: l.setupPriorityName, title: l.setupPriorityTitle, hint: l.setupPriorityHint),
       content: [
-        OptionButton(
-          label: l.prioritySafe,
-          sub: l.prioritySafeSub,
-          selected: priority == 'an_toan',
-          onTap: () => pick('an_toan'),
-        ),
-        OptionButton(
-          label: l.priorityProfit,
-          sub: l.priorityProfitSub,
-          selected: priority == 'loi_nhieu',
-          onTap: () => pick('loi_nhieu'),
-        ),
+        for (final (label, sub, levels) in priorityChoices(l, catalog))
+          OptionButton(label: label, sub: sub, selected: samePriority(profile?.weights, levels), onTap: () => pick(levels)),
       ],
       actions: [LimeButton(expand: true, label: l.next, onTap: onDone)],
     );
@@ -769,11 +760,15 @@ class _HomeScreenStepState extends ConsumerState<_HomeScreenStep> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    // Notifications and the home screen widget exist only where the platform services do (Android). Elsewhere (web)
+    // the step says so instead of showing buttons that would do nothing.
+    final native = ref.watch(platformServicesProvider);
     return _StepPage(
       header: _StepHeader(step: 4, name: l.setupHomeName, title: l.setupHomeTitle, hint: l.setupHomeHint),
       content: [
         const _WidgetPreview(),
-        OptionButton(
+        if (!native) Text(l.setupHomeWebNote, style: AppText.body.copyWith(color: AppColors.textSecondary)),
+        if (native) OptionButton(
           label: l.allowNotifications,
           sub: l.allowNotificationsSub,
           selected: _notif,
@@ -784,7 +779,7 @@ class _HomeScreenStepState extends ConsumerState<_HomeScreenStep> {
             if (mounted) setState(() => _notif = true);
           },
         ),
-        OptionButton(
+        if (native) OptionButton(
           label: l.pinWidget,
           sub: l.pinWidgetSub,
           selected: _widget,
