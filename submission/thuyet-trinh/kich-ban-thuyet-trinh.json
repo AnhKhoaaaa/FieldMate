@@ -1,0 +1,95 @@
+[
+  {
+    "id": 1,
+    "tag": "THỰC TRẠNG",
+    "title": "Mùa khô 2019–2020: mặn về sớm ở Đồng bằng sông Cửu Long",
+    "visual_description": "Bản đồ ĐBSCL, chấm đỏ ở Trà Cú (Trà Vinh cũ). Hai con số thiệt hại có ghi nguồn.",
+    "screen_text": [
+      "Mùa khô 2019–2020: Trà Vinh mất 14.300 ha lúa, cả vùng hơn 58.000 ha (báo SGGP)",
+      "Dữ liệu vệ tinh NASA có sẵn, nhưng nông hộ không có thời gian đọc bản đồ hay đồ thị",
+      "Câu hỏi: làm sao để dữ liệu tự tìm đến từng thửa ruộng, bằng lời mộc mạc?"
+    ],
+    "voiceover": "Mùa khô năm 2019 sang 2020, mặn về sớm ở Đồng bằng sông Cửu Long. Riêng Trà Vinh mất mười bốn nghìn ba trăm héc ta lúa, cả vùng hơn năm mươi tám nghìn héc ta. Dữ liệu vệ tinh của Na-sa có đủ để thấy trước nhiều điều, nhưng người nông dân không có thời gian đọc bản đồ hay đồ thị. Làm sao để dữ liệu ấy tự tìm đến từng thửa ruộng, bằng lời mộc mạc?",
+    "visualType": "scene1"
+  },
+  {
+    "id": 2,
+    "tag": "GIẢI PHÁP",
+    "title": "Trợ lý mùa vụ: thông tin tự tìm đến nông hộ",
+    "visual_description": "Màn hình chọn ruộng trên bản đồ vệ tinh, kéo ô lưới phủ thửa; rồi widget trên màn hình chính.",
+    "screen_text": [
+      "Cài đặt: chọn ruộng trên bản đồ vệ tinh, kéo ô lưới phủ thửa, xác nhận cây, chọn ưu tiên",
+      "Sau đó nông hộ không phải nhập gì: ngày gieo, vụ, nước trên ruộng đều đọc từ vệ tinh",
+      "Bản tin sáng và widget: liếc mắt là thấy việc hôm nay"
+    ],
+    "voiceover": "Trợ lý mùa vụ là ứng dụng Android cho nông hộ. Lúc cài đặt, bà con chọn ruộng trên bản đồ vệ tinh, kéo ô lưới phủ thửa ruộng nhà mình, xác nhận cây đang trồng và chọn điều mình ưu tiên. Sau đó không phải nhập gì nữa. Ngày gieo, vụ lúa, ruộng có nước hay không, ứng dụng đều đọc từ ảnh vệ tinh. Mỗi sáng một bản tin, và widget trên màn hình chính cho biết việc hôm nay.",
+    "visualType": "scene2"
+  },
+  {
+    "id": 3,
+    "tag": "DỮ LIỆU NASA",
+    "title": "Code tính số, AI chỉ diễn đạt",
+    "visual_description": "Sơ đồ ba tầng: các bộ dữ liệu NASA → code tính chỉ số kèm độ tin cậy → AI soạn lời, có bộ kiểm.",
+    "screen_text": [
+      "NASA POWER (thời tiết và mưa), ẩm đất SMAP, ảnh HLS (Landsat và Sentinel-2), ECOSTRESS, radar OPERA RTC-S1",
+      "Code tính chỉ số; mỗi số có giá trị, đơn vị và độ tin cậy kèm lý do",
+      "AI chỉ diễn đạt số đã có; code kiểm lại câu chữ của AI theo 6 luật"
+    ],
+    "voiceover": "Ứng dụng dùng nhiều bộ dữ liệu của Na-sa: thời tiết và mưa POWER, ẩm đất SMAP, ảnh HLS gồm cả Landsat, ảnh nhiệt ECOSTRESS, và radar nhìn xuyên mây OPERA. Code tính ra từng chỉ số, mỗi số đều kèm độ tin cậy và lý do. Trí tuệ nhân tạo chỉ diễn đạt những con số đã có thành lời dễ hiểu, và code kiểm lại từng câu theo sáu luật, để không bao giờ có số bịa.",
+    "visualType": "scene3"
+  },
+  {
+    "id": 4,
+    "tag": "MỘT NGÀY THẬT",
+    "title": "Ngày 18/1/2020, thửa Trà Cú: cho nước vào ruộng",
+    "visual_description": "Màn hình khóa: bản tin sáng 18/1 và thông báo nhắc lại, ba nút phương án. Lấy đúng chữ trong bản xuất của app (web-fallback/data/snapshots.json).",
+    "screen_text": [
+      "Bản tin sáng: lúa đẻ nhánh, ngày 12/95. Hôm nay: cho nước vào ruộng",
+      "Vì sao: 10 ngày qua mưa 1 mm, mọi năm cùng lúc khoảng 6 mm",
+      "Chọn ngay trên thông báo: bơm nước hôm nay / chờ triều lên, mở cống / không làm lần này. Vệ tinh tự kiểm lại"
+    ],
+    "voiceover": "Đây là một ngày thật trong năm demo, ngày mười tám tháng một năm 2020, trên một thửa ruộng ở Trà Cú. Bản tin sáng báo lúa đang đẻ nhánh, ngày thứ mười hai của vụ, và việc hôm nay là cho nước vào ruộng. Lý do: mười ngày qua chỉ mưa một li, mọi năm cùng lúc khoảng chín li. Bà con chọn ngay trên thông báo: bơm nước hôm nay, chờ triều lên rồi mở cống, hay không làm lần này. Không cần bấm đã làm: vệ tinh tự kiểm xem ruộng đã có nước chưa, và nhắc lại nếu chưa thấy.",
+    "visualType": "scene4"
+  },
+  {
+    "id": 5,
+    "tag": "BÁO TRƯỚC BỆNH CÂY",
+    "title": "Báo trước bệnh lúa trong bản tin sáng",
+    "visual_description": "Thẻ bệnh: tên bệnh, ảnh, giai đoạn dễ nhiễm, cách phòng. Kho bệnh khởi đầu: đạo ôn, bạc lá, khô vằn.",
+    "screen_text": [
+      "Nguy cơ từng bệnh tính từ thời tiết NASA, giai đoạn của lúa và bản tin bảo vệ thực vật của tỉnh",
+      "Ngày có nguy cơ thì báo chung trong bản tin sáng, chạm vào để mở thẻ bệnh",
+      "Thẻ bệnh hướng bà con tới cán bộ bảo vệ thực vật khi cần"
+    ],
+    "voiceover": "Ứng dụng còn báo trước bệnh lúa. Nguy cơ từng bệnh được tính từ thời tiết của Na-sa, giai đoạn của cây lúa và bản tin bảo vệ thực vật của tỉnh. Ngày nào có nguy cơ, bản tin sáng nhắc luôn, ví dụ lúa đang ở giai đoạn dễ nhiễm bạc lá. Chạm vào thì mở thẻ bệnh: dấu hiệu, ảnh, cách phòng, và khi nào nên báo cán bộ bảo vệ thực vật.",
+    "visualType": "scene5",
+    "pending": "Gói demo chưa có chỉ số nguy cơ bệnh (chờ kho bệnh, việc knowledge-kho-benh-lua). Cảnh này chưa quay được bằng app; lời đọc không nêu con số."
+  },
+  {
+    "id": 6,
+    "tag": "SỔ ĐẤT VÀ MỐC QUYẾT ĐỊNH",
+    "title": "Ngày 20/3/2020: còn khoảng 21 ngày là gặt, chọn cách làm vụ tới",
+    "visual_description": "Sổ đất của thửa, rồi ba cách làm A, B, C. A luôn là cách đang làm.",
+    "screen_text": [
+      "Sổ đất từ ảnh vệ tinh: lúa liền 9 vụ từ 7/2016, chưa thấy vụ màu nào: \"đất làm liên tục lâu năm\"",
+      "Ba cách: A giữ lúa như cũ, B lúa giống chịu mặn gieo sớm, C đậu xanh. Mỗi cách nêu bằng chứng, lợi cho đất, rủi ro, và chỗ app chưa biết chắc",
+      "Năm 2020 mưa vào mùa ngày 22/5, gần như mọi năm (10 năm); vậy mà ruộng bỏ trống từ 30/4 tới 6/7"
+    ],
+    "voiceover": "Ngày hai mươi tháng ba năm 2020, còn khoảng hai mươi mốt ngày là gặt, ứng dụng mở mốc quyết định. Sổ đất cho thấy thửa này làm lúa liền chín vụ từ năm 2016, chưa thấy vụ màu nào. Ứng dụng đưa ra ba cách cho vụ tới: giữ lúa như cũ, lúa giống chịu mặn gieo sớm, hoặc chuyển sang đậu xanh. Mỗi cách nêu bằng chứng từ vệ tinh, lợi cho đất, rủi ro, và cả những chỗ ứng dụng chưa biết chắc. Năm đó mưa vào mùa gần đúng như mọi năm, vậy mà vệ tinh thấy ruộng bỏ trống hơn hai tháng.",
+    "visualType": "scene6",
+    "pending": "Nội dung chi tiết của 3 cách do AI soạn từ chỉ số; gói demo hiện chỉ có thông báo mở mốc. Tên 3 cách theo mục 11.3 của tài liệu ý tưởng."
+  },
+  {
+    "id": 7,
+    "tag": "NÓI THẬT VỀ ĐỘ BẤT ĐỊNH",
+    "title": "Dữ liệu NASA cho từng thửa ruộng, nói rõ chỗ chưa chắc",
+    "visual_description": "Bốn ô số: 366 ngày năm demo thật, 5 bộ dữ liệu NASA, 10 năm để so, 3 cách làm ở mỗi mốc.",
+    "screen_text": [
+      "Năm demo là năm thật 9/2019 – 8/2020, phát lại 366 ngày, mỗi ngày chỉ dùng dữ liệu tới ngày đó",
+      "Mỗi số có độ tin cậy; thửa nhỏ thì ghi \"kiểm theo cánh đồng\"; chỗ cần khuyến nông kiểm thì nói rõ",
+      "Thử ở Đồng bằng sông Cửu Long, cùng một bộ máy cho bản chạy thật hằng ngày"
+    ],
+    "voiceover": "Năm demo là một năm thật, từ tháng chín năm 2019 tới tháng tám năm 2020, phát lại đủ ba trăm sáu mươi sáu ngày, mỗi ngày chỉ dùng dữ liệu có tới ngày đó. Mỗi con số đều nói rõ độ tin cậy, thửa nhỏ thì ghi kiểm theo cánh đồng, chỗ nào cần khuyến nông kiểm thì ứng dụng nói thẳng. Trợ lý mùa vụ đưa dữ liệu của Na-sa về từng thửa ruộng, để bà con chọn cách làm vụ tới sớm hơn và chắc hơn. Xin cảm ơn.",
+    "visualType": "scene7"
+  }
+]

@@ -21,11 +21,11 @@ def test_file_mau_dung_schema():
     jsonschema.validate(load("plan-options.example.json"), load("plan-options.schema.json"))
 
 
-WEB_SNAPSHOTS = CONTRACTS.parent / "web-fallback" / "data" / "snapshots.json"
+WEB_SNAPSHOTS = CONTRACTS.parent / "app" / "test" / "fixtures" / "demo_snapshots.json"
 
 
 def test_ban_chup_cho_web_dung_schema():
-    """Sample files and the app's export for the web fallback (web-fallback/data/) all match the contracts."""
+    """Sample files and the app's per-day demo snapshots (app/test/fixtures/) all match the contracts."""
     schema = load("web-snapshot.schema.json")
     jsonschema.validate(load("web-snapshot.example.json"), schema)
     if WEB_SNAPSHOTS.exists():

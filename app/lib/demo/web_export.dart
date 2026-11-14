@@ -15,7 +15,8 @@ const webSnapshotVersion = '0.1.0';
 
 const _nowRule = 'Thông báo tính với now = 0:00 ngày D; widget ghi giờ cập nhật bằng giờ bản tin ngày D.';
 
-/// Exports a snapshot of each demo pack day for the web fallback (contracts/web-snapshot.schema.json).
+/// Exports a snapshot of each demo pack day (contracts/web-snapshot.schema.json): widget data and notifications. The file in
+/// app/test/fixtures/demo_snapshots.json locks the app output for the whole demo year (test/khoa_ket_qua_test.dart).
 ///
 /// Uses the app's own engine: [UpdateEngine.compute] sequentially from the first day (in memory, posting nothing),
 /// then [widgetSnapshot] and [planNotifications]. The web only reads and draws, so there is no second engine (hard rule 6).

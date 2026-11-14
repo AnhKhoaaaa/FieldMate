@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
 import '../theme/tokens.dart';
 import '../widgets/glass.dart';
+import '../widgets/responsive.dart';
 
 /// Frame for screens pushed over the tabs (task card, disease card, 3 plans): background image,
 /// round back button and title on top, full-width glass button at the bottom (if any).
@@ -14,6 +15,7 @@ class ScreenFrame extends StatelessWidget {
     this.bottom,
     this.backgroundAsset = 'assets/images/nen-ngang.webp',
     this.blur = 0,
+    this.maxWidth = AppWidth.content,
   });
 
   final String title;
@@ -22,10 +24,14 @@ class ScreenFrame extends StatelessWidget {
   final String backgroundAsset;
   final double blur;
 
+  /// Content width on wide screens; the 3-plans screen widens it for its 3 columns.
+  final double maxWidth;
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final pad = MediaQuery.paddingOf(context);
+    final side = sideInset(context, maxWidth: maxWidth);
     return Scaffold(
       backgroundColor: AppColors.bgBottom,
       body: AppBackground(
@@ -35,9 +41,9 @@ class ScreenFrame extends StatelessWidget {
           children: [
             ListView(
               padding: EdgeInsets.fromLTRB(
-                AppSpace.gutter,
+                side,
                 pad.top + 8,
-                AppSpace.gutter,
+                side,
                 pad.bottom + (bottom == null ? 24 : 100),
               ),
               children: [
@@ -57,7 +63,7 @@ class ScreenFrame extends StatelessWidget {
               ],
             ),
             if (bottom != null)
-              Positioned(left: AppSpace.gutter, right: AppSpace.gutter, bottom: pad.bottom + 16, child: bottom!),
+              Positioned(left: side, right: side, bottom: pad.bottom + 16, child: bottom!),
           ],
         ),
       ),

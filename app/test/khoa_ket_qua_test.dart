@@ -2,8 +2,8 @@
 //
 // If an app change (or a merged branch) changes widget text, notifications or event days on
 // any day, the test fails with the day and the first changed key. For intended changes, re-export the web version:
-//   flutter test test/web_export_test.dart --dart-define=XUAT_WEB=../web-fallback/data
-// then commit web-fallback/data/snapshots.json together with the change.
+//   flutter test test/web_export_test.dart --dart-define=XUAT_WEB=test/fixtures
+// then commit test/fixtures/demo_snapshots.json together with the change.
 import 'dart:convert';
 import 'dart:io';
 
@@ -16,7 +16,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _pipelinePack = '../pipeline/demo/goi/tra-cu-2019-2020';
-const _webSnapshots = '../web-fallback/data/snapshots.json';
+const _webSnapshots = 'test/fixtures/demo_snapshots.json';
 
 Object? _readJson(String path) => jsonDecode(File(path).readAsStringSync());
 

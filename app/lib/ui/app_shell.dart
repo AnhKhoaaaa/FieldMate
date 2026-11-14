@@ -15,6 +15,7 @@ import 'tabs/today_tab.dart';
 import 'theme/tokens.dart';
 import 'widgets/glass.dart';
 import 'widgets/line_icons.dart';
+import 'widgets/responsive.dart';
 
 /// Main shell: background image, 4 tabs, floating pill-shaped navigation bar (design doc §7).
 class AppShell extends ConsumerWidget {
@@ -39,7 +40,9 @@ class AppShell extends ConsumerWidget {
       extendBody: true,
       body: AppBackground(
         asset: _backgrounds[tab],
-        child: Stack(
+        // Wide screens (web on laptops): tabs, demo bar and navigation stay in a centered column over the full background.
+        child: ContentWidth(
+          child: Stack(
           children: [
             Positioned.fill(
               // Demo mode: reserve space for the demo bar at the top so it covers no card.
@@ -49,6 +52,8 @@ class AppShell extends ConsumerWidget {
               ),
             ),
             // Dim strip under the status bar: scrolled content does not overlap the clock and battery.
+            // Not needed where there is no status bar (web).
+            if (media.padding.top > 0)
             Positioned(
               left: 0,
               right: 0,
@@ -82,6 +87,7 @@ class AppShell extends ConsumerWidget {
               child: SafeArea(top: false, child: _NavBar()),
             ),
           ],
+          ),
         ),
       ),
       ),

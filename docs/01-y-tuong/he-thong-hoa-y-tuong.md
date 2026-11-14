@@ -23,8 +23,8 @@
 | Vấn đề | Trạng thái | Nội dung |
 |---|---|---|
 | Người dùng | **Đã chốt** | Chỉ nông hộ. App cá nhân trên điện thoại, một người có thể quản lý một hoặc vài thửa. |
-| Nền tảng | **Đã chốt** | **Chỉ Android.** App cài đặt, mức đầy đủ: thông báo và widget thật, dữ liệu cập nhật hằng ngày (mục 14). **Viết bằng Flutter (Dart)** vì nhóm đã quen Flutter. Bản nộp chỉ build Android; bản iOS để sau thi. |
-| Vùng | **Đã chốt** | **Đồng bằng sông Cửu Long.** Thửa mẫu: **Trà Cú, Trà Vinh cũ** (nay thuộc Vĩnh Long), tâm 9.7245, 106.2250, câu chuyện ven biển bị mặn. Giữ 3 thửa dự phòng ở Long Phú, Thoại Sơn, Tháp Mười (mục 12; cấu hình và kịch bản demo xem tại docs/chuc-nang.md mục 9 và contracts/demo-manifest.schema.json). |
+| Nền tảng | **Đã chốt, đổi 14/11/2026** | **Một bộ code Flutter (Dart) cho hai bản.** **Bản web** là bản nộp chính: build bằng Flutter Web, đặt ở Firebase Hosting (`https://field-mate.web.app`) để Ban giám khảo mở là dùng được. Bản web luôn chạy gói demo Trà Cú đóng gói sẵn, không cần máy chủ. **Bản Android** dùng để quay video thông báo và widget. Bỏ phần chạy thật hằng ngày cho nhiều thửa (mục 14). Bản iOS để sau thi. |
+| Vùng | **Đã chốt** | **Đồng bằng sông Cửu Long.** Thửa mẫu: **Trà Cú, Trà Vinh cũ** (nay thuộc Vĩnh Long), tâm 9.7245, 106.2250, câu chuyện ven biển bị mặn. Giữ 3 thửa dự phòng ở Long Phú, Thoại Sơn, Tháp Mười (mục 12; chi tiết: `docs/tien-do/viec/docs-chot-4-chi-tiet-demo.md`). |
 | Kho cây đề xuất | **Đã chốt số lượng** | **7 cây** cho demo: lúa, đậu xanh, bắp theo dõi được trọn vụ; thêm **dưa leo, khổ qua, đậu phộng, mè** làm lựa chọn cho vụ tới (lịch gieo, độ dài vụ có nguồn [chưa xác minh cho ĐBSCL], nhánh luân canh theo bảng của Nông học). Chưa thêm khoai, cà, tôm, cá, sen: cần chỉ số mặn. |
 | Nguồn dữ liệu | **Đã chốt** | Ưu tiên dữ liệu NASA, rồi tới dữ liệu địa phương. Nông hộ nhập càng ít càng tốt (mục 2.2). |
 | Chọn ruộng | **Đã chốt** | Lúc cài app, nông hộ bấm "Ruộng tôi ở đây", app mở bản đồ vệ tinh ngay vị trí GPS của máy. Chưa đúng chỗ thì lia bản đồ hoặc tìm xã. Chạm vào ruộng nhà mình thì hiện khung chữ nhật có nút tròn ở góc và cạnh; kéo, xoay khung cho khớp bờ ruộng (thay cho cách tô ô lưới). Ruộng không vuông thì bấm "Sửa từng góc" để kéo riêng từng góc, thêm hay bỏ góc. Có ô tìm địa chỉ (xã, ấp, huyện). Ngoài bước này, cài đặt chỉ còn hai chạm: xác nhận cây, chọn ưu tiên (mục 2.2). |
@@ -33,7 +33,7 @@
 | Bệnh cây trồng | **Đã chốt** | **Một phần chính** của sản phẩm. App **chủ động báo trước** các bệnh có khả năng xảy ra, dựa trên kho bệnh của cây, mùa, giai đoạn cây và thời tiết NASA. Nông hộ không phải chụp ảnh hay hỏi. Mỗi ngày code kiểm mùa, giai đoạn cây, thời tiết mấy ngày qua và dự báo mưa, ẩm mấy ngày tới. **Ngày nào có nguy cơ** thì bệnh được báo chung trong bản tin sáng, cùng việc và tình trạng ruộng hôm đó. Không có nguy cơ thì không nhắc. Bấm vào cảnh báo thì xem nguyên nhân, ảnh bệnh, cách phòng và xử lý. Làm cho lúa trước (mục 9). Cách cũ (nông hộ gửi ảnh để hỏi bệnh) đã bỏ khỏi bản nộp. |
 | Giải thích khái niệm | **Đã chốt** | Bấm vào chữ khó là có giải thích ngắn (mục 10). Bỏ phần nghe đọc to (N1). Chạm trực tiếp vào thẻ việc để mở ra lý do đầy đủ ngay tại chỗ. |
 | Màn hình trong app | **Đã chốt** | 4 tab: **Hôm nay**, **Sơ đồ vụ** (đã làm, đang ở đây, làm gì tiếp; ba nhánh vụ tới mở ra ở mốc quyết định cuối luồng), **Tình trạng cây** (biểu đồ và số so với mọi năm, để dễ nhìn và so sánh), **Sổ đất**. Bỏ mục "Chữ khó" (mục 7.5, 10). |
-| Cách nhận tin | **Đã chốt** | Nông hộ ít rành công nghệ nên nhận tin **thụ động**: thông báo đẩy và widget, chạm một lần là vào thẳng đúng màn hình (mục 7). Cảnh báo khẩn và tín hiệu "có dữ liệu mới" đi qua FCM (gói miễn phí Spark); bản tin sáng vẫn hẹn giờ trong máy (mục 14). |
+| Cách nhận tin | **Đã chốt, đổi 14/11/2026** | Nông hộ ít rành công nghệ nên nhận tin **thụ động**: thông báo và widget, chạm một lần là vào thẳng đúng màn hình (mục 7). Bản tin sáng hẹn giờ trong máy. **Bỏ FCM và Firestore** (14/11/2026): không còn máy chủ gửi tin hay nhận ranh thửa (mục 14). |
 | Vai trò AI | **Đã chốt** | Code tính các chỉ số. AI đọc chỉ số rồi soạn 3 cách làm. Người dùng chọn một (mục 4). |
 | Mốc quyết định | **Đã chốt** | Khoảng 3–4 tuần trước thu hoạch, không đợi đến ngày thu hoạch (mục 6). |
 | Đổi cây giữa các vụ | **Đã chốt** | Kế hoạch cuốn chiếu: chỉ vụ kế tiếp được chọn thật, các vụ sau tạm tính (mục 6). |
@@ -43,8 +43,8 @@
 | Ruộng xung quanh | **Đã chốt** | Trước khi mở nhánh cây màu, app xem ruộng xung quanh còn ngập nước hay không. Thửa nhỏ dùng số liệu của cụm ruộng quanh đó nhưng ghi rõ (mục 3.2, 5.3). Vẫn chỉ có một loại người dùng là nông hộ. |
 | Radar xuyên mây | **Đã chốt** | Bản nộp dùng radar Sentinel-1, ưu tiên sản phẩm OPERA `RTC-S1` của NASA, để vệ tinh vẫn tự kiểm được trong mùa mưa nhiều mây (mục 8.2). Radar NISAR để sau thi (D1). |
 | ECOSTRESS | **Đã chốt** | Dùng làm lớp xác nhận stress nước, chủ yếu cho cây màu mùa khô. Không làm xương sống vì ảnh nhiệt cũng bị mây che và pixel 70 m lớn hơn thửa (mục 3.3). |
-| Demo | **Đã chốt cách làm** | Cho dữ liệu chạy qua 365 ngày (mục 11). Thanh tua và lịch chạy nền gọi **cùng một hàm** cập nhật thông báo và widget (đồng hồ dùng chung, mục 11.1). **Năm demo: 9/2019 – 8/2020**, mùa mặn lịch sử. **Chưa chốt:** nơi đặt thanh tua. |
-| Model AI | **Đã chốt** | **Gemini**, gọi qua Gemini API. Mặc định `gemini-2.0-flash` (hoặc `gemini-1.5-flash`), cấu hình qua `AI_MODEL` trong `app/.env`. AI chỉ soạn 3 cách làm (mục 4); mất mạng hay API lỗi thì app dùng mẫu câu cố định. |
+| Demo | **Đã chốt cách làm** | Cho dữ liệu chạy qua 365 ngày (mục 11). Thanh tua và lịch chạy nền gọi **cùng một hàm** cập nhật thông báo và widget (đồng hồ dùng chung, mục 11.1). **Năm demo: 9/2019 – 8/2020**, mùa mặn lịch sử. Thanh demo nằm ở đầu màn hình, tự chạy hết năm và dừng ở ngày sự kiện. Bản web cho Ban giám khảo chính là bản demo này (đổi 14/11/2026). |
+| Model AI | **Đã chốt** | **Gemini**, gọi qua Gemini API. Tạm dùng `gemini-2.5-flash` vì nhóm đã quen. Dòng 2.5 đang bị Google ngừng dần; gặp lỗi thì đổi sang model Gemini mới hơn, chỉ sửa `AI_MODEL` trong `app/.env`. AI chỉ soạn 3 cách làm (mục 4); mất mạng hay API lỗi thì app dùng mẫu câu cố định. |
 
 > **Định hướng thiết kế cốt lõi:**
 > - Sản phẩm tập trung giải quyết trọn vẹn 3 nhu cầu thiết yếu: **Luân canh thích ứng**, **Theo dõi sức khỏe đất ("sổ đất")** và **Báo trước bệnh cây dựa trên dữ liệu viễn thám NASA kết hợp nguồn địa phương**.
@@ -96,7 +96,7 @@ Thông tin nông hộ tự khai dễ sai (nhớ nhầm ngày, ước chừng nă
 
 | Thông tin | App tự lấy thế nào | Nông hộ phải làm |
 |---|---|---|
-| Vị trí và ranh giới thửa | Bấm "Ruộng tôi ở đây": app mở bản đồ vệ tinh, bay tới vị trí GPS của máy. Nông hộ lia bản đồ hoặc tìm xã nếu chưa đúng chỗ, chạm vào ruộng nhà mình thì hiện một khung chữ nhật. Kéo các nút tròn ở góc và cạnh, xoay khung, như kéo hình trong Word, cho khung khớp bờ ruộng (thay cho cách tô ô lưới). Ruộng méo hay nhiều góc thì bấm "Sửa từng góc": kéo riêng từng góc, kéo dấu + giữa cạnh để thêm góc, giữ lâu để bỏ góc. Muốn tìm xã, ấp thì gõ vào ô tìm địa chỉ. App tự suy ra các pixel 30 m của HLS nằm trong khung, để biết đúng pixel nào thuộc thửa **[chưa xác minh: ô 30 m có quá thô cho thửa 2–3 công không]**. Cách dùng chi tiết: xem docs/chuc-nang.md (mục 10) và docs/so-do-luong.md (mục 2.1) | Một lần, lúc cài app |
+| Vị trí và ranh giới thửa | Bấm "Ruộng tôi ở đây": app mở bản đồ vệ tinh, bay tới vị trí GPS của máy. Nông hộ lia bản đồ hoặc tìm xã nếu chưa đúng chỗ, chạm vào ruộng nhà mình thì hiện một khung chữ nhật. Kéo các nút tròn ở góc và cạnh, xoay khung, như kéo hình trong Word, cho khung khớp bờ ruộng (thay cho cách tô ô lưới). Ruộng méo hay nhiều góc thì bấm "Sửa từng góc": kéo riêng từng góc, kéo dấu + giữa cạnh để thêm góc, giữ lâu để bỏ góc. Muốn tìm xã, ấp thì gõ vào ô tìm địa chỉ. App tự suy ra các pixel 30 m của HLS nằm trong khung, để biết đúng pixel nào thuộc thửa **[chưa xác minh: ô 30 m có quá thô cho thửa 2–3 công không]**. Cách dùng chi tiết: mục 8.10 của `docs/03-thiet-ke/phong-cach-giao-dien.md` | Một lần, lúc cài app |
 | Cây đang trồng | Vệ tinh đoán lúa hay cây màu từ đường NDVI và việc ruộng có ngập nước hay không | Một chạm để xác nhận. Bấm "Không phải" thì chọn cây khác (đậu xanh, bắp, cây khác); app ghi "nông hộ báo", bản nộp vẫn chỉ tính cho lúa |
 | Ngày gieo | Vệ tinh phát hiện ruộng ngập rồi bắt đầu xanh lên; mùa mưa dùng radar xuyên mây (mục 8.2). Nếu vẫn không rõ thì hỏi "Gieo khoảng tuần nào?", chọn 1 trong 4 nút. | Thường không phải làm gì |
 | Các vụ trước | Chuỗi NDVI từ 2015 tới nay: mỗi năm mấy vụ, bao nhiêu vụ lúa liền nhau | Không |
@@ -207,7 +207,7 @@ Code tự biết mỗi thửa và mỗi điểm ảnh quanh thửa đang trồng
 | 5–8 tuần | Chắc | Có thể tách cây thấp với cây cao (radar VV), độ tin cậy thấp |
 | Hết vụ | Chắc, có độ dài vụ | Chắc ở mức nhóm |
 
-**Chỉ số và cách phối:** NDVI, EVI, LSWI và cờ ngập (LSWI + 0,05 ≥ EVI, Xiao 2005), NDWI cho mặt nước (lớp có sẵn của HLS VI, 30 m); radar Sentinel-1 VH, VV (OPERA `RTC-S1`); độ cao tương đối từ NASADEM (SRTM xử lý lại), chỉ làm bằng chứng phụ để chỉnh độ tin cậy, không đo mức nước . Hai tầng: tầng 1 là thuật toán luật theo chu kỳ sinh trưởng (thuộc module `pipeline/`), tầng 2 là Random Forest cho phần khó tách (định hướng mở rộng sau thi). Nguồn dữ liệu viễn thám NASA và phương pháp trích xuất: xem `docs/02-nghien-cuu/du-lieu-nasa-field-shift.md`. Từ chuỗi theo thời gian tính đặc trưng của từng vụ (độ dài vụ, đỉnh xanh, tốc độ lên xanh, ngập đầu vụ, tỉ lệ lượt thấy nước) và của cả năm (độ xanh thấp nhất, biên độ, số vụ). Mọi ngưỡng **[chưa xác minh]**. Phải đối chiếu với bản đồ cây trồng có sẵn trước khi tin (ví dụ ESA WorldCereal, bản đồ hiện trạng sử dụng đất của tỉnh) và ghi tỉ lệ đúng vào bài nộp.
+**Chỉ số và cách phối:** NDVI, EVI, LSWI và cờ ngập (LSWI + 0,05 ≥ EVI, Xiao 2005), NDWI cho mặt nước (lớp có sẵn của HLS VI, 30 m); radar Sentinel-1 VH, VV (OPERA `RTC-S1`); độ cao tương đối từ NASADEM (SRTM xử lý lại), chỉ làm bằng chứng phụ để chỉnh độ tin cậy, không đo mức nước . Hai tầng: tầng 1 là luật theo chu kỳ sinh trưởng (đã làm, `pipeline/indices/crop_type.py`), tầng 2 là Random Forest cho phần khó tách (chưa làm). Nguồn, luật từng nhóm và kế hoạch chấm điểm: `docs/02-nghien-cuu/nhan-dien-nhom-cay.md`. Từ chuỗi theo thời gian tính đặc trưng của từng vụ (độ dài vụ, đỉnh xanh, tốc độ lên xanh, ngập đầu vụ, tỉ lệ lượt thấy nước) và của cả năm (độ xanh thấp nhất, biên độ, số vụ). Mọi ngưỡng **[chưa xác minh]**. Phải đối chiếu với bản đồ cây trồng có sẵn trước khi tin (ví dụ ESA WorldCereal, bản đồ hiện trạng sử dụng đất của tỉnh) và ghi tỉ lệ đúng vào bài nộp.
 
 ---
 
@@ -362,7 +362,7 @@ Kho 7 cây đa dạng hóa lựa chọn ở màn hình 3 cách làm, gồm 4 câ
 | Đậu phộng | 90–100 ngày | 12–2 | Giống L14 (gap.org.vn, Khuyến nông Đắk Lắk, VAAS); tháng gieo chưa có nguồn cho ĐBSCL |
 | Mè | 70–80 ngày | 2–4/15, ngay sau lúa Đông Xuân | ĐH Cần Thơ (VDM2, VDM10: 73–75 ngày) |
 
-Mọi số **[chưa xác minh cho ĐBSCL]**, nguồn ghi ở trường `source` của từng cây trong kho tri thức `knowledge/` (được đồng bộ vào `contracts/plan-options.schema.json`). Bốn cây này **chỉ là lựa chọn cho vụ tới**: app chưa theo dõi được trọn vụ của chúng (pipeline chưa có thông số nhiệt, giai đoạn; kho bệnh chỉ có lúa). Nhận diện nhóm cây từ vệ tinh vẫn chỉ ra "cây màu", không tách được từng cây. Chưa thêm khoai, cà, bắp cải, tôm, cá, sen: bảng luân canh khóa các cây này theo mặn, app chưa có chỉ số mặn nên sẽ không khóa được.
+Mọi số **[chưa xác minh cho ĐBSCL]**, nguồn ghi ở `source` của từng cây trong `app/assets/knowledge/catalog.json`. Bốn cây này **chỉ là lựa chọn cho vụ tới**: app chưa theo dõi được trọn vụ của chúng (pipeline chưa có thông số nhiệt, giai đoạn; kho bệnh chỉ có lúa). Nhận diện nhóm cây từ vệ tinh vẫn chỉ ra "cây màu", không tách được từng cây. Chưa thêm khoai, cà, bắp cải, tôm, cá, sen: bảng luân canh khóa các cây này theo mặn, app chưa có chỉ số mặn nên sẽ không khóa được.
 
 ## 6. Mốc quyết định và kế hoạch cuốn chiếu
 
@@ -842,7 +842,18 @@ Phân tích chi tiết có trong [Field Shift: ba hướng đi](../02-nghien-cuu
 
 ---
 
-## 14. Phạm vi bản nộp: app Android, mức đầy đủ
+## 14. Phạm vi bản nộp: Flutter web và Android
+
+**Đổi hướng ngày 14/11/2026 (nhóm quyết định).** Đề Field Shift chấm tác động nông học, cách dùng dữ liệu NASA, chiến lược luân canh bảo vệ đất và sự thân thiện với nông dân, không chấm hạ tầng máy chủ. Vì vậy:
+
+- **Bản nộp chính là bản web** (Flutter Web trên Firebase Hosting, `https://field-mate.web.app`). Bản web luôn chạy gói 365 ngày của thửa Trà Cú đóng gói trong app, nên mở là dùng được, không chờ máy chủ hay vệ tinh. Giao diện co giãn cho máy tính; màn hình 3 cách làm xếp 3 cột.
+- **Bản Android** giữ thông báo trong máy và widget Glance để quay video.
+- **Mọi phép tính vẫn là code thật:** lớp chỉ số (pipeline đã tính sẵn cho năm demo), luật sinh việc, mốc quyết định, bảng chuyển đổi, bộ kiểm 6 luật. AI Gemini được gọi thẳng từ trình duyệt ở mốc quyết định; khóa API nằm trong bản web nên phải giới hạn theo tên miền và hạn mức.
+- **Bỏ:** Cloud Firestore và Đăng nhập ẩn danh (gửi ranh thửa), FCM (tin đẩy), lịch chạy pipeline hằng ngày cho mọi thửa, bản web HTML dự phòng (`web-fallback/`).
+- **Chưa chốt, cần nhóm quyết:** (1) lựa chọn của người dùng ở bản tin sáng có làm đổi số của các ngày sau không (số liệu năm demo là quan trắc thật, đổi theo lựa chọn là số mô phỏng, phải ghi rõ "mô phỏng"; luật cứng 1); (2) đổi cây ở bước cài đặt có tính lại chỉ số trong app không (hiện pipeline chỉ tính cho lúa).
+
+Phần dưới đây là phạm vi ban đầu. Những dòng về chạy hằng ngày, FCM, pipeline tự chạy giờ thuộc phần sau thi.
+
 
 **Đã chốt:**
 - Bản nộp là **ứng dụng Android hoàn chỉnh**, có thông báo đẩy và widget màn hình chính. Chỉ làm Android cho bản nộp.
@@ -877,7 +888,6 @@ Mỗi nguồn dữ liệu có độ trễ riêng, tức là số liệu của h�
 - Thông báo đẩy đủ 4 loại (mục 7.2), có nút ngay trong thông báo, bấm vào thì mở thẳng đúng màn hình.
 - Widget 2 cỡ (mục 7.3), app tự gắn widget lên màn hình chính sau một lần bấm.
 - N2 biểu tượng việc + chữ to, N3 thông báo ghim mùa nguy hiểm (mục 15.1).
-- Dự phòng: bản web mô phỏng màn hình khóa và widget (mục 11.1).
 
 **Công nghệ đề xuất:**
 
@@ -949,7 +959,7 @@ Các đề xuất bám theo người dùng chính là nông hộ ít rành công
 | D3 | **Tự hiệu chỉnh theo từng thửa.** Học từ các việc đã được vệ tinh kiểm (mục 8.3) và kết quả vụ đo bằng vệ tinh (mục 8.4). | Lời khuyên sát với ruộng nhà mình qua từng vụ, không cần nông hộ nhập gì thêm | Vừa | Sau thi |
 | D4 | **Nhận diện bệnh qua ảnh.** Nông hộ chụp lá, AI đoán bệnh, dùng để bổ sung cho cảnh báo trước ở mục 9. Đã bỏ khỏi bản nộp. | Xác nhận bệnh tại ruộng, thứ vệ tinh không thấy | Vừa | Chưa chốt |
 | D5 | **Mô hình dự báo bệnh có công bố** thay cho luật đơn giản ở mục 9.4 | Cảnh báo bệnh chính xác hơn | Vừa | Sau thi |
-| D6 | **Nhận diện nhóm cây tầng 2 (máy học, Random Forest)** . Bản nộp dùng tầng 1: luật theo chu kỳ sinh trưởng có nguồn (Xiao 2005, Nguyen 2016), giải thích được bằng lời thường (mục 3.4). Tầng 2 chỉ chạy cho phần tầng 1 ghi "chưa rõ", và tách cây màu thân thấp (đậu) với thân cao (bắp), vườn, ao. Đặc trưng theo vụ từ HLS (NDVI, EVI, red-edge) và radar (VH, VV); nhãn từ bản đồ lúa 30 m ESSD và vài trăm điểm Nông học xác nhận trên ảnh rõ; xác suất thấp thì vẫn ghi "chưa rõ" để app hỏi nông hộ. Chi tiết phương pháp: xem `docs/02-nghien-cuu/du-lieu-nasa-field-shift.md` và mục 3.4 tài liệu này | Tách được cây màu, vườn, ao; có số độ đúng đo trên nhãn thật | Vừa: khoảng 2–3 ngày, phần lớn là làm nhãn | Sau thi |
+| D6 | **Nhận diện nhóm cây tầng 2 (máy học, Random Forest)** . Bản nộp dùng tầng 1: luật theo chu kỳ sinh trưởng có nguồn (Xiao 2005, Nguyen 2016), giải thích được bằng lời thường (mục 3.4). Tầng 2 chỉ chạy cho phần tầng 1 ghi "chưa rõ", và tách cây màu thân thấp (đậu) với thân cao (bắp), vườn, ao. Đặc trưng theo vụ từ HLS (NDVI, EVI, red-edge) và radar (VH, VV); nhãn từ bản đồ lúa 30 m ESSD và vài trăm điểm Nông học xác nhận trên ảnh rõ; xác suất thấp thì vẫn ghi "chưa rõ" để app hỏi nông hộ. Chi tiết: `docs/02-nghien-cuu/nhan-dien-nhom-cay.md` mục 3, 5 | Tách được cây màu, vườn, ao; có số độ đúng đo trên nhãn thật | Vừa: khoảng 2–3 ngày, phần lớn là làm nhãn | Sau thi |
 
 ### 15.3. Mở rộng phạm vi
 

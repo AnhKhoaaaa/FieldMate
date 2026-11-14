@@ -414,6 +414,27 @@ void main() {
     expect(find.text('Đã chọn cách này'), findsOneWidget);
   });
 
+  testWidgets('màn hình laptop: 3 cách làm xếp 3 cột, 4 tab nằm trong cột giữa, không tràn chữ', (tester) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_app(sampleData: false, day: DateTime(2026, 11, 10)));
+    await tester.pumpAndSettle();
+    for (final tab in ['Sơ đồ vụ', 'Cây', 'Sổ đất', 'Hôm nay']) {
+      await tester.tap(find.text(tab).last);
+      await tester.pumpAndSettle();
+    }
+    expect(tester.getSize(find.byType(IndexedStack)).width, lessThanOrEqualTo(720));
+
+    await tester.tap(_centerButton);
+    await tester.pumpAndSettle();
+    for (final k in ['A', 'B', 'C']) {
+      expect(find.text('Chọn cách $k'), findsOneWidget);
+    }
+    final a = tester.getTopLeft(find.text('Chọn cách A')), b = tester.getTopLeft(find.text('Chọn cách B'));
+    expect(b.dx, greaterThan(a.dx));
+  });
+
   testWidgets('demo mở bằng bước cài đặt: bản đồ ở thửa mẫu Trà Cú, tự vẽ khung, vệ tinh đoán cây, xong thì vào 4 tab', (tester) async {
     _phone(tester);
     await tester.pumpWidget(_app(sampleData: false, setupDone: false, demo: true));
