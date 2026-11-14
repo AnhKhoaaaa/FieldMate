@@ -1315,7 +1315,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get scoreTitle => 'So 3 cách làm';
 
   @override
-  String get scoreTotal => 'Điểm hợp với ưu tiên';
+  String get scoreTotal => 'Hợp với ưu tiên';
 
   @override
   String get scoreWater => 'Nước cần cả vụ';
@@ -1333,13 +1333,21 @@ class AppLocalizationsVi extends AppLocalizations {
   String get scoreSoil => 'Lợi cho đất';
 
   @override
+  String get scoreBest => 'Hợp nhất';
+
+  @override
+  String scoreWaiting(String axes) {
+    return 'Đang chờ số: $axes';
+  }
+
+  @override
   String scoreOutOf(String score) {
     return '$score/100';
   }
 
   @override
   String get scoreNote =>
-      'Điểm 0–100 do công thức của app tính từ các số trên theo ưu tiên của bạn, không phải số đo. Ô \"Chưa có số\" không được tính. Trọng số đang là tham số của nhóm, chờ cán bộ nông nghiệp duyệt.';
+      'Điểm 0–100 do công thức của app tính theo ưu tiên của bạn, không phải số đo. Trọng số chờ cán bộ nông nghiệp duyệt.';
 
   @override
   String scoreSources(String sources) {
@@ -1359,7 +1367,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get forecastSimulated =>
-      'Bản demo: dự báo mô phỏng, lấy số đo NASA POWER của các ngày sau cộng thêm sai số như dự báo thật. Không dùng số của tương lai để tính việc.';
+      'Bản demo: dự báo mô phỏng, lấy số đo NASA POWER cộng thêm sai số; không phải bản dự báo thật đã phát hành ngày đó.';
 
   @override
   String get srcHls => 'NASA HLS · 30 m, theo cụm ruộng';

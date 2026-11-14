@@ -2251,7 +2251,7 @@ abstract class AppLocalizations {
   /// No description provided for @scoreTotal.
   ///
   /// In vi, this message translates to:
-  /// **'Điểm hợp với ưu tiên'**
+  /// **'Hợp với ưu tiên'**
   String get scoreTotal;
 
   /// No description provided for @scoreWater.
@@ -2284,6 +2284,18 @@ abstract class AppLocalizations {
   /// **'Lợi cho đất'**
   String get scoreSoil;
 
+  /// No description provided for @scoreBest.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hợp nhất'**
+  String get scoreBest;
+
+  /// No description provided for @scoreWaiting.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang chờ số: {axes}'**
+  String scoreWaiting(String axes);
+
   /// No description provided for @scoreOutOf.
   ///
   /// In vi, this message translates to:
@@ -2293,7 +2305,7 @@ abstract class AppLocalizations {
   /// No description provided for @scoreNote.
   ///
   /// In vi, this message translates to:
-  /// **'Điểm 0–100 do công thức của app tính từ các số trên theo ưu tiên của bạn, không phải số đo. Ô \"Chưa có số\" không được tính. Trọng số đang là tham số của nhóm, chờ cán bộ nông nghiệp duyệt.'**
+  /// **'Điểm 0–100 do công thức của app tính theo ưu tiên của bạn, không phải số đo. Trọng số chờ cán bộ nông nghiệp duyệt.'**
   String get scoreNote;
 
   /// No description provided for @scoreSources.
@@ -2323,7 +2335,7 @@ abstract class AppLocalizations {
   /// No description provided for @forecastSimulated.
   ///
   /// In vi, this message translates to:
-  /// **'Bản demo: dự báo mô phỏng, lấy số đo NASA POWER của các ngày sau cộng thêm sai số như dự báo thật. Không dùng số của tương lai để tính việc.'**
+  /// **'Bản demo: dự báo mô phỏng, lấy số đo NASA POWER cộng thêm sai số; không phải bản dự báo thật đã phát hành ngày đó.'**
   String get forecastSimulated;
 
   /// No description provided for @srcHls.

@@ -1114,12 +1114,21 @@
   },
   "priorityQuick": "Ưu tiên của bạn",
   "scoreTitle": "So 3 cách làm",
-  "scoreTotal": "Điểm hợp với ưu tiên",
+  "scoreTotal": "Hợp với ưu tiên",
   "scoreWater": "Nước cần cả vụ",
   "scoreSalt": "Chịu mặn tới",
   "scoreNitrogen": "Đạm để lại cho đất",
   "scoreProfit": "Tiền lời",
   "scoreSoil": "Lợi cho đất",
+  "scoreBest": "Hợp nhất",
+  "scoreWaiting": "Đang chờ số: {axes}",
+  "@scoreWaiting": {
+    "placeholders": {
+      "axes": {
+        "type": "String"
+      }
+    }
+  },
   "scoreOutOf": "{score}/100",
   "@scoreOutOf": {
     "placeholders": {
@@ -1128,7 +1137,7 @@
       }
     }
   },
-  "scoreNote": "Điểm 0–100 do công thức của app tính từ các số trên theo ưu tiên của bạn, không phải số đo. Ô \"Chưa có số\" không được tính. Trọng số đang là tham số của nhóm, chờ cán bộ nông nghiệp duyệt.",
+  "scoreNote": "Điểm 0–100 do công thức của app tính theo ưu tiên của bạn, không phải số đo. Trọng số chờ cán bộ nông nghiệp duyệt.",
   "scoreSources": "Nguồn: {sources}",
   "@scoreSources": {
     "placeholders": {

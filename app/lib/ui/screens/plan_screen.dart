@@ -462,8 +462,9 @@ class _PrioritySwitch extends ConsumerWidget {
   }
 }
 
-/// Comparison of the 3 plans on the score axes: the overall score for the farmer's priority, then the sourced number
-/// behind each axis. A missing number says so; the note under the table says the score is computed, not measured.
+/// Comparison of the 3 plans: the score for the farmer's priority as a big number with a bar, then one short bar per
+/// criterion that has data, the best cell of each row in lime. Criteria with no number for any plan collapse into one
+/// "waiting for numbers" line instead of rows of "Chưa có số". The note says the score is computed, not measured.
 class _ScoreTable extends StatelessWidget {
   const _ScoreTable({required this.plan, required this.catalog});
 
@@ -473,79 +474,199 @@ class _ScoreTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    String axisText(PlanOption o, ScoreAxisId id) {
-      final a = o.score?.axis(id);
-      if (a == null || a.value == null) return l.noNumber;
-      return '${vnNum(a.value!)} ${a.unit ?? ''}'.trim();
-    }
-
-    String totalText(PlanOption o) {
-      final t = o.score?.total;
-      return t == null ? l.noNumber : l.scoreOutOf('${t.round()}');
-    }
-
-    String soilText(PlanOption o) {
-      final s = o.score?.axis(ScoreAxisId.soil)?.score;
-      return s == null ? l.noNumber : l.scoreOutOf('${s.round()}');
-    }
-
-    final rows = <(String, String Function(PlanOption))>[
-      (l.scoreTotal, totalText),
-      (l.scoreWater, (o) => axisText(o, ScoreAxisId.water)),
-      (l.scoreSalt, (o) => axisText(o, ScoreAxisId.salinity)),
-      (l.scoreNitrogen, (o) => axisText(o, ScoreAxisId.soil)),
-      (l.scoreSoil, soilText),
-      (l.scoreProfit, (o) => axisText(o, ScoreAxisId.profit)),
-    ];
-    final sources = {
-      for (final o in plan.options)
-        for (final a in o.score?.axes ?? const <ScoreAxis>[])
-          if (a.source case final s? when s.isNotEmpty) s,
+    final options = plan.options;
+    final names = {
+      ScoreAxisId.water: l.scoreWater,
+      ScoreAxisId.salinity: l.scoreSalt,
+      ScoreAxisId.soil: l.scoreSoil,
+      ScoreAxisId.profit: l.scoreProfit,
     };
-    Widget cell(String text, {bool head = false, bool strong = false}) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
-      child: Text(
-        text,
-        style: (head ? AppText.label : AppText.body).copyWith(
-          color: head ? AppColors.lime : AppColors.text,
-          fontWeight: strong ? FontWeight.w600 : null,
-          fontSize: head ? null : 14,
-        ),
+    double? axisScore(PlanOption o, ScoreAxisId id) => o.score?.axis(id)?.score;
+    final shown = [for (final id in ScoreAxisId.values) if (options.any((o) => axisScore(o, id) != null)) id];
+    final waiting = [for (final id in ScoreAxisId.values) if (!shown.contains(id)) names[id]!];
+
+    double? best(Iterable<double?> xs) {
+      final known = xs.whereType<double>();
+      return known.isEmpty ? null : known.reduce((a, b) => a > b ? a : b);
+    }
+
+    final bestTotal = best(options.map((o) => o.score?.total));
+    // The engine already ranks B first among the alternatives; mark it when it has the top score (ties stay unmarked
+    // on C so the eye goes to one plan).
+    final recommended = options.where((o) => !o.isCurrentPractice && o.score?.total != null && o.score!.total == bestTotal).firstOrNull;
+    // Number under a bar: the sourced value with its unit when there is one (water m³/ha, salinity ‰…), else the score.
+    String detail(PlanOption o, ScoreAxisId id) {
+      final a = o.score?.axis(id);
+      if (a?.score == null) return '—';
+      final v = a!.value;
+      return v == null ? '${a.score!.round()}/100' : '${vnNum(v)} ${a.unit ?? ''}'.trim();
+    }
+
+    Widget header(PlanOption o) {
+      final top = o == recommended;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              CircleAvatar(
+                radius: 12,
+                backgroundColor: top ? AppColors.lime : const Color(0x33FFFFFF),
+                child: Text(
+                  o.key,
+                  style: AppText.caption.copyWith(color: top ? AppColors.onLime : AppColors.text, fontWeight: FontWeight.w700),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            catalog?.crops[o.crop]?.name ?? o.crop,
+            style: AppText.body.copyWith(fontWeight: FontWeight.w600),
+            maxLines: 2,
+          ),
+          // Third line: "cách đang làm" under A, "★ Hợp nhất" under the recommended plan.
+          Text(
+            top ? '★ ${l.scoreBest}' : (o.isCurrentPractice ? l.currentPractice : ''),
+            style: AppText.caption.copyWith(color: top ? AppColors.lime : null),
+          ),
+        ],
+      );
+    }
+
+    Widget totalCell(PlanOption o) {
+      final t = o.score?.total;
+      final isBest = t != null && t == bestTotal;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(
+                  text: t == null ? '—' : '${t.round()}',
+                  style: AppText.title.copyWith(fontSize: 26, color: isBest ? AppColors.lime : AppColors.text),
+                ),
+                if (t != null) TextSpan(text: ' /100', style: AppText.caption),
+              ],
+            ),
+          ),
+          const SizedBox(height: 4),
+          _Bar(t, highlight: isBest),
+        ],
+      );
+    }
+
+    Widget axisCell(PlanOption o, ScoreAxisId id, double? rowBest) {
+      final sc = axisScore(o, id);
+      final isBest = sc != null && sc == rowBest;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _Bar(sc, highlight: isBest, thin: true),
+          const SizedBox(height: 4),
+          Text(detail(o, id), style: AppText.caption.copyWith(color: isBest ? AppColors.lime : AppColors.textSecondary)),
+        ],
+      );
+    }
+
+    Widget row(String label, List<Widget> cells, {bool first = false}) => Padding(
+      padding: EdgeInsets.only(top: first ? 0 : 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label, style: AppText.label),
+          const SizedBox(height: 6),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final (i, c) in cells.indexed) ...[
+                if (i > 0) const SizedBox(width: 12),
+                Expanded(child: c),
+              ],
+            ],
+          ),
+        ],
       ),
     );
+
     return GlassCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(l.scoreTitle, style: AppText.title.copyWith(fontSize: 18)),
-          const SizedBox(height: 8),
-          Table(
-            columnWidths: const {0: FlexColumnWidth(1.4)},
-            defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+          const SizedBox(height: 12),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              TableRow(
-                children: [
-                  cell('', head: true),
-                  for (final o in plan.options) cell('${o.key} · ${catalog?.crops[o.crop]?.name ?? o.crop}', head: true),
-                ],
-              ),
-              for (final (i, (label, value)) in rows.indexed)
-                TableRow(
-                  decoration: BoxDecoration(
-                    border: Border(top: BorderSide(color: AppColors.glassBorder, width: i == 0 ? 0 : 0.5)),
-                  ),
-                  children: [cell(label), for (final o in plan.options) cell(value(o), strong: i == 0)],
-                ),
+              for (final (i, o) in options.indexed) ...[
+                if (i > 0) const SizedBox(width: 12),
+                Expanded(child: header(o)),
+              ],
             ],
           ),
-          const SizedBox(height: 8),
-          Text(l.scoreNote, style: AppText.caption.copyWith(color: AppColors.textSecondary)),
-          if (sources.isNotEmpty) ...[
-            const SizedBox(height: 4),
-            Text(l.scoreSources(sources.join('; ')), style: AppText.caption.copyWith(color: AppColors.textSecondary)),
+          const Divider(color: AppColors.glassBorder, height: 20),
+          row(l.scoreTotal, [for (final o in options) totalCell(o)], first: true),
+          for (final id in shown)
+            row(names[id]!, [
+              for (final o in options) axisCell(o, id, best(options.map((x) => axisScore(x, id)))),
+            ]),
+          if (waiting.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(Icons.hourglass_empty_rounded, size: 16, color: AppColors.textSecondary),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    l.scoreWaiting(waiting.join(', ')),
+                    style: AppText.caption.copyWith(color: AppColors.textSecondary),
+                  ),
+                ),
+              ],
+            ),
           ],
+          const SizedBox(height: 10),
+          Text(l.scoreNote, style: AppText.caption.copyWith(color: AppColors.textSecondary)),
         ],
       ),
+    );
+  }
+}
+
+/// Short rounded bar for a 0–100 score; dashed-looking empty track when there is no score.
+class _Bar extends StatelessWidget {
+  const _Bar(this.score, {this.highlight = false, this.thin = false});
+
+  final double? score;
+  final bool highlight;
+  final bool thin;
+
+  @override
+  Widget build(BuildContext context) {
+    final h = thin ? 6.0 : 8.0;
+    return LayoutBuilder(
+      builder: (context, c) {
+        final fill = score == null ? 0.0 : c.maxWidth * (score! / 100).clamp(0.02, 1.0);
+        return Container(
+          height: h,
+          width: c.maxWidth,
+          alignment: Alignment.centerLeft,
+          decoration: BoxDecoration(
+            color: score == null ? const Color(0x14FFFFFF) : const Color(0x26FFFFFF),
+            borderRadius: BorderRadius.circular(h),
+          ),
+          child: Container(
+            width: fill,
+            height: h,
+            decoration: BoxDecoration(
+              color: highlight ? AppColors.lime : const Color(0xB3FFFFFF),
+              borderRadius: BorderRadius.circular(h),
+            ),
+          ),
+        );
+      },
     );
   }
 }
