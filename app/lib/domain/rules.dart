@@ -65,8 +65,16 @@ bool _daysFit(TaskTemplate t, SeasonInfo? season) {
 }
 
 bool conditionHolds(Condition c, DailyIndices data) {
-  final v = data[c.index]?.value;
-  if (v == null) return false;
+  var v = data[c.index]?.value;
+  if (v == null && c.index == 'salinity_canal') {
+    v = data['salinity_forecast_max']?.value;
+  } else if (v == null && c.index == 'salinity_forecast_max') {
+    v = data['salinity_canal']?.value;
+  }
+  if (v == null) {
+    if (c.op == '!=' && c.value == true) return true;
+    return false;
+  }
   if (v is num && c.value is num) {
     final a = v, b = c.value as num;
     return switch (c.op) {
@@ -97,7 +105,11 @@ String fillTemplate(String template, DailyIndices data) =>
         final d = data.season?.dayInSeason;
         return d == null ? '?' : '$d';
       }
-      final ind = data[m.group(1)!];
+      final key = m.group(1)!;
+      final ind = data[key] ??
+          (key == 'salinity_canal'
+              ? data['salinity_forecast_max']
+              : (key == 'salinity_forecast_max' ? data['salinity_canal'] : null));
       final v = m.group(2) != null ? ind?.normal : ind?.value;
       if (v == null || v is bool) return '?';
       return formatValue(m.group(3) != null && v is num ? (v * 10).toDouble() : v);

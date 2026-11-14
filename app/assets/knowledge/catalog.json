@@ -1385,8 +1385,8 @@
         },
         {
           "index": "field_water",
-          "op": "==",
-          "value": false
+          "op": "!=",
+          "value": true
         }
       ],
       "reason": "10 ngày qua mưa {rain_10d} mm, mọi năm cùng lúc khoảng {rain_10d.normal} mm. Lúa đang cần ruộng có nước.",
@@ -1430,12 +1430,12 @@
       "title": "Trữ nước ngọt vào ruộng",
       "when": [
         {
-          "index": "salinity_forecast_max",
+          "index": "salinity_canal",
           "op": ">=",
           "value": 1
         }
       ],
-      "reason": "Mặn dự báo khoảng {salinity_forecast_max} phần ngàn tới cống gần ruộng. Lúa đang ở giai đoạn dễ bị mặn hại.",
+      "reason": "Mặn ở cống gần ruộng {salinity_canal} phần ngàn. Lúa đang ở giai đoạn dễ bị mặn hại, nên đóng cống trữ nước ngọt.",
       "options": [
         {
           "id": "bom",
@@ -1459,8 +1459,7 @@
         }
       ],
       "source": "Chi cục TT&BVTV TP Cần Thơ 2026 [toàn văn] (lúc làm đòng, trổ bông chỉ dùng nước < 1‰)",
-      "icon": "nuoc_ngot",
-      "pending_data": "Chờ dữ liệu dự báo mặn: pipeline chưa xuất chỉ số salinity_forecast_max (chưa có nguồn máy đọc được, bảng việc 'Rủi ro mặn'). Chưa có thì việc này không bao giờ hiện."
+      "icon": "nuoc_ngot"
     },
     {
       "id": "han_nong_tro",
