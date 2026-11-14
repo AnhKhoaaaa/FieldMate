@@ -169,44 +169,47 @@ def test_nguong_co_nguon():
     assert "Xiao" in src and "Nguyen" in src
 
 
-# --- Relative elevation (NASADEM): secondary evidence, only adjusts confidence ---
+# --- Flood history (`flood_frequency`): secondary evidence, only adjusts confidence (replaces NASADEM) ---
 
 from core.series import Confidence  # noqa: E402
-from indices.crop_type import CropCall, apply_elevation  # noqa: E402
+from indices.crop_type import CropCall, apply_flood_history  # noqa: E402
 
 
 def _call(group: str, level: str) -> CropCall:
     return CropCall(group, T0, DAY, Confidence(level, "lý do gốc"))
 
 
-def test_do_cao_hop_nhom_cay_thi_nang_toi_da_vua():
-    up = apply_elevation(_call("cay_mau", "thap"), 1.5, RULES)
-    assert (up.group, up.confidence.level) == ("cay_mau", "vua")
-    assert "đất cao hơn ruộng xung quanh" in up.confidence.reason and up.confidence.reason.startswith("lý do gốc")
-    # Already "medium" does not go up to "high": elevation is weak evidence.
-    assert apply_elevation(_call("lua", "vua"), -2.0, RULES).confidence.level == "vua"
+def test_ruong_hay_ngap_hop_lua_thi_nang_toi_da_vua():
+    up = apply_flood_history(_call("lua", "thap"), 0.75, RULES)
+    assert (up.group, up.confidence.level) == ("lua", "vua")
+    assert "đất trũng" in up.confidence.reason and up.confidence.reason.startswith("lý do gốc")
+    # Already "medium" does not go up to "high": the flood count is weak evidence.
+    assert apply_flood_history(_call("mat_nuoc", "vua"), 1.0, RULES).confidence.level == "vua"
 
 
-def test_do_cao_trai_nhom_cay_thi_ha_mot_bac_khong_doi_nhom():
-    down = apply_elevation(_call("lua", "cao"), 1.2, RULES)
-    assert (down.group, down.confidence.level) == ("lua", "vua")
-    assert "ít giống lúa" in down.confidence.reason
-    assert apply_elevation(_call("mat_nuoc", "vua"), 2.0, RULES).confidence.level == "thap"
-    assert apply_elevation(_call("cay_lau_nam", "vua"), -1.0, RULES).confidence.level == "thap"
+def test_ruong_hay_ngap_trai_cay_trong_can_thi_ha_mot_bac_khong_doi_nhom():
+    down = apply_flood_history(_call("cay_mau", "cao"), 0.5, RULES)
+    assert (down.group, down.confidence.level) == ("cay_mau", "vua")
+    assert "ít giống cây màu" in down.confidence.reason
+    assert apply_flood_history(_call("mia", "vua"), 0.6, RULES).confidence.level == "thap"
+    assert apply_flood_history(_call("cay_lau_nam", "vua"), 0.9, RULES).confidence.level == "thap"
 
 
-def test_chenh_it_hay_khong_co_so_thi_giu_nguyen():
-    c = _call("lua", "vua")
-    assert apply_elevation(c, 0.5, RULES) == c
-    assert apply_elevation(c, None, RULES) == c
-    assert apply_elevation(_call("chua_ro", "thap"), 3.0, RULES) == _call("chua_ro", "thap")
+def test_it_ngap_hay_khong_co_so_thi_giu_nguyen():
+    """A field that rarely floods may just have dikes: no evidence either way."""
+    c = _call("cay_mau", "vua")
+    assert apply_flood_history(c, 0.25, RULES) == c
+    assert apply_flood_history(c, 0.0, RULES) == c
+    assert apply_flood_history(c, None, RULES) == c
+    assert apply_flood_history(_call("chua_ro", "thap"), 1.0, RULES) == _call("chua_ro", "thap")
 
 
-def test_crop_history_dung_do_cao():
-    """Rice with flooding seen by one source only (medium), field 2 m higher than its surroundings: lowered to low, still rice."""
-    calls = crop_history(_series("NDVI", _rice_ndvi), DAY, lswi=_series("LSWI", _flooded_start), rel_elev=2.0)
+def test_crop_history_dung_tan_suat_ngap_khong_con_do_cao():
+    """Rice with flooding seen by one source only (medium): a flood-prone field keeps it medium, never above."""
+    calls = crop_history(_series("NDVI", _rice_ndvi), DAY, lswi=_series("LSWI", _flooded_start), flood_freq=1.0)
     rice = [c for c in calls if c.group == "lua"]
-    assert len(rice) == 1 and rice[0].confidence.level == "thap"
+    assert len(rice) == 1 and rice[0].confidence.level == "vua" and "đất trũng" in rice[0].confidence.reason
+    assert "elev_high_m" not in RULES["crop_type"] and "flood_prone_min" in RULES["crop_type"]
 
 
 def _drop(s: Series, lo: int, hi: int) -> Series:

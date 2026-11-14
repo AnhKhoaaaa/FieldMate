@@ -28,7 +28,7 @@
   },
   "indices": {
    "type": "object",
-   "description": "Mỗi chỉ số có đủ 3 trường: giá trị, đơn vị, độ tin cậy (luật cứng 4). progress_lag_days (ngày): số âm là cây chậm hơn dự kiến, số dương là nhanh hơn. Khóa sổ đất : consecutive_rice_seasons (vụ), flood_frequency (tỉ lệ 0–1), neighbor_flooded_pct (%), fallow_days_per_year (ngày), cash_crop_seasons_5y (vụ), straw_burn_count (lần trong 15 vụ gần nhất), soil_texture (chữ, ví dụ 'Đất sét nặng, hơi chua').",
+   "description": "Mỗi chỉ số có đủ 3 trường: giá trị, đơn vị, độ tin cậy (luật cứng 4). progress_lag_days (ngày): số âm là cây chậm hơn dự kiến, số dương là nhanh hơn. Khóa sổ đất : consecutive_rice_seasons (vụ), flood_frequency (tỉ lệ 0–1), neighbor_flooded_pct (%), fallow_days_per_year (ngày), cash_crop_seasons_5y (vụ), straw_burn_count (lần trong 15 vụ gần nhất), soil_texture (chữ, ví dụ 'Đất sét nặng, hơi chua'). Khóa so với cánh đồng 500 m quanh ruộng (ảnh HLS 30 m, mỗi ô 0,09 ha không phải một thửa): peer_same_crop_pct (% diện tích có vụ gần đây cùng nhóm cây), peer_sync_sow_pct (%, độ đồng pha xuống giống: % diện tích cùng nhóm cây và gieo lệch không quá 15 ngày, từ 0.1.2), peer_ndvi_gap (độ xanh, ruộng mình trừ trung vị ruộng cùng cây cùng đợt; thửa dưới 0,5 ha có độ tin cậy thấp và không dùng để báo bệnh). Khóa trạm quan trắc Mekong Rynan ở cống gần ruộng (từ 0.1.2, đọc knowledge/local-sources/rynan-*.json; chưa có trạm hay số quá cũ thì value null): salinity_canal (‰, độ mặn nước ở cống), tide_level (cm, mực nước triều ở cống), ph_canal (pH), ec_canal (mS/cm, độ dẫn điện), bph_light_trap (con/bẫy/đêm, rầy nâu vào bẫy đèn). data_as_of.mekong_rynan là ngày số đo trạm mới nhất đã dùng.",
    "additionalProperties": { "$ref": "#/$defs/indicator" }
   },
   "weekly_series": {

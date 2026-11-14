@@ -20,14 +20,14 @@ from indices.climate import rain_onset, soil_moisture_anomaly
 from indices.disease import SEASON_NAMES, disease_risk, season_of
 from indices.ecostress import confirm_deficit, upland_water_stress
 from indices.knowledge import load_crop
-from indices.neighbors import cluster_pixels, measure_scope, surrounding_flooded
+from indices.neighbors import cluster_pixels, field_area_ha, measure_scope, surrounding_flooded
 from indices.rules import load_rules
 from core.series import Confidence, Indicator
 from indices.soil_log import close_overdue, current_sow, find_seasons, greenness, optical_flood, season_events, soil_log
 from indices.stage import progress_lag, stage_by_heat
 from indices.water import field_water, flood_frequency, observations, water_events
 from indices.weather import _effective_end, gdd, heat_days, rain_sum, rh2m, water_deficit, weekly_series
-from ingest import bulletin, forecast, imerg, power, synthetic
+from ingest import bulletin, forecast, imerg, power, rynan, synthetic
 
 PIPELINE_DIR = Path(__file__).resolve().parent
 DEFAULT_FIELD = PIPELINE_DIR.parent / "contracts" / "field.example.json"
@@ -42,7 +42,7 @@ NOT_POWER = ("PRECIP_IMERG", "PRECIP_IMERG_CLIM", "SM_ROOTZONE")
 CLIMATE_KEYS = ("PRECIP_IMERG_CLIM",)
 
 
-def satellite_indicators(field: dict, day: date, sat_dir: Path, radar_dir: Path | None = None, expected_length: int | None = None, dem_path: Path | None = None) -> tuple[dict, dict, list, object, object, list, object]:
+def satellite_indicators(field: dict, day: date, sat_dir: Path, radar_dir: Path | None = None, expected_length: int | None = None) -> tuple[dict, dict, list, object, object, list, object]:
     """Soil ledger, field water, flood frequency and surrounding fields from the AppEEARS images in [sat_dir]. Only images up to [day] are used.
     With [expected_length] (season length): an overdue running season hidden by clouds is closed by the overdue rule (soil_log.close_overdue).
     Returns (indicators, latest image date per source, seasons found, optical flooding series, VH series,
@@ -93,7 +93,13 @@ def satellite_indicators(field: dict, day: date, sat_dir: Path, radar_dir: Path 
         out["neighbor_flooded_pct"] = surrounding_flooded(flood_stack, center, day, exclude=own)
     else:
         out["neighbor_flooded_pct"] = surrounding_flooded(None, (0, 0), day)
-    out.update(crop_indicators(field, day, sat_dir, radar_dir, dem_path, points=points, ndvi=ndvi, lswi=lswi, vh=vh, hls=hls))
+    out.update(crop_indicators(field, day, sat_dir, radar_dir, points=points, ndvi=ndvi, lswi=lswi, vh=vh, hls=hls,
+                               flood_freq=out["flood_frequency"].value))
+    if scope.value == "cum_ruong":
+        # Small field: these numbers come from the surrounding field cluster, not from the field's own pixels (idea doc §3.2).
+        for key in CLUSTER_KEYS:
+            if key in out and out[key].value is not None:
+                out[key] = _with_reason(out[key], CLUSTER_REASON)
     as_of = {}
     if ndvi.values:
         as_of["nasa_hls"] = max(ndvi.values)
@@ -104,9 +110,10 @@ def satellite_indicators(field: dict, day: date, sat_dir: Path, radar_dir: Path 
     return out, as_of, seasons, flood, vh, obs, esi
 
 
-def crop_indicators(field: dict, day: date, sat_dir: Path, radar_dir: Path | None, dem_path: Path | None, *, points, ndvi, lswi, vh, hls) -> dict:
-    """Crop group of the field (`crop_group`, indices/crop_type.py) and comparison with surrounding fields of the same group
-    (`peer_same_crop_pct`, `peer_ndvi_gap`, indices/peers.py). NASADEM elevation ([dem_path]) only adjusts confidence.
+def crop_indicators(field: dict, day: date, sat_dir: Path, radar_dir: Path | None, *, points, ndvi, lswi, vh, hls, flood_freq: float | None = None) -> dict:
+    """Crop group of the field (`crop_group`, indices/crop_type.py) and comparison with the surrounding field area of the same group
+    (`peer_same_crop_pct`, `peer_sync_sow_pct`, `peer_ndvi_gap`, indices/peers.py). The flood history ([flood_freq], `flood_frequency`)
+    only adjusts confidence; NASADEM elevation is no longer used (meter-level error, measured in 2000).
     Without EVI, NDWI or VV (older demo downloads lack them) the rules use NDVI and skip those signs."""
     from indices.crop_type import crop_history, current_crop, recent_call
     from indices.peers import peer_comparison
@@ -118,15 +125,10 @@ def crop_indicators(field: dict, day: date, sat_dir: Path, radar_dir: Path | Non
         from ingest import opera_rtc
 
         vv = opera_rtc.read_vv_series(radar_dir, points=points).until(day)
-    rel = None
-    if dem_path is not None and dem_path.exists():
-        from ingest.dem import relative_elevation
-
-        rel = relative_elevation(dem_path, [(c["lat"], c["lon"]) for c in field["grid"]["cells"]] or [(field["centroid"]["lat"], field["centroid"]["lon"])])
     calls = crop_history(
         ndvi, day,
         evi=evi if evi.values else None, lswi=lswi, vh=vh, vv=vv if vv is not None and vv.values else None,
-        ndwi=ndwi if ndwi.values else None, rel_elev=rel,
+        ndwi=ndwi if ndwi.values else None, flood_freq=flood_freq,
     )
     from indices.crop_type import season_history
 
@@ -134,7 +136,7 @@ def crop_indicators(field: dict, day: date, sat_dir: Path, radar_dir: Path | Non
     ndvi_stack = appeears.read_stack(sat_dir, appeears.LAYERS["hls_s30_ndvi"], until=day)
     lswi_stack = appeears.read_stack(sat_dir, appeears.LAYERS["hls_s30_ndmi"], until=day)
     field_rc = [ndvi_stack.rc_of(c["lat"], c["lon"]) for c in field["grid"]["cells"]] if ndvi_stack else []
-    out.update(peer_comparison(ndvi_stack, field_rc, day, lswi_stack=lswi_stack, field_call=recent_call(calls, day)))
+    out.update(peer_comparison(ndvi_stack, field_rc, day, lswi_stack=lswi_stack, field_call=recent_call(calls, day), field_area_ha=field_area_ha(field)))
     return out
 
 
@@ -180,6 +182,21 @@ def _flood_stack(appeears, sat_dir: Path, day: date):
 
 
 FALLOW_REASON = "ruộng đang nghỉ, vệ tinh chưa thấy vụ mới"
+# Indicators read from the field's points; for a small field those points are the surrounding field cluster.
+CLUSTER_KEYS = ("ndvi", "field_water", "flood_frequency", "consecutive_rice_seasons", "fallow_days_per_year", "cash_crop_seasons_5y", "soil_rest_status")
+CLUSTER_REASON = "đo chung cho cụm ruộng quanh thửa vì mỗi ô ảnh vệ tinh rộng 30 m, lớn so với thửa"
+
+
+def trusted_value(ind: Indicator) -> float | None:
+    """Value of a station indicator that may drive a warning: only at "medium" confidence or above, i.e. a recent reading
+    from a station file marked verified (ingest/rynan.py). Unverified or stale counts stay visible but warn nothing (hard rule 2)."""
+    return ind.value if ind.confidence.level in ("vua", "cao") else None
+
+
+def _with_reason(ind: Indicator, extra: str) -> Indicator:
+    from dataclasses import replace
+
+    return replace(ind, confidence=Confidence(ind.confidence.level, f"{ind.confidence.reason}; {extra}"))
 
 
 def run(
@@ -194,12 +211,13 @@ def run(
     sat_dir: Path | None = None,
     radar_dir: Path | None = None,
     forecast_archive: dict | None = None,
-    dem_path: Path | None = None,
+    rynan_stations: tuple | None = None,
 ) -> dict:
     """Compute the indicators of [day] from the shared table [table] (and the satellite images in [sat_dir] when present). Only data up to [day] is used.
 
     [sow] None: take the sowing date from satellite (needs [sat_dir]). For a fallow field the season-based indicators stay empty.
-    [forecast_archive]: forecast archive keyed by issue date (ingest/forecast.py); only the release issued on [day] is read."""
+    [forecast_archive]: forecast archive keyed by issue date (ingest/forecast.py); only the release issued on [day] is read.
+    [rynan_stations]: Mekong Rynan stations (ingest/rynan.py); None reads knowledge/local-sources/rynan-*.json."""
     params = load_crop(crop)
     # Field files uploaded by the app only have a boundary and no grid cells: build 30 m grid cells inside the boundary.
     from ingest.geo import with_grid
@@ -213,7 +231,7 @@ def run(
     esi = None
     rice = crop == "lua"
     if sat_dir is not None:
-        sat, sat_as_of, seasons, flood, vh, obs, esi = satellite_indicators(field, day, sat_dir, radar_dir, season_length, dem_path)
+        sat, sat_as_of, seasons, flood, vh, obs, esi = satellite_indicators(field, day, sat_dir, radar_dir, season_length)
         # The 15-season strip in the Soil Ledger tab is not an indicator (no value, no unit), so it is exported as its own key.
         history = sat.pop("_season_history", None)
         ndvi_series = sat.pop("_ndvi_series", None)
@@ -263,6 +281,9 @@ def run(
         indicators.update(sat)
     else:
         indicators["measure_scope"] = measure_scope(field)[0]
+    # Local station at the sluice gate (salinity, tide, water quality, light trap): what satellites cannot measure. Readings up to [day] only.
+    station, station_day = rynan.indicators(lat, field["centroid"]["lon"], day, rynan_stations)
+    indicators.update(station)
 
     season: dict = {"crop": crop}
     if sow is not None:
@@ -285,12 +306,17 @@ def run(
     # and BVTV bulletins are only those signed up to [day] (hard rule 5).
     fc = forecast.block(forecast_archive, day)
     news = bulletin.latest(lat, field["centroid"]["lon"], day)
-    # When this field is less green than same-crop, same-wave fields nearby, raise the confidence of the warning (idea doc §9.4).
+    # When this field is less green than same-crop, same-wave fields nearby, raise the confidence of the warning (idea doc §9.4);
+    # not for fields under 0.5 ha, whose 30 m pixels all touch the dikes. The light trap count raises the level only for
+    # diseases with a risk_rule.light_trap_rule in knowledge/benh.json, and only when the count is trusted (see trusted_value).
     peer = sat.get("peer_ndvi_gap") if sat_dir is not None else None
+    rules = load_rules()
     risks = (
         disease_risk(table, sow=sow, day=day, params=params, forecast=fc, bulletin=news,
                      peer_gap=peer.value if peer is not None else None,
-                     peer_gap_warn=load_rules()["crop_type"]["peer_gap_warn"])
+                     peer_gap_warn=rules["crop_type"]["peer_gap_warn"],
+                     field_area_ha=field_area_ha(field), peer_min_area_ha=rules["small_field"]["min_area_ha"],
+                     light_trap=trusted_value(station["bph_light_trap"]))
         if crop == "lua" and sow is not None
         else None
     )
@@ -309,6 +335,8 @@ def run(
     if "SM_ROOTZONE" in table and table["SM_ROOTZONE"].last_date(day):
         as_of["nasa_smap"] = table["SM_ROOTZONE"].last_date(day)
     as_of.update(sat_as_of)
+    if station_day is not None:
+        as_of["mekong_rynan"] = station_day
     return build_daily(
         field_id=field["field_id"],
         day=day,
@@ -410,7 +438,6 @@ def main(argv: list[str] | None = None) -> Path:
     ap.add_argument("--radar-dir", type=Path, default=None, help="Thư mục bản cắt OPERA RTC-S1 (ví dụ data/raw/tra-cu/rtc-s1/clip), dùng để nhận ruộng ngập khi có mây")
     ap.add_argument("--sat-dir", type=Path, default=None, help="Thư mục ảnh AppEEARS (ví dụ data/raw/tra-cu/appeears-A); bỏ trống thì không tính sổ đất, ruộng xung quanh")
     ap.add_argument("--imerg-cache", type=Path, default=None, help="File cache mưa IMERG. Hiện không dùng: mưa chỉ lấy từ POWER")
-    ap.add_argument("--dem", type=Path, default=None, help="File ô NASADEM (.hgt) chứa thửa; có thì dùng độ cao tương đối khi nhận diện nhóm cây")
     ap.add_argument("--smap-dir", type=Path, default=None, help="Thư mục CSV SMAP của AppEEARS (ví dụ data/raw/tra-cu/appeears-C)")
     ap.add_argument("--forecast-archive", type=Path, default=None, help="Kho dự báo theo ngày phát hành (gói demo: demo/du-bao/<gói>.json). Bỏ trống mà chạy POWER cho hôm nay thì lấy dự báo Open-Meteo")
     ap.add_argument("--out", type=Path, default=PIPELINE_DIR / "out")
@@ -429,7 +456,6 @@ def main(argv: list[str] | None = None) -> Path:
         synthetic_data=args.source == "synthetic",
         sat_dir=args.sat_dir,
         radar_dir=args.radar_dir,
-        dem_path=args.dem,
         forecast_archive=arch,
     )
     path = write_daily(doc, args.out)

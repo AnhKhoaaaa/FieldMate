@@ -305,3 +305,33 @@ def test_ruong_kem_xanh_hon_ruong_ben_canh_thi_tang_do_tin_cay():
     # Not used outside the susceptible stage.
     day = SOW + timedelta(days=5)
     assert disease.disease_risk(_table(SOW, day), sow=SOW, day=day, params=PARAMS, diseases=_rule(), peer_gap=-0.3, peer_gap_warn=-0.1)[0]["confidence"]["level"] == "thap"
+
+
+def test_thua_nho_khong_dung_chenh_do_xanh_de_bao_benh():
+    """Fields under 0.5 ha: every 30 m pixel touches the dikes, so the greenness gap does not raise disease confidence."""
+    table = _table(SOW, DAY, wet=_wet(DAY, 3))
+    kw = dict(sow=SOW, day=DAY, params=PARAMS, diseases=_rule(), peer_gap=-0.3, peer_gap_warn=-0.1, peer_min_area_ha=0.5)
+    small = disease.disease_risk(table, field_area_ha=0.27, **kw)[0]
+    big = disease.disease_risk(table, field_area_ha=1.2, **kw)[0]
+    assert small["confidence"]["level"] == "vua" and disease.PEER_REASON not in small["confidence"]["reason"]
+    assert big["confidence"]["level"] == "cao" and disease.PEER_REASON in big["confidence"]["reason"]
+
+
+def test_bay_den_chi_nang_muc_khi_kho_tri_thuc_co_nguong():
+    """Without a light_trap_rule in the knowledge base the trap count does nothing (no invented thresholds)."""
+    table = _table(SOW, DAY)  # dry weather: in season and in stage → "watch"
+    base = disease.disease_risk(table, sow=SOW, day=DAY, params=PARAMS, diseases=_rule())[0]
+    assert disease.disease_risk(table, sow=SOW, day=DAY, params=PARAMS, diseases=_rule(), light_trap=5000)[0] == base
+    rule = _rule(light_trap_rule={"chuan_bi_from": 500, "khan_from": 3000})
+    mid = disease.disease_risk(table, sow=SOW, day=DAY, params=PARAMS, diseases=rule, light_trap=800)[0]
+    assert mid["level"] == "chuan_bi" and "bẫy đèn của trạm gần ruộng bắt 800 con rầy nâu" in mid["confidence"]["reason"]
+    assert disease.SEASON_REASON not in mid["confidence"]["reason"] and mid["confidence"]["level"] == "vua"
+    assert disease.disease_risk(table, sow=SOW, day=DAY, params=PARAMS, diseases=rule, light_trap=3000)[0]["level"] == "khan"
+    low = disease.disease_risk(table, sow=SOW, day=DAY, params=PARAMS, diseases=rule, light_trap=100)[0]
+    assert low == disease.disease_risk(table, sow=SOW, day=DAY, params=PARAMS, diseases=rule)[0]
+    # Still capped without a bulletin.
+    capped = _rule(light_trap_rule={"chuan_bi_from": 500, "khan_from": 3000}, max_level_without_bulletin="chuan_bi")
+    assert disease.disease_risk(table, sow=SOW, day=DAY, params=PARAMS, diseases=capped, light_trap=4000)[0]["level"] == "chuan_bi"
+    # Outside the susceptible stage the trap does nothing.
+    early = SOW + timedelta(days=5)
+    assert disease.disease_risk(_table(SOW, early), sow=SOW, day=early, params=PARAMS, diseases=rule, light_trap=4000)[0]["level"] == "theo_doi"

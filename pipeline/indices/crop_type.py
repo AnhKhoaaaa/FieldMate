@@ -162,25 +162,26 @@ def classify_season(
     return call("chua_ro", "thap", "vụ dài hay ngắn khác thường, chưa xếp được nhóm cây")
 
 
-# Relative elevation (ingest/dem.py, NASADEM): secondary evidence, never changes the group. Groups suited to high ground, to low ground.
-_HIGH_FITS = {"cay_mau", "cay_lau_nam", "mia"}
+# Flood history (`flood_frequency`, indices/water.py): secondary evidence, never changes the group. A field that floods most flood
+# seasons outside its rice seasons is low-lying: that fits paddy rice and open water, not upland crops. Replaces NASADEM elevation
+# (removed 14/11/2026: integer meters measured in 2000, while high and low fields in the Mekong Delta differ by only 15–30 cm and
+# the delta has subsided since). A field that rarely floods says little (dikes), so it is not used as evidence for upland crops.
 _LOW_FITS = {"lua", "mat_nuoc"}
+_LOW_MISFITS = {"cay_mau", "cay_lau_nam", "mia"}
 _DOWN = {"cao": "vua", "vua": "thap", "thap": "thap"}
 
 
-def apply_elevation(call: CropCall, rel_elev: float | None, rules: dict) -> CropCall:
-    """Adjust confidence by the field's elevation relative to surrounding fields. Consistent with the group: raise "low" to "medium" (never above
-    "medium", since the elevation was measured in 2000 with meter-level error). Inconsistent: lower one step. Adds one sentence to the reason."""
-    r = rules["crop_type"]
-    if rel_elev is None or call.group not in _HIGH_FITS | _LOW_FITS:
+def apply_flood_history(call: CropCall, flood_freq: float | None, rules: dict) -> CropCall:
+    """Adjust confidence by how often the field floods outside rice seasons. Flood-prone and the group fits: raise "low" to
+    "medium" (never above "medium": the flood count itself has low confidence). Flood-prone and the group does not fit: lower one
+    step. Adds one sentence to the reason."""
+    if flood_freq is None or flood_freq < rules["crop_type"]["flood_prone_min"]:
         return call
-    high, low = rel_elev >= r["elev_high_m"], rel_elev <= r["elev_low_m"]
-    if not (high or low):
+    if call.group not in _LOW_FITS | _LOW_MISFITS:
         return call
-    fits = (high and call.group in _HIGH_FITS) or (low and call.group in _LOW_FITS)
-    where = "đất cao hơn ruộng xung quanh" if high else "đất trũng hơn ruộng xung quanh"
+    where = "ruộng hay ngập mùa lũ lúc không có vụ lúa, là đất trũng"
     level = call.confidence.level
-    if fits:
+    if call.group in _LOW_FITS:
         level = "vua" if level == "thap" else level
         why = f"{call.confidence.reason}; {where}, hợp với {GROUP_NAMES[call.group]}"
     else:
@@ -198,7 +199,7 @@ def crop_history(
     vh: Series | None = None,
     vv: Series | None = None,
     ndwi: Series | None = None,
-    rel_elev: float | None = None,
+    flood_freq: float | None = None,
     rules: dict | None = None,
 ) -> list[CropCall]:
     """Crop group of each season up to [day], oldest first. When the last year is open water, perennial or bare land,
@@ -213,8 +214,8 @@ def crop_history(
     # still has low year-round greenness, but the rising season must be kept.
     if land is not None and not any(c.end >= land.start for c in calls):
         calls = calls + [land]
-    # Relative elevation of the field (meters, ingest/dem.py): only adjusts confidence, never changes the group.
-    return [apply_elevation(c, rel_elev, rules) for c in calls]
+    # Flood history of the field (`flood_frequency`): only adjusts confidence, never changes the group.
+    return [apply_flood_history(c, flood_freq, rules) for c in calls]
 
 
 GROUP_SOURCES = ("NASA HLS", "NASA OPERA RTC-S1")

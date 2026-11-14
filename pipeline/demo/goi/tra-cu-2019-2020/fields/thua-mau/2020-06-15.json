@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1.1",
+  "schema_version": "0.1.2",
   "field_id": "thua-mau",
   "date": "2020-06-15",
   "_note": "Ngưỡng nông học: stages, stages_gdd là tham số nhóm, chưa có nguồn (knowledge/crops/lua.json). Ngưỡng vệ tinh, sổ đất, thửa nhỏ lấy từ pipeline/config/rules.sample.json [chưa xác minh].",
@@ -76,7 +76,7 @@
       "unit": "%",
       "confidence": {
         "level": "vua",
-        "reason": "số đo chung cho cả vùng, không riêng ruộng nhà mình"
+        "reason": "số đo chung cho cả vùng rộng chừng 50 km, không riêng ruộng nhà mình"
       },
       "sources": [
         "NASA POWER RH2M"
@@ -87,7 +87,7 @@
       "unit": "%",
       "confidence": {
         "level": "thap",
-        "reason": "so với 5 năm trước; vệ tinh đo ẩm đất theo ô rộng 9 km, là độ ẩm đất của cả vùng, không đo riêng ruộng nhà mình"
+        "reason": "so với 5 năm trước; vệ tinh đo ẩm đất theo ô rộng 9 km, chỉ cho biết cả vùng đang khô hay ẩm hơn mọi năm, không đo riêng ruộng nhà mình"
       },
       "sources": [
         "NASA SMAP SPL4SMGP"
@@ -154,7 +154,7 @@
       "unit": "vụ",
       "confidence": {
         "level": "vua",
-        "reason": "đếm từ ảnh vệ tinh các năm trước; từ 7/2016"
+        "reason": "đếm từ ảnh vệ tinh các năm trước; từ 7/2016; đo chung cho cụm ruộng quanh thửa vì mỗi ô ảnh vệ tinh rộng 30 m, lớn so với thửa"
       },
       "sources": [
         "NASA HLSS30_VI.020 NDVI + NASA HLSL30_VI.020 NDVI",
@@ -167,7 +167,7 @@
       "unit": "ngày",
       "confidence": {
         "level": "vua",
-        "reason": "trung bình 3 năm gần nhất; đếm từ ảnh vệ tinh các năm trước"
+        "reason": "trung bình 3 năm gần nhất; đếm từ ảnh vệ tinh các năm trước; đo chung cho cụm ruộng quanh thửa vì mỗi ô ảnh vệ tinh rộng 30 m, lớn so với thửa"
       },
       "sources": [
         "NASA HLSS30_VI.020 NDVI + NASA HLSL30_VI.020 NDVI",
@@ -180,7 +180,7 @@
       "unit": "vụ",
       "confidence": {
         "level": "vua",
-        "reason": "đếm từ ảnh vệ tinh các năm trước; từ 7/2016"
+        "reason": "đếm từ ảnh vệ tinh các năm trước; từ 7/2016; đo chung cho cụm ruộng quanh thửa vì mỗi ô ảnh vệ tinh rộng 30 m, lớn so với thửa"
       },
       "sources": [
         "NASA HLSS30_VI.020 NDVI + NASA HLSL30_VI.020 NDVI",
@@ -193,7 +193,7 @@
       "unit": "mức",
       "confidence": {
         "level": "vua",
-        "reason": "xếp theo số vụ lúa liền nhau và số ngày ruộng nghỉ; đếm từ ảnh vệ tinh các năm trước"
+        "reason": "xếp theo số vụ lúa liền nhau và số ngày ruộng nghỉ; đếm từ ảnh vệ tinh các năm trước; đo chung cho cụm ruộng quanh thửa vì mỗi ô ảnh vệ tinh rộng 30 m, lớn so với thửa"
       },
       "sources": [
         "NASA HLSS30_VI.020 NDVI + NASA HLSL30_VI.020 NDVI",
@@ -215,7 +215,7 @@
       "unit": "",
       "confidence": {
         "level": "vua",
-        "reason": "radar vệ tinh ngày 12/6/2020 thấy ruộng không ngập nước"
+        "reason": "radar vệ tinh ngày 12/6/2020 thấy ruộng không ngập nước; đo chung cho cụm ruộng quanh thửa vì mỗi ô ảnh vệ tinh rộng 30 m, lớn so với thửa"
       },
       "sources": [
         "NASA OPERA RTC-S1"
@@ -226,7 +226,7 @@
       "unit": "",
       "confidence": {
         "level": "thap",
-        "reason": "0 trong 4 mùa lũ (2016–2019) ruộng ngập lúc không có vụ lúa, đếm từ ảnh vệ tinh; cách đếm ngập ngoài vụ chưa được kiểm"
+        "reason": "0 trong 4 mùa lũ (2016–2019) ruộng ngập lúc không có vụ lúa, đếm từ ảnh vệ tinh; cách đếm ngập ngoài vụ chưa được kiểm; đo chung cho cụm ruộng quanh thửa vì mỗi ô ảnh vệ tinh rộng 30 m, lớn so với thửa"
       },
       "sources": [
         "NASA HLS",
@@ -260,7 +260,7 @@
       "unit": "nhóm cây",
       "confidence": {
         "level": "vua",
-        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên; đất trũng hơn ruộng xung quanh, hợp với lúa"
+        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên"
       },
       "sources": [
         "NASA HLS",
@@ -272,7 +272,18 @@
       "unit": "%",
       "confidence": {
         "level": "vua",
-        "reason": "277 trên 312 ruộng có vụ gần đây trong vòng 500 m đang trồng lúa; 340 ruộng nữa chưa rõ trồng gì"
+        "reason": "24,9 trên 28,1 ha có vụ gần đây trong vòng 500 m đang trồng lúa; 30,6 ha nữa chưa rõ trồng gì"
+      },
+      "sources": [
+        "NASA HLS NDVI + NDMI"
+      ]
+    },
+    "peer_sync_sow_pct": {
+      "value": 67,
+      "unit": "%",
+      "confidence": {
+        "level": "vua",
+        "reason": "18,7 trên 28,1 ha có vụ gần đây trong vòng 500 m trồng lúa và xuống giống lệch ruộng mình không quá 15 ngày; 30,6 ha nữa chưa rõ trồng gì"
       },
       "sources": [
         "NASA HLS NDVI + NDMI"
@@ -287,6 +298,61 @@
       },
       "sources": [
         "NASA HLS NDVI + NDMI"
+      ]
+    },
+    "salinity_canal": {
+      "value": null,
+      "unit": "‰",
+      "confidence": {
+        "level": "thap",
+        "reason": "chưa có số đo của trạm quan trắc ở cống gần ruộng"
+      },
+      "sources": [
+        "Mekong Rynan"
+      ]
+    },
+    "tide_level": {
+      "value": null,
+      "unit": "cm",
+      "confidence": {
+        "level": "thap",
+        "reason": "chưa có số đo của trạm quan trắc ở cống gần ruộng"
+      },
+      "sources": [
+        "Mekong Rynan"
+      ]
+    },
+    "ph_canal": {
+      "value": null,
+      "unit": "pH",
+      "confidence": {
+        "level": "thap",
+        "reason": "chưa có số đo của trạm quan trắc ở cống gần ruộng"
+      },
+      "sources": [
+        "Mekong Rynan"
+      ]
+    },
+    "ec_canal": {
+      "value": null,
+      "unit": "mS/cm",
+      "confidence": {
+        "level": "thap",
+        "reason": "chưa có số đo của trạm quan trắc ở cống gần ruộng"
+      },
+      "sources": [
+        "Mekong Rynan"
+      ]
+    },
+    "bph_light_trap": {
+      "value": null,
+      "unit": "con/bẫy/đêm",
+      "confidence": {
+        "level": "thap",
+        "reason": "chưa có số đo của trạm quan trắc ở cống gần ruộng"
+      },
+      "sources": [
+        "Mekong Rynan"
       ]
     }
   },
@@ -426,15 +492,15 @@
       "crop": "lua",
       "confidence": {
         "level": "vua",
-        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên, nhưng mây che quãng giữa nên không rõ cây xanh lên lúc nào; đất trũng hơn ruộng xung quanh, hợp với lúa"
+        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên, nhưng mây che quãng giữa nên không rõ cây xanh lên lúc nào"
       }
     },
     {
       "label": "ĐX 2017",
       "crop": "lua",
       "confidence": {
-        "level": "vua",
-        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên, nhưng mây che quãng giữa nên không rõ cây xanh lên lúc nào; vụ dài bất thường, có thể là hai vụ liền nhau bị mây che; đất trũng hơn ruộng xung quanh, hợp với lúa"
+        "level": "thap",
+        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên, nhưng mây che quãng giữa nên không rõ cây xanh lên lúc nào; vụ dài bất thường, có thể là hai vụ liền nhau bị mây che"
       }
     },
     {
@@ -442,23 +508,23 @@
       "crop": "lua",
       "confidence": {
         "level": "vua",
-        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên; đất trũng hơn ruộng xung quanh, hợp với lúa"
+        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên"
       }
     },
     {
       "label": "TĐ 2017",
       "crop": "lua",
       "confidence": {
-        "level": "vua",
-        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên; vụ dài bất thường, có thể là hai vụ liền nhau bị mây che; đất trũng hơn ruộng xung quanh, hợp với lúa"
+        "level": "thap",
+        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên; vụ dài bất thường, có thể là hai vụ liền nhau bị mây che"
       }
     },
     {
       "label": "HT 2018",
       "crop": "lua",
       "confidence": {
-        "level": "vua",
-        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên; vụ dài bất thường, có thể là hai vụ liền nhau bị mây che; đất trũng hơn ruộng xung quanh, hợp với lúa"
+        "level": "thap",
+        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên; vụ dài bất thường, có thể là hai vụ liền nhau bị mây che"
       }
     },
     {
@@ -466,7 +532,7 @@
       "crop": "lua",
       "confidence": {
         "level": "vua",
-        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên; đất trũng hơn ruộng xung quanh, hợp với lúa"
+        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên"
       }
     },
     {
@@ -474,7 +540,7 @@
       "crop": "lua",
       "confidence": {
         "level": "cao",
-        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên, cả ảnh thường và ảnh xuyên mây cùng thấy; đất trũng hơn ruộng xung quanh, hợp với lúa"
+        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên, cả ảnh thường và ảnh xuyên mây cùng thấy"
       }
     },
     {
@@ -490,7 +556,7 @@
       "crop": "lua",
       "confidence": {
         "level": "vua",
-        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên; đất trũng hơn ruộng xung quanh, hợp với lúa"
+        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên"
       }
     }
   ],

@@ -80,7 +80,9 @@ def field_water(obs: list[Obs], day: date, *, rules: dict | None = None) -> Indi
         return Indicator(None, unit, Confidence("thap", f"không có lượt vệ tinh nào trong {w['max_age_days']} ngày qua"), (SRC_OPT, SRC_RADAR))
     by = "radar vệ tinh" if last.by == "radar" else "ảnh vệ tinh trời quang"
     if last.state == CANOPY:
-        why = f"{by} ngày {_fmt(last.day)} thấy lúa đã giao tán, không nhìn được nước dưới lá"
+        # C-band radar (OPERA RTC-S1) bounces off a closed rice canopy; optical images cannot see through leaves either.
+        blind = "sóng radar không xuyên qua lớp lá lúa dày" if last.by == "radar" else "ảnh thường không nhìn xuyên qua lá"
+        why = f"{by} ngày {_fmt(last.day)} thấy lúa đã giao tán, {blind} nên không biết dưới gốc còn nước hay không"
         return Indicator(None, unit, Confidence("thap", why), _sources(last.by))
     seen = "thấy ruộng có nước" if last.state == WET else "thấy ruộng không ngập nước"
     level = "vua" if age <= w["fresh_days"] else "thap"

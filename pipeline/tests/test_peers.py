@@ -64,7 +64,7 @@ def test_ruong_minh_kem_xanh_hon_ruong_lua_cung_dot():
     out = peer_comparison(ndvi, [CENTER], DAY, lswi_stack=lswi)
     gap = out["peer_ndvi_gap"]
     assert gap.value == -0.2 and gap.unit == "độ xanh"
-    assert "ruộng lúa gieo cùng đợt" in gap.confidence.reason and "5/4/2020" in gap.confidence.reason
+    assert "ha lúa gieo cùng đợt" in gap.confidence.reason and "5/4/2020" in gap.confidence.reason
     share = out["peer_same_crop_pct"]
     assert 75 <= share.value <= 95  # the east side (about 14% of the circle) is an orchard, a different crop group
     assert "đang trồng lúa" in share.confidence.reason
@@ -79,10 +79,15 @@ def test_chi_so_voi_ruong_gieo_cung_dot():
     """The west side sown 30 days late is excluded from the comparison group, although it is also rice."""
     ndvi, lswi = _stacks(field_drop=0.2, late_west=True)
     gap = peer_comparison(ndvi, [CENTER], DAY, lswi_stack=lswi)["peer_ndvi_gap"]
-    n_peers = int(gap.confidence.reason.split("so với ")[1].split(" ")[0])
+    n_peers = _ha_in(gap.confidence.reason)
     _, lswi2 = _stacks()
-    all_peers = int(peer_comparison(_stacks(field_drop=0.2)[0], [CENTER], DAY, lswi_stack=lswi2)["peer_ndvi_gap"].confidence.reason.split("so với ")[1].split(" ")[0])
+    all_peers = _ha_in(peer_comparison(_stacks(field_drop=0.2)[0], [CENTER], DAY, lswi_stack=lswi2)["peer_ndvi_gap"].confidence.reason)
     assert n_peers < all_peers
+
+
+def _ha_in(reason: str) -> float:
+    """Area in ha right after "so với " in a reason (Vietnamese decimal comma)."""
+    return float(reason.split("so với ")[1].split(" ")[0].replace(",", "."))
 
 
 def test_khong_nhin_truoc():
@@ -129,3 +134,47 @@ def test_ruong_chua_ro_khong_tinh_vao_ti_le_chi_neu_so_luong():
     share = peer_comparison(ndvi, [CENTER], DAY, lswi_stack=lswi)["peer_same_crop_pct"]
     assert share.value == 100
     assert "chưa rõ trồng gì" in share.confidence.reason
+
+
+def test_do_dong_pha_xuong_giong_chi_tinh_dien_tich_cung_dot():
+    """The west side is rice too but sown 30 days late: it counts for same-crop share, not for sowing synchrony."""
+    ndvi, lswi = _stacks(late_west=True, east_orchard=False)
+    out = peer_comparison(ndvi, [CENTER], DAY, lswi_stack=lswi)
+    share, sync = out["peer_same_crop_pct"], out["peer_sync_sow_pct"]
+    assert share.value == 100 and sync.unit == "%"
+    assert 60 <= sync.value < 100  # columns 0–11 of the circle are sown late
+    assert "xuống giống lệch ruộng mình không quá 15 ngày" in sync.confidence.reason
+
+
+def test_ly_do_noi_theo_dien_tich_khong_dem_ruong():
+    """A 30 m pixel is not a field: reasons give hectares, never "N ruộng"."""
+    import re
+
+    ndvi, lswi = _stacks(field_drop=0.2)
+    for ind in peer_comparison(ndvi, [CENTER], DAY, lswi_stack=lswi).values():
+        assert not re.search(r"\d+ ruộng", ind.confidence.reason), ind.confidence.reason
+        assert " ha" in ind.confidence.reason
+
+
+def test_thua_nho_thi_chenh_do_xanh_tin_cay_thap():
+    ndvi, lswi = _stacks(field_drop=0.2)
+    small = peer_comparison(ndvi, [CENTER], DAY, lswi_stack=lswi, field_area_ha=0.27)["peer_ndvi_gap"]
+    big = peer_comparison(ndvi, [CENTER], DAY, lswi_stack=lswi, field_area_ha=2.0)["peer_ndvi_gap"]
+    assert small.value == big.value == -0.2
+    assert small.confidence.level == "thap" and "thửa nhỏ hơn 0,5 ha" in small.confidence.reason
+    assert big.confidence.level == "vua" and "thửa nhỏ" not in big.confidence.reason
+
+
+def test_khong_co_anh_thi_ca_ba_chi_so_deu_trong():
+    out = peer_comparison(None, [CENTER], DAY)
+    assert set(out) == {"peer_same_crop_pct", "peer_sync_sow_pct", "peer_ndvi_gap"}
+    assert all(i.value is None for i in out.values())
+
+
+def test_cay_lau_nam_khong_co_do_dong_pha():
+    """An orchard has no sowing wave: sowing synchrony is empty with a reason, the same-crop share still counts."""
+    ndvi, lswi = _stacks()
+    orchard = CropCall("cay_lau_nam", T0, DAY, Confidence("vua", "x"))
+    out = peer_comparison(ndvi, [CENTER], DAY, lswi_stack=lswi, field_call=orchard)
+    assert out["peer_sync_sow_pct"].value is None and "không có đợt xuống giống" in out["peer_sync_sow_pct"].confidence.reason
+    assert out["peer_same_crop_pct"].value is not None

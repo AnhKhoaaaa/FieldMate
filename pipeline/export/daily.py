@@ -9,7 +9,7 @@ from pathlib import Path
 
 from core.series import Indicator
 
-SCHEMA_VERSION = "0.1.1"
+SCHEMA_VERSION = "0.1.2"
 
 
 def build_daily(
@@ -59,7 +59,8 @@ def write_daily(doc: dict, out_dir: Path, *, latest: bool = True) -> Path:
     folder.mkdir(parents=True, exist_ok=True)
     text = json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
     dated = folder / f"{doc['date']}.json"
-    dated.write_text(text, encoding="utf-8")
+    # newline="\n": write LF on Windows too, so a rebuild there does not rewrite every line of the committed package.
+    dated.write_text(text, encoding="utf-8", newline="\n")
     if latest:
-        (folder / "latest.json").write_text(text, encoding="utf-8")
+        (folder / "latest.json").write_text(text, encoding="utf-8", newline="\n")
     return dated

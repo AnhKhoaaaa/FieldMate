@@ -12,7 +12,8 @@ from core.series import Confidence, Indicator, Series, days_back, same_day_in_ye
 from indices.knowledge import CropParams
 from ingest import synthetic
 
-REGION_REASON = "số đo chung cho cả vùng, không riêng ruộng nhà mình"
+# NASA POWER is a grid cell of about 0.5° × 0.625° (~50 × 60 km): regional climate, not the field.
+REGION_REASON = "số đo chung cho cả vùng rộng chừng 50 km, không riêng ruộng nhà mình"
 SYNTHETIC_REASON = "số giả để thử app, không phải số đo thật"
 
 

@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1.1",
+  "schema_version": "0.1.2",
   "field_id": "thua-mau",
   "date": "2026-10-01",
   "_note": "File mẫu viết tay. Mọi số là minh họa, chưa phải dữ liệu thật.",
@@ -9,7 +9,8 @@
     "smap_l4": "2026-09-27",
     "hls": "2026-09-28",
     "sentinel1_rtc": "2026-09-29",
-    "salinity_forecast": "2026-09-26"
+    "salinity_forecast": "2026-09-26",
+    "mekong_rynan": "2026-09-29"
   },
   "season": {
     "crop": "lua",
@@ -120,6 +121,54 @@
       "normal": 1,
       "confidence": { "level": "vua", "reason": "đo cho cả vùng, không riêng ruộng nhà mình" },
       "sources": ["NASA POWER T2M_MAX"]
+    },
+    "peer_same_crop_pct": {
+      "value": 92,
+      "unit": "%",
+      "confidence": { "level": "vua", "reason": "36,5 trên 39,7 ha có vụ gần đây trong vòng 500 m đang trồng lúa" },
+      "sources": ["NASA HLS NDVI + NDMI"]
+    },
+    "peer_sync_sow_pct": {
+      "value": 71,
+      "unit": "%",
+      "confidence": { "level": "vua", "reason": "28,2 trên 39,7 ha có vụ gần đây trong vòng 500 m trồng lúa và xuống giống lệch ruộng mình không quá 15 ngày" },
+      "sources": ["NASA HLS NDVI + NDMI"]
+    },
+    "peer_ndvi_gap": {
+      "value": -0.04,
+      "unit": "độ xanh",
+      "confidence": { "level": "vua", "reason": "so với 28,2 ha lúa gieo cùng đợt trong vòng 500 m, ảnh trời quang ngày 28/9/2026" },
+      "sources": ["NASA HLS NDVI + NDMI"]
+    },
+    "salinity_canal": {
+      "value": 0.4,
+      "unit": "‰",
+      "confidence": { "level": "vua", "reason": "trạm đo ở cống Cần Chông, cách ruộng chừng 6 km, đo ngày 29/9/2026; số của cống, không đo riêng trong ruộng" },
+      "sources": ["Mekong Rynan cống Cần Chông"]
+    },
+    "tide_level": {
+      "value": 135,
+      "unit": "cm",
+      "confidence": { "level": "vua", "reason": "trạm đo ở cống Cần Chông, cách ruộng chừng 6 km, đo ngày 29/9/2026; số của cống, không đo riêng trong ruộng" },
+      "sources": ["Mekong Rynan cống Cần Chông"]
+    },
+    "ph_canal": {
+      "value": 7.1,
+      "unit": "pH",
+      "confidence": { "level": "vua", "reason": "trạm đo ở cống Cần Chông, cách ruộng chừng 6 km, đo ngày 29/9/2026; số của cống, không đo riêng trong ruộng" },
+      "sources": ["Mekong Rynan cống Cần Chông"]
+    },
+    "ec_canal": {
+      "value": 0.8,
+      "unit": "mS/cm",
+      "confidence": { "level": "vua", "reason": "trạm đo ở cống Cần Chông, cách ruộng chừng 6 km, đo ngày 29/9/2026; số của cống, không đo riêng trong ruộng" },
+      "sources": ["Mekong Rynan cống Cần Chông"]
+    },
+    "bph_light_trap": {
+      "value": null,
+      "unit": "con/bẫy/đêm",
+      "confidence": { "level": "thap", "reason": "trạm đo ở cống Cần Chông, cách ruộng chừng 6 km; trạm chưa có số rầy nâu vào bẫy đèn trong 3 ngày qua" },
+      "sources": ["Mekong Rynan"]
     }
   },
   "weekly_series": [
