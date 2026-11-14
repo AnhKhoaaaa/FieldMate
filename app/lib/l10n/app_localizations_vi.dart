@@ -1353,6 +1353,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String get srcImerg => 'NASA GPM IMERG · ô ~10 km';
 
   @override
+  String forecastSource(String source) {
+    return 'Nguồn dự báo: $source';
+  }
+
+  @override
+  String get forecastSimulated =>
+      'Bản demo: dự báo mô phỏng, lấy số đo NASA POWER của các ngày sau cộng thêm sai số như dự báo thật. Không dùng số của tương lai để tính việc.';
+
+  @override
   String get srcHls => 'NASA HLS · 30 m, theo cụm ruộng';
 
   @override

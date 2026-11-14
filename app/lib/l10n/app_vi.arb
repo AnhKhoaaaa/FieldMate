@@ -1139,6 +1139,15 @@
   },
   "srcPower": "NASA POWER · ô ~50 km",
   "srcImerg": "NASA GPM IMERG · ô ~10 km",
+  "forecastSource": "Nguồn dự báo: {source}",
+  "@forecastSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastSimulated": "Bản demo: dự báo mô phỏng, lấy số đo NASA POWER cộng thêm sai số; không phải bản dự báo thật đã phát hành ngày đó.",
   "srcHls": "NASA HLS · 30 m, theo cụm ruộng",
   "srcOpera": "NASA OPERA radar · 30 m",
   "srcSmap": "NASA SMAP · ô 9 km, cả vùng",

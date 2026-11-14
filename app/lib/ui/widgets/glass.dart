@@ -179,7 +179,7 @@ class CardHeader extends StatelessWidget {
 
 /// Standalone stat tile (§6, StatTile): label on top, big number, subline.
 class StatTile extends StatelessWidget {
-  const StatTile({super.key, required this.label, required this.value, this.sub, this.valueColor, this.confidence});
+  const StatTile({super.key, required this.label, required this.value, this.sub, this.valueColor, this.confidence, this.source});
 
   final Widget label;
   final String value;
@@ -188,6 +188,9 @@ class StatTile extends StatelessWidget {
 
   /// When set, shows a confidence dot in the top-right corner (ConfidenceDot).
   final Confidence? confidence;
+
+  /// Data behind the number, shown when the confidence dot is tapped.
+  final String? source;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -205,7 +208,7 @@ class StatTile extends StatelessWidget {
                 child: label,
               ),
             ),
-            if (confidence != null) ConfidenceDot(confidence!),
+            if (confidence != null) ConfidenceDot(confidence!, source: source),
           ],
         ),
         if (sub != null) Text(sub!, style: AppText.caption),
@@ -222,7 +225,7 @@ class StatTile extends StatelessWidget {
 
 /// One column of the 3-number row (StatRow), like the reference's Humidity / Clouds / UV Index.
 class StatColumn {
-  const StatColumn({required this.icon, required this.label, required this.value, this.sub, this.confidence});
+  const StatColumn({required this.icon, required this.label, required this.value, this.sub, this.confidence, this.source});
 
   final IconData icon;
   final String label;
@@ -231,6 +234,9 @@ class StatColumn {
 
   /// When set, shows a confidence dot next to the number (ConfidenceDot).
   final Confidence? confidence;
+
+  /// Data behind the number, shown when the confidence dot is tapped.
+  final String? source;
 }
 
 class StatRow extends StatelessWidget {
@@ -265,7 +271,7 @@ class StatRow extends StatelessWidget {
                           textAlign: TextAlign.center,
                         ),
                       ),
-                      if (c.confidence != null) ConfidenceDot(c.confidence!),
+                      if (c.confidence != null) ConfidenceDot(c.confidence!, source: c.source),
                     ],
                   ),
                   if (c.sub != null) Text(c.sub!, style: AppText.caption, textAlign: TextAlign.center),
@@ -366,9 +372,10 @@ Color confidenceColor(ConfidenceLevel c) => switch (c) {
   ConfidenceLevel.unknown => AppColors.textMuted,
 };
 
-void _showConfidence(BuildContext context, Confidence c) {
+void _showConfidence(BuildContext context, Confidence c, [String? source]) {
   final l = AppLocalizations.of(context);
-  final text = c.reason.isEmpty ? l.confShort(confidenceWord(l, c.level)) : l.confidenceLine(confidenceWord(l, c.level), c.reason);
+  final conf = c.reason.isEmpty ? l.confShort(confidenceWord(l, c.level)) : l.confidenceLine(confidenceWord(l, c.level), c.reason);
+  final text = source == null ? conf : '$conf\n${l.scoreSources(source)}';
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(text)));
@@ -378,10 +385,13 @@ void _showConfidence(BuildContext context, Confidence c) {
 /// Color never stands alone: tapping shows "Chắc cỡ nào: … (reason)", and the screen has
 /// a color legend (ConfidenceLegend). The hit area is larger than the dot for big fingers.
 class ConfidenceDot extends StatelessWidget {
-  const ConfidenceDot(this.confidence, {super.key, this.size = 10});
+  const ConfidenceDot(this.confidence, {super.key, this.size = 10, this.source});
 
   final Confidence confidence;
   final double size;
+
+  /// Data behind the number (e.g. "NASA POWER · ô ~50 km"), shown with the confidence when the dot is tapped.
+  final String? source;
 
   @override
   Widget build(BuildContext context) {
@@ -391,7 +401,7 @@ class ConfidenceDot extends StatelessWidget {
       label: l.confShort(confidenceWord(l, confidence.level)),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: () => _showConfidence(context, confidence),
+        onTap: () => _showConfidence(context, confidence, source),
         child: Padding(
           padding: const EdgeInsets.all(6),
           child: Container(

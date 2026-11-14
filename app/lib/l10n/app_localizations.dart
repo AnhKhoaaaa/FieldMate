@@ -2314,6 +2314,18 @@ abstract class AppLocalizations {
   /// **'NASA GPM IMERG · ô ~10 km'**
   String get srcImerg;
 
+  /// No description provided for @forecastSource.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nguồn dự báo: {source}'**
+  String forecastSource(String source);
+
+  /// No description provided for @forecastSimulated.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản demo: dự báo mô phỏng, lấy số đo NASA POWER của các ngày sau cộng thêm sai số như dự báo thật. Không dùng số của tương lai để tính việc.'**
+  String get forecastSimulated;
+
   /// No description provided for @srcHls.
   ///
   /// In vi, this message translates to:

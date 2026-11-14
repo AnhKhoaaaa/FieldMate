@@ -441,14 +441,27 @@ void main() {
     expect(find.text('Xếp theo ưu tiên của bạn: Lời nhiều là chính.'), findsNothing);
   });
 
-  testWidgets('hàng 3 số ở tab Hôm nay ghi nguồn NASA và độ phân giải thật', (tester) async {
+  testWidgets('nguồn chỉ hiện khi chạm: chấm độ tin cậy ghi nguồn NASA và độ phân giải', (tester) async {
     _phone(tester);
     await tester.pumpWidget(_app(sampleData: false));
     await tester.pumpAndSettle();
-    // Sample file: rain from GPM IMERG, water deficit and hot days from POWER.
-    final line = find.text('Nguồn: NASA GPM IMERG · ô ~10 km + NASA POWER · ô ~50 km');
-    await _scrollTo(tester, line);
-    expect(line, findsOneWidget);
+    // No source line sits under the cards.
+    expect(find.textContaining('Nguồn: '), findsNothing);
+    await _scrollTo(tester, find.text('Mưa 10 ngày'));
+    await tester.tap(find.descendant(of: find.byType(StatRow), matching: find.byType(ConfidenceDot)).first);
+    await tester.pump();
+    // Sample file: rain from GPM IMERG.
+    expect(find.textContaining('Nguồn: NASA GPM IMERG · ô ~10 km'), findsOneWidget);
+  });
+
+  testWidgets('chạm chip dự báo thì ghi nguồn dự báo', (tester) async {
+    _phone(tester);
+    await tester.pumpWidget(_app(sampleData: false));
+    await tester.pumpAndSettle();
+    await _scrollTo(tester, find.text('dự báo ra 30/9'));
+    await tester.tap(find.text('dự báo ra 30/9'));
+    await tester.pump();
+    expect(find.text('Nguồn dự báo: Open-Meteo'), findsOneWidget);
   });
 
   testWidgets('màn hình laptop: 3 cách làm xếp 3 cột, 4 tab nằm trong cột giữa, không tràn chữ', (tester) async {
@@ -827,7 +840,7 @@ void main() {
     expect(dots, findsNWidgets(3));
     await tester.tap(dots.first);
     await tester.pump();
-    expect(find.text('Chắc cỡ nào: cao (số mưa vệ tinh đo cho ô rộng chừng 11 km quanh ruộng)'), findsOneWidget);
+    expect(find.textContaining('Chắc cỡ nào: cao (số mưa vệ tinh đo cho ô rộng chừng 11 km quanh ruộng)'), findsOneWidget);
     // Tapping the dot does not open Crop Condition like tapping the whole stat row.
     expect(find.text('Tiến độ'), findsNothing);
     await _scrollTo(tester, find.text('Chấm cạnh số:'));

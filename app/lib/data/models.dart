@@ -143,11 +143,17 @@ class ForecastDay {
 }
 
 class Forecast {
-  const Forecast({required this.issued, required this.days});
+  const Forecast({required this.issued, required this.days, this.source, this.simulated = false});
 
   /// Forecast issue date. No-lookahead rule: not after the file's computation date.
   final DateTime? issued;
   final List<ForecastDay> days;
+
+  /// Where the forecast comes from, e.g. Open-Meteo; in the demo pack "NASA POWER cộng sai số".
+  final String? source;
+
+  /// Demo pack: built from observations plus error to mimic a forecast issued that day (§11.1), not a real forecast.
+  final bool simulated;
 
   static Forecast? fromJson(Object? json) {
     if (json is! Map) return null;
@@ -157,7 +163,14 @@ class Forecast {
         if (d is Map && _date(d['date']) != null)
           ForecastDay(_date(d['date'])!, rainMm: n(d['rain_mm']), rhMax: n(d['rh_max']), tMin: n(d['t_min']), tMax: n(d['t_max'])),
     ];
-    return days.isEmpty ? null : Forecast(issued: _date(json['issued']), days: days);
+    return days.isEmpty
+        ? null
+        : Forecast(
+            issued: _date(json['issued']),
+            days: days,
+            source: json['source']?.toString(),
+            simulated: json['simulated_from_observations'] == true,
+          );
   }
 }
 
