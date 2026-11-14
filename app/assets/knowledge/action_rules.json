@@ -1,0 +1,3946 @@
+{
+  "schema_version": "1.0.3",
+  "_meta": {
+    "changelog_1_0_3": "13/11/2026, Khang: app đọc thẳng bảng này (app/assets/knowledge/action_rules.json là bản chép, test báo khi lệch). catalog_task_id: rut_nuoc_chot_gat -> thao_nuoc_truoc_gat, awd_rut_nuoc -> rut_nuoc_phoi_ruong (cùng việc với kho việc của app, app giữ bản trong kho để khỏi báo trùng); quyet_dinh_luan_canh_dat -> transitions (luân canh có phần riêng).",
+    "title": "Bảng băm quy đổi chỉ số sang hành động gợi ý cho nông hộ ĐBSCL",
+    "owner": "Nguyên (Data/Pipeline & Demo)",
+    "purpose": "Cấu trúc tra cứu O(1) kiểu bảng băm cho hàm suggest_actions(daily_indices), ánh xạ từ (crop, stage, indicator_buckets) sang luật kích hoạt, điều kiện chặn/bỏ qua, mức ưu tiên, giải quyết xung đột và lời khuyên mộc mạc không chứa thuật ngữ cấm.",
+    "lookup_complexity": "O(1) theo khóa hash_buckets.by_crop_stage, hash_buckets.by_indicator và hash_buckets.by_state_signature; O(k) đánh giá điều kiện trên tập k luật ứng viên (k <= 22 mỗi giai đoạn lúa).",
+    "contract_alignment": {
+      "schema": "contracts/daily-indices.schema.json (0.1.1)",
+      "pipeline_entry": "pipeline/run_day.py",
+      "direct_daily_indices": [
+        "rain_10d",
+        "rain_onset",
+        "rain_onset_lag_days",
+        "rain_onset_15d_prob",
+        "rh2m",
+        "soil_moisture_anomaly",
+        "gdd",
+        "water_deficit_7d",
+        "heat_days_35c",
+        "upland_water_stress",
+        "consecutive_rice_seasons",
+        "fallow_days_per_year",
+        "measure_scope",
+        "field_water",
+        "flood_frequency",
+        "ndvi",
+        "neighbor_flooded_pct"
+      ],
+      "derived_from_daily_doc_or_nasa": {
+        "crop": "season.crop",
+        "stage": "season.stage",
+        "day_in_season": "season.day_in_season",
+        "days_to_expected_harvest": "season.expected_length_days - season.day_in_season",
+        "ndvi_diff_normal": "indices.ndvi.value - indices.ndvi.normal",
+        "power_lag_days": "(date - data_as_of.nasa_power).days (lưu ý POWER thực tế trễ ~3 ngày, weather.MAX_LAG_DAYS = 7)",
+        "harvest_event": "Có sự kiện trong season_events với type == 'harvest'",
+        "fallow_days": "Số ngày nghỉ giữa ngày gặt gần nhất (season_events[type='harvest']) tới ngày đang xét/sạ; KHÁC với indices.fallow_days_per_year (trung bình ngày nghỉ/năm trong 3 năm)",
+        "fallow_days_after_dx": "Số ngày nghỉ sau vụ Đông Xuân gần nhất (suy từ season_events[type='harvest'])",
+        "rain_24h": "NASA POWER PRECTOTCORR 1 ngày gần nhất (cần bổ sung xuất ở run_day.py hoặc truyền qua extra_inputs; không dùng IMERG cho chạy hằng ngày vì trễ vài tháng)",
+        "t2m": "NASA POWER T2M ngày gần nhất (đã có trong bảng power.fetch, chưa xuất riêng ở run_day.py)",
+        "t2m_max": "NASA POWER T2M_MAX ngày gần nhất (đã có trong bảng power.fetch, chưa xuất riêng ở run_day.py)",
+        "t2m_min": "NASA POWER T2M_MIN ngày gần nhất (đã có trong bảng power.fetch, chưa xuất riêng ở run_day.py)",
+        "ws2m": "NASA POWER WS2M ngày gần nhất (đã có trong bảng power.fetch, chưa xuất riêng ở run_day.py)",
+        "confidence": "Độ tin cậy thấp nhất / của chỉ số chính đang xét (cao | vua | thap)",
+        "season_name": "season.season_name (dong_xuan | he_thu | thu_dong)",
+        "rain_10d_ratio_normal": "indices.rain_10d.value / indices.rain_10d.normal (null nếu normal = 0 hoặc thiếu)"
+      },
+      "external_or_field_inputs": [
+        "salinity_forecast_max",
+        "canal_salinity_now",
+        "soil_salinity",
+        "ph",
+        "lcc_score",
+        "bph_per_tiller",
+        "light_trap_peak",
+        "moth_peak_5_7d_ago",
+        "root_toxicity_black",
+        "sheath_blight_above_half_stem",
+        "bulletin_active.*",
+        "storm_alert_48h",
+        "heavy_rain_forecast_48h",
+        "forecast_flip",
+        "firms_fire",
+        "has_private_fresh_pond",
+        "sold_fresh_at_field",
+        "neighbor_recent_harvest",
+        "soil_type",
+        "transition",
+        "awd_cycles_done",
+        "tim_den_mm",
+        "fallow_days_planned",
+        "days_in_condition.*",
+        "disease_risk.*",
+        "days_to_sow",
+        "seed_germination_pct",
+        "sow_method",
+        "field_water_depth_cm",
+        "rain_expected_6h",
+        "weed_or_snail_high",
+        "snail_per_m2",
+        "deep_puddles",
+        "stand_gap_20cm",
+        "straw_on_field",
+        "wind_gust_alert",
+        "mouse_damage"
+      ]
+    },
+    "sources": [
+      "docs/02-nghien-cuu/bao-cao-quy-trinh-va-chi-so-lua-dbscl.md (Phần 1: 22 việc theo 7 giai đoạn; Phần 3: 23 luật chuẩn hóa)",
+      "docs/02-nghien-cuu/bao-cao-cay-luan-canh-dau-xanh-bap-dbscl.md (Phần D.1: 8 luật cây màu & luân canh)",
+      "docs/02-nghien-cuu/bang-quy-doi-nguong-chinh-thong-fao29-qcvn39-fao56.md",
+      "docs/02-nghien-cuu/danh-muc-hanh-dong-goi-y-he-thong.md",
+      "docs/02-nghien-cuu/bao-cao-kho-benh-khai-niem-va-nguon-dia-phuong.md",
+      "app/assets/knowledge/catalog.json",
+      "contracts/daily-indices.schema.json",
+      "pipeline/config/rules.sample.json",
+      "knowledge/benh.json (9 bệnh lúa: risk_rule, unverified)"
+    ],
+    "external_or_field_inputs_notes": {
+      "days_to_sow": "Số ngày còn tới ngày sạ dự kiến theo lịch xuống giống tập trung của xã (ngày; âm là đã qua)",
+      "seed_germination_pct": "Tỷ lệ nảy mầm của lô giống (%), từ bao bì giống xác nhận hoặc nông hộ thử nảy mầm",
+      "sow_method": "Cách sạ: sa_tay | sa_hang | may_bay (nông hộ báo một lần đầu vụ)",
+      "field_water_depth_cm": "Mực nước mặt ruộng đo tại ruộng (cm); vệ tinh chỉ cho field_water có/không",
+      "rain_expected_6h": "Dự báo có mưa trong 4–6 giờ tới (đài KTTV / dự báo địa phương)",
+      "weed_or_snail_high": "Nông hộ hoặc cán bộ báo cỏ/ốc bươu vàng dày, bắt tay không xuể",
+      "snail_per_m2": "Mật độ ốc bươu vàng đếm tại ruộng (con/m²)",
+      "deep_puddles": "Ruộng còn đọng vũng sâu cục bộ (thăm đồng)",
+      "stand_gap_20cm": "Có khoảng trống mạ từ 20×20 cm trở lên (thăm đồng)",
+      "straw_on_field": "Rơm rạ còn trên mặt ruộng (thăm đồng; FIRMS chỉ cho biết có đốt)",
+      "wind_gust_alert": "Tin cảnh báo gió giật / dông lốc của đài KTTV",
+      "mouse_damage": "Thấy chuột cắn phá bông, đổ từng chòm (thăm đồng)",
+      "soil_type": "phu_sa_ngot | phen_tiem_tang | phen_nang | man (nông hộ / sổ đất)"
+    },
+    "rule_schema_notes": {
+      "options[].show_when": "Điều kiện (cùng cú pháp clause) để hiện phương án đó; thiếu thì luôn hiện.",
+      "block_when.target_options": "Nếu có, block_when chỉ khóa các phương án liệt kê, không khóa cả luật.",
+      "disease_id": "Mã bệnh trong knowledge/benh.json mà luật cảnh báo bám theo.",
+      "max_level_without_bulletin": "Mức cao nhất khi không có bản tin BVTV (bulletin_active.<id>); lấy đúng từ knowledge/benh.json.",
+      "linked_rules": "Luật hay đi cùng hoặc dễ nhầm; hiển thị cạnh nhau, không chặn nhau."
+    },
+    "coverage_lua": {
+      "viec": {
+        "1.1": {
+          "rules": [
+            "chuan_bi_mua_sa",
+            "canh_bao_ray_nau"
+          ],
+          "note": "Nghỉ đất, né rầy; phương án cày ải (phù sa) / giữ ẩm (đất phèn) trong chuan_bi_mua_sa"
+        },
+        "1.2": {
+          "rules": [
+            "xu_ly_rom_va_say",
+            "ngo_doc_huu_co_phen"
+          ],
+          "note": "Nhánh truoc_vu của xu_ly_rom_va_say: Trichoderma tháo ráo 5–7 ngày hoặc gom rơm lên bờ"
+        },
+        "1.3": {
+          "rules": [
+            "xu_ly_phen_man_truoc_vu",
+            "chuan_bi_mua_sa",
+            "block_bom_man"
+          ],
+          "note": ""
+        },
+        "1.4": {
+          "rules": [
+            "chon_ngam_u_giong"
+          ],
+          "note": "Luật mới 1.0.2"
+        },
+        "2.1": {
+          "rules": [
+            "rut_nuoc_gieo_sa"
+          ],
+          "note": "Luật mới 1.0.2; chạy từ chiều hôm trước (truoc_vu, days_to_sow <= 1) tới 0 NSG"
+        },
+        "2.2": {
+          "rules": [
+            "quan_ly_nuoc_nay_mam",
+            "ret_tro",
+            "block_bom_man"
+          ],
+          "note": ""
+        },
+        "2.3": {
+          "rules": [
+            "quan_ly_co_oc_buou_vang"
+          ],
+          "note": "Luật mới 1.0.2"
+        },
+        "2.4": {
+          "rules": [
+            "bon_thuc_1",
+            "dam_tia_mat_do",
+            "ngo_doc_huu_co_phen"
+          ],
+          "note": "Gộp: bón thúc 1 ở bon_thuc_1, dặm tỉa ở dam_tia_mat_do (luật mới)"
+        },
+        "3.1": {
+          "rules": [
+            "bon_thuc_2"
+          ],
+          "note": ""
+        },
+        "3.2": {
+          "rules": [
+            "awd_rut_nuoc",
+            "tru_nuoc_ngot"
+          ],
+          "note": ""
+        },
+        "3.3": {
+          "rules": [
+            "canh_bao_dao_on",
+            "canh_bao_ray_nau",
+            "canh_bao_sau_cuon_la",
+            "ngo_doc_huu_co_phen",
+            "canh_bao_vang_lun",
+            "canh_bao_dom_nau"
+          ],
+          "note": ""
+        },
+        "4.1": {
+          "rules": [
+            "bon_don_dong"
+          ],
+          "note": ""
+        },
+        "4.2": {
+          "rules": [
+            "tru_nuoc_ngot",
+            "cho_nuoc",
+            "block_bom_man"
+          ],
+          "note": ""
+        },
+        "4.3": {
+          "rules": [
+            "canh_bao_kho_van",
+            "canh_bao_bac_la",
+            "canh_bao_dao_on",
+            "canh_bao_dom_soc_vi_khuan",
+            "canh_bao_thoi_be"
+          ],
+          "note": ""
+        },
+        "5.1": {
+          "rules": [
+            "han_nong_tro",
+            "ret_tro",
+            "cho_nuoc",
+            "mua_bao_luc_tro"
+          ],
+          "note": "Nhánh mưa bão/gió mạnh ở mua_bao_luc_tro (luật mới)"
+        },
+        "5.2": {
+          "rules": [
+            "canh_bao_dao_on",
+            "canh_bao_lem_lep_hat",
+            "canh_bao_ray_nau",
+            "canh_bao_lem_than"
+          ],
+          "note": ""
+        },
+        "6.1": {
+          "rules": [
+            "giu_am_ngam_sua",
+            "rut_nuoc_chot_gat"
+          ],
+          "note": "Giữ ẩm ngậm sữa ở giu_am_ngam_sua (luật mới); khơi rãnh/bơm tiêu là phương án mới của rut_nuoc_chot_gat"
+        },
+        "6.2": {
+          "rules": [
+            "canh_bao_ray_nau",
+            "rut_nuoc_chot_gat",
+            "giu_am_ngam_sua"
+          ],
+          "note": "Kiểm chuột cắn phá trong field_check/phương án"
+        },
+        "6.3": {
+          "rules": [
+            "rut_nuoc_chot_gat"
+          ],
+          "note": "Gộp chốt ngày gặt vào rut_nuoc_chot_gat"
+        },
+        "7.1": {
+          "rules": [
+            "xu_ly_rom_va_say"
+          ],
+          "note": ""
+        },
+        "7.2": {
+          "rules": [
+            "xu_ly_rom_va_say"
+          ],
+          "note": "Gộp sấy 24 giờ và phơi nắng đảo đều 2–3 giờ vào xu_ly_rom_va_say"
+        },
+        "7.3": {
+          "rules": [
+            "quyet_dinh_luan_canh_dat",
+            "R-CL-01",
+            "R-CL-02"
+          ],
+          "note": ""
+        }
+      },
+      "benh": {
+        "dao_on": "canh_bao_dao_on",
+        "bac_la": "canh_bao_bac_la",
+        "dom_soc_vi_khuan": "canh_bao_dom_soc_vi_khuan",
+        "thoi_be": "canh_bao_thoi_be",
+        "vang_la_chin_som": "canh_bao_vang_la_chin_som",
+        "kho_van": "canh_bao_kho_van",
+        "dom_nau": "canh_bao_dom_nau",
+        "vang_lun": "canh_bao_vang_lun",
+        "lem_than": "canh_bao_lem_than"
+      }
+    }
+  },
+  "banned_terms": [
+    "NDVI",
+    "GDD",
+    "ET",
+    "ET₀",
+    "ESI",
+    "Kc",
+    "SMAP",
+    "LSWI",
+    "NDWI",
+    "HLS",
+    "IMERG"
+  ],
+  "priority_scale": {
+    "0": "Cổng kiểm tra độ tin cậy & phạm vi đo (overlay luôn chạy trước/cùng khi confidence == 'thap' hoặc measure_scope == 'cum_ruong')",
+    "1": "An toàn sống còn & Khóa cứng (mặn xâm nhập, khóa luân canh ngập úng, cấm phun phổ rộng < 40 NSG, cấm BVTV < 10-14 ngày trước gặt, cấm Urê khi rễ đen/độc phèn)",
+    "2": "Canh tác khẩn & bảo vệ năng suất (tưới cứu hạn, chống sốc nhiệt/rét lúc trổ, rút AWD, bón đón đòng, cảnh báo dịch hại, rút nước/gặt/xử lý rơm)",
+    "3": "Dinh dưỡng cân đối, chuẩn bị đầu vụ & định hướng luân canh dài hạn"
+  },
+  "level_rank": {
+    "thap": 0,
+    "theo_doi": 1,
+    "chuan_bi": 2,
+    "khan": 3
+  },
+  "threshold_quantizer": {
+    "salinity_forecast_max": {
+      "unit": "‰",
+      "unit_aliases": ["g/l"],
+      "source_note": "Tương đương 1:1 với unit 'g/l' trong contracts/daily-indices.example.json (nguồn SIWRR / đài KTTV; không có trong dữ liệu NASA).",
+      "buckets": [
+        { "token": "sal:lt_0.5", "flags": ["sal:lt_1.0", "sal:lt_1.5"], "max_exclusive": 0.5 },
+        { "token": "sal:0.5_to_0.99", "flags": ["sal:lt_1.0", "sal:lt_1.5"], "min_inclusive": 0.5, "max_exclusive": 1.0 },
+        { "token": "sal:1.0_to_1.29", "flags": ["sal:ge_1.0", "sal:lt_1.5"], "min_inclusive": 1.0, "max_exclusive": 1.3 },
+        { "token": "sal:1.3_to_1.49", "flags": ["sal:ge_1.0", "sal:lt_1.5"], "min_inclusive": 1.3, "max_exclusive": 1.5 },
+        { "token": "sal:1.5_to_2.0", "flags": ["sal:ge_1.0", "sal:ge_1.5"], "min_inclusive": 1.5, "max_inclusive": 2.0 },
+        { "token": "sal:2.01_to_3.99", "flags": ["sal:ge_1.0", "sal:ge_1.5", "sal:gt_2.0"], "min_exclusive": 2.0, "max_exclusive": 4.0 },
+        { "token": "sal:ge_4.0", "flags": ["sal:ge_1.0", "sal:ge_1.5", "sal:gt_2.0", "sal:ge_4.0"], "min_inclusive": 4.0 }
+      ]
+    },
+    "water_deficit_7d": {
+      "unit": "mm",
+      "buckets": [
+        { "token": "def:lt_15", "flags": [], "max_exclusive": 15.0 },
+        { "token": "def:15_to_19.9", "flags": ["def:ge_15"], "min_inclusive": 15.0, "max_exclusive": 20.0 },
+        { "token": "def:20_to_24.9", "flags": ["def:ge_15", "def:ge_20"], "min_inclusive": 20.0, "max_exclusive": 25.0 },
+        { "token": "def:25_to_29.9", "flags": ["def:ge_15", "def:ge_20", "def:ge_25"], "min_inclusive": 25.0, "max_exclusive": 30.0 },
+        { "token": "def:ge_30", "flags": ["def:ge_15", "def:ge_20", "def:ge_25", "def:ge_30"], "min_inclusive": 30.0 }
+      ]
+    },
+    "upland_water_stress": {
+      "unit": "chỉ số 0–1",
+      "unit_aliases": ["ratio_0_1", "0-1", ""],
+      "source_note": "Khớp unit trong pipeline/indices/ecostress.py & pipeline/run_day.py (ECO_L4T_ESI.002; MAX_AGE_DAYS = 16; lúa trả null).",
+      "buckets": [
+        { "token": "esi:null", "flags": ["esi:null"], "is_null": true },
+        { "token": "esi:lt_0.25", "flags": ["esi:lt_0.50", "esi:lt_0.25"], "max_exclusive": 0.25 },
+        { "token": "esi:0.25_to_0.49", "flags": ["esi:lt_0.50"], "min_inclusive": 0.25, "max_exclusive": 0.5 },
+        { "token": "esi:ge_0.50", "flags": [], "min_inclusive": 0.5 }
+      ]
+    },
+    "heat_days_35c": {
+      "unit": "ngày",
+      "buckets": [
+        { "token": "heat:0", "flags": [], "max_exclusive": 1 },
+        { "token": "heat:1_to_2", "flags": ["heat:ge_1"], "min_inclusive": 1, "max_exclusive": 3 },
+        { "token": "heat:ge_3", "flags": ["heat:ge_1", "heat:ge_3"], "min_inclusive": 3 }
+      ]
+    },
+    "rh2m": {
+      "unit": "%",
+      "buckets": [
+        { "token": "rh:lt_75", "flags": ["rh:lt_85"], "max_exclusive": 75.0 },
+        { "token": "rh:75_to_79.9", "flags": ["rh:lt_85"], "min_inclusive": 75.0, "max_exclusive": 80.0 },
+        { "token": "rh:80_to_84.9", "flags": ["rh:lt_85", "rh:ge_80"], "min_inclusive": 80.0, "max_exclusive": 85.0 },
+        { "token": "rh:85_to_89.9", "flags": ["rh:ge_80", "rh:ge_85"], "min_inclusive": 85.0, "max_exclusive": 90.0 },
+        { "token": "rh:ge_90", "flags": ["rh:ge_80", "rh:ge_85", "rh:ge_90"], "min_inclusive": 90.0 }
+      ]
+    },
+    "t2m_min": {
+      "unit": "°C",
+      "source_note": "NASA POWER T2M_MIN đã tải trong ingest/power.py nhưng run_day.py chưa xuất ra daily-indices; suggest_actions đọc qua extra_inputs hoặc trả null an toàn khi thiếu.",
+      "buckets": [
+        { "token": "tmin:lt_15", "flags": ["tmin:lt_18", "tmin:lt_20"], "max_exclusive": 15.0 },
+        { "token": "tmin:15_to_17.9", "flags": ["tmin:lt_18", "tmin:lt_20"], "min_inclusive": 15.0, "max_exclusive": 18.0 },
+        { "token": "tmin:18_to_19.9", "flags": ["tmin:lt_20"], "min_inclusive": 18.0, "max_exclusive": 20.0 },
+        { "token": "tmin:20_to_20.9", "flags": [], "min_inclusive": 20.0, "max_exclusive": 21.0 },
+        { "token": "tmin:ge_21", "flags": [], "min_inclusive": 21.0 }
+      ]
+    },
+    "rain_24h": {
+      "unit": "mm",
+      "source_note": "NASA POWER PRECTOTCORR 1 ngày gần nhất (hoặc dự báo địa phương); run_day.py chưa xuất mặc định ra daily-indices, suggest_actions đọc qua extra_inputs hoặc bỏ qua an toàn khi thiếu.",
+      "buckets": [
+        { "token": "rain24:lt_10", "flags": [], "max_exclusive": 10.0 },
+        { "token": "rain24:10_to_24.9", "flags": ["rain24:ge_10"], "min_inclusive": 10.0, "max_exclusive": 25.0 },
+        { "token": "rain24:25_to_49.9", "flags": ["rain24:ge_10", "rain24:ge_25"], "min_inclusive": 25.0, "max_exclusive": 50.0 },
+        { "token": "rain24:50_to_100", "flags": ["rain24:ge_10", "rain24:ge_25", "rain24:ge_50"], "min_inclusive": 50.0, "max_inclusive": 100.0 },
+        { "token": "rain24:gt_100", "flags": ["rain24:ge_10", "rain24:ge_25", "rain24:ge_50"], "min_exclusive": 100.0 }
+      ]
+    },
+    "neighbor_flooded_pct": {
+      "unit": "%",
+      "buckets": [
+        { "token": "nbr:lt_30", "flags": ["nbr:lt_30"], "max_exclusive": 30.0 },
+        { "token": "nbr:30_to_70", "flags": ["nbr:30_to_70"], "min_inclusive": 30.0, "max_inclusive": 70.0 },
+        { "token": "nbr:gt_70", "flags": ["nbr:gt_70"], "min_exclusive": 70.0 }
+      ]
+    },
+    "flood_frequency": {
+      "unit": "",
+      "unit_aliases": ["ratio_0_1"],
+      "source_note": "Khớp unit '' trong pipeline/indices/water.py & contracts/daily-indices.example.json.",
+      "buckets": [
+        { "token": "fld:lt_0.5", "flags": ["fld:lt_0.5"], "max_exclusive": 0.5 },
+        { "token": "fld:ge_0.5", "flags": ["fld:ge_0.5"], "min_inclusive": 0.5 }
+      ]
+    },
+    "consecutive_rice_seasons": {
+      "unit": "vụ",
+      "buckets": [
+        { "token": "rice_seq:lt_3", "flags": [], "max_exclusive": 3 },
+        { "token": "rice_seq:3_to_8", "flags": ["rice_seq:ge_3"], "min_inclusive": 3, "max_exclusive": 9 },
+        { "token": "rice_seq:ge_9", "flags": ["rice_seq:ge_3", "rice_seq:ge_9"], "min_inclusive": 9 }
+      ]
+    },
+    "fallow_days": {
+      "unit": "ngày",
+      "derived_from": "season_events[type='harvest']",
+      "source_note": "Số ngày nghỉ giữa vụ gặt gần nhất tới ngày đang xét/sạ (KHÔNG phải chỉ số fallow_days_per_year trong daily-indices).",
+      "buckets": [
+        { "token": "fallow:lt_3", "flags": ["fallow:lt_7", "fallow:lt_14", "fallow:lt_21"], "max_exclusive": 3 },
+        { "token": "fallow:3_to_6", "flags": ["fallow:lt_7", "fallow:lt_14", "fallow:lt_21"], "min_inclusive": 3, "max_exclusive": 7 },
+        { "token": "fallow:7_to_13", "flags": ["fallow:lt_14", "fallow:lt_21"], "min_inclusive": 7, "max_exclusive": 14 },
+        { "token": "fallow:14_to_20", "flags": ["fallow:lt_21"], "min_inclusive": 14, "max_exclusive": 21 },
+        { "token": "fallow:ge_21", "flags": [], "min_inclusive": 21 }
+      ]
+    },
+    "ws2m": {
+      "unit": "m/s",
+      "source_note": "NASA POWER WS2M ngày gần nhất; mốc 3–4 m/s (sạ, phun) và 5–6 m/s (bạc lá, lem lép, mưa bão lúc trổ) đều [chưa xác minh].",
+      "buckets": [
+        { "token": "wind:lt_3", "flags": [], "max_exclusive": 3.0 },
+        { "token": "wind:3_to_3.9", "flags": ["wind:ge_3"], "min_inclusive": 3.0, "max_exclusive": 4.0 },
+        { "token": "wind:4_to_4.9", "flags": ["wind:ge_3", "wind:ge_4"], "min_inclusive": 4.0, "max_exclusive": 5.0 },
+        { "token": "wind:5_to_5.9", "flags": ["wind:ge_3", "wind:ge_4", "wind:ge_5"], "min_inclusive": 5.0, "max_exclusive": 6.0 },
+        { "token": "wind:ge_6", "flags": ["wind:ge_3", "wind:ge_4", "wind:ge_5", "wind:ge_6"], "min_inclusive": 6.0 }
+      ]
+    },
+    "t2m": {
+      "unit": "°C",
+      "source_note": "NASA POWER T2M ngày gần nhất; mốc theo knowledge/benh.json và các luật bệnh (20, 23, 25, 27, 28, 30, 32, 34 °C).",
+      "buckets": [
+        { "token": "t2m:lt_20", "flags": [], "max_exclusive": 20.0 },
+        { "token": "t2m:20_to_22.9", "flags": ["t2m:ge_20"], "min_inclusive": 20.0, "max_exclusive": 23.0 },
+        { "token": "t2m:23_to_24.9", "flags": ["t2m:ge_20", "t2m:ge_23"], "min_inclusive": 23.0, "max_exclusive": 25.0 },
+        { "token": "t2m:25_to_26.9", "flags": ["t2m:ge_20", "t2m:ge_23", "t2m:ge_25"], "min_inclusive": 25.0, "max_exclusive": 27.0 },
+        { "token": "t2m:27_to_27.9", "flags": ["t2m:ge_20", "t2m:ge_23", "t2m:ge_25", "t2m:ge_27"], "min_inclusive": 27.0, "max_exclusive": 28.0 },
+        { "token": "t2m:28_to_30", "flags": ["t2m:ge_20", "t2m:ge_23", "t2m:ge_25", "t2m:ge_27", "t2m:ge_28"], "min_inclusive": 28.0, "max_inclusive": 30.0 },
+        { "token": "t2m:30.1_to_32", "flags": ["t2m:ge_20", "t2m:ge_23", "t2m:ge_25", "t2m:ge_27", "t2m:ge_28", "t2m:gt_30"], "min_exclusive": 30.0, "max_inclusive": 32.0 },
+        { "token": "t2m:32.1_to_34", "flags": ["t2m:ge_20", "t2m:ge_23", "t2m:ge_25", "t2m:ge_27", "t2m:ge_28", "t2m:gt_30", "t2m:gt_32"], "min_exclusive": 32.0, "max_inclusive": 34.0 },
+        { "token": "t2m:gt_34", "flags": ["t2m:ge_20", "t2m:ge_23", "t2m:ge_25", "t2m:ge_27", "t2m:ge_28", "t2m:gt_30", "t2m:gt_32", "t2m:gt_34"], "min_exclusive": 34.0 }
+      ]
+    },
+    "day_in_season": {
+      "unit": "NSG",
+      "source_note": "season.day_in_season; mốc 0 (sạ), 6, 10, 12, 15, 40 NSG theo QĐ 4043 và Phần 1.",
+      "buckets": [
+        { "token": "day:lt_0", "flags": ["day:lt_40"], "max_exclusive": 0 },
+        { "token": "day:0", "flags": ["day:le_12", "day:lt_40"], "min_inclusive": 0, "max_exclusive": 1 },
+        { "token": "day:1_to_6", "flags": ["day:le_12", "day:lt_40"], "min_inclusive": 1, "max_exclusive": 7 },
+        { "token": "day:7_to_10", "flags": ["day:le_12", "day:lt_40"], "min_inclusive": 7, "max_exclusive": 11 },
+        { "token": "day:11_to_15", "flags": ["day:lt_40"], "min_inclusive": 11, "max_exclusive": 16 },
+        { "token": "day:16_to_39", "flags": ["day:lt_40"], "min_inclusive": 16, "max_exclusive": 40 },
+        { "token": "day:ge_40", "flags": ["day:ge_40"], "min_inclusive": 40 }
+      ]
+    },
+    "days_to_expected_harvest": {
+      "unit": "ngày",
+      "derived_from": "season.expected_length_days - season.day_in_season",
+      "source_note": "Mốc 7, 10–14, 15, 18 ngày theo QĐ 4043 1.4c và cấm BVTV < 10–14 ngày trước gặt.",
+      "buckets": [
+        { "token": "days_to_harvest:lt_7", "flags": ["days_to_harvest:lt_14"], "max_exclusive": 7 },
+        { "token": "days_to_harvest:7_to_13", "flags": ["days_to_harvest:7_to_15", "days_to_harvest:lt_14"], "min_inclusive": 7, "max_exclusive": 14 },
+        { "token": "days_to_harvest:14_to_15", "flags": ["days_to_harvest:7_to_15"], "min_inclusive": 14, "max_inclusive": 15 },
+        { "token": "days_to_harvest:16_to_18", "flags": ["days_to_harvest:gt_15"], "min_exclusive": 15, "max_inclusive": 18 },
+        { "token": "days_to_harvest:gt_18", "flags": ["days_to_harvest:gt_15", "days_to_harvest:gt_18"], "min_exclusive": 18 }
+      ]
+    },
+    "canal_salinity_now": {
+      "unit": "‰",
+      "unit_aliases": ["g/l"],
+      "source_note": "Độ mặn đo tại miệng cống (bút đo / trạm SIWRR); mốc 1,0‰ (Cần Thơ 2026) và 2,0‰ cấm ngâm ủ giống [chưa xác minh].",
+      "buckets": [
+        { "token": "canal:lt_1.0", "flags": ["canal:lt_1.0"], "max_exclusive": 1.0 },
+        { "token": "canal:1.0_to_2.0", "flags": ["canal:ge_1.0"], "min_inclusive": 1.0, "max_inclusive": 2.0 },
+        { "token": "canal:gt_2.0", "flags": ["canal:ge_1.0", "canal:gt_2.0"], "min_exclusive": 2.0 }
+      ]
+    }
+  },
+  "hash_buckets": {
+    "by_crop_stage": {
+      "lua|truoc_vu": [
+        "block_bom_man",
+        "chuan_bi_mua_sa",
+        "xu_ly_phen_man_truoc_vu",
+        "quyet_dinh_luan_canh_dat",
+        "chon_ngam_u_giong",
+        "rut_nuoc_gieo_sa",
+        "xu_ly_rom_va_say",
+        "xu_ly_do_tin_cay_thap"
+      ],
+      "lua|nay_mam": [
+        "block_bom_man",
+        "ngo_doc_huu_co_phen",
+        "ret_tro",
+        "quan_ly_nuoc_nay_mam",
+        "bon_thuc_1",
+        "canh_bao_ray_nau",
+        "canh_bao_sau_cuon_la",
+        "rut_nuoc_gieo_sa",
+        "quan_ly_co_oc_buou_vang",
+        "dam_tia_mat_do",
+        "canh_bao_dom_nau",
+        "canh_bao_vang_lun",
+        "xu_ly_do_tin_cay_thap"
+      ],
+      "lua|de_nhanh": [
+        "block_bom_man",
+        "ngo_doc_huu_co_phen",
+        "canh_bao_dao_on",
+        "canh_bao_bac_la",
+        "canh_bao_kho_van",
+        "canh_bao_ray_nau",
+        "canh_bao_sau_cuon_la",
+        "awd_rut_nuoc",
+        "bon_thuc_2",
+        "dam_tia_mat_do",
+        "canh_bao_dom_nau",
+        "canh_bao_vang_lun",
+        "xu_ly_do_tin_cay_thap"
+      ],
+      "lua|lam_dong": [
+        "block_bom_man",
+        "tru_nuoc_ngot",
+        "cho_nuoc",
+        "ret_tro",
+        "canh_bao_dao_on",
+        "canh_bao_bac_la",
+        "canh_bao_kho_van",
+        "canh_bao_lem_lep_hat",
+        "canh_bao_ray_nau",
+        "canh_bao_sau_cuon_la",
+        "bon_don_dong",
+        "canh_bao_dom_soc_vi_khuan",
+        "canh_bao_thoi_be",
+        "canh_bao_vang_la_chin_som",
+        "canh_bao_dom_nau",
+        "xu_ly_do_tin_cay_thap"
+      ],
+      "lua|tro_bong": [
+        "block_bom_man",
+        "tru_nuoc_ngot",
+        "han_nong_tro",
+        "ret_tro",
+        "cho_nuoc",
+        "canh_bao_lem_lep_hat",
+        "canh_bao_dao_on",
+        "canh_bao_bac_la",
+        "canh_bao_kho_van",
+        "canh_bao_ray_nau",
+        "canh_bao_sau_cuon_la",
+        "mua_bao_luc_tro",
+        "canh_bao_dom_soc_vi_khuan",
+        "canh_bao_thoi_be",
+        "canh_bao_vang_la_chin_som",
+        "canh_bao_dom_nau",
+        "canh_bao_lem_than",
+        "xu_ly_do_tin_cay_thap"
+      ],
+      "lua|chin": [
+        "block_bom_man",
+        "rut_nuoc_chot_gat",
+        "canh_bao_kho_van",
+        "canh_bao_lem_lep_hat",
+        "canh_bao_ray_nau",
+        "giu_am_ngam_sua",
+        "canh_bao_vang_la_chin_som",
+        "canh_bao_dom_nau",
+        "xu_ly_do_tin_cay_thap"
+      ],
+      "lua|sau_gat": [
+        "xu_ly_rom_va_say",
+        "quyet_dinh_luan_canh_dat",
+        "xu_ly_do_tin_cay_thap"
+      ],
+      "lua|*": [
+        "block_bom_man",
+        "canh_bao_ray_nau",
+        "xu_ly_do_tin_cay_thap"
+      ],
+      "dau_xanh|truoc_vu": [
+        "R-DX-01",
+        "R-CL-01",
+        "R-CL-02",
+        "R-CL-03"
+      ],
+      "dau_xanh|cay_con": [
+        "R-DX-01",
+        "R-DX-02",
+        "R-CL-03"
+      ],
+      "dau_xanh|ra_hoa": [
+        "R-DX-01",
+        "R-DX-02",
+        "R-DX-03",
+        "R-CL-03"
+      ],
+      "dau_xanh|tao_qua": [
+        "R-DX-01",
+        "R-DX-02",
+        "R-CL-03"
+      ],
+      "dau_xanh|chin": [
+        "R-DX-01",
+        "R-CL-03"
+      ],
+      "bap|truoc_vu": [
+        "R-BP-01",
+        "R-CL-01",
+        "R-CL-02",
+        "R-CL-03"
+      ],
+      "bap|cay_con": [
+        "R-BP-01",
+        "R-BP-02",
+        "R-CL-03"
+      ],
+      "bap|tro_co": [
+        "R-BP-01",
+        "R-BP-02",
+        "R-CL-03"
+      ],
+      "bap|chin": [
+        "R-BP-01",
+        "R-BP-02",
+        "R-CL-03"
+      ],
+      "transition|lua->lua": [
+        "R-CL-02",
+        "quyet_dinh_luan_canh_dat"
+      ],
+      "transition|lua->dau_xanh": [
+        "R-CL-01",
+        "R-CL-02",
+        "quyet_dinh_luan_canh_dat"
+      ],
+      "transition|lua->bap": [
+        "R-CL-01",
+        "R-CL-02",
+        "quyet_dinh_luan_canh_dat"
+      ],
+      "transition|dau_xanh->lua": [
+        "R-CL-02"
+      ],
+      "global|*": [
+        "xu_ly_do_tin_cay_thap"
+      ]
+    },
+    "by_indicator": {
+      "salinity_forecast_max": [
+        "block_bom_man",
+        "tru_nuoc_ngot",
+        "cho_nuoc",
+        "han_nong_tro",
+        "chuan_bi_mua_sa",
+        "xu_ly_phen_man_truoc_vu",
+        "quan_ly_nuoc_nay_mam",
+        "bon_thuc_1",
+        "bon_thuc_2",
+        "awd_rut_nuoc",
+        "bon_don_dong",
+        "ngo_doc_huu_co_phen",
+        "R-DX-01",
+        "R-DX-02",
+        "R-BP-01",
+        "R-BP-02",
+        "R-CL-03",
+        "chon_ngam_u_giong",
+        "giu_am_ngam_sua",
+        "R-DX-03"
+      ],
+      "water_deficit_7d": [
+        "cho_nuoc",
+        "R-DX-02",
+        "R-BP-02",
+        "R-CL-03",
+        "giu_am_ngam_sua"
+      ],
+      "field_water": [
+        "quan_ly_nuoc_nay_mam",
+        "cho_nuoc",
+        "awd_rut_nuoc",
+        "ngo_doc_huu_co_phen",
+        "xu_ly_do_tin_cay_thap",
+        "rut_nuoc_gieo_sa",
+        "han_nong_tro",
+        "giu_am_ngam_sua",
+        "rut_nuoc_chot_gat"
+      ],
+      "heat_days_35c": [
+        "han_nong_tro",
+        "R-DX-03",
+        "R-BP-01"
+      ],
+      "t2m_max": [
+        "han_nong_tro",
+        "R-DX-03",
+        "R-BP-01"
+      ],
+      "t2m_min": [
+        "ret_tro",
+        "canh_bao_dao_on"
+      ],
+      "t2m": [
+        "canh_bao_dao_on",
+        "canh_bao_bac_la",
+        "canh_bao_kho_van",
+        "canh_bao_lem_lep_hat",
+        "canh_bao_ray_nau",
+        "canh_bao_sau_cuon_la",
+        "canh_bao_dom_soc_vi_khuan",
+        "canh_bao_thoi_be",
+        "canh_bao_dom_nau",
+        "canh_bao_lem_than",
+        "canh_bao_vang_lun"
+      ],
+      "rh2m": [
+        "han_nong_tro",
+        "canh_bao_dao_on",
+        "canh_bao_bac_la",
+        "canh_bao_kho_van",
+        "canh_bao_lem_lep_hat",
+        "canh_bao_ray_nau",
+        "canh_bao_sau_cuon_la",
+        "canh_bao_dom_soc_vi_khuan",
+        "canh_bao_thoi_be",
+        "canh_bao_vang_la_chin_som",
+        "canh_bao_dom_nau",
+        "canh_bao_lem_than",
+        "canh_bao_vang_lun",
+        "xu_ly_rom_va_say"
+      ],
+      "rain_24h": [
+        "quan_ly_nuoc_nay_mam",
+        "canh_bao_bac_la",
+        "canh_bao_lem_lep_hat",
+        "xu_ly_rom_va_say",
+        "rut_nuoc_gieo_sa",
+        "bon_thuc_1",
+        "cho_nuoc",
+        "mua_bao_luc_tro",
+        "canh_bao_dom_soc_vi_khuan",
+        "canh_bao_vang_la_chin_som",
+        "rut_nuoc_chot_gat",
+        "R-DX-02",
+        "R-BP-02"
+      ],
+      "rain_10d": [
+        "cho_nuoc",
+        "R-CL-03"
+      ],
+      "ws2m": [
+        "canh_bao_bac_la",
+        "canh_bao_lem_lep_hat",
+        "rut_nuoc_gieo_sa",
+        "quan_ly_co_oc_buou_vang",
+        "mua_bao_luc_tro"
+      ],
+      "ndvi": [
+        "bon_thuc_2",
+        "bon_don_dong",
+        "canh_bao_dao_on",
+        "canh_bao_kho_van",
+        "canh_bao_ray_nau",
+        "canh_bao_sau_cuon_la",
+        "ngo_doc_huu_co_phen",
+        "xu_ly_do_tin_cay_thap"
+      ],
+      "gdd": [
+        "bon_thuc_1",
+        "bon_don_dong"
+      ],
+      "rain_onset": [
+        "chuan_bi_mua_sa",
+        "chon_ngam_u_giong"
+      ],
+      "rain_onset_lag_days": [
+        "chuan_bi_mua_sa"
+      ],
+      "rain_onset_15d_prob": [
+        "chuan_bi_mua_sa",
+        "chon_ngam_u_giong"
+      ],
+      "upland_water_stress": [
+        "R-DX-02",
+        "R-BP-02",
+        "R-CL-03"
+      ],
+      "soil_moisture_anomaly": [
+        "R-CL-03",
+        "xu_ly_do_tin_cay_thap"
+      ],
+      "flood_frequency": [
+        "quyet_dinh_luan_canh_dat",
+        "R-CL-01"
+      ],
+      "neighbor_flooded_pct": [
+        "awd_rut_nuoc",
+        "quyet_dinh_luan_canh_dat",
+        "R-BP-01",
+        "R-CL-01",
+        "chon_ngam_u_giong",
+        "mua_bao_luc_tro"
+      ],
+      "consecutive_rice_seasons": [
+        "quyet_dinh_luan_canh_dat"
+      ],
+      "fallow_days": [
+        "chuan_bi_mua_sa",
+        "canh_bao_ray_nau",
+        "ngo_doc_huu_co_phen",
+        "xu_ly_rom_va_say",
+        "quyet_dinh_luan_canh_dat",
+        "R-CL-02",
+        "chon_ngam_u_giong"
+      ],
+      "disease_risk": [
+        "bon_thuc_2",
+        "awd_rut_nuoc",
+        "bon_don_dong",
+        "canh_bao_dao_on",
+        "canh_bao_bac_la",
+        "canh_bao_kho_van",
+        "canh_bao_lem_lep_hat",
+        "canh_bao_ray_nau",
+        "canh_bao_sau_cuon_la"
+      ],
+      "ph": [
+        "xu_ly_phen_man_truoc_vu",
+        "bon_thuc_1",
+        "awd_rut_nuoc",
+        "ngo_doc_huu_co_phen",
+        "chuan_bi_mua_sa",
+        "quan_ly_co_oc_buou_vang"
+      ],
+      "confidence": [
+        "cho_nuoc",
+        "xu_ly_do_tin_cay_thap",
+        "R-CL-03"
+      ],
+      "measure_scope": [
+        "xu_ly_do_tin_cay_thap"
+      ],
+      "harvest_event": [
+        "rut_nuoc_chot_gat",
+        "xu_ly_rom_va_say"
+      ],
+      "firms_fire": [
+        "xu_ly_rom_va_say"
+      ],
+      "forecast_flip": [
+        "xu_ly_do_tin_cay_thap"
+      ],
+      "fallow_days_after_dx": [
+        "chuan_bi_mua_sa",
+        "chon_ngam_u_giong",
+        "ngo_doc_huu_co_phen"
+      ],
+      "heavy_rain_forecast_48h": [
+        "chuan_bi_mua_sa",
+        "chon_ngam_u_giong",
+        "rut_nuoc_gieo_sa",
+        "rut_nuoc_chot_gat",
+        "xu_ly_rom_va_say",
+        "R-CL-03"
+      ],
+      "rain_10d_ratio_normal": [
+        "chuan_bi_mua_sa"
+      ],
+      "soil_type": [
+        "chuan_bi_mua_sa",
+        "xu_ly_phen_man_truoc_vu"
+      ],
+      "stage": [
+        "chuan_bi_mua_sa",
+        "xu_ly_phen_man_truoc_vu",
+        "chon_ngam_u_giong",
+        "rut_nuoc_gieo_sa",
+        "quan_ly_co_oc_buou_vang",
+        "bon_don_dong",
+        "block_bom_man",
+        "han_nong_tro",
+        "ret_tro",
+        "mua_bao_luc_tro",
+        "canh_bao_bac_la",
+        "canh_bao_kho_van",
+        "canh_bao_lem_lep_hat",
+        "canh_bao_sau_cuon_la",
+        "giu_am_ngam_sua",
+        "rut_nuoc_chot_gat",
+        "xu_ly_rom_va_say",
+        "R-DX-01",
+        "R-DX-02",
+        "R-DX-03",
+        "R-BP-01",
+        "R-BP-02"
+      ],
+      "soil_salinity": [
+        "xu_ly_phen_man_truoc_vu",
+        "quan_ly_co_oc_buou_vang"
+      ],
+      "canal_salinity_now": [
+        "chon_ngam_u_giong",
+        "tru_nuoc_ngot",
+        "block_bom_man"
+      ],
+      "days_to_sow": [
+        "chon_ngam_u_giong",
+        "rut_nuoc_gieo_sa",
+        "xu_ly_rom_va_say"
+      ],
+      "light_trap_peak": [
+        "chon_ngam_u_giong",
+        "canh_bao_ray_nau"
+      ],
+      "seed_germination_pct": [
+        "chon_ngam_u_giong"
+      ],
+      "storm_alert_48h": [
+        "chon_ngam_u_giong",
+        "rut_nuoc_gieo_sa",
+        "mua_bao_luc_tro",
+        "rut_nuoc_chot_gat"
+      ],
+      "day_in_season": [
+        "rut_nuoc_gieo_sa",
+        "quan_ly_nuoc_nay_mam",
+        "quan_ly_co_oc_buou_vang",
+        "bon_thuc_1",
+        "dam_tia_mat_do",
+        "bon_thuc_2",
+        "awd_rut_nuoc",
+        "bon_don_dong",
+        "ret_tro",
+        "canh_bao_ray_nau",
+        "canh_bao_sau_cuon_la",
+        "canh_bao_vang_lun",
+        "R-BP-02"
+      ],
+      "field_water_depth_cm": [
+        "rut_nuoc_gieo_sa",
+        "mua_bao_luc_tro"
+      ],
+      "sow_method": [
+        "rut_nuoc_gieo_sa"
+      ],
+      "deep_puddles": [
+        "quan_ly_co_oc_buou_vang"
+      ],
+      "rain_expected_6h": [
+        "quan_ly_co_oc_buou_vang"
+      ],
+      "root_toxicity_black": [
+        "quan_ly_co_oc_buou_vang",
+        "bon_thuc_1",
+        "dam_tia_mat_do",
+        "ngo_doc_huu_co_phen"
+      ],
+      "snail_per_m2": [
+        "quan_ly_co_oc_buou_vang"
+      ],
+      "weed_or_snail_high": [
+        "quan_ly_co_oc_buou_vang"
+      ],
+      "season_name": [
+        "dam_tia_mat_do"
+      ],
+      "stand_gap_20cm": [
+        "dam_tia_mat_do"
+      ],
+      "lcc_score": [
+        "bon_thuc_2",
+        "bon_don_dong"
+      ],
+      "ndvi_diff_normal": [
+        "bon_thuc_2",
+        "bon_don_dong",
+        "ngo_doc_huu_co_phen"
+      ],
+      "awd_cycles_done": [
+        "awd_rut_nuoc"
+      ],
+      "tim_den_mm": [
+        "bon_don_dong"
+      ],
+      "wind_gust_alert": [
+        "mua_bao_luc_tro"
+      ],
+      "bulletin_active.*": [
+        "canh_bao_dao_on",
+        "canh_bao_dom_soc_vi_khuan",
+        "canh_bao_thoi_be",
+        "canh_bao_vang_la_chin_som",
+        "canh_bao_dom_nau",
+        "canh_bao_lem_than",
+        "canh_bao_vang_lun"
+      ],
+      "days_in_condition.*": [
+        "canh_bao_dao_on",
+        "canh_bao_bac_la",
+        "canh_bao_kho_van",
+        "canh_bao_dom_soc_vi_khuan",
+        "canh_bao_thoi_be",
+        "canh_bao_vang_la_chin_som",
+        "canh_bao_dom_nau",
+        "canh_bao_lem_than",
+        "canh_bao_vang_lun"
+      ],
+      "sheath_blight_above_half_stem": [
+        "canh_bao_kho_van"
+      ],
+      "bph_per_tiller": [
+        "canh_bao_ray_nau"
+      ],
+      "neighbor_recent_harvest": [
+        "canh_bao_ray_nau"
+      ],
+      "moth_peak_5_7d_ago": [
+        "canh_bao_sau_cuon_la"
+      ],
+      "days_to_expected_harvest": [
+        "canh_bao_dom_soc_vi_khuan",
+        "canh_bao_thoi_be",
+        "canh_bao_vang_la_chin_som",
+        "canh_bao_dom_nau",
+        "canh_bao_lem_than",
+        "canh_bao_vang_lun",
+        "giu_am_ngam_sua",
+        "rut_nuoc_chot_gat",
+        "R-CL-01"
+      ],
+      "mouse_damage": [
+        "giu_am_ngam_sua"
+      ],
+      "fallow_days_planned": [
+        "xu_ly_rom_va_say"
+      ],
+      "sold_fresh_at_field": [
+        "xu_ly_rom_va_say"
+      ],
+      "straw_on_field": [
+        "xu_ly_rom_va_say"
+      ],
+      "power_lag_days": [
+        "xu_ly_do_tin_cay_thap"
+      ],
+      "has_private_fresh_pond": [
+        "R-DX-01"
+      ],
+      "transition": [
+        "R-CL-01",
+        "R-CL-02"
+      ],
+      "crop": [
+        "R-CL-03"
+      ]
+    },
+    "by_state_signature": {
+      "lua|lam_dong|sal:1.0_to_1.29": {
+        "rule_ids": ["tru_nuoc_ngot", "block_bom_man"],
+        "blocked_rules": ["cho_nuoc", "bon_don_dong"],
+        "dominant_rule": "tru_nuoc_ngot",
+        "resolved_level": "chuan_bi",
+        "summary": "Mặn chạm ngưỡng 1,0‰ ở giai đoạn làm đòng: ưu tiên trữ ngọt ngay nếu kênh còn < 1,0‰ hoặc đóng chặt cống."
+      },
+      "lua|tro_bong|sal:1.0_to_1.29": {
+        "rule_ids": ["tru_nuoc_ngot", "block_bom_man"],
+        "blocked_rules": ["cho_nuoc"],
+        "dominant_rule": "tru_nuoc_ngot",
+        "resolved_level": "chuan_bi",
+        "summary": "Mặn chạm 1,0‰ lúc trổ bông: cấm lấy nước mặn >= 1,0‰, giữ tối đa 3-5 cm nước ngọt trong ruộng."
+      },
+      "lua|lam_dong|sal:ge_4.0": {
+        "rule_ids": ["block_bom_man"],
+        "blocked_rules": ["cho_nuoc", "tru_nuoc_ngot", "bon_don_dong"],
+        "dominant_rule": "block_bom_man",
+        "resolved_level": "khan",
+        "summary": "Mặn khẩn cấp >= 4,0‰: khóa tuyệt đối mọi cống lấy nước."
+      },
+      "lua|tro_bong|def:ge_20|fw:false|sal:lt_1.0": {
+        "rule_ids": ["cho_nuoc"],
+        "blocked_rules": [],
+        "dominant_rule": "cho_nuoc",
+        "resolved_level": "chuan_bi",
+        "summary": "Thiếu nước >= 20 mm, ruộng cạn và nước còn ngọt < 1,0‰: cấp nước 3-5 cm (tối đa 5 cm)."
+      },
+      "lua|tro_bong|def:ge_20|sal:1.0_to_1.29": {
+        "rule_ids": ["block_bom_man", "tru_nuoc_ngot"],
+        "blocked_rules": ["cho_nuoc"],
+        "dominant_rule": "block_bom_man",
+        "resolved_level": "khan",
+        "summary": "Xung đột hạn-mặn: ruộng thiếu nước nhưng nguồn mặn >= 1,0‰ lúc trổ, luật mặn thắng và cấm mở cống."
+      },
+      "lua|tro_bong|heat:1_to_2|rh:lt_85": {
+        "rule_ids": ["han_nong_tro"],
+        "blocked_rules": [],
+        "dominant_rule": "han_nong_tro",
+        "resolved_level": "chuan_bi",
+        "summary": "Lúa trổ gặp nắng >= 35 °C với ẩm độ < 85%: giữ nước mát ruộng tối đa 5 cm (nếu ngọt < 1,0‰)."
+      },
+      "lua|tro_bong|heat:1_to_2|rh:ge_85": {
+        "rule_ids": ["han_nong_tro"],
+        "blocked_rules": [],
+        "dominant_rule": "han_nong_tro",
+        "resolved_level": "khan",
+        "summary": "Lúa trổ gặp nắng >= 35 °C kèm ẩm độ cao >= 85%: nâng cấp Khẩn vì nguy cơ lép phấn tăng mạnh."
+      },
+      "lua|tro_bong|tmin:lt_20": {
+        "rule_ids": ["ret_tro"],
+        "blocked_rules": [],
+        "dominant_rule": "ret_tro",
+        "resolved_level": "chuan_bi",
+        "summary": "Lúa trổ gặp rét đêm < 18-20 °C: giữ mực nước 4-5 cm ấm gốc và ngưng bón đạm."
+      },
+      "lua|de_nhanh|disease:dao_on:chuan_bi": {
+        "rule_ids": ["canh_bao_dao_on"],
+        "blocked_rules": ["bon_thuc_2", "awd_rut_nuoc"],
+        "dominant_rule": "canh_bao_dao_on",
+        "resolved_level": "chuan_bi",
+        "summary": "Nguy cơ đạo ôn mức Chuẩn bị: ngưng bón Urê, hoãn rút khô AWD và giữ nước xăm xắp 3-5 cm."
+      },
+      "lua|de_nhanh|disease:sau_cuon_la:nsg_lt_40": {
+        "rule_ids": ["canh_bao_sau_cuon_la"],
+        "blocked_rules": [],
+        "dominant_rule": "canh_bao_sau_cuon_la",
+        "resolved_level": "theo_doi",
+        "summary": "Sâu cuốn lá dưới 40 ngày sau sạ: cấm phun thuốc sâu phổ rộng để giữ thiên địch, lúa tự ra lá bù."
+      },
+      "lua|nay_mam|rain24:50_to_100|fw:true": {
+        "rule_ids": ["quan_ly_nuoc_nay_mam"],
+        "blocked_rules": [],
+        "dominant_rule": "quan_ly_nuoc_nay_mam",
+        "resolved_level": "khan",
+        "summary": "Mưa to 50-100 mm/24h lúc lúa mới sạ 0-6 ngày: tháo cạn mặt ruộng ngay chống úng mộng."
+      },
+      "lua|nay_mam|fallow:lt_14|fw:true": {
+        "rule_ids": ["ngo_doc_huu_co_phen"],
+        "blocked_rules": ["bon_thuc_1"],
+        "dominant_rule": "ngo_doc_huu_co_phen",
+        "resolved_level": "chuan_bi",
+        "summary": "Nghỉ đất < 14 ngày sau Đông Xuân kèm ngập liên tục: kiểm tra rễ đen, cấm bón Urê nếu rễ thối."
+      },
+      "lua|chin|days_to_harvest:7_to_15": {
+        "rule_ids": ["rut_nuoc_chot_gat"],
+        "blocked_rules": [],
+        "dominant_rule": "rut_nuoc_chot_gat",
+        "resolved_level": "chuan_bi",
+        "summary": "Còn 7-15 ngày tới cắt: rút cạn mặt ruộng cho cứng đất, cấm phun thuốc hóa học < 10-14 ngày trước cắt."
+      },
+      "lua|sau_gat|harvest:recent|rain24:ge_25": {
+        "rule_ids": ["xu_ly_rom_va_say"],
+        "blocked_rules": [],
+        "dominant_rule": "xu_ly_rom_va_say",
+        "resolved_level": "khan",
+        "summary": "Vừa gặt gặp mưa ẩm: đưa đi sấy <= 24 giờ về ẩm độ <= 14%, không ủ đống và không đốt rơm."
+      },
+      "dau_xanh|truoc_vu|sal:1.5_to_2.0": {
+        "rule_ids": ["R-DX-01"],
+        "blocked_rules": [],
+        "dominant_rule": "R-DX-01",
+        "resolved_level": "khan",
+        "summary": "Độ mặn >= 1,5‰ trước vụ đậu xanh: cấm tuyệt đối xuống giống nếu không có ao trữ ngọt độc lập."
+      },
+      "dau_xanh|ra_hoa|def:ge_25|sal:lt_1.0": {
+        "rule_ids": ["R-DX-02"],
+        "blocked_rules": [],
+        "dominant_rule": "R-DX-02",
+        "resolved_level": "khan",
+        "summary": "Đậu xanh ra hoa thiếu nước nặng (>= 25 mm) khi nước kênh còn < 1,0‰: bật tưới thấm rãnh mức Khẩn."
+      },
+      "dau_xanh|ra_hoa|esi:lt_0.25|sal:1.0_to_1.49": {
+        "rule_ids": ["R-DX-01", "R-CL-03"],
+        "blocked_rules": ["R-DX-02"],
+        "dominant_rule": "R-DX-01",
+        "resolved_level": "khan",
+        "summary": "Xung đột hạn-mặn trên đậu xanh: cây khát nước nhưng kênh mặn 1,0-1,49‰, cấm mở cống lấy nước kênh."
+      },
+      "dau_xanh|ra_hoa|heat:ge_3": {
+        "rule_ids": ["R-DX-03"],
+        "blocked_rules": [],
+        "dominant_rule": "R-DX-03",
+        "resolved_level": "khan",
+        "summary": "Đậu xanh ra hoa gặp nắng >= 35 °C từ 3 ngày trở lên: cảnh báo Khẩn rụng bông, tưới ẩm rãnh sáng sớm hoặc chiều mát."
+      },
+      "dau_xanh|ra_hoa|esi:null": {
+        "rule_ids": ["R-CL-03"],
+        "blocked_rules": [],
+        "dominant_rule": "R-CL-03",
+        "resolved_level": "thap",
+        "summary": "Ảnh đo độ khát cây màu bị mây che hoặc quá hạn 16 ngày: hạ độ tin cậy, lùi về lượng mưa thiếu hụt + ẩm đất vùng và nhắc thăm liếp."
+      },
+      "bap|truoc_vu|sal:2.01_to_3.99": {
+        "rule_ids": ["R-BP-01"],
+        "blocked_rules": [],
+        "dominant_rule": "R-BP-01",
+        "resolved_level": "khan",
+        "summary": "Độ mặn > 2,0‰ trước vụ bắp: cấm xuống giống nếu không có ao trữ ngọt độc lập."
+      },
+      "bap|tro_co|def:20_to_24.9|sal:lt_1.0": {
+        "rule_ids": ["R-BP-02"],
+        "blocked_rules": [],
+        "dominant_rule": "R-BP-02",
+        "resolved_level": "chuan_bi",
+        "summary": "Bắp trổ cờ thiếu nước >= 20 mm khi nguồn ngọt < 1,0‰: tưới rãnh giữ ẩm để thụ phấn đều."
+      },
+      "transition|lua->dau_xanh|nbr:gt_70": {
+        "rule_ids": ["R-CL-01"],
+        "blocked_rules": [],
+        "dominant_rule": "R-CL-01",
+        "resolved_level": "khan",
+        "gate": "locked",
+        "summary": "Hơn 70% ruộng xung quanh còn giữ nước: khóa nhánh chuyển sang trồng đậu xanh."
+      },
+      "transition|lua->dau_xanh|nbr:30_to_70": {
+        "rule_ids": ["R-CL-01"],
+        "blocked_rules": [],
+        "dominant_rule": "R-CL-01",
+        "resolved_level": "chuan_bi",
+        "gate": "caution",
+        "summary": "30-70% ruộng quanh còn nước: mở nhánh trồng màu kèm cảnh báo lên liếp cao, đào rãnh sâu và hạ độ tin cậy."
+      },
+      "transition|lua->dau_xanh|fallow:3_to_6": {
+        "rule_ids": ["R-CL-02"],
+        "blocked_rules": [],
+        "dominant_rule": "R-CL-02",
+        "resolved_level": "chuan_bi",
+        "summary": "Mới gặt lúa < 7 ngày: chưa đủ ráo để lên liếp đậu xanh/bắp, giữ đất nghỉ tối thiểu 7-10 ngày."
+      },
+      "global|*|confidence:thap": {
+        "rule_ids": ["xu_ly_do_tin_cay_thap"],
+        "blocked_rules": [],
+        "dominant_rule": "xu_ly_do_tin_cay_thap",
+        "resolved_level": "theo_doi",
+        "summary": "Dữ liệu vệ tinh bị che mây lâu hoặc đo theo cụm cánh đồng: không tự ra lệnh bơm/tháo cứng, nhắc kiểm tra thực địa."
+      },
+      "lua|truoc_vu|days_to_sow:le_5|fallow:lt_14": {
+        "rule_ids": ["chon_ngam_u_giong", "chuan_bi_mua_sa", "canh_bao_ray_nau"],
+        "blocked_rules": ["chon_ngam_u_giong"],
+        "dominant_rule": "chuan_bi_mua_sa",
+        "resolved_level": "khan",
+        "summary": "Sắp tới ngày sạ mà ruộng chưa nghỉ đủ 14 ngày: hoãn ngâm ủ giống, chờ đúng đợt xuống giống của xã để né rầy."
+      },
+      "lua|truoc_vu|days_to_sow:le_5|canal:gt_2.0": {
+        "rule_ids": ["chon_ngam_u_giong", "block_bom_man"],
+        "blocked_rules": ["chon_ngam_u_giong"],
+        "dominant_rule": "block_bom_man",
+        "resolved_level": "khan",
+        "summary": "Nước kênh mặn trên 2 phần ngàn: cấm dùng ngâm ủ giống, chỉ ngâm bằng nước ngọt dưới 1 phần ngàn trữ sẵn."
+      },
+      "lua|truoc_vu|days_to_sow:le_5|light_trap:peak": {
+        "rule_ids": ["chon_ngam_u_giong", "canh_bao_ray_nau"],
+        "blocked_rules": ["chon_ngam_u_giong"],
+        "dominant_rule": "canh_bao_ray_nau",
+        "resolved_level": "khan",
+        "summary": "Bẫy đèn đang rộ rầy nâu: hoãn ngâm giống, chờ qua cao điểm theo thông báo của Chi cục BVTV."
+      },
+      "lua|truoc_vu|straw:on_field|days_to_sow:lt_7": {
+        "rule_ids": ["xu_ly_rom_va_say", "chuan_bi_mua_sa"],
+        "blocked_rules": [],
+        "dominant_rule": "xu_ly_rom_va_say",
+        "resolved_level": "khan",
+        "summary": "Sát ngày sạ mà rơm còn đầy ruộng: gom rơm lên bờ ủ đống, không vùi rơm tươi ngập nước rồi sạ liền."
+      },
+      "lua|nay_mam|day:0|rain24:ge_25": {
+        "rule_ids": ["rut_nuoc_gieo_sa", "quan_ly_nuoc_nay_mam"],
+        "blocked_rules": [],
+        "dominant_rule": "rut_nuoc_gieo_sa",
+        "resolved_level": "khan",
+        "summary": "Ngày sạ có mưa từ 25 ly: đánh rãnh thoát dày hơn, mở sẵn bọng tháo nước mặt; mưa tới 50 ly thì hoãn sạ."
+      },
+      "lua|nay_mam|day:0|wind:ge_4": {
+        "rule_ids": ["rut_nuoc_gieo_sa"],
+        "blocked_rules": ["rut_nuoc_gieo_sa"],
+        "dominant_rule": "rut_nuoc_gieo_sa",
+        "resolved_level": "chuan_bi",
+        "summary": "Gió mạnh đúng ngày sạ: hoãn sạ vài giờ đến 1 ngày, trải mỏng giống chỗ mát cho chậm mầm."
+      },
+      "lua|nay_mam|day:le_12|ph:lt_4.5": {
+        "rule_ids": ["ngo_doc_huu_co_phen", "quan_ly_co_oc_buou_vang"],
+        "blocked_rules": ["quan_ly_co_oc_buou_vang", "bon_thuc_1"],
+        "dominant_rule": "ngo_doc_huu_co_phen",
+        "resolved_level": "khan",
+        "summary": "Mạ đang ngộ độc phèn: không phun xử lý cỏ, không bón Urê; thay nước ngọt, chỉ lượm ốc bằng tay."
+      },
+      "lua|nay_mam|day:le_12|snail:high|wind:ge_3": {
+        "rule_ids": ["quan_ly_co_oc_buou_vang"],
+        "blocked_rules": [],
+        "dominant_rule": "quan_ly_co_oc_buou_vang",
+        "resolved_level": "khan",
+        "summary": "Ốc hoặc cỏ dày nhưng gió lớn: lượm ốc bằng tay trước, đợi chiều mát lặng gió mới làm theo hướng dẫn của cán bộ BVTV."
+      },
+      "lua|de_nhanh|day:11_to_15|root:black": {
+        "rule_ids": ["ngo_doc_huu_co_phen", "dam_tia_mat_do"],
+        "blocked_rules": ["dam_tia_mat_do"],
+        "dominant_rule": "ngo_doc_huu_co_phen",
+        "resolved_level": "khan",
+        "summary": "Rễ đen ngộ độc lúc định dặm: giải độc, thay nước trước, rễ trắng lại mới dặm tỉa."
+      },
+      "lua|lam_dong|disease:dom_soc_vi_khuan:chuan_bi": {
+        "rule_ids": ["canh_bao_dom_soc_vi_khuan", "canh_bao_bac_la"],
+        "blocked_rules": ["bon_don_dong"],
+        "dominant_rule": "canh_bao_dom_soc_vi_khuan",
+        "resolved_level": "chuan_bi",
+        "summary": "Nguy cơ đốm sọc vi khuẩn: không bón dư đạm đón đòng, báo cán bộ BVTV phân biệt với bạc lá."
+      },
+      "lua|lam_dong|disease:thoi_be:chuan_bi": {
+        "rule_ids": ["canh_bao_thoi_be"],
+        "blocked_rules": [],
+        "dominant_rule": "canh_bao_thoi_be",
+        "resolved_level": "chuan_bi",
+        "summary": "Nóng 28–32 độ, ẩm cao nhiều ngày lúc làm đòng: coi kỹ bẹ ôm bông non, vụ sau sạ thưa."
+      },
+      "lua|chin|disease:vang_la_chin_som:chuan_bi|days_to_harvest:lt_14": {
+        "rule_ids": ["canh_bao_vang_la_chin_som", "rut_nuoc_chot_gat"],
+        "blocked_rules": [],
+        "dominant_rule": "rut_nuoc_chot_gat",
+        "resolved_level": "chuan_bi",
+        "summary": "Vàng lá chín sớm khi chỉ còn dưới 14 ngày tới cắt: không phun gì nữa, giữ lịch rút nước và chốt ngày gặt."
+      },
+      "lua|de_nhanh|disease:dom_nau:chuan_bi": {
+        "rule_ids": ["canh_bao_dom_nau"],
+        "blocked_rules": ["awd_rut_nuoc"],
+        "dominant_rule": "canh_bao_dom_nau",
+        "resolved_level": "chuan_bi",
+        "summary": "Nguy cơ đốm nâu: bón đủ lân kali, hoãn phơi khô ruộng nhất là đất nghèo, đất phèn."
+      },
+      "lua|tro_bong|disease:lem_than:theo_doi": {
+        "rule_ids": ["canh_bao_lem_than"],
+        "blocked_rules": [],
+        "dominant_rule": "canh_bao_lem_than",
+        "resolved_level": "theo_doi",
+        "summary": "Ấm ẩm lúc trổ: thăm bông coi hạt lem than, chỉ lên mức cao hơn khi có bản tin BVTV."
+      },
+      "lua|de_nhanh|disease:vang_lun:theo_doi": {
+        "rule_ids": ["canh_bao_vang_lun", "canh_bao_ray_nau"],
+        "blocked_rules": [],
+        "dominant_rule": "canh_bao_ray_nau",
+        "resolved_level": "theo_doi",
+        "summary": "Thời tiết thuận cho rầy và vàng lùn: vạch gốc đếm rầy, nhổ bỏ cây bệnh sớm, không có thuốc trị vi-rút."
+      },
+      "lua|tro_bong|storm:alert|wind:ge_5": {
+        "rule_ids": ["mua_bao_luc_tro", "canh_bao_bac_la", "canh_bao_lem_lep_hat"],
+        "blocked_rules": ["cho_nuoc"],
+        "dominant_rule": "mua_bao_luc_tro",
+        "resolved_level": "khan",
+        "summary": "Bão gió lúc lúa trổ: hạ bớt nước ngập cao nhưng giữ 2–3 phân, ngưng mọi việc phun xịt tới khi tạnh."
+      },
+      "lua|chin|days_to_harvest:gt_18|fw:false": {
+        "rule_ids": ["giu_am_ngam_sua"],
+        "blocked_rules": ["rut_nuoc_chot_gat"],
+        "dominant_rule": "giu_am_ngam_sua",
+        "resolved_level": "theo_doi",
+        "summary": "Hạt còn ngậm sữa mà ruộng khô: giữ ẩm mặt ruộng, chưa tháo cạn."
+      },
+      "lua|chin|days_to_harvest:7_to_15|rain24:ge_50": {
+        "rule_ids": ["rut_nuoc_chot_gat"],
+        "blocked_rules": [],
+        "dominant_rule": "rut_nuoc_chot_gat",
+        "resolved_level": "khan",
+        "summary": "Mưa to sát ngày cắt: khơi rãnh tháo cạn hoặc bơm tiêu ngay, chốt gặt sớm nếu lúa đã chín 80–85%."
+      },
+      "lua|sau_gat|harvest:recent|rain24:lt_10|rh:lt_85": {
+        "rule_ids": ["xu_ly_rom_va_say"],
+        "blocked_rules": [],
+        "dominant_rule": "xu_ly_rom_va_say",
+        "resolved_level": "chuan_bi",
+        "summary": "Vừa gặt gặp nắng ráo: phơi mỏng đảo đều 2–3 giờ một lần, không cột bao kín lúa tươi quá 24 giờ."
+      }
+    }
+  },
+  "rules_table": {
+    "chuan_bi_mua_sa": {
+      "rule_id": "chuan_bi_mua_sa",
+      "crop": "lua",
+      "stages": ["truoc_vu"],
+      "priority": 3,
+      "base_level": "chuan_bi",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "stage", "op": "==", "value": "truoc_vu", "unverified": false },
+          {
+            "logic": "OR",
+            "clauses": [
+              { "index": "rain_onset", "op": "!=", "value": null, "unverified": false },
+              { "index": "rain_onset_15d_prob", "op": ">=", "value": 70, "unit": "%", "unverified": true }
+            ]
+          },
+          { "index": "salinity_forecast_max", "op": "<", "value": 1.0, "unit": "‰", "unverified": false }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "OR",
+        "clauses": [
+          { "index": "salinity_forecast_max", "op": ">=", "value": 1.0, "unit": "‰", "unverified": false },
+          { "index": "fallow_days_after_dx", "op": "<", "value": 14, "unit": "ngày", "unverified": false }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "salinity_forecast_max", "op": ">=", "value": 2.0, "unit": "‰", "unverified": true },
+          { "index": "fallow_days_after_dx", "op": "<", "value": 14, "unit": "ngày", "unverified": false },
+          {
+            "logic": "AND",
+            "clauses": [
+              { "index": "rain_onset_lag_days", "op": ">=", "value": 15, "unit": "ngày", "unverified": true },
+              { "index": "rain_onset_15d_prob", "op": "<", "value": 40, "unit": "%", "unverified": true }
+            ]
+          }
+        ]
+      },
+      "skip_when": [
+        { "index": "stage", "op": "!=", "value": "truoc_vu" }
+      ],
+      "options": [
+        { "id": "rua_cay", "label": "Rửa mặn, phèn và cày san phẳng mặt ruộng khi nước còn ngọt" },
+        {
+          "id": "cay_ai_phoi_dat",
+          "label": "Đất phù sa ngọt: dọn sạch lúa chét, cày ải phơi đất 7–10 ngày cho thoáng rồi mới trục",
+          "show_when": {
+            "logic": "AND",
+            "clauses": [
+              { "index": "soil_type", "op": "==", "value": "phu_sa_ngot" },
+              { "index": "heavy_rain_forecast_48h", "op": "!=", "value": true },
+              { "index": "rain_10d_ratio_normal", "op": "<", "value": 1.5, "unverified": true, "note": "Hoãn phơi đất khi mưa 10 ngày nhiều hơn hẳn mọi năm [giả định nhóm]" }
+            ]
+          }
+        },
+        {
+          "id": "giu_am_dat_phen",
+          "label": "Đất phèn: chỉ trục sạch lúa chét trong nước nông, giữ đất ẩm liên tục tới ngày sạ, không phơi nứt sâu kẻo xì phèn",
+          "show_when": {
+            "logic": "OR",
+            "clauses": [
+              { "index": "soil_type", "op": "in", "value": ["phen_tiem_tang", "phen_nang"] },
+              { "index": "ph", "op": "<=", "value": 5.0, "unit": "pH" }
+            ]
+          }
+        },
+        { "id": "hoan_cho_ngot", "label": "Hoãn xuống giống để chờ nguồn ngọt và đủ ít nhất 14 ngày nghỉ sau Đông Xuân" },
+        { "id": "khong", "label": "Ruộng đã xuống giống hoặc bỏ qua lần này", "skip": true }
+      ],
+      "farmer_title": "Chuẩn bị đất và chốt lịch xuống giống đầu vụ",
+      "farmer_reason": "Thời tiết đầu mùa đang chuyển mưa nhưng cần bảo đảm đất đã nghỉ đủ tối thiểu 14 ngày sau vụ Đông Xuân (hoặc 2–3 tuần theo lịch xã) và nước ngoài kênh chưa nhiễm mặn.",
+      "farmer_action": "Chỉ xuống giống khi đất đã phơi nghỉ đủ ngày, mặt ruộng bằng phẳng và nước kênh ngọt dưới 1 phần ngàn.",
+      "field_check": "Ngó ngày cắt vụ trước, kiểm tra đồng cỏ/lúa chét đã dọn sạch và thử độ mặn miệng cống.",
+      "satellite_check": "flooded -> bare -> green_up",
+      "_verification_status": "partial",
+      "_unverified_params": ["rain_onset_15d_prob >= 70%", "rain_onset_lag_days >= 15 & prob < 40%", "salinity_forecast_max >= 2.0‰ mốc chặn sạ", "rain_10d_ratio_normal >= 1.5 hoãn phơi đất [giả định nhóm]"],
+      "_source": "QĐ 4043/QĐ-BNNMT [toàn văn] (mục 3: nghỉ sau ĐX ≥ 14 ngày); CV 1805 Vĩnh Long [tóm tắt]; Đài KTTV Nam Bộ (tiêu chí mùa mưa); pipeline/indices/climate.py; bao-cao-quy-trinh-va-chi-so-lua-dbscl.md Việc 1.1 (phù sa phơi ải / đất phèn giữ ẩm; hoãn phơi khi mưa lớn kéo dài)"
+    },
+    "xu_ly_phen_man_truoc_vu": {
+      "rule_id": "xu_ly_phen_man_truoc_vu",
+      "crop": "lua",
+      "stages": ["truoc_vu"],
+      "priority": 2,
+      "base_level": "chuan_bi",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "stage", "op": "==", "value": "truoc_vu" },
+          {
+            "logic": "OR",
+            "clauses": [
+              { "index": "ph", "op": "<", "value": 5.0, "unit": "pH", "unverified": false },
+              { "index": "soil_salinity", "op": ">=", "value": 2.0, "unit": "‰", "unverified": true }
+            ]
+          },
+          { "index": "salinity_forecast_max", "op": "<", "value": 1.0, "unit": "‰", "unverified": false }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "salinity_forecast_max", "op": ">=", "value": 1.0, "unit": "‰", "unverified": false }
+        ]
+      },
+      "skip_when": [
+        { "index": "soil_type", "op": "==", "value": "phu_sa_ngot" }
+      ],
+      "options": [
+        { "id": "ngam_xa_rua", "label": "Ngâm nước ngọt 2–3 ngày rồi tháo xả rửa phèn mặn (lặp 2–3 lần)" },
+        { "id": "bon_lot_voi_lan", "label": "Bón lót lân hoặc vôi theo độ chua của đất trước khi cày bừa" },
+        { "id": "khong", "label": "Đất phù sa ngọt không nhiễm phèn mặn", "skip": true }
+      ],
+      "farmer_title": "Rửa phèn, rửa mặn đất trước khi xuống giống",
+      "farmer_reason": "Đất đầu vụ có dấu hiệu chua phèn hoặc nhiễm mặn tồn dư từ mùa khô; rửa sạch trước khi sạ giúp mạ non không bị cháy rễ.",
+      "farmer_action": "Lấy nước ngọt dưới 1 phần ngàn ngâm xả 2–3 lượt, kết hợp bón lót lân hoặc vôi nếu đất chua nặng.",
+      "field_check": "Xem mặt ruộng có váng đỏ hay muối trắng đóng vảy; dùng giấy đo độ chua hoặc hỏi khuyến nông xã liều vôi theo đất.",
+      "satellite_check": "water_up -> water_down",
+      "_verification_status": "partial",
+      "_unverified_params": ["soil_salinity >= 2.0‰ ngưỡng mở rửa trước vụ"],
+      "_source": "CLRRI; ĐH Cần Thơ (bón vôi theo pH_KCl); bao-cao-quy-trinh-va-chi-so-lua-dbscl.md L1257"
+    },
+    "chon_ngam_u_giong": {
+      "rule_id": "chon_ngam_u_giong",
+      "crop": "lua",
+      "stages": ["truoc_vu"],
+      "priority": 3,
+      "base_level": "chuan_bi",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "stage", "op": "==", "value": "truoc_vu", "unverified": false },
+          { "index": "days_to_sow", "op": "<=", "value": 5, "unit": "ngày", "unverified": true, "note": "Cửa sổ T−5 đến T−2 trước ngày sạ" },
+          { "index": "days_to_sow", "op": ">=", "value": 0, "unit": "ngày", "unverified": false }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "OR",
+        "clauses": [
+          { "index": "salinity_forecast_max", "op": ">=", "value": 2.0, "unit": "‰", "unverified": true, "note": "Mặn dự báo cao trùng làm đòng–trổ: chuyển giống ngắn ngày/chịu mặn hoặc chờ mưa" },
+          { "index": "fallow_days", "op": "<", "value": 21, "unit": "ngày", "unverified": false, "note": "Nghỉ 14–21 ngày là mức cảnh báo né rầy" },
+          { "index": "seed_germination_pct", "op": "<", "value": 80, "unit": "%", "unverified": false }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "canal_salinity_now", "op": ">", "value": 2.0, "unit": "‰", "unverified": true, "note": "CẤM ngâm ủ giống bằng nước mặn > 2,0‰ (tốt nhất < 1,0‰)" },
+          { "index": "seed_germination_pct", "op": "<", "value": 80, "unit": "%", "unverified": false, "note": "Không ngâm lô giống nảy mầm < 80%; đổi lô giống xác nhận" },
+          { "index": "light_trap_peak", "op": "==", "value": true, "unverified": false, "note": "Hoãn ngâm khi bẫy đèn rầy nâu đang rộ, chờ thông báo Chi cục BVTV" },
+          { "index": "storm_alert_48h", "op": "==", "value": true, "unverified": false, "note": "Hoãn ngâm khi dự báo bão đúng ngày sạ" },
+          { "index": "heavy_rain_forecast_48h", "op": "==", "value": true, "unverified": false, "note": "Hoãn ngâm khi dự báo mưa lớn đúng ngày sạ" },
+          { "index": "fallow_days_after_dx", "op": "<", "value": 14, "unit": "ngày", "unverified": false, "note": "Chưa đủ 14 ngày nghỉ sau Đông Xuân (QĐ 4043)" },
+          { "index": "fallow_days", "op": "<", "value": 14, "unit": "ngày", "unverified": false, "note": "Chưa đủ cách ly 2–3 tuần giữa hai vụ (VL-TĐ26), lấy mốc dưới 14 ngày" },
+          { "index": "neighbor_flooded_pct", "op": ">", "value": 70, "unit": "%", "unverified": true, "note": "Ruộng xung quanh còn ngập, không rút nước sạ được" },
+          {
+            "logic": "AND",
+            "clauses": [
+              { "index": "rain_onset", "op": "==", "value": null, "unverified": false },
+              { "index": "rain_onset_15d_prob", "op": "<", "value": 50, "unit": "%", "unverified": true },
+              { "index": "salinity_forecast_max", "op": ">=", "value": 1.5, "unit": "‰", "unverified": false }
+            ]
+          }
+        ]
+      },
+      "skip_when": [
+        { "index": "stage", "op": "!=", "value": "truoc_vu", "note": "Không được bỏ việc chọn giống xác nhận ('1 Phải'); chỉ bỏ khi đã qua ngày sạ" }
+      ],
+      "options": [
+        { "id": "giong_xac_nhan_ngam_u", "label": "Mua giống xác nhận (nảy mầm từ 80% trở lên), coi trời 3–5 ngày tới êm mới ngâm 24–48 giờ (thay nước sau 12 giờ), ủ 12–24 giờ tới khi mầm dài 0,5–1 ly, dùng nước ngọt dưới 1 phần ngàn" },
+        {
+          "id": "giong_ngan_ngay_chiu_man",
+          "label": "Ruộng gần cống ven biển: chọn giống ngắn ngày sạ sớm né mặn, hoặc giống chịu mặn 2–4 phần ngàn Viện Lúa khuyến cáo",
+          "show_when": {
+            "index": "salinity_forecast_max",
+            "op": ">=",
+            "value": 1.0,
+            "unit": "‰"
+          }
+        },
+        { "id": "hoan_ngam_giong", "label": "Hoãn ngâm giống: ruộng chưa nghỉ đủ ngày, rầy đang vô đèn nhiều, sắp mưa bão hay nước chỉ còn mặn" },
+        { "id": "khong", "label": "Đã ngâm ủ giống xong hoặc đã sạ", "skip": true }
+      ],
+      "farmer_title": "Chọn giống xác nhận, ngâm ủ giống và chốt ngày sạ né mặn, né rầy",
+      "farmer_reason": "Còn vài ngày tới ngày sạ theo lịch xã. Giống xác nhận nảy mầm tốt và sạ đồng loạt cả cánh đồng giúp né rầy nâu; ngâm ủ đúng giờ bằng nước ngọt thì mầm đều, không thối.",
+      "farmer_action": "Chỉ ngâm giống khi ruộng đã nghỉ đủ ngày, trời mấy ngày tới êm và có nước ngọt dưới 1 phần ngàn; không ngâm bằng nước mặn trên 2 phần ngàn.",
+      "field_check": "Coi bao bì giống xác nhận, thử nảy mầm một nắm hạt; đo mặn nước dùng ngâm; hỏi lịch xuống giống và tin bẫy đèn rầy của xã.",
+      "satellite_check": "neighbor_flooded_pct giam ve muc binh thuong; rain_onset da xac lap neu vung nuoc troi",
+      "_verification_status": "partial",
+      "_unverified_params": ["days_to_sow <= 5 (cửa sổ T−5 đến T−2) [mốc nhóm]", "canal_salinity_now > 2.0‰ cấm ngâm ủ", "salinity_forecast_max >= 2.0‰ trùng làm đòng–trổ", "rain_onset_15d_prob < 50% khi kênh >= 1,5‰", "neighbor_flooded_pct > 70%"],
+      "_source": "QĐ 4043/QĐ-BNNMT [toàn văn] (1.2 giống xác nhận; mục 3 nghỉ sau ĐX >= 14 ngày); ST145 II.2d (ngâm 24–48 giờ, thay nước sau 12 giờ, ủ 12–24 giờ, mầm 0,5–1,0 mm); QCVN 01-54:2011 dẫn ở TB 196 Hà Tĩnh 2025 (nảy mầm >= 80%, hiệu lực QCVN chưa kiểm); VL-TĐ26 (cách ly 2–3 tuần, sạ tập trung <= 7 ngày); VOV 2026 (7 giống OM chịu mặn 2–4‰); bao-cao-quy-trinh-va-chi-so-lua-dbscl.md Việc 1.4"
+    },
+    "rut_nuoc_gieo_sa": {
+      "rule_id": "rut_nuoc_gieo_sa",
+      "crop": "lua",
+      "stages": ["truoc_vu", "nay_mam"],
+      "priority": 2,
+      "base_level": "chuan_bi",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "OR",
+        "clauses": [
+          {
+            "logic": "AND",
+            "clauses": [
+              { "index": "stage", "op": "==", "value": "truoc_vu", "unverified": false },
+              { "index": "days_to_sow", "op": "<=", "value": 1, "unit": "ngày", "unverified": false, "note": "Chiều/tối hôm trước ngày sạ" }
+            ]
+          },
+          {
+            "logic": "AND",
+            "clauses": [
+              { "index": "stage", "op": "==", "value": "nay_mam", "unverified": false },
+              { "index": "day_in_season", "op": "==", "value": 0, "unit": "NSG", "unverified": false }
+            ]
+          }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "OR",
+        "clauses": [
+          { "index": "heavy_rain_forecast_48h", "op": "==", "value": true, "unverified": false, "note": "Sắp mưa rào sau sạ: đánh rãnh dày hơn, mở sẵn bọng" },
+          { "index": "rain_24h", "op": ">=", "value": 25, "unit": "mm", "unverified": true }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "field_water_depth_cm", "op": ">", "value": 3, "unit": "cm", "unverified": true, "note": "CẤM sạ khi ruộng còn ngập sâu > 2–3 cm toàn mặt ruộng (trừ quy trình sạ ngầm)" },
+          { "index": "storm_alert_48h", "op": "==", "value": true, "unverified": false, "note": "Hoãn sạ khi có bão, dông" },
+          { "index": "rain_24h", "op": ">=", "value": 50, "unit": "mm", "unverified": false, "note": "Đang mưa to (QĐ 18/2021: 50–100 mm/24 giờ): hoãn sạ vài giờ đến 1 ngày" },
+          { "index": "ws2m", "op": ">=", "value": 4.0, "unit": "m/s", "unverified": true, "note": "Gió mạnh: hoãn sạ" },
+          {
+            "logic": "AND",
+            "clauses": [
+              { "index": "sow_method", "op": "==", "value": "may_bay", "unverified": false },
+              { "index": "ws2m", "op": ">=", "value": 3.0, "unit": "m/s", "unverified": true, "note": "Sạ bằng máy bay: siết mốc gió 3 m/s" }
+            ]
+          }
+        ]
+      },
+      "skip_when": [
+        { "index": "field_water", "op": "==", "value": false, "note": "Mặt ruộng đã ráo bùn ẩm tự nhiên: bỏ bước bơm rút bổ sung, vẫn nhắc sạ thưa" }
+      ],
+      "options": [
+        { "id": "thao_nuoc_sa_thua", "label": "Tháo cạn nước mặt từ chiều hôm trước (6–12 giờ trước sạ), đánh rãnh xương cá thoát nước rồi sạ thưa 7–8 kg giống cho một công 1.000 m²" },
+        {
+          "id": "ranh_day_mo_bong",
+          "label": "Trời chuyển mây sắp mưa: đánh thêm rãnh thoát dày hơn (3–4 m một đường) và mở sẵn bọng tháo nước mặt để hột giống không bị trôi",
+          "show_when": {
+            "logic": "OR",
+            "clauses": [
+              { "index": "heavy_rain_forecast_48h", "op": "==", "value": true },
+              { "index": "rain_24h", "op": ">=", "value": 25, "unit": "mm" }
+            ]
+          }
+        },
+        { "id": "hoan_sa", "label": "Hoãn sạ vài giờ đến 1 ngày, trải mỏng giống chỗ mát cho chậm mầm, khi đang mưa giông, gió mạnh hoặc ruộng còn ngập sâu" },
+        { "id": "khong", "label": "Đã sạ xong hoặc ruộng sạ ngầm theo quy trình riêng", "skip": true }
+      ],
+      "farmer_title": "Rút nước mặt trước sạ và sạ thưa đúng lượng giống",
+      "farmer_reason": "Hột giống nằm trên bùn ẩm mới đủ hơi để lên mầm đều; ruộng đọng vũng sâu thì hột thối, trôi dồn chỗ trũng và ốc dễ ăn. Sạ thưa cây mập, ít sâu bệnh, ít đổ ngã.",
+      "farmer_action": "Tháo nước từ chiều hôm trước, sáng ra sạ thưa 7–8 kg giống một công (từ năm 2028 không quá 7 kg); đang mưa giông, gió mạnh hay ruộng còn ngập sâu thì hoãn sạ.",
+      "field_check": "Đi coi mặt ruộng còn vũng nước sâu quá 2–3 phân không, rãnh thoát đã thông ra cống chưa và có nhiều ốc bươu vàng không.",
+      "satellite_check": "water_down / khong ngap tai T0, sau do green_up sau 10-14 ngay",
+      "_verification_status": "partial",
+      "_unverified_params": ["field_water_depth_cm > 2–3 cm cấm sạ", "ws2m >= 3–4 m/s hoãn sạ (3 m/s cho sạ máy bay)", "rain_24h >= 25 mm nâng mức rãnh dày"],
+      "_source": "QĐ 4043/QĐ-BNNMT [toàn văn] (1.1, 1.2, 1.3b: rút nước mặt 6–12 giờ trước sạ; 70–80 kg/ha trước 2028, <= 70 kg/ha từ 2028); QĐ 18/2021/QĐ-TTg (mưa to 50–100 mm/24 giờ); 1 Phải 5 Giảm; bao-cao-quy-trinh-va-chi-so-lua-dbscl.md Việc 2.1"
+    },
+    "quan_ly_nuoc_nay_mam": {
+      "rule_id": "quan_ly_nuoc_nay_mam",
+      "crop": "lua",
+      "stages": ["nay_mam"],
+      "priority": 2,
+      "base_level": "chuan_bi",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "BRANCHES",
+        "branches": [
+          {
+            "name": "ngap_ung_hoac_mua_to_0_6_nsg",
+            "clauses": [
+              { "index": "day_in_season", "op": "<=", "value": 6, "unit": "NSG", "unverified": false },
+              {
+                "logic": "OR",
+                "clauses": [
+                  { "index": "field_water", "op": "==", "value": true, "unverified": false },
+                  { "index": "rain_24h", "op": ">=", "value": 50, "unit": "mm", "unverified": false }
+                ]
+              }
+            ],
+            "level": "khan"
+          },
+          {
+            "name": "nhu_nuoc_7_10_nsg",
+            "clauses": [
+              { "index": "day_in_season", "op": ">=", "value": 7, "unit": "NSG", "unverified": false },
+              { "index": "day_in_season", "op": "<=", "value": 10, "unit": "NSG", "unverified": false },
+              { "index": "field_water", "op": "==", "value": false, "unverified": false },
+              { "index": "salinity_forecast_max", "op": "<", "value": 1.0, "unit": "‰", "unverified": false }
+            ],
+            "level": "chuan_bi"
+          }
+        ]
+      },
+      "block_when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "day_in_season", "op": ">=", "value": 7 },
+          { "index": "salinity_forecast_max", "op": ">=", "value": 1.3, "unit": "‰", "unverified": true }
+        ]
+      },
+      "skip_when": [
+        { "index": "day_in_season", "op": "<=", "value": 6, "note": "Bùn còn đủ ẩm 1-6 NSG thì bỏ qua bơm nước" }
+      ],
+      "options": [
+        { "id": "rut_can_1_6", "label": "Tháo cạn mặt ruộng qua rãnh thoát nước, chỉ giữ bùn ẩm cho lúa 1–6 ngày sau sạ" },
+        { "id": "nhu_nuoc_7_10", "label": "Cho nước ngọt vào nông 2–3 phân (tối đa 5 phân) khi lúa được 7–10 ngày" },
+        { "id": "khong", "label": "Mặt bùn đang ẩm đều, chưa cần chỉnh nước", "skip": true }
+      ],
+      "farmer_title": "Giữ ẩm khi mới sạ và nhử nước nhẹ lúc 7–10 ngày",
+      "farmer_reason": "Lúa mới sạ 1–6 ngày nếu ngập nước hay gặp mưa to từ 50 đến 100 ly một ngày rất dễ nghẹt mộng; sang ngày 7–10 mới cần nhử nước nông 2–3 phân để giữ cây và ém cỏ.",
+      "farmer_action": "Rút nước ngay nếu ruộng sũng hay sắp mưa to trong tuần đầu; tới ngày 7–10 nếu mặt đất khô nứt thì nhử nước ngọt 2–3 phân (không quá 5 phân).",
+      "field_check": "Đi thăm rãnh thoát nước xem mặt bùn có đọng vũng sâu quá đốt ngón tay không; kiểm tra nước kênh dưới 1 phần ngàn trước khi nhử nước.",
+      "satellite_check": "field_water (false 1-6d -> water_up 7-10d)",
+      "_verification_status": "partial",
+      "_unverified_params": ["Ngưỡng chặn mặn nay_mam 1.3-2.0‰ quy đổi g/l từ FAO-29 ECw = 2.0 dS/m"],
+      "_source": "QĐ 4043/QĐ-BNNMT [toàn văn] (1.4a & tối đa 5 cm); QĐ 18/2021/QĐ-TTg [toàn văn] (mưa to 50–100 mm/24h); CLRRI"
+    },
+    "quan_ly_co_oc_buou_vang": {
+      "rule_id": "quan_ly_co_oc_buou_vang",
+      "crop": "lua",
+      "stages": ["nay_mam"],
+      "priority": 2,
+      "base_level": "chuan_bi",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "stage", "op": "==", "value": "nay_mam", "unverified": false },
+          { "index": "day_in_season", "op": ">=", "value": 0, "unit": "NSG", "unverified": false },
+          { "index": "day_in_season", "op": "<=", "value": 12, "unit": "NSG", "unverified": false }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "OR",
+        "clauses": [
+          { "index": "weed_or_snail_high", "op": "==", "value": true, "unverified": false, "note": "Nông hộ hoặc cán bộ báo cỏ/ốc dày, bắt tay không xuể" }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "target_options": ["bao_bvtv_4_dung"],
+        "clauses": [
+          { "index": "rain_expected_6h", "op": "==", "value": true, "unverified": true, "note": "HOÃN phun xử lý cỏ khi dự báo mưa trong 4–6 giờ tới" },
+          { "index": "ws2m", "op": ">", "value": 3.0, "unit": "m/s", "unverified": true, "note": "HOÃN phun khi gió > 3–4 m/s" },
+          { "index": "deep_puddles", "op": "==", "value": true, "unverified": false, "note": "Ruộng đọng vũng sâu: thuốc dồn xuống chỗ trũng làm chết mạ" },
+          { "index": "root_toxicity_black", "op": "==", "value": true, "unverified": false, "note": "Mạ đang ngộ độc hữu cơ" },
+          { "index": "ph", "op": "<", "value": 4.5, "unit": "pH", "unverified": false, "note": "Mạ đang ngộ độc phèn" },
+          { "index": "soil_salinity", "op": ">=", "value": 2.0, "unit": "‰", "unverified": true, "note": "Mạ đang bị mặn" }
+        ]
+      },
+      "skip_when": [
+        {
+          "logic": "AND",
+          "clauses": [
+            { "index": "snail_per_m2", "op": "<", "value": 1, "unit": "con/m²", "unverified": true },
+            { "index": "weed_or_snail_high", "op": "==", "value": false }
+          ]
+        }
+      ],
+      "options": [
+        { "id": "luoi_chan_bat_oc", "label": "Đặt lưới chắn ở bọng nước, cắm cọc dọc rãnh gom trứng; sáng sớm, chiều mát đi lượm ốc và ổ trứng màu hồng" },
+        {
+          "id": "nhu_nuoc_em_co",
+          "label": "Lúa 7–10 ngày: cho nước ngọt vô xăm xắp 2–3 phân để kìm cỏ mọc",
+          "show_when": {
+            "logic": "AND",
+            "clauses": [
+              { "index": "day_in_season", "op": ">=", "value": 7, "unit": "NSG" },
+              { "index": "day_in_season", "op": "<=", "value": 10, "unit": "NSG" }
+            ]
+          }
+        },
+        { "id": "bao_bvtv_4_dung", "label": "Cỏ hoặc ốc dày quá bắt không xuể: báo cán bộ BVTV xã hướng dẫn xử lý theo '4 đúng', chỉ làm chiều mát lặng gió, không mưa" },
+        { "id": "khong", "label": "Ruộng sạch cỏ, ốc rất ít", "skip": true }
+      ],
+      "farmer_title": "Giữ ruộng sạch cỏ và ốc bươu vàng cho lúa mới mọc",
+      "farmer_reason": "Từ lúc sạ tới khoảng 12 ngày, ốc bươu vàng cắn trống từng chòm mạ và cỏ mọc cùng lúc giành phân; làm sớm bằng tay và bằng nước thì đỡ tốn công sạ dặm.",
+      "farmer_action": "Ưu tiên lưới chắn bọng, lượm ốc bằng tay và ém nước nông lúc 7–10 ngày; không tự mua thuốc cỏ hay thuốc ốc, cần thì hỏi cán bộ BVTV xã.",
+      "field_check": "Sáng sớm đếm thử số ốc trên một mét vuông dọc rãnh, coi ổ trứng hồng trên cọc và cỏ mọc mấy lá.",
+      "satellite_check": "Khong thay truc tiep co non/oc; kiem gian tiep do xanh deu 15-25 NSG",
+      "banned_actions": [
+        "CẤM tự kê tên hoặc liều thuốc cỏ, thuốc ốc",
+        "HOÃN phun khi sắp mưa 4–6 giờ, gió lớn, ruộng đọng vũng sâu hoặc mạ đang ngộ độc"
+      ],
+      "_verification_status": "partial",
+      "_unverified_params": ["rain_expected_6h (mưa trong 4–6 giờ)", "ws2m > 3–4 m/s hoãn phun", "snail_per_m2 < 1 con/m² bỏ qua", "soil_salinity >= 2.0‰ mạ bị mặn"],
+      "_source": "Cục BVTV; 1 Phải 5 Giảm / IPM (lưới chắn, bắt ốc thủ công, điều tiết nước ém cỏ, nguyên tắc 4 đúng); bao-cao-quy-trinh-va-chi-so-lua-dbscl.md Việc 2.3"
+    },
+    "bon_thuc_1": {
+      "rule_id": "bon_thuc_1",
+      "crop": "lua",
+      "stages": ["nay_mam"],
+      "priority": 3,
+      "base_level": "chuan_bi",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "day_in_season", "op": ">=", "value": 7, "unit": "NSG", "unverified": false },
+          { "index": "day_in_season", "op": "<=", "value": 10, "unit": "NSG", "unverified": false },
+          { "index": "salinity_forecast_max", "op": "<", "value": 1.0, "unit": "‰", "unverified": false }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "root_toxicity_black", "op": "==", "value": true, "unverified": false },
+          { "index": "ph", "op": "<", "value": 4.5, "unit": "pH", "unverified": false },
+          { "index": "salinity_forecast_max", "op": ">=", "value": 1.3, "unit": "‰", "unverified": true },
+          { "index": "rain_24h", "op": ">=", "value": 50, "unit": "mm", "unverified": false }
+        ]
+      },
+      "skip_when": [
+        { "index": "rain_24h", "op": ">=", "value": 50 }
+      ],
+      "options": [
+        { "id": "bon_dam_lan_can_doi", "label": "Bón thúc đợt 1 đạm và lân cân đối trên nền nước 2–3 phân khi rễ đã ra trắng" },
+        { "id": "hoan_thay_nuoc", "label": "Hoãn rải phân đạm, tháo thay nước mới nếu nhổ thấy rễ đen hoặc mùi hôi" },
+        { "id": "khong", "label": "Trời sắp mưa bão lớn hoặc đã bón xong", "skip": true }
+      ],
+      "farmer_title": "Bón thúc đợt 1 khi mạ 7–10 ngày và rễ đã bén trắng",
+      "farmer_reason": "Thời điểm 7–10 ngày sau sạ lúa bắt đầu hút phân mạnh để đẻ nhánh sớm, nhưng rễ phải khỏe mới ăn được phân.",
+      "farmer_action": "Chỉ rải phân thúc 1 khi nước ngọt và rễ trắng khỏe; nếu rễ đen hay đất xì phèn chua dưới 4,5 thì ngưng đạm và thay nước trước.",
+      "field_check": "Nhổ vài bụi lúa coi rễ có trắng mập không và bùn có mùi hôi hay váng phèn đỏ không.",
+      "satellite_check": "green_up va tang do xanh 14-20 NSG",
+      "_verification_status": "partial",
+      "_unverified_params": ["Mốc nhiệt tích lũy 120-170 cho đợt 1"],
+      "_source": "1 Phải 5 Giảm (Cục BVTV); QĐ 4043/QĐ-BNNMT [toàn văn]; CLRRI"
+    },
+    "dam_tia_mat_do": {
+      "rule_id": "dam_tia_mat_do",
+      "crop": "lua",
+      "stages": ["nay_mam", "de_nhanh"],
+      "priority": 3,
+      "base_level": "theo_doi",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "BRANCHES",
+        "branches": [
+          {
+            "name": "dam_tia_10_15_nsg",
+            "clauses": [
+              { "index": "day_in_season", "op": ">=", "value": 10, "unit": "NSG", "unverified": false },
+              { "index": "day_in_season", "op": "<=", "value": 15, "unit": "NSG", "unverified": false }
+            ],
+            "level": "theo_doi"
+          },
+          {
+            "name": "dong_xuan_lanh_dam_muon_12_16_nsg",
+            "clauses": [
+              { "index": "season_name", "op": "==", "value": "dong_xuan", "unverified": false },
+              { "index": "day_in_season", "op": ">=", "value": 12, "unit": "NSG", "unverified": true },
+              { "index": "day_in_season", "op": "<=", "value": 16, "unit": "NSG", "unverified": true }
+            ],
+            "level": "theo_doi"
+          }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "root_toxicity_black", "op": "==", "value": true, "unverified": false, "note": "Rễ đen ngộ độc: giải độc theo ngo_doc_huu_co_phen trước, rễ trắng lại mới dặm" }
+        ]
+      },
+      "skip_when": [
+        { "index": "stand_gap_20cm", "op": "==", "value": false, "unverified": true, "note": "Lúa lên đều, không có khoảng trống từ 20×20 cm trở lên" }
+      ],
+      "options": [
+        { "id": "dam_cho_trong", "label": "Tỉa chỗ dày, dặm chỗ trống chòm cho lúa đều ruộng, xong giữ nước ổn định" },
+        { "id": "khong", "label": "Lúa lên đều, không có chỗ trống chòm", "skip": true }
+      ],
+      "farmer_title": "Dặm tỉa cho lúa đều ruộng",
+      "farmer_reason": "Khoảng 10–15 ngày sau sạ (Đông Xuân lạnh thì trễ hơn 2–3 ngày) là lúc dặm chỗ trống, tỉa chỗ dày để tán lúa đều, đẻ nhánh khỏe.",
+      "farmer_action": "Đi coi ruộng, chỗ nào trống chòm lớn thì dặm, chỗ dày thì tỉa bớt; ruộng đều thì bỏ qua.",
+      "field_check": "Đi dọc bờ coi có khoảng trống cỡ hai gang tay trở lên không, và nhổ thử vài bụi coi rễ trắng hay đen.",
+      "satellite_check": "Do xanh deu giua cac phan thua 15-25 NSG",
+      "_verification_status": "partial",
+      "_unverified_params": ["stand_gap_20cm: khoảng trống >= 20×20 cm", "Đông Xuân lạnh dặm muộn 12–16 NSG"],
+      "_source": "1 Phải 5 Giảm & Sổ tay QĐ 145; QĐ 4043/QĐ-BNNMT (1.5b–c); bao-cao-quy-trinh-va-chi-so-lua-dbscl.md Việc 2.4 (nửa dặm tỉa; nửa bón thúc ở bon_thuc_1)"
+    },
+    "bon_thuc_2": {
+      "rule_id": "bon_thuc_2",
+      "crop": "lua",
+      "stages": ["de_nhanh"],
+      "priority": 3,
+      "base_level": "chuan_bi",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "day_in_season", "op": ">=", "value": 18, "unit": "NSG", "unverified": false },
+          { "index": "day_in_season", "op": "<=", "value": 25, "unit": "NSG", "unverified": false },
+          { "index": "disease_risk.dao_on", "op": "!=", "value": "chuan_bi" },
+          { "index": "disease_risk.dao_on", "op": "!=", "value": "khan" },
+          { "index": "disease_risk.bac_la", "op": "!=", "value": "chuan_bi" },
+          { "index": "disease_risk.bac_la", "op": "!=", "value": "khan" }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "disease_risk.dao_on", "op": "in", "value": ["chuan_bi", "khan"], "unverified": false },
+          { "index": "disease_risk.bac_la", "op": "in", "value": ["chuan_bi", "khan"], "unverified": false },
+          { "index": "salinity_forecast_max", "op": ">=", "value": 1.3, "unit": "‰", "unverified": true },
+          { "index": "ndvi_diff_normal", "op": ">", "value": 0.10, "unverified": true }
+        ]
+      },
+      "skip_when": [
+        { "index": "lcc_score", "op": ">=", "value": 4, "note": "Lá xanh đậm theo bảng so màu lá thì giảm/bỏ đạm" }
+      ],
+      "options": [
+        { "id": "bon_theo_lcc", "label": "So màu lá bằng bảng so màu trước rồi bón thúc đợt 2 vừa đủ, không bón thừa đạm" },
+        { "id": "cat_ure_tri_benh", "label": "Cắt phân đạm hoàn toàn nếu lá đã xanh đậm hoặc đang có nguy cơ đạo ôn, bạc lá" },
+        { "id": "khong", "label": "Lá đang xanh mướt hoặc sắp mưa bão lớn", "skip": true }
+      ],
+      "farmer_title": "Bón thúc đợt 2 theo màu lá lúc lúa đẻ nhánh",
+      "farmer_reason": "Lúa 18–25 ngày quyết định số chồi hữu hiệu, nhưng nếu lá đã xanh đậm hoặc trời đang dễ phát đạo ôn, bạc lá thì rải thêm đạm sẽ làm bệnh bùng phát.",
+      "farmer_action": "Đo bằng bảng so màu lá ngoài ruộng: lá vàng nhạt mới bón, lá xanh đậm hoặc chớm bệnh là ngưng đạm ngay.",
+      "field_check": "Áp bảng so màu lá ở 10–20 lá trưởng thành và lật lá coi có chấm mắt én hay cháy bìa không.",
+      "satellite_check": "Do xanh tang deu, khong tut chom",
+      "_verification_status": "partial",
+      "_unverified_params": ["ndvi - normal > +0.10 làm cờ dư đạm"],
+      "_source": "CLRRI; 1 Phải 5 Giảm (bảng so màu lá LCC); Cục BVTV"
+    },
+    "awd_rut_nuoc": {
+      "rule_id": "awd_rut_nuoc",
+      "crop": "lua",
+      "stages": ["de_nhanh"],
+      "priority": 2,
+      "base_level": "chuan_bi",
+      "catalog_task_id": "rut_nuoc_phoi_ruong",
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "day_in_season", "op": ">=", "value": 25, "unit": "NSG", "unverified": false },
+          { "index": "day_in_season", "op": "<=", "value": 39, "unit": "NSG", "unverified": false },
+          { "index": "salinity_forecast_max", "op": "<", "value": 1.0, "unit": "‰", "unverified": false },
+          { "index": "disease_risk.dao_on", "op": "!=", "value": "chuan_bi" },
+          { "index": "disease_risk.dao_on", "op": "!=", "value": "khan" },
+          { "index": "ph", "op": ">=", "value": 5.0, "unit": "pH", "unverified": false }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "OR",
+        "clauses": [
+          { "index": "salinity_forecast_max", "op": ">=", "value": 1.0, "unit": "‰", "unverified": false },
+          { "index": "disease_risk.dao_on", "op": "in", "value": ["chuan_bi", "khan"], "unverified": false }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "salinity_forecast_max", "op": ">=", "value": 1.0, "unit": "‰", "unverified": false },
+          { "index": "disease_risk.dao_on", "op": "in", "value": ["chuan_bi", "khan"], "unverified": false },
+          { "index": "disease_risk.ray_nau", "op": "in", "value": ["chuan_bi", "khan"], "unverified": false },
+          { "index": "ph", "op": "<", "value": 4.5, "unit": "pH", "unverified": false },
+          { "index": "neighbor_flooded_pct", "op": ">", "value": 70, "unit": "%", "unverified": true }
+        ]
+      },
+      "skip_when": [
+        { "index": "awd_cycles_done", "op": ">=", "value": 2 }
+      ],
+      "options": [
+        { "id": "rut_awd", "label": "Phơi mặt ruộng tối thiểu 3 ngày cho nước trong ống rút xuống khoảng 10–15 phân rồi mới bơm vô lại" },
+        { "id": "huy_awd_tru_ngot", "label": "Hủy rút khô vì sắp có mặn >= 1 phần ngàn hoặc chớm đạo ôn, bơm giữ nước ngọt ngay" },
+        { "id": "rut_nhe_theo_rong", "label": "Tháo nhẹ theo con nước ròng nếu xung quanh còn giữ nước" },
+        { "id": "khong", "label": "Ruộng đã rút khô đủ đợt theo chuẩn", "skip": true }
+      ],
+      "farmer_title": "Rút nước khô xen kẽ giữa vụ cho cứng cây",
+      "farmer_reason": "Giữa kỳ đẻ nhánh đến trước làm đòng, rút nước cho đất nứt chân chim nhẹ giúp rễ ăn sâu, cây cứng không đổ ngã và giảm khí thải.",
+      "farmer_action": "Chỉ rút khô khi nguồn ngọt còn an toàn dưới 1 phần ngàn, đất không phèn nặng và ruộng không bị đạo ôn hay rầy nâu.",
+      "field_check": "Nhìn ống đo nước cắm ngoài ruộng tụt khoảng 10–15 phân dưới mặt đất và kiểm tra rễ lúa không bị đen phèn.",
+      "satellite_check": "water_down >= 3d -> water_up",
+      "_verification_status": "partial",
+      "_unverified_params": ["neighbor_flooded_pct > 70% chặn rút khô tự nhiên"],
+      "_source": "QĐ 4043/QĐ-BNNMT [toàn văn] (1.4b); QĐ 145/QĐ-TT-CLT [toàn văn]; IRRI AWD; Chi cục Cần Thơ 2026 [toàn văn]"
+    },
+    "bon_don_dong": {
+      "rule_id": "bon_don_dong",
+      "crop": "lua",
+      "stages": ["lam_dong"],
+      "priority": 2,
+      "base_level": "chuan_bi",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "stage", "op": "==", "value": "lam_dong", "unverified": false },
+          { "index": "day_in_season", "op": ">=", "value": 38, "unit": "NSG", "unverified": false },
+          { "index": "day_in_season", "op": "<=", "value": 45, "unit": "NSG", "unverified": true },
+          { "index": "salinity_forecast_max", "op": "<", "value": 1.0, "unit": "‰", "unverified": false }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "disease_risk.dao_on", "op": "in", "value": ["chuan_bi", "khan"], "unverified": false },
+          { "index": "disease_risk.bac_la", "op": "in", "value": ["chuan_bi", "khan"], "unverified": false },
+          { "index": "salinity_forecast_max", "op": ">=", "value": 1.0, "unit": "‰", "unverified": false },
+          { "index": "tim_den_mm", "op": "<", "value": 1, "unit": "mm", "unverified": false }
+        ]
+      },
+      "skip_when": [
+        { "index": "lcc_score", "op": ">=", "value": 4, "note": "Lá xanh đậm: bỏ hẳn Urê, chỉ cân nhắc Kali" },
+        { "index": "ndvi_diff_normal", "op": ">", "value": 0.10, "unverified": true }
+      ],
+      "options": [
+        { "id": "bon_dam_kali_1p5g", "label": "Xé thân thấy tim đèn 1–3 ly và nước 3–5 phân thì bón đón đòng đạm + kali cân đối" },
+        { "id": "bo_ure_chi_kali", "label": "Bỏ hẳn phân đạm Urê nếu lá quá xanh hoặc có nguy cơ đạo ôn, bạc lá; chỉ giữ phần kali khi cần" },
+        { "id": "khong", "label": "Chưa có tim đèn hoặc sắp giông bão lớn", "skip": true }
+      ],
+      "farmer_title": "Kiểm tra tim đèn và bón phân đón đòng đúng cữ",
+      "farmer_reason": "Bón đón đòng đúng lúc tim đèn 1–3 ly giúp bông to nhiều gié, nhưng bón trễ hoặc quá nhiều đạm lúc có bệnh sẽ làm cháy lá đòng và lép hạt.",
+      "farmer_action": "Xé thân cái coi tim đèn đạt 1–3 ly, nước ruộng ngọt 3–5 phân mới bón; thấy lá xanh đậm hoặc chớm bệnh thì cắt đạm ngay.",
+      "field_check": "Xé 10 thân cái đại diện thấy tim đèn trắng dài 1–3 ly và áp bảng so màu lá trước khi rải phân.",
+      "satellite_check": "Do xanh tan on dinh vung tan kin >= 7/10",
+      "_verification_status": "partial",
+      "_unverified_params": ["Mốc NSG 38-45 theo nhóm giống", "ndvi - normal > +0.10"],
+      "_source": "QĐ 4043/QĐ-BNNMT [toàn văn]; CLRRI; 1 Phải 5 Giảm (Cục BVTV)"
+    },
+    "cho_nuoc": {
+      "rule_id": "cho_nuoc",
+      "crop": "lua",
+      "stages": ["lam_dong", "tro_bong"],
+      "priority": 2,
+      "base_level": "chuan_bi",
+      "catalog_task_id": "cho_nuoc",
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "water_deficit_7d", "op": ">=", "value": 20, "unit": "mm", "unverified": true },
+          { "index": "field_water", "op": "==", "value": false, "unverified": false },
+          { "index": "salinity_forecast_max", "op": "<", "value": 1.0, "unit": "‰", "unverified": false }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "salinity_forecast_max", "op": ">=", "value": 1.0, "unit": "‰", "unverified": false }
+        ]
+      },
+      "skip_when": [
+        { "index": "field_water", "op": "==", "value": true },
+        { "index": "rain_24h", "op": ">=", "value": 20 }
+      ],
+      "options": [
+        { "id": "bom", "label": "Bơm nước ngọt vào ruộng mức 3–5 phân (tối đa 5 phân) hôm nay" },
+        { "id": "cong", "label": "Chờ triều lên, thử nước dưới 1 phần ngàn rồi mở cống lấy nước" },
+        { "id": "khong", "label": "Ruộng vẫn còn đủ nước hoặc vừa mưa", "skip": true }
+      ],
+      "farmer_title": "Cho nước vào ruộng lúc làm đòng, trổ bông",
+      "farmer_reason": "7 ngày qua ruộng bị thiếu nước rõ trong khi lúa đang giai đoạn làm đòng hoặc trổ bông rất cần nước ngọt giữ mát bông.",
+      "farmer_action": "Kiểm tra nước kênh dưới 1 phần ngàn rồi bơm hoặc mở cống cho nước vô khoảng 3–5 phân (tối đa 5 phân).",
+      "field_check": "Ngó ống đo nước ngoài ruộng và thử nước miệng cống trước khi mở máy bơm.",
+      "satellite_check": "water_up (khi tan chua bit kin)",
+      "_verification_status": "partial",
+      "_unverified_params": ["water_deficit_7d >= 20 mm ngưỡng kích hoạt vệ tinh"],
+      "_source": "app/assets/knowledge/catalog.json; FAO-56; QĐ 4043/QĐ-BNNMT [toàn văn] (1.4b tối đa 5 cm); Chi cục Cần Thơ 2026 [toàn văn] (< 1‰)"
+    },
+    "tru_nuoc_ngot": {
+      "rule_id": "tru_nuoc_ngot",
+      "crop": "lua",
+      "stages": ["lam_dong", "tro_bong"],
+      "priority": 1,
+      "base_level": "chuan_bi",
+      "catalog_task_id": "tru_nuoc_ngot",
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "salinity_forecast_max", "op": ">=", "value": 1.0, "unit": "‰", "unverified": false }
+        ]
+      },
+      "block_when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "canal_salinity_now", "op": ">=", "value": 1.0, "unit": "‰", "unverified": false }
+        ]
+      },
+      "skip_when": [
+        { "index": "salinity_forecast_max", "op": "<", "value": 1.0 }
+      ],
+      "options": [
+        { "id": "bom", "label": "Tranh thủ kênh còn ngọt dưới 1 phần ngàn, hủy rút khô và bơm trữ tối đa 5 phân vào ruộng ngay" },
+        { "id": "dong_cong", "label": "Nếu ngoài kênh đã từ 1 phần ngàn trở lên thì đóng chặt cống, giữ kín nước đang có" },
+        { "id": "khong", "label": "Vùng ngọt quanh năm không bị mặn", "skip": true }
+      ],
+      "farmer_title": "Trữ nước ngọt trước khi mặn chạm ngưỡng 1 phần ngàn",
+      "farmer_reason": "Dự báo mặn tại cống gần ruộng có thể từ 1 phần ngàn trở lên đúng lúc lúa làm đòng hoặc trổ bông là giai đoạn dễ bị mặn làm lép hạt nhất.",
+      "farmer_action": "Đo nước kênh lúc triều ròng: còn dưới 1 phần ngàn thì bơm trữ ngay tối đa 5 phân; đã từ 1 phần ngàn trở lên thì khóa kín bọng cống.",
+      "field_check": "Bấm bút đo mặn ở miệng cống lúc nước ròng kiệt và kiểm tra bờ bao có bị rò rỉ không.",
+      "satellite_check": "Khong do duoc do man tu ve tinh; dung ket hop bao cao tram cong dia phuong",
+      "_verification_status": "verified",
+      "_unverified_params": [],
+      "_source": "app/assets/knowledge/catalog.json; Chi cục TT&BVTV TP Cần Thơ 2026 [toàn văn] (lúc làm đòng, trổ bông chỉ dùng nước < 1‰); QĐ 4043/QĐ-BNNMT [toàn văn] (tối đa 5 cm)"
+    },
+    "block_bom_man": {
+      "rule_id": "block_bom_man",
+      "crop": "lua",
+      "stages": ["truoc_vu", "nay_mam", "de_nhanh", "lam_dong", "tro_bong", "chin"],
+      "priority": 1,
+      "base_level": "khan",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "OR",
+        "clauses": [
+          {
+            "logic": "AND",
+            "clauses": [
+              { "index": "stage", "op": "in", "value": ["lam_dong", "tro_bong"], "unverified": false },
+              { "index": "salinity_forecast_max", "op": ">=", "value": 1.0, "unit": "‰", "unverified": false }
+            ]
+          },
+          {
+            "logic": "AND",
+            "clauses": [
+              { "index": "stage", "op": "==", "value": "nay_mam", "unverified": false },
+              { "index": "salinity_forecast_max", "op": ">=", "value": 1.3, "unit": "‰", "unverified": true }
+            ]
+          },
+          { "index": "salinity_forecast_max", "op": ">=", "value": 4.0, "unit": "‰", "unverified": true }
+        ]
+      },
+      "block_when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "canal_salinity_now", "op": "<", "value": 1.0, "unit": "‰", "note": "Chỉ cho mở thoáng qua nếu đo thực tế miệng cống lúc ròng kiệt < 1,0‰" }
+        ]
+      },
+      "skip_when": [
+        { "index": "salinity_forecast_max", "op": "<", "value": 1.0 }
+      ],
+      "options": [
+        { "id": "khoa_cong_tuyet_doi", "label": "Khóa chặt bọng cống ngay lập tức, tuyệt đối không bơm nước mặn và ngưng bón phân đạm" },
+        { "id": "dung_ao_tru_ngot", "label": "Dùng nguồn nước ngọt trữ sẵn trong ao hoặc mương nội đồng riêng nếu có" },
+        { "id": "khong", "label": "Đo thực địa miệng cống lúc ròng kiệt dưới 1 phần ngàn mới lấy nhanh", "skip": true }
+      ],
+      "farmer_title": "KHẨN: Cấm mở cống bơm nước nhiễm mặn vào ruộng",
+      "farmer_reason": "Độ mặn đã vượt ngưỡng chịu của lúa theo giai đoạn hiện tại; cố bơm nước mặn cứu khô sẽ làm cháy rễ và lép trắng toàn bộ bông.",
+      "farmer_action": "Đóng kín toàn bộ cống bọng, gia cố bờ bao chống thấm mặn, tuyệt đối không bơm nước ngoài kênh khi chưa đo lại dưới 1 phần ngàn.",
+      "field_check": "Dùng bút đo mặn đo trực tiếp tại miệng cống hai cữ nước ròng và nước lớn trong ngày.",
+      "satellite_check": "Khong do duoc man tu ve tinh; uu tien so tram do man SIWRR / KTTV",
+      "_verification_status": "partial",
+      "_unverified_params": ["Mốc chia >= 1.3‰ ở nay_mam (FAO-29 ECw = 2.0 dS/m quy đổi g/l)", "Mốc >= 4.0‰ khóa mọi giai đoạn [mốc nhóm]"],
+      "_source": "Chi cục TT&BVTV TP Cần Thơ 2026 [toàn văn]; FAO-29 Rev. 1 Bảng 4 [toàn văn]; QĐ 18/2021/QĐ-TTg [toàn văn]; QCVN 08:2023/BTNMT"
+    },
+    "han_nong_tro": {
+      "rule_id": "han_nong_tro",
+      "crop": "lua",
+      "stages": ["tro_bong"],
+      "priority": 2,
+      "base_level": "chuan_bi",
+      "catalog_task_id": "han_nong_tro",
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "stage", "op": "==", "value": "tro_bong", "unverified": false },
+          { "index": "heat_days_35c", "op": ">=", "value": 1, "unit": "ngày", "unverified": true }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "AND",
+        "clauses": [
+          { "index": "rh2m", "op": ">=", "value": 85, "unit": "%", "unverified": false }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "salinity_forecast_max", "op": ">=", "value": 1.0, "unit": "‰", "unverified": false }
+        ]
+      },
+      "skip_when": [
+        { "index": "field_water", "op": "==", "value": true, "note": "Đã có 3-5 cm nước ngọt trên mặt ruộng" }
+      ],
+      "options": [
+        { "id": "giu_nuoc", "label": "Giữ nước ngọt trên ruộng 3–5 phân (tối đa 5 phân) để hạ nhiệt quanh bông (khi nước < 1 phần ngàn)" },
+        { "id": "giu_am", "label": "Nếu ngoài kênh đang mặn >= 1 phần ngàn thì đóng kín giữ ẩm, tuyệt đối không bơm" },
+        { "id": "khong", "label": "Ruộng đã có sẵn 3–5 phân nước ngọt mát gốc", "skip": true }
+      ],
+      "farmer_title": "Giữ nước mát ruộng khi lúa trổ gặp nắng nóng",
+      "farmer_reason": "Lúa đang trổ gặp nắng trên 35 độ dễ làm hạt phấn bị chết dẫn tới lép trắng; rủi ro tăng vọt khi độ ẩm không khí cũng cao từ 85% trở lên.",
+      "farmer_action": "Giữ lớp nước ngọt xăm xắp tối đa 5 phân (nếu nước dưới 1 phần ngàn) và tuyệt đối không phun xịt thuốc buổi sáng 8–12 giờ lúc lúa đang phơi màu.",
+      "field_check": "Ra đồng buổi trưa xem gốc lúa còn nước xăm xắp không; quan sát giờ lúa nở hoa phơi màu (khoảng 9–11h30) tránh làm động bông.",
+      "satellite_check": "Do xanh dat dinh, khong suy sup som",
+      "_verification_status": "partial",
+      "_unverified_params": ["heat_days_35c >= 1 làm điều kiện kích hoạt ngày nóng tích lũy"],
+      "_source": "Jagadish et al. 2007 [tóm tắt] (>= 35 °C); Weerakoon et al. 2008 [tóm tắt] (RH >= 85% làm tăng lép do nóng); QĐ 18/2021 [toàn văn]; QĐ 4043/2025 [toàn văn] (tối đa 5 cm); catalog.json"
+    },
+    "ret_tro": {
+      "rule_id": "ret_tro",
+      "crop": "lua",
+      "stages": ["nay_mam", "lam_dong", "tro_bong"],
+      "priority": 2,
+      "base_level": "chuan_bi",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "OR",
+        "clauses": [
+          {
+            "logic": "AND",
+            "clauses": [
+              { "index": "stage", "op": "==", "value": "tro_bong", "unverified": false },
+              { "index": "t2m_min", "op": "<", "value": 20.0, "unit": "°C", "unverified": false }
+            ]
+          },
+          {
+            "logic": "AND",
+            "clauses": [
+              { "index": "stage", "op": "in", "value": ["nay_mam", "lam_dong"], "unverified": false },
+              { "index": "t2m_min", "op": "<", "value": 18.0, "unit": "°C", "unverified": false }
+            ]
+          }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "AND",
+        "clauses": [
+          { "index": "stage", "op": "==", "value": "tro_bong" },
+          { "index": "t2m_min", "op": "<", "value": 18.0, "unit": "°C" }
+        ]
+      },
+      "block_when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "stage", "op": "==", "value": "nay_mam" },
+          { "index": "day_in_season", "op": "<=", "value": 5, "note": "Cấm ngập sâu tràn đọt ở 0-5 NSG" }
+        ]
+      },
+      "skip_when": [
+        { "index": "t2m_min", "op": ">=", "value": 21.0, "unit": "°C" }
+      ],
+      "options": [
+        { "id": "giu_nuoc_am", "label": "Giữ mực nước ngọt 4–5 phân để giữ ấm gốc và đòng lúa qua đợt gió lạnh ban đêm" },
+        { "id": "ngung_dam_cho_am", "label": "Tạm ngưng rải phân đạm khi trời lạnh, đợi ấm trở lại mới chăm bón tiếp" },
+        { "id": "khong", "label": "Nhiệt độ ban đêm từ 21 độ trở lên, lúa ấm bình thường", "skip": true }
+      ],
+      "farmer_title": "Giữ nước ấm gốc khi lúa gặp rét ban đêm",
+      "farmer_reason": "Đêm trở lạnh dưới 18–20 độ lúc làm đòng hoặc trổ bông dễ làm bông trổ nghẹn và tăng hạt lép do lạnh.",
+      "farmer_action": "Giữ nước ngọt vừa 4–5 phân để ổn định nhiệt quanh gốc (riêng mạ 0–5 ngày không cho ngập tràn đọt) và tạm ngưng bón đạm chờ trời ấm.",
+      "field_check": "Xem dự báo nhiệt độ ban đêm và kiểm tra mức nước ruộng vào sáng sớm.",
+      "satellite_check": "Theo doi do xanh phuc hoi sau dot lanh",
+      "_verification_status": "verified",
+      "_unverified_params": [],
+      "_source": "IRRI Rice Knowledge Bank (ngưỡng rét mạ/đòng/trổ); bao-cao-quy-trinh-va-chi-so-lua-dbscl.md L1267"
+    },
+    "mua_bao_luc_tro": {
+      "rule_id": "mua_bao_luc_tro",
+      "crop": "lua",
+      "stages": ["tro_bong"],
+      "priority": 2,
+      "base_level": "chuan_bi",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "stage", "op": "==", "value": "tro_bong", "unverified": false },
+          {
+            "logic": "OR",
+            "clauses": [
+              { "index": "storm_alert_48h", "op": "==", "value": true, "unverified": false },
+              { "index": "wind_gust_alert", "op": "==", "value": true, "unverified": false },
+              { "index": "rain_24h", "op": ">=", "value": 50, "unit": "mm", "unverified": false },
+              { "index": "ws2m", "op": ">=", "value": 5.0, "unit": "m/s", "unverified": true }
+            ]
+          }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "OR",
+        "clauses": [
+          { "index": "storm_alert_48h", "op": "==", "value": true, "unverified": false },
+          { "index": "wind_gust_alert", "op": "==", "value": true, "unverified": false },
+          {
+            "logic": "AND",
+            "clauses": [
+              { "index": "rain_24h", "op": ">=", "value": 50, "unit": "mm", "unverified": false },
+              { "index": "ws2m", "op": ">=", "value": 5.0, "unit": "m/s", "unverified": true }
+            ]
+          }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "target_options": ["khoi_bot_nuoc"],
+        "clauses": [
+          { "index": "neighbor_flooded_pct", "op": ">", "value": 70, "unit": "%", "unverified": true, "note": "Nước ngoài dâng cao hơn mặt ruộng: không mở bọng kẻo tràn ngược, chỉ bơm tát cục bộ nếu có đê bao" }
+        ]
+      },
+      "skip_when": [
+        { "index": "field_water_depth_cm", "op": "<=", "value": 5, "unit": "cm", "unverified": false, "note": "Mực nước chưa quá 5 phân: không cần khơi, vẫn giữ lệnh ngưng phun" }
+      ],
+      "options": [
+        { "id": "khoi_bot_nuoc", "label": "Mở bọng hạ bớt nước ngập cao kẻo úng ngã, nhưng giữ lại 2–3 phân ẩm mặt, không rút khô kiệt" },
+        { "id": "ngung_phun", "label": "Tạm ngưng mọi việc phun xịt, đợi tạnh ráo hẳn mới ra thăm đồng" },
+        { "id": "khong", "label": "Mưa gió đã qua, ruộng giữ 3–5 phân nước, bông không ngã", "skip": true }
+      ],
+      "farmer_title": "Lúa đang trổ gặp mưa bão, gió mạnh",
+      "farmer_reason": "Mưa to gió mạnh lúc lúa trổ làm rửa trôi phấn, va đập bông, nước dâng cao dễ úng ngã; nhưng rút khô kiệt lúc này lại làm lép hạt.",
+      "farmer_action": "Hạ bớt nước ngập cao, giữ lại 2–3 phân ẩm mặt; ngưng mọi việc phun xịt tới khi tạnh ráo.",
+      "field_check": "Sau mưa gió ra coi mực nước dưới gốc, bông có ngã từng chòm không, cờ lá có rách không.",
+      "satellite_check": "field_water tin cay thap duoi tan day; uu tien tin bao KTTV",
+      "banned_actions": [
+        "CẤM rút khô kiệt nước lúc trổ – phơi màu",
+        "CẤM phun xịt khi đang mưa bão, gió lớn",
+        "CẤM phun sáng 8–12h khi lúa phơi màu / < 10–14 ngày trước gặt"
+      ],
+      "_verification_status": "partial",
+      "_unverified_params": ["ws2m >= 5–6 m/s gió mạnh lúc trổ", "neighbor_flooded_pct > 70%"],
+      "_source": "QĐ 4043/QĐ-BNNMT [toàn văn] (1.4b giữ nước 3–5 cm, không tháo cạn lúc trổ); QĐ 18/2021/QĐ-TTg (mưa to 50–100 mm/24 giờ); bao-cao-quy-trinh-va-chi-so-lua-dbscl.md Việc 5.1 Phương án 2"
+    },
+    "canh_bao_dao_on": {
+      "rule_id": "canh_bao_dao_on",
+      "crop": "lua",
+      "stages": ["de_nhanh", "lam_dong", "tro_bong"],
+      "priority": 2,
+      "base_level": "theo_doi",
+      "catalog_task_id": "dao_on",
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "t2m", "op": ">=", "value": 20.0, "unit": "°C", "unverified": false },
+          { "index": "t2m", "op": "<=", "value": 28.0, "unit": "°C", "unverified": false },
+          { "index": "rh2m", "op": ">=", "value": 85.0, "unit": "%", "unverified": true }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "OR",
+        "clauses": [
+          { "index": "days_in_condition.dao_on", "op": ">=", "value": 5, "unit": "ngày", "unverified": true },
+          { "index": "bulletin_active.dao_on", "op": "==", "value": true, "unverified": false }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "t2m", "op": ">", "value": 30.0 },
+          { "index": "rh2m", "op": "<", "value": 80.0 }
+        ]
+      },
+      "skip_when": [
+        { "index": "t2m", "op": ">", "value": 30.0 },
+        { "index": "rh2m", "op": "<", "value": 80.0 }
+      ],
+      "options": [
+        { "id": "ngung_ure_giu_nuoc", "label": "Ngưng ngay phân đạm Urê và phân bón lá giàu đạm; giữ nước xăm xắp 3–5 phân, hoãn rút khô ruộng" },
+        { "id": "goi_bvtv_chieu_mat", "label": "Thăm đồng sáng sớm xem vết mắt én; nếu bệnh lan thì gọi cán bộ BVTV xã xử lý chiều mát sau 15 giờ" },
+        { "id": "khong", "label": "Trời nắng ấm khô ráo, lá sạch không có vết mắt én", "skip": true }
+      ],
+      "farmer_title": "Cảnh báo thời tiết dễ phát bệnh Đạo ôn",
+      "farmer_reason": "Trời âm u mát mẻ 20–28 độ kèm ẩm cao nhiều sương đêm rất thuận lợi cho nấm đạo ôn hại lá và cổ bông phát triển nhanh.",
+      "farmer_action": "Ngưng bón đạm ngay, không rút khô ruộng lúc này (giữ nước 3–5 phân) và thăm đồng sáng sớm tìm vết chấm mắt én.",
+      "field_check": "Vạch chòm lúa xanh rậm coi lá có chấm hình thoi viền nâu giữa xám trắng không; lúc trổ coi kỹ cổ gié bông.",
+      "banned_actions": [
+        "CẤM bón Urê / phân bón lá giàu đạm",
+        "CẤM rút khô nước AWD (giữ 3–5 cm)",
+        "CẤM phun sáng 8–12h khi lúa phơi màu",
+        "CẤM phun hóa học < 10–14 ngày trước gặt"
+      ],
+      "satellite_check": "Do xanh khong sut chom; tranh qua xanh vuot muc moi nam",
+      "_verification_status": "partial",
+      "_unverified_params": ["RH2M 85-90% theo dõi vs >90%", "days_in_condition >= 3 / 5 ngày", "ndvi - normal >= +0.10"],
+      "_source": "Cục BVTV; IRRI RKB (20-27 °C, tối thích 24-28 °C, RH > 90%); 1 Phải 5 Giảm; knowledge/benh.json"
+    },
+    "canh_bao_bac_la": {
+      "rule_id": "canh_bao_bac_la",
+      "crop": "lua",
+      "stages": ["de_nhanh", "lam_dong", "tro_bong"],
+      "priority": 2,
+      "base_level": "theo_doi",
+      "catalog_task_id": "bac_la",
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "t2m", "op": ">=", "value": 25.0, "unit": "°C", "unverified": false },
+          { "index": "t2m", "op": "<=", "value": 34.0, "unit": "°C", "unverified": false },
+          { "index": "rh2m", "op": ">=", "value": 85.0, "unit": "%", "unverified": true }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "AND",
+        "clauses": [
+          { "index": "stage", "op": "in", "value": ["lam_dong", "tro_bong"] },
+          {
+            "logic": "OR",
+            "clauses": [
+              { "index": "rain_24h", "op": ">=", "value": 25.0, "unit": "mm", "unverified": true },
+              { "index": "ws2m", "op": ">=", "value": 5.0, "unit": "m/s", "unverified": true }
+            ]
+          },
+          { "index": "days_in_condition.bac_la", "op": ">=", "value": 2, "unit": "ngày", "unverified": true }
+        ]
+      },
+      "block_when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "rh2m", "op": "<", "value": 75.0 },
+          { "index": "rain_24h", "op": "==", "value": 0 }
+        ]
+      },
+      "skip_when": [
+        { "index": "rh2m", "op": "<", "value": 75.0 }
+      ],
+      "options": [
+        { "id": "ngung_dam_ha_nuoc", "label": "Ngưng bón đạm ngay, hạ bớt nước ngập sâu xuống vừa phải và không lội vào ruộng khi lá còn ướt" },
+        { "id": "goi_bvtv_vi_khuan", "label": "Nếu thấy bìa lá cháy trắng lượn sóng lan nhanh sau mưa gió, gọi cán bộ BVTV xã kiểm tra" },
+        { "id": "khong", "label": "Trời nắng ráo lặng gió, lá đòng sạch không cháy bìa", "skip": true }
+      ],
+      "farmer_title": "Cảnh báo thời tiết dễ bùng phát Bạc lá vi khuẩn",
+      "farmer_reason": "Trời ấm ẩm kèm mưa dông gió mạnh làm lá lúa cọ xát bị xước, tạo đường cho vi khuẩn gây cháy trắng dọc hai bìa lá lây rất nhanh.",
+      "farmer_action": "Không rải thêm phân đạm, hạ mực nước nếu ruộng đang ngập sâu và tránh lội ruộng lúc còn ướt sương mưa để khỏi quệt lây bệnh.",
+      "field_check": "Xem mép và chóp lá sau trận mưa gió coi có vệt vàng chuyển trắng xám lượn sóng hay giọt dịch đục sáng sớm không.",
+      "banned_actions": [
+        "CẤM bón Urê / phân bón lá giàu đạm",
+        "CẤM giữ ngập sâu",
+        "CẤM lội ruộng khi lá ướt sương mưa",
+        "CẤM phun sáng khi phơi màu / < 10–14 ngày trước gặt"
+      ],
+      "satellite_check": "Do xanh dinh giu phang, khong tut dot ngot",
+      "_verification_status": "partial",
+      "_unverified_params": ["RH2M >= 85-90%", "PRECTOTCORR >= 25-30 mm", "WS2M >= 5-6 m/s", "days_in_condition >= 2-3"],
+      "_source": "Cục BVTV; IRRI RKB (25-34 °C, heavy rain/winds); CLRRI; knowledge/benh.json"
+    },
+    "canh_bao_kho_van": {
+      "rule_id": "canh_bao_kho_van",
+      "crop": "lua",
+      "stages": ["de_nhanh", "lam_dong", "tro_bong", "chin"],
+      "priority": 2,
+      "base_level": "theo_doi",
+      "catalog_task_id": "kho_van",
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "t2m", "op": ">=", "value": 28.0, "unit": "°C", "unverified": false },
+          { "index": "t2m", "op": "<=", "value": 32.0, "unit": "°C", "unverified": false },
+          { "index": "rh2m", "op": ">=", "value": 85.0, "unit": "%", "unverified": false },
+          { "index": "ndvi", "op": ">=", "value": 0.70, "unit": "", "unverified": true }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "OR",
+        "clauses": [
+          { "index": "days_in_condition.kho_van", "op": ">=", "value": 5, "unit": "ngày", "unverified": true },
+          { "index": "sheath_blight_above_half_stem", "op": "==", "value": true, "unverified": false }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "stage", "op": "==", "value": "nay_mam" },
+          { "index": "rh2m", "op": "<", "value": 75.0 }
+        ]
+      },
+      "skip_when": [
+        { "index": "rh2m", "op": "<", "value": 75.0 }
+      ],
+      "options": [
+        { "id": "ha_nuoc_thoang_goc", "label": "Ngưng đạm, hạ bớt nước ngập cho gốc thoáng (riêng lúc trổ không rút khô kiệt) và dọn cỏ bờ" },
+        { "id": "goi_bvtv_khi_leo_cao", "label": "Nếu vết loang da trăn leo quá nửa thân gần lá đòng, báo cán bộ BVTV xã xử lý chiều mát" },
+        { "id": "khong", "label": "Gốc lúa thoáng, sạch không có đốm loang trên bẹ", "skip": true }
+      ],
+      "farmer_title": "Cảnh báo Khô vằn khi tán lúa rậm, nóng ẩm",
+      "farmer_reason": "Lúa đã khép tán rậm gặp thời tiết nóng hầm 28–32 độ xen mưa làm gốc bẹ bị bí ẩm, nấm khô vằn rất dễ leo từ bẹ dưới lên cổ bông.",
+      "farmer_action": "Ngưng phân đạm, hạ bớt mực nước sâu để thoáng gốc (trừ tuần lúa trổ vẫn giữ ẩm) và vạch gốc kiểm tra bẹ lá sát mặt nước.",
+      "field_check": "Vạch gốc bụi lúa coi sát mặt nước có đốm loang lổ giống da con trăn hay hạch nấm nâu nhỏ bám trên bẹ không.",
+      "banned_actions": [
+        "CẤM bón Urê / phân bón lá giàu đạm",
+        "CẤM giữ nước ngập sâu bí gốc",
+        "CẤM phun sáng khi phơi màu / < 10–14 ngày trước gặt"
+      ],
+      "satellite_check": "Do xanh tan on dinh khong sut som",
+      "_verification_status": "partial",
+      "_unverified_params": ["ndvi >= 0.70 ngưỡng khép tán", "days_in_condition >= 3 / 5 ngày"],
+      "_source": "Cục BVTV; IRRI RKB (28-32 °C, RH 85-100%); QĐ 145; knowledge/benh.json"
+    },
+    "canh_bao_lem_lep_hat": {
+      "rule_id": "canh_bao_lem_lep_hat",
+      "crop": "lua",
+      "stages": ["lam_dong", "tro_bong", "chin"],
+      "priority": 2,
+      "base_level": "theo_doi",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "stage", "op": "==", "value": "tro_bong", "unverified": false },
+          { "index": "t2m", "op": ">=", "value": 26.0, "unit": "°C", "unverified": false },
+          { "index": "t2m", "op": "<=", "value": 32.0, "unit": "°C", "unverified": false },
+          {
+            "logic": "OR",
+            "clauses": [
+              { "index": "rh2m", "op": ">=", "value": 85.0, "unit": "%", "unverified": true },
+              { "index": "rain_24h", "op": ">=", "value": 10.0, "unit": "mm", "unverified": true },
+              { "index": "ws2m", "op": ">=", "value": 5.0, "unit": "m/s", "unverified": true }
+            ]
+          }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "OR",
+        "clauses": [
+          {
+            "logic": "AND",
+            "clauses": [
+              { "index": "rh2m", "op": ">", "value": 90.0 },
+              { "index": "rain_24h", "op": ">=", "value": 10.0 }
+            ]
+          },
+          { "index": "disease_risk.dao_on", "op": "in", "value": ["chuan_bi", "khan"] }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "stage", "op": "in", "value": ["nay_mam", "de_nhanh"] },
+          { "index": "rh2m", "op": "<", "value": 75.0 }
+        ]
+      },
+      "skip_when": [
+        { "index": "rh2m", "op": "<", "value": 75.0 }
+      ],
+      "options": [
+        { "id": "giu_nuoc_kiem_sau_bo", "label": "Ngưng phân đạm muộn, giữ nước 3–5 phân và coi kỹ nhện gié hoặc bọ xít hôi" },
+        { "id": "goi_bvtv_bao_ve_bong", "label": "Nhờ cán bộ BVTV xã hướng dẫn bảo vệ bông hai cữ lúc trổ lẹt xẹt và trổ đều vào chiều mát" },
+        { "id": "khong", "label": "Tuần trổ bông nắng ráo, vỏ hạt sáng sạch", "skip": true }
+      ],
+      "farmer_title": "Cảnh báo Lem lép hạt khi lúa trổ gặp mưa ẩm",
+      "farmer_reason": "Lúc lúa mở vỏ trấu phơi màu mà gặp mưa dông, ẩm cao kéo dài thì nấm và vi khuẩn dễ xâm nhập làm vỏ hạt lem đen hoặc lép vàng đứng bông.",
+      "farmer_action": "Không bón đạm trễ, giữ mực nước 3–5 phân ổn định và kiểm tra bẹ lá xem có nhện gié hay bọ xít chích hút không; hoãn phun khi đang mưa hoặc buổi sáng phơi màu.",
+      "field_check": "Xem hạt mới trổ có chấm nâu đen hay vàng lép không và bóc bẹ lá đòng coi có vết thâm nâu của nhện gié không.",
+      "banned_actions": [
+        "CẤM bón đạm/lá muộn",
+        "CẤM rút khô nước lúc trổ",
+        "HOÃN phun khi đang mưa và CẤM phun sáng phơi màu",
+        "CẤM phun hóa học < 10–14 ngày trước gặt"
+      ],
+      "satellite_check": "Theo doi do xanh sau tro khong tut gay som",
+      "_verification_status": "partial",
+      "_unverified_params": ["RH2M >= 85%", "PRECTOTCORR >= 10-20 mm", "WS2M >= 5 m/s", "days_in_condition >= 2-3"],
+      "_source": "Cục BVTV; ĐH Cần Thơ (CTU); CLRRI; bao-cao-kho-benh-khai-niem-va-nguon-dia-phuong.md 1.4"
+    },
+    "canh_bao_ray_nau": {
+      "rule_id": "canh_bao_ray_nau",
+      "crop": "lua",
+      "stages": ["nay_mam", "de_nhanh", "lam_dong", "tro_bong", "chin"],
+      "priority": 1,
+      "base_level": "theo_doi",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "t2m", "op": ">=", "value": 25.0, "unit": "°C", "unverified": false },
+          { "index": "t2m", "op": "<=", "value": 30.0, "unit": "°C", "unverified": false },
+          { "index": "rh2m", "op": ">=", "value": 80.0, "unit": "%", "unverified": true },
+          {
+            "logic": "OR",
+            "clauses": [
+              { "index": "fallow_days", "op": "<", "value": 21, "unit": "ngày", "unverified": false },
+              { "index": "light_trap_peak", "op": "==", "value": true, "unverified": false },
+              { "index": "neighbor_recent_harvest", "op": "==", "value": true, "unverified": false },
+              { "index": "bph_per_tiller", "op": ">=", "value": 2, "unit": "con/tép", "unverified": true }
+            ]
+          }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "OR",
+        "clauses": [
+          { "index": "light_trap_peak", "op": "==", "value": true },
+          { "index": "bph_per_tiller", "op": ">=", "value": 2, "unit": "con/tép", "unverified": true }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "day_in_season", "op": "<", "value": 40, "note": "Cấm phun thuốc trừ sâu phổ rộng dưới 40 ngày sau sạ" }
+        ]
+      },
+      "skip_when": [
+        { "index": "bph_per_tiller", "op": "<", "value": 1, "note": "Dưới 1 con/tép và thiên địch nhiều thì khoan phun" }
+      ],
+      "options": [
+        { "id": "giu_nuoc_ngung_dam", "label": "Ngưng bón đạm, giữ nước 3–5 phân che gốc (không rút khô ruộng), gọi BVTV xã coi khi rầy cám tuổi 1–3 nở rộ" },
+        { "id": "gat_chay_neu_sat_cat", "label": "Nếu chỉ còn dưới 10–14 ngày trước cắt mà rầy nhiều, ưu tiên thu hoạch chạy sớm thay vì phun thuốc" },
+        { "id": "khong", "label": "Vạch gốc thấy ít rầy và còn nhiều nhện, bọ xít thiên địch", "skip": true }
+      ],
+      "farmer_title": "Theo dõi rầy nâu và phòng bệnh Vàng lùn – Lùn xoắn lá",
+      "farmer_reason": "Thời tiết 25–30 độ ẩm cao kèm sạ gần vụ trước dưới 21 ngày hoặc xung quanh vừa cắt rất dễ kéo rầy nâu vào đẻ trứng truyền bệnh virus.",
+      "farmer_action": "Vạch gốc sát mặt nước đếm rầy và thiên địch; tuyệt đối không phun thuốc sâu phổ rộng dưới 40 ngày sau sạ để giữ nhện và bọ xít bắt rầy.",
+      "field_check": "Vạch gốc 10–20 bụi nhiều chỗ xem có rầy nâu nhỏ bò nhảy dày đặc hay thấy lá vàng cam xoắn chóp không.",
+      "banned_actions": [
+        "CẤM phun thuốc trừ sâu phổ rộng < 40 ngày sau sạ",
+        "CẤM bón Urê / phân bón lá",
+        "CẤM rút khô nước AWD khi rầy cao (dâng 3–5 cm)",
+        "CẤM phun sáng khi phơi màu / < 10–14 ngày trước gặt"
+      ],
+      "satellite_check": "Phat hien do xanh tut cuc bo bat thuong nghi chay ray",
+      "_verification_status": "partial",
+      "_unverified_params": ["RH2M >= 80%", "bph_per_tiller >= 2-3 con/tép tùy lịch bẫy đèn địa phương"],
+      "_source": "Cục BVTV (né rầy 21-30 ngày; cấm phun phổ rộng < 40 NSG); IRRI RKB (25-30 °C); knowledge/benh.json"
+    },
+    "canh_bao_sau_cuon_la": {
+      "rule_id": "canh_bao_sau_cuon_la",
+      "crop": "lua",
+      "stages": ["nay_mam", "de_nhanh", "lam_dong", "tro_bong"],
+      "priority": 1,
+      "base_level": "theo_doi",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "BRANCHES",
+        "branches": [
+          {
+            "name": "nhanh_a_duoi_40_nsg",
+            "clauses": [
+              { "index": "day_in_season", "op": "<", "value": 40, "unit": "NSG", "unverified": false },
+              { "index": "t2m", "op": ">=", "value": 25.0, "unit": "°C", "unverified": false },
+              { "index": "t2m", "op": "<=", "value": 29.0, "unit": "°C", "unverified": false },
+              { "index": "rh2m", "op": ">=", "value": 80.0, "unit": "%", "unverified": true }
+            ],
+            "level": "theo_doi"
+          },
+          {
+            "name": "nhanh_b_tu_40_nsg_bao_ve_la_dong",
+            "clauses": [
+              { "index": "day_in_season", "op": ">=", "value": 40, "unit": "NSG", "unverified": false },
+              { "index": "stage", "op": "in", "value": ["lam_dong", "tro_bong"], "unverified": false },
+              { "index": "t2m", "op": ">=", "value": 25.0, "unit": "°C", "unverified": false },
+              { "index": "t2m", "op": "<=", "value": 29.0, "unit": "°C", "unverified": false },
+              { "index": "rh2m", "op": ">=", "value": 80.0, "unit": "%", "unverified": true }
+            ],
+            "level": "chuan_bi"
+          }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "AND",
+        "clauses": [
+          { "index": "day_in_season", "op": ">=", "value": 40 },
+          { "index": "moth_peak_5_7d_ago", "op": "==", "value": true }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "day_in_season", "op": "<", "value": 40, "note": "Nhánh A (< 40 NSG): CẤM phun thuốc sâu phổ rộng" }
+        ]
+      },
+      "skip_when": [
+        { "index": "stage", "op": "==", "value": "chin" }
+      ],
+      "options": [
+        { "id": "theo_doi_bu_la_duoi_40", "label": "Nếu lúa dưới 40 ngày: không phun thuốc sâu phổ rộng, theo dõi cây tự mọc lá mới và giữ ong ký sinh thiên địch" },
+        { "id": "bao_ve_3_la_dong", "label": "Nếu lúa từ 40 ngày trở lên: ngưng đạm và nhờ BVTV xã hướng dẫn bảo vệ bộ 3 lá đòng vào chiều mát" },
+        { "id": "khong", "label": "Ít bướm, lá đòng còn xanh nguyên", "skip": true }
+      ],
+      "farmer_title": "Kiểm tra sâu cuốn lá nhỏ (tách trước và sau 40 ngày)",
+      "farmer_reason": "Thời tiết mát ẩm 25–29 độ hấp dẫn bướm vàng nâu đẻ trứng; dưới 40 ngày lúa tự bù lá hoàn toàn, còn từ làm đòng trở đi phải giữ nguyên 3 lá trên cùng.",
+      "farmer_action": "Dưới 40 ngày tuyệt đối không phun thuốc trừ sâu phổ rộng; từ 40 ngày trở lên nếu thấy bướm rộ xong 5–7 ngày có sâu non cuốn lá đòng thì báo BVTV xã.",
+      "field_check": "Đi ruộng sáng sớm coi có bướm vàng nâu bay rập rờn không và xé ống lá non xem tuổi sâu.",
+      "banned_actions": [
+        "CẤM phun thuốc trừ sâu phổ rộng < 40 ngày sau sạ",
+        "CẤM bón Urê nếu sâu đang phá",
+        "CẤM phun sáng khi phơi màu / < 10–14 ngày trước gặt"
+      ],
+      "satellite_check": "Do xanh phuc hoi (< 40d) va giu phang bo la dong (>= 40d)",
+      "_verification_status": "partial",
+      "_unverified_params": ["RH2M >= 80%", "days_in_condition >= 3-5 ngày"],
+      "_source": "1 Phải 5 Giảm (Cục BVTV); IPM; Plantwise (25-29 °C, RH >= 80%); knowledge/benh.json"
+    },
+    "canh_bao_dom_soc_vi_khuan": {
+      "rule_id": "canh_bao_dom_soc_vi_khuan",
+      "crop": "lua",
+      "stages": ["lam_dong", "tro_bong"],
+      "priority": 2,
+      "base_level": "chuan_bi",
+      "catalog_task_id": null,
+      "disease_id": "dom_soc_vi_khuan",
+      "max_level_without_bulletin": "khan",
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "t2m", "op": ">=", "value": 27.0, "unit": "°C", "unverified": true },
+          { "index": "rh2m", "op": ">=", "value": 85.0, "unit": "%", "unverified": true },
+          { "index": "rain_24h", "op": ">=", "value": 10.0, "unit": "mm", "unverified": true },
+          { "index": "days_in_condition.dom_soc_vi_khuan", "op": ">=", "value": 2, "unit": "ngày", "unverified": true }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "OR",
+        "clauses": [
+          { "index": "days_in_condition.dom_soc_vi_khuan", "op": ">=", "value": 4, "unit": "ngày", "unverified": true },
+          { "index": "bulletin_active.dom_soc_vi_khuan", "op": "==", "value": true, "unverified": false }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "target_options": ["bao_bvtv"],
+        "clauses": [
+          { "index": "days_to_expected_harvest", "op": "<", "value": 14, "unit": "ngày", "unverified": false, "note": "Cấm phun thuốc BVTV < 10–14 ngày trước gặt; chỉ thăm đồng" }
+        ]
+      },
+      "skip_when": [
+        { "index": "rh2m", "op": "<", "value": 75.0, "note": "Trời khô ráo (cùng mốc với các luật bệnh đang có)" }
+      ],
+      "linked_rules": ["canh_bao_bac_la"],
+      "options": [
+        { "id": "tham_dong_sau_mua", "label": "Thăm đồng sau mưa giông, bón phân cân đối, không bón dư đạm" },
+        { "id": "bao_bvtv", "label": "Thấy vệt ngắn như thấm nước giữa các gân lá thì báo cán bộ BVTV xã coi có đúng bệnh không, vì rất dễ nhầm với bạc lá" },
+        { "id": "khong", "label": "Trời ráo, lá sạch không có vệt sọc", "skip": true }
+      ],
+      "farmer_title": "Cảnh báo thời tiết dễ phát bệnh Đốm sọc vi khuẩn",
+      "farmer_reason": "Trời nóng ẩm, có mưa giông mấy ngày liền là lúc vi khuẩn đốm sọc dễ phát trên lá lúa đang làm đòng, trổ bông.",
+      "farmer_action": "Không bón dư đạm, thăm đồng sau mỗi trận mưa giông; thấy vệt bệnh thì báo cán bộ BVTV xã phân biệt với bạc lá, không tự mua thuốc.",
+      "field_check": "Soi lá dưới nắng coi có vệt ngắn trong như thấm nước nằm giữa các gân lá không (bạc lá thì cháy từ mép lá vào).",
+      "banned_actions": [
+        "CẤM bón dư đạm",
+        "CẤM phun sáng 8–12h khi lúa phơi màu / < 10–14 ngày trước gặt"
+      ],
+      "satellite_check": "Khong do truc tiep duoc benh tu ve tinh; dua vao thoi tiet NASA POWER",
+      "_verification_status": "partial",
+      "_unverified_params": ["T2M >= 27 °C", "RH2M >= 85%", "PRECTOTCORR >= 10 mm", "days_in_condition >= 2 / 4 ngày"],
+      "_source": "knowledge/benh.json (dom_soc_vi_khuan: risk_rule, unverified); Khuyến nông Việt Nam; tài liệu chẩn đoán IRRI; theo bảng tổng hợp của Nông học 12/11. Cần ghi tên bài và đường dẫn."
+    },
+    "canh_bao_thoi_be": {
+      "rule_id": "canh_bao_thoi_be",
+      "crop": "lua",
+      "stages": ["lam_dong", "tro_bong"],
+      "priority": 2,
+      "base_level": "chuan_bi",
+      "catalog_task_id": null,
+      "disease_id": "thoi_be",
+      "max_level_without_bulletin": "khan",
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "t2m", "op": ">=", "value": 28.0, "unit": "°C", "unverified": false },
+          { "index": "t2m", "op": "<=", "value": 32.0, "unit": "°C", "unverified": false },
+          { "index": "rh2m", "op": ">=", "value": 85.0, "unit": "%", "unverified": true },
+          { "index": "days_in_condition.thoi_be", "op": ">=", "value": 3, "unit": "ngày", "unverified": true }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "OR",
+        "clauses": [
+          { "index": "days_in_condition.thoi_be", "op": ">=", "value": 5, "unit": "ngày", "unverified": true },
+          { "index": "bulletin_active.thoi_be", "op": "==", "value": true, "unverified": false }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "target_options": ["bao_bvtv"],
+        "clauses": [
+          { "index": "days_to_expected_harvest", "op": "<", "value": 14, "unit": "ngày", "unverified": false, "note": "Cấm phun thuốc BVTV < 10–14 ngày trước gặt; chỉ thăm đồng" }
+        ]
+      },
+      "skip_when": [
+        { "index": "rh2m", "op": "<", "value": 75.0, "note": "Trời khô ráo (cùng mốc với các luật bệnh đang có)" }
+      ],
+      "options": [
+        { "id": "tham_be_la", "label": "Thăm đồng từ làm đòng tới trổ, vạch coi kỹ bẹ lá ôm bông non" },
+        { "id": "bao_bvtv", "label": "Thấy vết thối bầu dục giữa xám, viền nâu đỏ trên bẹ thì báo cán bộ BVTV xã kiểm tra ruộng trước khi làm gì thêm" },
+        { "id": "khong", "label": "Bẹ lá sạch, không có vết thối", "skip": true }
+      ],
+      "farmer_title": "Cảnh báo thời tiết dễ phát bệnh Thối bẹ",
+      "farmer_reason": "Trời nóng 28–32 độ, ẩm cao mấy ngày liền lúc lúa làm đòng tới trổ thì nấm thối bẹ dễ phát, nhất là ruộng sạ dày.",
+      "farmer_action": "Thăm đồng coi kỹ bẹ lá ôm bông non; thấy bệnh thì báo cán bộ BVTV xã. Vụ sau sạ thưa hơn để ruộng thoáng.",
+      "field_check": "Vạch bụi lúa coi bẹ lá trên cùng (bẹ ôm bông) có vết thối bầu dục hay không đều, giữa xám tới nâu nhạt, viền nâu đỏ không.",
+      "banned_actions": [
+        "CẤM phun sáng 8–12h khi lúa phơi màu / < 10–14 ngày trước gặt"
+      ],
+      "satellite_check": "Khong do truc tiep duoc benh tu ve tinh; dua vao thoi tiet NASA POWER",
+      "_verification_status": "partial",
+      "_unverified_params": ["RH2M >= 85%", "days_in_condition >= 3 / 5 ngày"],
+      "_source": "knowledge/benh.json (thoi_be: risk_rule, unverified); Theo bảng tổng hợp của Nông học 12/11 (nhiệt độ 28–32 °C, giai đoạn làm đòng tới trổ). Cần ghi tên tài liệu và đường dẫn."
+    },
+    "canh_bao_vang_la_chin_som": {
+      "rule_id": "canh_bao_vang_la_chin_som",
+      "crop": "lua",
+      "stages": ["lam_dong", "tro_bong", "chin"],
+      "priority": 2,
+      "base_level": "chuan_bi",
+      "catalog_task_id": null,
+      "disease_id": "vang_la_chin_som",
+      "max_level_without_bulletin": "khan",
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "rh2m", "op": ">=", "value": 90.0, "unit": "%", "unverified": true },
+          { "index": "rain_24h", "op": ">=", "value": 5.0, "unit": "mm", "unverified": true },
+          { "index": "days_in_condition.vang_la_chin_som", "op": ">=", "value": 3, "unit": "ngày", "unverified": true }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "OR",
+        "clauses": [
+          { "index": "days_in_condition.vang_la_chin_som", "op": ">=", "value": 5, "unit": "ngày", "unverified": true },
+          { "index": "bulletin_active.vang_la_chin_som", "op": "==", "value": true, "unverified": false }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "target_options": ["bao_bvtv"],
+        "clauses": [
+          { "index": "days_to_expected_harvest", "op": "<", "value": 14, "unit": "ngày", "unverified": false, "note": "Cấm phun thuốc BVTV < 10–14 ngày trước gặt; chỉ thăm đồng" }
+        ]
+      },
+      "skip_when": [
+        { "index": "rh2m", "op": "<", "value": 75.0, "note": "Trời khô ráo (cùng mốc với các luật bệnh đang có)" }
+      ],
+      "options": [
+        { "id": "can_doi_phan_giu_nuoc", "label": "Bón phân cân đối, không bón dư đạm cuối vụ, giữ mực nước ruộng ổn định" },
+        { "id": "bao_bvtv", "label": "Bệnh mới chớm (vệt vàng cam dọc gân từ chóp lá) thì báo cán bộ BVTV xã trước và sau trổ để được hướng dẫn" },
+        { "id": "khong", "label": "Lá còn xanh đều, chóp lá không vàng cháy", "skip": true }
+      ],
+      "farmer_title": "Cảnh báo thời tiết dễ phát bệnh Vàng lá chín sớm",
+      "farmer_reason": "Mưa nhiều, sương mù, ẩm rất cao mấy ngày liền làm nấm vàng lá chín sớm phát mạnh, lá cháy từ chóp, lúa trổ không thoát, hạt lép lửng.",
+      "farmer_action": "Không bón dư đạm cuối vụ, giữ nước ổn định; thấy bệnh chớm thì báo cán bộ BVTV xã. Còn dưới 10–14 ngày nữa cắt thì không phun gì nữa.",
+      "field_check": "Coi lá có vệt vàng cam tới vàng chanh chạy dọc gân, từ chóp lá kéo xuống không.",
+      "banned_actions": [
+        "CẤM bón dư đạm cuối vụ",
+        "CẤM phun sáng 8–12h khi lúa phơi màu / < 10–14 ngày trước gặt"
+      ],
+      "satellite_check": "Khong do truc tiep duoc benh tu ve tinh; dua vao thoi tiet NASA POWER",
+      "_verification_status": "partial",
+      "_unverified_params": ["RH2M >= 90%", "PRECTOTCORR >= 5 mm", "days_in_condition >= 3 / 5 ngày"],
+      "_source": "knowledge/benh.json (vang_la_chin_som: risk_rule, unverified); Theo bảng tổng hợp của Nông học 12/11. Cần ghi tên tài liệu và đường dẫn."
+    },
+    "canh_bao_dom_nau": {
+      "rule_id": "canh_bao_dom_nau",
+      "crop": "lua",
+      "stages": ["nay_mam", "de_nhanh", "lam_dong", "tro_bong", "chin"],
+      "priority": 2,
+      "base_level": "chuan_bi",
+      "catalog_task_id": null,
+      "disease_id": "dom_nau",
+      "max_level_without_bulletin": "chuan_bi",
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "t2m", "op": ">=", "value": 25.0, "unit": "°C", "unverified": true },
+          { "index": "rh2m", "op": ">=", "value": 85.0, "unit": "%", "unverified": true },
+          { "index": "days_in_condition.dom_nau", "op": ">=", "value": 4, "unit": "ngày", "unverified": true }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "OR",
+        "clauses": [
+          { "index": "bulletin_active.dom_nau", "op": "==", "value": true, "unverified": false }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "target_options": ["bao_bvtv"],
+        "clauses": [
+          { "index": "days_to_expected_harvest", "op": "<", "value": 14, "unit": "ngày", "unverified": false, "note": "Cấm phun thuốc BVTV < 10–14 ngày trước gặt; chỉ thăm đồng" }
+        ]
+      },
+      "skip_when": [
+        { "index": "rh2m", "op": "<", "value": 75.0, "note": "Trời khô ráo (cùng mốc với các luật bệnh đang có)" }
+      ],
+      "options": [
+        { "id": "du_lan_kali_giu_nuoc", "label": "Bón phân cân đối, chú ý đủ lân và kali; giữ nước ruộng, đừng để ruộng khô hạn (nhất là đất nghèo, đất phèn)" },
+        { "id": "bao_bvtv", "label": "Thấy đốm nâu tròn hay bầu dục, viền nâu đỏ trên lá hoặc hạt thì báo cán bộ BVTV xã coi giống và tình trạng ruộng" },
+        { "id": "khong", "label": "Lá sạch, không có đốm nâu", "skip": true }
+      ],
+      "farmer_title": "Cảnh báo thời tiết dễ phát bệnh Đốm nâu",
+      "farmer_reason": "Trời nóng ẩm nhiều ngày liền dễ phát bệnh đốm nâu, nặng nhất ở ruộng đất nghèo, đất phèn, thiếu phân hay để khô hạn.",
+      "farmer_action": "Bón đủ lân và kali, giữ nước ruộng không để khô hạn; thấy bệnh thì báo cán bộ BVTV xã.",
+      "field_check": "Coi lá và vỏ hạt có đốm nâu tròn nhỏ hay bầu dục, giữa nâu nhạt hay xám, viền nâu đỏ không.",
+      "banned_actions": [
+        "CẤM để ruộng khô hạn khi đang có nguy cơ",
+        "CẤM phun sáng 8–12h khi lúa phơi màu / < 10–14 ngày trước gặt"
+      ],
+      "satellite_check": "Khong do truc tiep duoc benh tu ve tinh; dua vao thoi tiet NASA POWER",
+      "_verification_status": "partial",
+      "_unverified_params": ["T2M >= 25 °C", "RH2M >= 85%", "stages: tạm để mọi giai đoạn", "Đất nghèo/phèn/thiếu lân kali làm bệnh nặng: chưa có chỉ số", "days_in_condition >= 4 ngày"],
+      "_source": "knowledge/benh.json (dom_nau: risk_rule, unverified); Tài liệu IRRI; theo bảng tổng hợp của Nông học 12/11. Cần ghi tên tài liệu và đường dẫn."
+    },
+    "canh_bao_lem_than": {
+      "rule_id": "canh_bao_lem_than",
+      "crop": "lua",
+      "stages": ["tro_bong"],
+      "priority": 2,
+      "base_level": "theo_doi",
+      "catalog_task_id": null,
+      "disease_id": "lem_than",
+      "max_level_without_bulletin": "theo_doi",
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "t2m", "op": ">=", "value": 25.0, "unit": "°C", "unverified": false },
+          { "index": "t2m", "op": "<=", "value": 30.0, "unit": "°C", "unverified": false },
+          { "index": "rh2m", "op": ">=", "value": 90.0, "unit": "%", "unverified": true },
+          { "index": "days_in_condition.lem_than", "op": ">=", "value": 3, "unit": "ngày", "unverified": true }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "OR",
+        "clauses": [
+          { "index": "bulletin_active.lem_than", "op": "==", "value": true, "unverified": false }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "target_options": ["bao_bvtv"],
+        "clauses": [
+          { "index": "days_to_expected_harvest", "op": "<", "value": 14, "unit": "ngày", "unverified": false, "note": "Cấm phun thuốc BVTV < 10–14 ngày trước gặt; chỉ thăm đồng" }
+        ]
+      },
+      "skip_when": [
+        { "index": "rh2m", "op": "<", "value": 75.0, "note": "Trời khô ráo (cùng mốc với các luật bệnh đang có)" }
+      ],
+      "options": [
+        { "id": "tham_bong", "label": "Thăm đồng lúc lúa trổ tới chín, coi bông có hạt biến thành cục tròn như nhung không" },
+        { "id": "bao_bvtv", "label": "Thấy hạt thành khối màu cam, vàng xanh hay xanh đen thì báo cán bộ BVTV xã để được hướng dẫn" },
+        { "id": "khong", "label": "Bông sạch, hạt bình thường", "skip": true }
+      ],
+      "farmer_title": "Theo dõi bệnh Lem than (hoa cúc) lúc lúa trổ",
+      "farmer_reason": "Trời ấm 25–30 độ, ẩm rất cao mấy ngày liền lúc lúa trổ thì nấm lem than dễ biến một số hạt thành cục bào tử.",
+      "farmer_action": "Thăm đồng xem bông; thấy bệnh thì báo cán bộ BVTV xã, chỉ dùng biện pháp được khuyến cáo hiện hành.",
+      "field_check": "Coi trên bông có hạt to tròn, mặt như nhung, màu cam rồi vàng xanh hay xanh đen không.",
+      "banned_actions": [
+        "CẤM phun sáng 8–12h khi lúa phơi màu / < 10–14 ngày trước gặt"
+      ],
+      "satellite_check": "Khong do truc tiep duoc benh tu ve tinh; dua vao thoi tiet NASA POWER",
+      "_verification_status": "partial",
+      "_unverified_params": ["RH2M >= 90%", "Chỉ lên mức theo dõi nếu không có bản tin BVTV", "days_in_condition >= 3 ngày"],
+      "_source": "knowledge/benh.json (lem_than: risk_rule, unverified); Tài liệu IRRI; theo bảng tổng hợp của Nông học 12/11. Cần ghi tên tài liệu và đường dẫn."
+    },
+    "canh_bao_vang_lun": {
+      "rule_id": "canh_bao_vang_lun",
+      "crop": "lua",
+      "stages": ["nay_mam", "de_nhanh"],
+      "priority": 2,
+      "base_level": "theo_doi",
+      "catalog_task_id": null,
+      "disease_id": "vang_lun",
+      "max_level_without_bulletin": "theo_doi",
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "t2m", "op": ">=", "value": 25.0, "unit": "°C", "unverified": false },
+          { "index": "t2m", "op": "<=", "value": 30.0, "unit": "°C", "unverified": false },
+          { "index": "rh2m", "op": ">=", "value": 85.0, "unit": "%", "unverified": true },
+          { "index": "days_in_condition.vang_lun", "op": ">=", "value": 5, "unit": "ngày", "unverified": true }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "OR",
+        "clauses": [
+          { "index": "bulletin_active.vang_lun", "op": "==", "value": true, "unverified": false }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "target_options": ["bao_bvtv"],
+        "clauses": [
+          { "index": "days_to_expected_harvest", "op": "<", "value": 14, "unit": "ngày", "unverified": false, "note": "Cấm phun thuốc BVTV < 10–14 ngày trước gặt; chỉ thăm đồng" },
+          { "index": "day_in_season", "op": "<", "value": 40, "unit": "NSG", "unverified": false, "note": "Cấm thuốc trừ sâu phổ rộng dưới 40 ngày sau sạ" }
+        ]
+      },
+      "skip_when": [
+        { "index": "rh2m", "op": "<", "value": 75.0, "note": "Trời khô ráo (cùng mốc với các luật bệnh đang có)" }
+      ],
+      "linked_rules": ["canh_bao_ray_nau"],
+      "options": [
+        { "id": "tham_ray_nho_cay_benh", "label": "Thăm đồng vạch gốc coi rầy nâu; nhổ bỏ sớm cây lùn, lá vàng cam xòe ngang" },
+        { "id": "bao_bvtv", "label": "Báo cán bộ BVTV xã: bệnh do vi-rút không có thuốc trị, trừ rầy phải theo hướng dẫn của họ" },
+        { "id": "khong", "label": "Ruộng đều cây, không thấy rầy hay cây lùn vàng", "skip": true }
+      ],
+      "farmer_title": "Theo dõi rầy nâu và bệnh Vàng lùn",
+      "farmer_reason": "Trời 25–30 độ, ẩm cao nhiều ngày lúc lúa còn mạ, đẻ nhánh là lúc rầy nâu dễ bùng và truyền vi-rút vàng lùn.",
+      "farmer_action": "Vạch gốc coi rầy, nhổ bỏ cây bệnh sớm; không có thuốc trị vi-rút, trừ rầy theo hướng dẫn cán bộ BVTV xã. Vụ sau sạ tập trung, dọn gốc rạ, để ruộng nghỉ giữa hai vụ.",
+      "field_check": "Coi cây lùn, ít chồi, lá vàng từ chóp và mép lá lan vào, xòe ngang; vạch gốc đếm rầy nâu.",
+      "banned_actions": [
+        "CẤM phun thuốc trừ sâu phổ rộng < 40 ngày sau sạ",
+        "CẤM phun sáng 8–12h khi lúa phơi màu / < 10–14 ngày trước gặt"
+      ],
+      "satellite_check": "Phat hien do xanh tut cuc bo bat thuong nghi chay ray",
+      "_verification_status": "partial",
+      "_unverified_params": ["RH2M >= 85%", "Phụ thuộc mật số rầy mang vi-rút: chỉ lên mức theo dõi nếu không có bản tin BVTV", "days_in_condition >= 5 ngày"],
+      "_source": "knowledge/benh.json (vang_lun: risk_rule, unverified); Theo bảng tổng hợp của Nông học 12/11 (nhiệt độ 25–30 °C, giai đoạn mạ tới đẻ nhánh). Cần ghi tên tài liệu và đường dẫn."
+    },
+    "ngo_doc_huu_co_phen": {
+      "rule_id": "ngo_doc_huu_co_phen",
+      "crop": "lua",
+      "stages": ["nay_mam", "de_nhanh"],
+      "priority": 1,
+      "base_level": "chuan_bi",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "ph", "op": "<", "value": 4.5, "unit": "pH", "unverified": false },
+          { "index": "root_toxicity_black", "op": "==", "value": true, "unverified": false },
+          {
+            "logic": "AND",
+            "clauses": [
+              { "index": "fallow_days_after_dx", "op": "<", "value": 14, "unit": "ngày", "unverified": false },
+              { "index": "field_water", "op": "==", "value": true, "unverified": false },
+              { "index": "ndvi_diff_normal", "op": "<=", "value": -0.11, "unit": "", "unverified": true }
+            ]
+          }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "OR",
+        "clauses": [
+          { "index": "ph", "op": "<", "value": 4.5 },
+          { "index": "root_toxicity_black", "op": "==", "value": true }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "salinity_forecast_max", "op": ">=", "value": 1.0, "unit": "‰", "note": "Không xả thay nước nếu nước kênh đang mặn" }
+        ]
+      },
+      "skip_when": [
+        { "index": "root_toxicity_black", "op": "==", "value": false, "note": "Nhổ bụi thấy rễ trắng sáng khỏe mạnh" }
+      ],
+      "options": [
+        { "id": "xa_nuoc_doc_thay_ngot", "label": "Ngưng ngay phân đạm Urê, tháo xả bỏ nước cũ ứ đọng độc chất rồi thay nước ngọt mới (< 1 phần ngàn)" },
+        { "id": "hoi_voi_lan_kich_re", "label": "Hỏi cán bộ khuyến nông xã cách rải vôi hoặc lân kích ra rễ trắng mới trước khi bón phân lại" },
+        { "id": "khong", "label": "Nhổ bụi thấy đa số rễ trắng mập sáng", "skip": true }
+      ],
+      "farmer_title": "Kiểm tra thối rễ đen hoặc xì phèn — CẤM rải thêm Urê",
+      "farmer_reason": "Nếu ruộng vừa cày vùi rơm tươi ngập nước (nghỉ dưới 14 ngày) hoặc đất phèn chua dưới 4,5 làm rễ đen thối không ăn phân nổi, rải thêm đạm sẽ làm lúa chết càng nhanh.",
+      "farmer_action": "Thấy lá vàng chựng cây phải nhổ bụi soi rễ trước; nếu rễ đen hôi hoặc đỏ phèn thì ngưng tuyệt đối phân đạm, tháo thay nước ngọt mới (không phơi nứt đất phèn nặng).",
+      "field_check": "Nhổ 3–5 bụi lúa rửa nhẹ bùn coi rễ trắng hay đen thối mùi hôi; ngó mặt nước có váng phèn đỏ không.",
+      "banned_actions": [
+        "CẤM TUYỆT ĐỐI bón phân đạm Urê khi rễ đen hoặc cháy phèn",
+        "CẤM phơi khô nứt trên đất phèn pH < 4,5"
+      ],
+      "satellite_check": "Do xanh dau vu thap hon muc moi nam bat thuong",
+      "_verification_status": "partial",
+      "_unverified_params": ["ndvi_diff_normal <= -0.11 làm cờ nghi ngờ từ vệ tinh"],
+      "_source": "CLRRI; ĐH Cần Thơ (pH < 4,5 gây độc phèn; cơ chế ngộ độc hữu cơ; ngưng Urê + thay nước + vôi/Lân)"
+    },
+    "giu_am_ngam_sua": {
+      "rule_id": "giu_am_ngam_sua",
+      "crop": "lua",
+      "stages": ["chin"],
+      "priority": 2,
+      "base_level": "theo_doi",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "stage", "op": "==", "value": "chin", "unverified": false },
+          { "index": "days_to_expected_harvest", "op": ">", "value": 15, "unit": "ngày", "unverified": false, "note": "Trước cửa sổ rút nước 7–15 ngày; > 18 ngày là chắc chắn còn ngậm sữa" }
+        ]
+      },
+      "escalate_when": {
+        "level": "chuan_bi",
+        "logic": "OR",
+        "clauses": [
+          {
+            "logic": "AND",
+            "clauses": [
+              { "index": "field_water", "op": "==", "value": false, "unverified": false },
+              { "index": "water_deficit_7d", "op": ">=", "value": 20, "unit": "mm", "unverified": true }
+            ]
+          },
+          { "index": "mouse_damage", "op": "==", "value": true, "unverified": false }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "target_options": ["giu_am_mat_ruong"],
+        "clauses": [
+          { "index": "salinity_forecast_max", "op": ">=", "value": 3.0, "unit": "‰", "unverified": true, "note": "CẤM mở cống lấy nước mặn > 3,0–4,0‰ giai đoạn chín; đóng kín cống, giữ ẩm tự nhiên" }
+        ]
+      },
+      "skip_when": [
+        { "index": "field_water", "op": "==", "value": true, "note": "Ruộng còn nước/ẩm, không cần cho thêm" }
+      ],
+      "options": [
+        { "id": "giu_am_mat_ruong", "label": "Hạt còn ngậm sữa: giữ mặt ruộng ẩm, không để khô nứt trắng (đất phèn dễ xì phèn, gạo bạc bụng); chưa tháo cạn" },
+        { "id": "kiem_ray_chuot", "label": "Thăm đồng vạch gốc coi rầy, đi quanh bờ coi vết chuột cắn bông; thấy nặng thì báo cán bộ BVTV xã" },
+        { "id": "khong", "label": "Ruộng còn ẩm đều, không thấy rầy hay chuột", "skip": true }
+      ],
+      "farmer_title": "Giữ ẩm ruộng lúc hạt ngậm sữa, chưa vội rút nước",
+      "farmer_reason": "Hạt đang ngậm sữa cần ẩm để vô gạo; rút cạn quá sớm (còn hơn 18 ngày mới cắt) làm hạt lép lửng, gạo bạc bụng, đất phèn dễ xì phèn.",
+      "farmer_action": "Giữ mặt ruộng ẩm tới khi còn khoảng 15 ngày nữa cắt mới tháo cạn; nước kênh mặn từ 3 phần ngàn trở lên thì đóng cống, giữ ẩm tự nhiên.",
+      "field_check": "Bóp hạt ở giữa bông coi còn sữa trắng đục không; ngó mặt ruộng có nứt chân chim không; coi vết chuột cắn phá quanh bờ.",
+      "satellite_check": "Do xanh giam cham deu, khong tut tung mang",
+      "_verification_status": "partial",
+      "_unverified_params": ["salinity_forecast_max >= 3.0–4.0‰ mốc chặn ở chin [mốc giai đoạn do nhóm đặt]", "water_deficit_7d >= 20 mm"],
+      "_source": "QĐ 4043/QĐ-BNNMT [toàn văn] (1.4c rút nước 7–15 ngày trước gặt); 1 Phải 5 Giảm; FAO-29 Bảng 4 (ngưỡng nền toàn vụ; tách theo giai đoạn chin là mốc nhóm); bao-cao-quy-trinh-va-chi-so-lua-dbscl.md Việc 6.1 (pha ngậm sữa) & Việc 6.2 (chuột cắn phá)"
+    },
+    "rut_nuoc_chot_gat": {
+      "rule_id": "rut_nuoc_chot_gat",
+      "crop": "lua",
+      "stages": ["chin"],
+      "priority": 2,
+      "base_level": "chuan_bi",
+      "catalog_task_id": "thao_nuoc_truoc_gat",
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "stage", "op": "==", "value": "chin", "unverified": false },
+          { "index": "days_to_expected_harvest", "op": ">=", "value": 7, "unit": "ngày", "unverified": false },
+          { "index": "days_to_expected_harvest", "op": "<=", "value": 15, "unit": "ngày", "unverified": false }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "OR",
+        "clauses": [
+          { "index": "storm_alert_48h", "op": "==", "value": true },
+          { "index": "days_to_expected_harvest", "op": "<=", "value": 5 },
+          { "index": "heavy_rain_forecast_48h", "op": "==", "value": true },
+          { "index": "rain_24h", "op": ">=", "value": 50, "unit": "mm", "unverified": false }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "days_to_expected_harvest", "op": ">", "value": 18, "note": "Hoãn rút nước nếu hạt mới ngậm sữa" }
+        ]
+      },
+      "skip_when": [
+        { "index": "days_to_expected_harvest", "op": ">", "value": 18 }
+      ],
+      "options": [
+        { "id": "thao_kiet_cung_dat", "label": "Tháo kiệt nước trước ngày gặt 7–15 ngày để cứng đất, máy gặt vào không bị lầy và giảm gãy rụng" },
+        { "id": "chot_gat_85_90", "label": "Chốt cắt khi bông chín vàng 85–90% (hoặc cắt chạy ở mức 80–85% nếu sắp có bão dông lớn)" },
+        {
+          "id": "khoi_ranh_bom_tieu",
+          "label": "Mưa nhiều đọng nước sát ngày cắt: khơi rãnh tháo cạn liền, có đê bao thì bơm tiêu, kẻo lúa ngã ngập mọc mộng trên bông",
+          "show_when": {
+            "logic": "OR",
+            "clauses": [
+              { "index": "heavy_rain_forecast_48h", "op": "==", "value": true },
+              { "index": "rain_24h", "op": ">=", "value": 50, "unit": "mm" },
+              { "index": "field_water", "op": "==", "value": true }
+            ]
+          }
+        },
+        { "id": "khong", "label": "Hạt mới ngậm sữa, còn sớm chưa cần tháo cạn", "skip": true }
+      ],
+      "farmer_title": "Rút nước trước gặt và chốt độ chín thu hoạch",
+      "farmer_reason": "Tháo kiệt nước mặt ruộng 7–15 ngày trước khi gặt giúp nền đất khô ráo cho máy cắt chạy êm, giữ hạt chắc và đỡ đổ ngã.",
+      "farmer_action": "Kiểm tra bông đạt độ chín vàng 85–90% thì gặt ngay, tuyệt đối ngưng mọi thuốc bảo vệ thực vật ít nhất 10–14 ngày trước cắt.",
+      "field_check": "Bóp hạt ở 1/3 dưới của gié bông xem đã chắc cứng chưa và thử mặt đất quanh ruộng đủ ráo chưa. Đi quanh bờ coi có vết chuột cắn phá bông hay lúa ngã từng chòm không.",
+      "banned_actions": [
+        "HOÃN rút nước nếu hạt mới ngậm sữa (> 18 ngày trước cắt)",
+        "CẤM phun thuốc BVTV < 10–14 ngày trước gặt"
+      ],
+      "satellite_check": "Su kien harvest (do xanh tut sau cat)",
+      "_verification_status": "verified",
+      "_unverified_params": [],
+      "_source": "QĐ 4043/QĐ-BNNMT [toàn văn] (1.4c rút trước 7-15d; 2a cắt 85-90% chín); 1 Phải 5 Giảm; IRRI RKB Harvesting (80-85%); bao-cao-quy-trinh-va-chi-so-lua-dbscl.md Việc 6.1 Phương án 2 (khơi rãnh/bơm tiêu), Việc 6.2 (chuột, đổ ngã)"
+    },
+    "xu_ly_rom_va_say": {
+      "rule_id": "xu_ly_rom_va_say",
+      "crop": "lua",
+      "stages": ["truoc_vu", "sau_gat"],
+      "priority": 2,
+      "base_level": "chuan_bi",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "harvest_event", "op": "==", "value": true, "unverified": false },
+          {
+            "logic": "AND",
+            "clauses": [
+              { "index": "stage", "op": "==", "value": "truoc_vu", "unverified": false },
+              { "index": "straw_on_field", "op": "==", "value": true, "unverified": false }
+            ]
+          }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "OR",
+        "clauses": [
+          { "index": "rain_24h", "op": ">=", "value": 10.0, "unit": "mm", "unverified": false },
+          { "index": "firms_fire", "op": "==", "value": true, "unverified": false },
+          {
+            "logic": "AND",
+            "clauses": [
+              { "index": "stage", "op": "==", "value": "truoc_vu" },
+              { "index": "straw_on_field", "op": "==", "value": true },
+              { "index": "days_to_sow", "op": "<", "value": 7, "unit": "ngày", "unverified": true, "note": "Sát ngày sạ không kịp ủ 5–7 ngày" }
+            ]
+          }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "fallow_days_planned", "op": "<", "value": 14, "note": "Cấm cày vùi rơm tươi ngập nước khi nghỉ < 14 ngày sau ĐX" }
+        ]
+      },
+      "skip_when": [
+        { "index": "sold_fresh_at_field", "op": "==", "value": true, "note": "Cân bán lúa tươi tại bờ" },
+        {
+          "logic": "AND",
+          "clauses": [
+            { "index": "stage", "op": "==", "value": "truoc_vu" },
+            { "index": "straw_on_field", "op": "==", "value": false, "note": "Rơm đã cuốn sạch lúc gặt" }
+          ]
+        }
+      ],
+      "options": [
+        { "id": "cuon_rom_khong_dot", "label": "Thu gom cuộn rơm khỏi đồng hoặc ủ mục bằng nấm đối kháng nơi khô ráo, không đốt rơm ngoài đồng" },
+        {
+          "id": "trichoderma_thao_rao",
+          "label": "Để rơm lại ruộng thì phun nấm đối kháng Trichoderma lên rơm ẩm, xới trộn rồi tháo cạn cho mặt ruộng ráo 5–7 ngày mới lấy nước vô sạ",
+          "show_when": {
+            "logic": "AND",
+            "clauses": [
+              { "index": "stage", "op": "==", "value": "truoc_vu" },
+              { "index": "rain_24h", "op": "<", "value": 50, "unit": "mm" },
+              { "index": "heavy_rain_forecast_48h", "op": "!=", "value": true }
+            ]
+          }
+        },
+        {
+          "id": "gom_rom_len_bo",
+          "label": "Sát ngày sạ không kịp ủ: kéo gom rơm lên bờ ủ đống, đừng vùi rơm tươi dưới nước rồi sạ liền",
+          "show_when": {
+            "logic": "AND",
+            "clauses": [
+              { "index": "stage", "op": "==", "value": "truoc_vu" },
+              { "index": "days_to_sow", "op": "<", "value": 7, "unit": "ngày" }
+            ]
+          }
+        },
+        { "id": "say_trong_24h", "label": "Nếu giữ lúa lại gặp trời mưa ẩm thì đưa đi sấy trong 24 giờ về ẩm độ từ 14% trở xuống (giống <= 13,5%); tuyệt đối không cột bao kín lúa tươi ướt quá 24 giờ" },
+        {
+          "id": "phoi_nang_dao_deu",
+          "label": "Trời nắng ráo tự phơi: trải mỏng trên bạt, đảo đều mỗi 2–3 giờ, tránh nắng gắt giữa trưa; cắn hạt giòn mới đóng bao kê cao",
+          "show_when": {
+            "logic": "AND",
+            "clauses": [
+              { "index": "harvest_event", "op": "==", "value": true },
+              { "index": "rain_24h", "op": "<", "value": 10, "unit": "mm" },
+              { "index": "rh2m", "op": "<", "value": 85, "unit": "%", "unverified": true }
+            ]
+          }
+        },
+        { "id": "khong", "label": "Đã bán lúa tươi tại bờ và thu gom sạch rơm", "skip": true }
+      ],
+      "farmer_title": "Xử lý rơm rạ không đốt và sấy lúa kịp trong 24 giờ",
+      "farmer_reason": "Đốt rơm làm mất dinh dưỡng đất và gây khói bụi; còn ủ lúa ướt quá 24 giờ sẽ làm hạt nóng lên men, vàng gạo mất giá.",
+      "farmer_action": "Cuộn rơm ra khỏi ruộng hoặc ủ khô với chế phẩm phân hủy; tránh cày vùi rơm tươi ngập nước nếu sắp sạ lại sớm. Lúa tươi ướt không cột bao kín quá 24 giờ.",
+      "field_check": "Sờ đống lúa mới cắt xem có nóng ấm hay chưa và coi đồng đã gọn rơm trước khi cày ải chưa.",
+      "banned_actions": [
+        "CẤM đốt rơm rạ ngoài đồng",
+        "CẤM cày vùi rơm tươi ngập nước khi nghỉ < 14 ngày sau ĐX (< 2–3 tuần)",
+        "CẤM ủ / cột bao kín lúa tươi ẩm quá 24 giờ"
+      ],
+      "satellite_check": "Khong co diem chay nhiet; mat ruong bare sach",
+      "_verification_status": "partial",
+      "_unverified_params": ["Chờ ráo 5–7 ngày sau Trichoderma [giả định nhóm]", "days_to_sow < 7 ngày coi là sát ngày sạ [giả định nhóm]", "rh2m < 85% đủ nắng phơi (Việc 7.2: RH2M > 80–85% không phơi nổi)"],
+      "_source": "QĐ 4043/QĐ-BNNMT [toàn văn] (2b sấy <= 24h, ẩm <= 14%; 2c xử lý rơm; 3 không đốt); ST145 [tóm tắt]; TB 196 Hà Tĩnh; IRRI RKB Drying (giống <= 13,5%); bao-cao-quy-trinh-va-chi-so-lua-dbscl.md Việc 1.2 (nhánh truoc_vu) & Việc 7.2 Phương án 2 (phơi nắng đảo 2–3 giờ)"
+    },
+    "quyet_dinh_luan_canh_dat": {
+      "rule_id": "quyet_dinh_luan_canh_dat",
+      "crop": "lua",
+      "stages": ["truoc_vu", "sau_gat"],
+      "priority": 3,
+      "base_level": "theo_doi",
+      "catalog_task_id": "transitions",
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "consecutive_rice_seasons", "op": ">=", "value": 3, "unit": "vụ", "unverified": true }
+        ]
+      },
+      "escalate_when": {
+        "level": "chuan_bi",
+        "logic": "AND",
+        "clauses": [
+          { "index": "consecutive_rice_seasons", "op": ">=", "value": 9, "unit": "vụ", "unverified": true }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "flood_frequency", "op": ">=", "value": 0.5, "unverified": true },
+          { "index": "neighbor_flooded_pct", "op": ">", "value": 70, "unit": "%", "unverified": true }
+        ]
+      },
+      "skip_when": [
+        { "index": "flood_frequency", "op": ">=", "value": 0.5 }
+      ],
+      "options": [
+        { "id": "nghi_va_xen_mau", "label": "Cho đất nghỉ đủ tối thiểu 14 ngày sau Đông Xuân (2–3 tuần lịch tỉnh) và cân nhắc đổi 1 vụ đậu xanh hoặc bắp nếu vùng đất khô ráo" },
+        { "id": "giu_lua_xa_lu", "label": "Giữ hướng làm lúa hoặc bỏ trống xả lũ rửa phèn nếu ruộng thấp hay ngập theo hàng xóm" },
+        { "id": "khong", "label": "Ruộng vùng lũ sâu đã có chu kỳ xả lũ tự nhiên", "skip": true }
+      ],
+      "farmer_title": "Nhắc nghỉ đất và đổi cây sau nhiều vụ lúa liên tiếp",
+      "farmer_reason": "Ruộng đã làm lúa liên tục từ 3 vụ trở lên (nhất là >= 9 vụ) dễ tích tụ sâu rầy và chai đất; đổi sang 1 vụ cây màu hoặc cho đất nghỉ giúp cắt vòng bệnh.",
+      "farmer_action": "Bắt buộc giữ đất nghỉ đủ ít nhất 14 ngày sau vụ Đông Xuân; chỉ chuyển trồng đậu xanh hoặc bắp nếu ruộng cao ráo và hàng xóm cùng rút nước.",
+      "field_check": "Ngó xem ruộng xung quanh có còn giữ nước làm lúa hay cùng rút cạn đất mùa khô không.",
+      "satellite_check": "bare >= 14d; flood_frequency; neighbor_flooded_pct",
+      "_verification_status": "partial",
+      "_unverified_params": ["consecutive_rice_seasons 3 / 9 vụ [tham số nhóm]", "flood_frequency >= 0.5", "neighbor_flooded_pct > 70%"],
+      "_source": "catalog.json (rotation_hint >= 3 & soil.state_rules 3/9); rules.sample.json; QĐ 4043/QĐ-BNNMT [toàn văn] (nghỉ ĐX >= 14d); CV 1805 Vĩnh Long; NĐ 112/2024/NĐ-CP"
+    },
+    "xu_ly_do_tin_cay_thap": {
+      "rule_id": "xu_ly_do_tin_cay_thap",
+      "crop": "*",
+      "stages": ["*"],
+      "priority": 0,
+      "base_level": "theo_doi",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "confidence", "op": "==", "value": "thap", "unverified": true },
+          { "index": "measure_scope", "op": "==", "value": "cum_ruong", "unverified": true },
+          { "index": "forecast_flip", "op": "==", "value": true, "unverified": false }
+        ]
+      },
+      "escalate_when": {
+        "level": "chuan_bi",
+        "logic": "OR",
+        "clauses": [
+          { "index": "forecast_flip", "op": "==", "value": true },
+          { "index": "power_lag_days", "op": ">", "value": 7, "unit": "ngày" }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "field_water", "op": "==", "value": null, "note": "KHÔNG tự phát lệnh bơm/tháo cứng khi mất tín hiệu mặt nước" }
+        ]
+      },
+      "skip_when": [
+        { "index": "confidence", "op": "in", "value": ["cao", "vua"] }
+      ],
+      "options": [
+        { "id": "kiem_theo_canh_dong", "label": "Gắn nhãn 'kiểm theo cánh đồng' và tự ra ruộng ngó ống đo nước, bảng so màu lá, bút đo mặn trước khi làm" },
+        { "id": "khong", "label": "Trời quang và số liệu đo đúng riêng thửa nhà mình", "skip": true }
+      ],
+      "farmer_title": "Lưu ý độ chắc chắn thấp — cần ngó thực tế tại ruộng",
+      "farmer_reason": "Trời nhiều mây lâu ngày, lúa đã che kín mặt nước, dữ liệu thời tiết về chậm hoặc thửa ruộng nhỏ phải đọc gộp chung cả cụm cánh đồng 120 mét quanh ruộng.",
+      "farmer_action": "Khoan bơm nước hay rải phân theo máy ngay; ưu tiên những gì bà con tận mắt thấy tại ruộng nhà mình và coi kỹ bản tin nếu dự báo vừa đổi chiều.",
+      "field_check": "Ra thăm trực tiếp mực nước ống đo, màu lá thực tế và độ mặn miệng cống ngay tại ruộng.",
+      "satellite_check": "Khoang trong anh > 24-60d; power_lag > 7d; tan kin >= 7/10",
+      "_verification_status": "partial",
+      "_unverified_params": ["fresh_days=12, event_max_gap_days=24, max_image_age_days=30, max_gap_days=60, min_area_ha=0.5, cluster_radius_m=120 [tham số nhóm]"],
+      "_source": "pipeline/config/rules.sample.json; pipeline/indices/weather.py (MAX_LAG_DAYS = 7); pipeline/indices/water.py; pipeline/indices/neighbors.py"
+    },
+    "R-DX-01": {
+      "rule_id": "R-DX-01",
+      "crop": "dau_xanh",
+      "stages": ["truoc_vu", "cay_con", "ra_hoa", "tao_qua", "chin"],
+      "priority": 1,
+      "base_level": "chuan_bi",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "OR",
+        "clauses": [
+          {
+            "logic": "AND",
+            "clauses": [
+              { "index": "stage", "op": "==", "value": "truoc_vu", "unverified": false },
+              { "index": "salinity_forecast_max", "op": ">=", "value": 1.5, "unit": "‰", "unverified": true }
+            ]
+          },
+          { "index": "salinity_forecast_max", "op": ">=", "value": 1.0, "unit": "‰", "unverified": true }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "OR",
+        "clauses": [
+          { "index": "salinity_forecast_max", "op": ">=", "value": 1.5, "unit": "‰", "unverified": true }
+        ]
+      },
+      "block_when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "has_private_fresh_pond", "op": "==", "value": true, "note": "Có ao trữ ngọt độc lập thì vẫn có thể giữ nước riêng" }
+        ]
+      },
+      "skip_when": [
+        { "index": "salinity_forecast_max", "op": "<", "value": 0.5 }
+      ],
+      "options": [
+        { "id": "cam_cong_kenh", "label": "Từ 1,0 phần ngàn trở lên: cấm mở cống lấy nước kênh tưới đậu; từ 1,5 phần ngàn trở lên: cấm xuống giống nếu không có ao ngọt riêng" },
+        { "id": "dung_ao_rieng", "label": "Dùng nguồn nước ngọt từ ao trữ riêng của vườn (nếu có và đã đo an toàn)" },
+        { "id": "khong", "label": "Nước kênh hoàn toàn ngọt dưới 0,5 phần ngàn", "skip": true }
+      ],
+      "farmer_title": "Cảnh báo mặn và chặn xuống giống đậu xanh",
+      "farmer_reason": "Cây đậu xanh rất mẫn cảm với muối; nước kênh từ 1,0 phần ngàn trở lên làm cháy rễ, rụng bông và từ 1,5 phần ngàn sẽ chết cây non.",
+      "farmer_action": "Nước kênh ngoài sông mặn từ 1,0 phần ngàn trở lên là cấm mở cống tưới đậu; từ 1,5 phần ngàn trở lên thì tuyệt đối không xuống giống hay lấy nước kênh nếu vườn không có ao trữ ngọt riêng.",
+      "field_check": "Bấm bút đo mặn nước kênh trước khi mở máy bơm và kiểm tra lượng nước ngọt còn lại trong ao trữ vườn.",
+      "satellite_check": "Khong do duoc man tu ve tinh; doi chieu ban tin man SIWRR / tram cong",
+      "_verification_status": "partial",
+      "_unverified_params": ["Ngưỡng 0.5 / 1.0 / 1.5‰ quy đổi sang g/l kênh mương ĐBSCL [chưa xác minh]"],
+      "_source": "FAO-29 Rev. 1 / Maas & Hoffman; SIWRR; app/assets/knowledge/catalog.json (ghim >= 1.0‰); bao-cao-cay-luan-canh-dau-xanh-bap-dbscl.md D.1"
+    },
+    "R-DX-02": {
+      "rule_id": "R-DX-02",
+      "crop": "dau_xanh",
+      "stages": ["cay_con", "ra_hoa", "tao_qua"],
+      "priority": 2,
+      "base_level": "chuan_bi",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "stage", "op": "in", "value": ["cay_con", "ra_hoa", "tao_qua"], "unverified": false },
+          { "index": "salinity_forecast_max", "op": "<", "value": 1.0, "unit": "‰", "unverified": true },
+          {
+            "logic": "OR",
+            "clauses": [
+              { "index": "upland_water_stress", "op": "<", "value": 0.5, "unit": "0-1", "unverified": true },
+              { "index": "water_deficit_7d", "op": ">=", "value": 15.0, "unit": "mm", "unverified": true }
+            ]
+          }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "AND",
+        "clauses": [
+          { "index": "stage", "op": "in", "value": ["ra_hoa", "tao_qua"] },
+          {
+            "logic": "OR",
+            "clauses": [
+              { "index": "upland_water_stress", "op": "<", "value": 0.25 },
+              { "index": "water_deficit_7d", "op": ">=", "value": 25.0 }
+            ]
+          }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "salinity_forecast_max", "op": ">=", "value": 1.0, "unit": "‰", "unverified": true }
+        ]
+      },
+      "skip_when": [
+        { "index": "rain_24h", "op": ">=", "value": 15 }
+      ],
+      "options": [
+        { "id": "tuoi_ranh_nhe", "label": "Tháo nước ngọt dưới 0,8 phần ngàn vào rãnh cho thấm ẩm gốc (nếu lỡ ở mức 0,5–0,99 phần ngàn thì tưới thưa, không tưới dồn)" },
+        { "id": "khong", "label": "Đất trên liếp còn ẩm và lá đậu đứng xanh tươi", "skip": true }
+      ],
+      "farmer_title": "Tưới rãnh cứu hạn cho đậu xanh giữ bông, giữ trái",
+      "farmer_reason": "Đất màu đang thiếu nước rõ đúng lúc đậu ra hoa tạo trái nên dễ héo lá trưa nắng và rụng bông.",
+      "farmer_action": "Kiểm tra nước kênh còn ngọt dưới 0,8 phần ngàn (hoặc dưới 1 phần ngàn nhưng không tưới dồn nhiều lần) thì tháo tưới thấm vào rãnh vừa đủ ẩm.",
+      "field_check": "Ra liếp lúc trưa coi lá non có cụp héo không và bới đất sâu một lóng tay thử xem đất còn nắm thành cục được không.",
+      "satellite_check": "Chi so kho han cay can & luong nuoc mat 7 ngay",
+      "_verification_status": "unverified",
+      "_unverified_params": ["upland_water_stress < 0.50 / < 0.25", "water_deficit_7d >= 15 / 25 mm", "salinity_forecast_max < 1.0‰"],
+      "_source": "pipeline/indices/ecostress.py; FAO-56 (Kc_mid = 1.15 [toàn văn]); IAS / CTU; bao-cao-cay-luan-canh-dau-xanh-bap-dbscl.md D.1"
+    },
+    "R-DX-03": {
+      "rule_id": "R-DX-03",
+      "crop": "dau_xanh",
+      "stages": ["ra_hoa"],
+      "priority": 2,
+      "base_level": "chuan_bi",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "stage", "op": "==", "value": "ra_hoa", "unverified": false },
+          { "index": "heat_days_35c", "op": ">=", "value": 1, "unit": "ngày", "unverified": true },
+          { "index": "t2m_max", "op": ">=", "value": 35.0, "unit": "°C", "unverified": true }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "AND",
+        "clauses": [
+          { "index": "heat_days_35c", "op": ">=", "value": 3, "unit": "ngày", "unverified": true }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "salinity_forecast_max", "op": ">=", "value": 1.0, "unit": "‰", "unverified": true }
+        ]
+      },
+      "skip_when": [
+        { "index": "t2m_max", "op": "<", "value": 35.0 }
+      ],
+      "options": [
+        { "id": "giu_am_ranh_chieu_mat", "label": "Tưới thấm nhẹ rãnh vào sáng sớm hoặc chiều mát để giữ mát rễ, tránh tưới xối lên hoa lúc giữa trưa" },
+        { "id": "khong", "label": "Thời tiết dịu mát, hoa đậu bình thường", "skip": true }
+      ],
+      "farmer_title": "Cảnh báo sốc nhiệt rụng hoa đậu xanh",
+      "farmer_reason": "Trời nắng nóng từ 35 độ trở lên kéo dài đúng lúc đậu đang trổ bông dễ làm khô phấn và rụng hoa hàng loạt.",
+      "farmer_action": "Giữ ẩm rãnh nhẹ vào sáng sớm hoặc chiều mát khi nước còn ngọt; tuyệt đối không tưới phun xối thẳng lên bông giữa trưa nắng gắt.",
+      "field_check": "Quan sát hoa rụng dưới rãnh vào sáng sớm và sờ mặt đất gốc đậu.",
+      "satellite_check": "Theo doi do xanh tan dau va nhiet do cao nhat trong ngay",
+      "_verification_status": "partial",
+      "_unverified_params": ["heat_days_35c >= 1-2 / >= 3 ngày", "T2M_MAX >= 35-38 °C"],
+      "_source": "Tài liệu sinh lý đậu xanh nhiệt đới (T >= 35-40 °C); NASA POWER T2M_MAX; bao-cao-cay-luan-canh-dau-xanh-bap-dbscl.md D.1"
+    },
+    "R-BP-01": {
+      "rule_id": "R-BP-01",
+      "crop": "bap",
+      "stages": ["truoc_vu", "cay_con", "tro_co", "chin"],
+      "priority": 1,
+      "base_level": "chuan_bi",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "OR",
+        "clauses": [
+          {
+            "logic": "AND",
+            "clauses": [
+              { "index": "stage", "op": "==", "value": "truoc_vu", "unverified": false },
+              { "index": "salinity_forecast_max", "op": ">", "value": 2.0, "unit": "‰", "unverified": true }
+            ]
+          },
+          { "index": "salinity_forecast_max", "op": ">=", "value": 1.5, "unit": "‰", "unverified": true },
+          {
+            "logic": "AND",
+            "clauses": [
+              { "index": "stage", "op": "==", "value": "tro_co", "unverified": false },
+              { "index": "heat_days_35c", "op": ">=", "value": 1, "unit": "ngày", "unverified": true },
+              { "index": "t2m_max", "op": ">=", "value": 35.0, "unit": "°C", "unverified": true }
+            ]
+          },
+          {
+            "logic": "AND",
+            "clauses": [
+              { "index": "stage", "op": "==", "value": "truoc_vu" },
+              { "index": "neighbor_flooded_pct", "op": ">", "value": 70, "unit": "%", "unverified": true }
+            ]
+          }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "OR",
+        "clauses": [
+          { "index": "salinity_forecast_max", "op": ">", "value": 2.0 },
+          { "index": "heat_days_35c", "op": ">=", "value": 3 },
+          { "index": "neighbor_flooded_pct", "op": ">", "value": 70 }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "salinity_forecast_max", "op": ">=", "value": 1.5, "unit": "‰", "note": "Cấm mở cống lấy nước kênh >= 1,5‰" }
+        ]
+      },
+      "skip_when": [
+        { "index": "salinity_forecast_max", "op": "<", "value": 1.0 }
+      ],
+      "options": [
+        { "id": "cam_man_hoan_gieo", "label": "Mặn trên 2 phần ngàn (không ao ngọt riêng) hoặc quanh đồng ngập trên 70% thì hoãn xuống giống; từ 1,5 phần ngàn cấm mở cống" },
+        { "id": "tuoi_mat_chieu_tro_co", "label": "Nếu bắp đang trổ cờ gặp nắng nóng gắt mà nước còn dưới 1 phần ngàn (tối đa dưới 1,5 phần ngàn tưới thưa), tưới rãnh chiều mát" },
+        { "id": "khong", "label": "Nước ngọt, đất ráo và không nắng gắt", "skip": true }
+      ],
+      "farmer_title": "Chặn mặn, chống úng và bảo vệ bắp trổ cờ gặp nắng gắt",
+      "farmer_reason": "Bắp chịu mặn kém hơn lúa và rất dễ thối rễ nếu ruộng quanh còn ngập nhiều; khi trổ cờ gặp nắng từ 35 độ phấn bắp dễ bị chết gây sún bắp thưa hạt.",
+      "farmer_action": "Nước kênh mặn trên 2 phần ngàn (không ao ngọt riêng) thì không xuống giống bắp; từ 1,5 phần ngàn cấm mở cống; đang trổ cờ gặp nóng thì tưới ẩm rãnh chiều mát nếu nước còn ngọt.",
+      "field_check": "Kiểm tra độ mặn miệng cống, ngó ruộng hàng xóm xung quanh và coi cờ bắp phơi phấn buổi sáng.",
+      "satellite_check": "neighbor_flooded_pct; nhiet do cao nhat ngay",
+      "_verification_status": "partial",
+      "_unverified_params": ["Ngưỡng 1.5 / > 2.0‰ quy đổi g/l kênh ĐBSCL", "heat_days_35c >= 1-2 / >= 3 ngày", "neighbor_flooded_pct > 70%"],
+      "_source": "FAO-29 Rev. 1 (Maas & Hoffman a = 1.7 dS/m); nghiên cứu phấn bắp (35-38 °C); NASA POWER; bao-cao-cay-luan-canh-dau-xanh-bap-dbscl.md D.1"
+    },
+    "R-BP-02": {
+      "rule_id": "R-BP-02",
+      "crop": "bap",
+      "stages": ["cay_con", "tro_co", "chin"],
+      "priority": 2,
+      "base_level": "chuan_bi",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "BRANCHES",
+        "branches": [
+          {
+            "name": "nhanh_a_tuoi_thieu_am",
+            "clauses": [
+              {
+                "logic": "OR",
+                "clauses": [
+                  {
+                    "logic": "AND",
+                    "clauses": [
+                      { "index": "stage", "op": "in", "value": ["cay_con", "tro_co"] },
+                      {
+                        "logic": "OR",
+                        "clauses": [
+                          { "index": "water_deficit_7d", "op": ">=", "value": 20.0, "unit": "mm", "unverified": true },
+                          { "index": "upland_water_stress", "op": "<", "value": 0.5, "unit": "0-1", "unverified": true }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "logic": "AND",
+                    "clauses": [
+                      { "index": "stage", "op": "==", "value": "chin" },
+                      { "index": "day_in_season", "op": "<", "value": 75, "unit": "NSG", "unverified": true },
+                      { "index": "water_deficit_7d", "op": ">=", "value": 25.0, "unit": "mm", "unverified": true }
+                    ]
+                  }
+                ]
+              },
+              { "index": "salinity_forecast_max", "op": "<", "value": 1.5, "unit": "‰", "unverified": true }
+            ],
+            "level": "chuan_bi"
+          },
+          {
+            "name": "nhanh_b_ngung_tuoi_luc_chin",
+            "clauses": [
+              { "index": "stage", "op": "==", "value": "chin" },
+              { "index": "day_in_season", "op": ">=", "value": 75, "unit": "NSG", "unverified": true }
+            ],
+            "level": "chuan_bi"
+          }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "AND",
+        "clauses": [
+          { "index": "stage", "op": "in", "value": ["cay_con", "tro_co"] },
+          {
+            "logic": "OR",
+            "clauses": [
+              { "index": "water_deficit_7d", "op": ">=", "value": 30.0 },
+              { "index": "upland_water_stress", "op": "<", "value": 0.25 }
+            ]
+          }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "salinity_forecast_max", "op": ">=", "value": 1.5, "unit": "‰", "unverified": true }
+        ]
+      },
+      "skip_when": [
+        { "index": "rain_24h", "op": ">=", "value": 20 }
+      ],
+      "options": [
+        { "id": "tuoi_ranh_bap", "label": "Khi cây con hoặc trổ cờ bị hụt ẩm và nước dưới 1 phần ngàn (tối đa dưới 1,5 phần ngàn tưới thưa): tưới rãnh giữ ẩm" },
+        { "id": "ngung_tuoi_chin", "label": "Khi bắp đã chắc hạt gần thu hoạch (10–15 ngày cuối): ngưng tưới hoàn toàn để trái khô nhanh, không mốc đầu trái" },
+        { "id": "khong", "label": "Đất còn đủ ẩm hoặc vừa có mưa", "skip": true }
+      ],
+      "farmer_title": "Tưới rãnh giữ ẩm cho bắp — Ngưng tưới 10–15 ngày trước thu",
+      "farmer_reason": "Bắp giai đoạn trổ cờ cần nhiều nước nhất để thụ phấn và vào hạt, nhưng 10–15 ngày cuối phải ngưng tưới cho hạt mau khô chắc.",
+      "farmer_action": "Chỉ tưới rãnh khi nước kênh dưới 1 phần ngàn (hoặc dưới 1,5 phần ngàn tưới thưa); tới lúc bắp chắc hạt cuối vụ thì ngưng tưới hẳn.",
+      "field_check": "Xem lá bắp có cuốn ống buổi trưa không; cuối vụ bấm móng tay vô hạt thấy chắc cứng là ngưng nước.",
+      "satellite_check": "Chi so kho han cay can & thieu nuoc 7 ngay",
+      "_verification_status": "unverified",
+      "_unverified_params": ["water_deficit_7d >= 20 / 25 / 30 mm", "upland_water_stress < 0.50 / 0.25", "mốc 75-90 NSG bắp chín"],
+      "_source": "FAO-56 (Kc_mid = 1.20, Kc_end = 0.60 [toàn văn]); Cục Trồng trọt; bao-cao-cay-luan-canh-dau-xanh-bap-dbscl.md D.1"
+    },
+    "R-CL-01": {
+      "rule_id": "R-CL-01",
+      "crop": "transition",
+      "stages": ["truoc_vu", "sau_gat"],
+      "priority": 1,
+      "base_level": "theo_doi",
+      "catalog_task_id": "transitions",
+      "when": {
+        "logic": "AND",
+        "clauses": [
+          { "index": "transition", "op": "in", "value": ["lua->dau_xanh", "lua->bap"], "unverified": false },
+          { "index": "days_to_expected_harvest", "op": "<=", "value": 21, "unit": "ngày", "unverified": true }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "OR",
+        "clauses": [
+          { "index": "flood_frequency", "op": ">=", "value": 0.5, "unverified": true },
+          { "index": "neighbor_flooded_pct", "op": ">", "value": 70, "unit": "%", "unverified": true }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "flood_frequency", "op": ">=", "value": 0.5, "unverified": true },
+          { "index": "neighbor_flooded_pct", "op": ">", "value": 70, "unit": "%", "unverified": true }
+        ]
+      },
+      "skip_when": [],
+      "options": [
+        { "id": "khoa_giu_lua_neu_ngap", "label": "Nếu hay ngập hoặc hơn 70% ruộng quanh còn giữ nước: khóa hướng đổi cây màu, giữ lúa hoặc để nghỉ" },
+        { "id": "len_liep_neu_30_70", "label": "Nếu 30–70% ruộng quanh còn nước: chỉ trồng đậu/bắp khi lên liếp cao 20–30 phân và đào rãnh sâu quanh bờ" },
+        { "id": "mo_binh_thuong", "label": "Nếu dưới 30% ruộng quanh còn nước và ruộng cao ráo: chuẩn bị giống đậu/bắp trước gặt 21 ngày" }
+      ],
+      "farmer_title": "Kiểm tra điều kiện thủy văn trước khi đổi sang đậu xanh hoặc bắp",
+      "farmer_reason": "Đậu xanh và bắp rất sợ úng rễ; nếu các thửa xung quanh còn giữ nước làm lúa thì nước sẽ thấm ngang qua bờ làm thối rễ cây màu.",
+      "farmer_action": "Chỉ chuyển đổi sang trồng màu khi ít ruộng kế bên còn giữ nước, hoặc phải đắp bờ bao kín và lên liếp cao có rãnh thoát sâu.",
+      "field_check": "Nhìn một vòng quanh ruộng xem hàng xóm đã rút nước hết chưa và thử độ cao bờ bao nhà mình.",
+      "satellite_check": "flood_frequency; neighbor_flooded_pct (ban kinh 400 m)",
+      "_verification_status": "unverified",
+      "_unverified_params": ["lead_days = 21 ngày", "flood_frequency >= 0.5", "neighbor_flooded_pct 30% / 70%"],
+      "_source": "app/assets/knowledge/catalog.json (transitions lua->dau_xanh/bap); he-thong-hoa-y-tuong.md mục 3.2 & 5.3; bao-cao-cay-luan-canh-dau-xanh-bap-dbscl.md D.1"
+    },
+    "R-CL-02": {
+      "rule_id": "R-CL-02",
+      "crop": "transition",
+      "stages": ["truoc_vu", "sau_gat"],
+      "priority": 1,
+      "base_level": "chuan_bi",
+      "catalog_task_id": "transitions",
+      "when": {
+        "logic": "BRANCHES",
+        "branches": [
+          {
+            "name": "nhanh_a_lua_qua_lua_ne_ray",
+            "clauses": [
+              { "index": "transition", "op": "==", "value": "lua->lua", "unverified": false },
+              { "index": "fallow_days", "op": "<", "value": 21, "unit": "ngày", "unverified": false }
+            ],
+            "level": "chuan_bi"
+          },
+          {
+            "name": "nhanh_b_lua_qua_mau_rut_rao",
+            "clauses": [
+              { "index": "transition", "op": "in", "value": ["lua->dau_xanh", "lua->bap"], "unverified": false },
+              { "index": "fallow_days", "op": "<", "value": 7, "unit": "ngày", "unverified": true }
+            ],
+            "level": "chuan_bi"
+          },
+          {
+            "name": "nhanh_c_dau_xanh_qua_lua_giam_dam",
+            "clauses": [
+              { "index": "transition", "op": "==", "value": "dau_xanh->lua", "unverified": false }
+            ],
+            "level": "theo_doi"
+          }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "AND",
+        "clauses": [
+          { "index": "transition", "op": "==", "value": "lua->lua" },
+          { "index": "fallow_days", "op": "<", "value": 14 }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          {
+            "logic": "AND",
+            "clauses": [
+              { "index": "transition", "op": "in", "value": ["lua->dau_xanh", "lua->bap"] },
+              { "index": "fallow_days", "op": "<", "value": 7 }
+            ]
+          }
+        ]
+      },
+      "skip_when": [],
+      "options": [
+        { "id": "nghi_ne_ray_21_30", "label": "Làm lúa nối vụ: giữ nghỉ đất 21–30 ngày và dọn sạch lúa chét để né rầy nâu (tối thiểu 14 ngày sau Đông Xuân)" },
+        { "id": "phoi_dat_7_10_ngay", "label": "Đổi sang đậu xanh/bắp: tháo ráo và để đất nghỉ đủ 7–10 ngày cho khô đất trước khi lên liếp trỉa hạt" },
+        { "id": "giam_dam_sau_dau", "label": "Vụ lúa sau khi trồng đậu xanh: chủ động giảm khoảng 20–30% phân đạm đợt đầu để tránh lúa tốt lốp dễ đạo ôn" }
+      ],
+      "farmer_title": "Giữ số ngày nghỉ đất giữa hai vụ & chỉnh đạm sau vụ đậu xanh",
+      "farmer_reason": "Sạ lúa nối đuôi quá sát sẽ nối cầu rầy nâu và gây ngộ độc rơm rạ; đất mới cắt lúa còn sũng nước cũng dễ làm thối hạt đậu/bắp; còn đất sau trồng đậu đã có sẵn đạm tự nhiên.",
+      "farmer_action": "Tùy hướng đổi cây giữa các vụ mà cho ruộng nghỉ đúng số ngày trước khi cày trỉa, và bớt phân đạm đợt 1 nếu vụ trước mới trồng đậu xanh.",
+      "field_check": "Xem đất sau cày đã ráo tơi chưa; sau đậu xanh thì kiểm màu lá lúa đầu vụ bằng bảng so màu trước khi rải đạm.",
+      "satellite_check": "Tinh ngay nghi tu moc harvest vu truoc den moc gieo vu moi",
+      "_verification_status": "partial",
+      "_unverified_params": ["min_fallow_days = 7 cho lua->mau", "giảm 20-30% Urê sau đậu xanh (~30-50 kg N/ha)"],
+      "_source": "Cục BVTV (né rầy 21-30 ngày); QĐ 4043/2025 [toàn văn] (nghỉ ĐX >= 14d); catalog.json; IAS / CTU; bao-cao-cay-luan-canh-dau-xanh-bap-dbscl.md D.1"
+    },
+    "R-CL-03": {
+      "rule_id": "R-CL-03",
+      "crop": "dau_xanh",
+      "stages": ["cay_con", "ra_hoa", "tao_qua", "chin", "tro_co"],
+      "applies_to_crops": ["dau_xanh", "bap"],
+      "priority": 0,
+      "base_level": "theo_doi",
+      "catalog_task_id": null,
+      "when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "upland_water_stress", "op": "==", "value": null, "unverified": false },
+          { "index": "heavy_rain_forecast_48h", "op": "==", "value": true, "unverified": false },
+          {
+            "logic": "AND",
+            "clauses": [
+              { "index": "crop", "op": "==", "value": "dau_xanh" },
+              { "index": "salinity_forecast_max", "op": ">=", "value": 1.0, "unit": "‰", "unverified": true }
+            ]
+          },
+          {
+            "logic": "AND",
+            "clauses": [
+              { "index": "crop", "op": "==", "value": "bap" },
+              { "index": "salinity_forecast_max", "op": ">=", "value": 1.5, "unit": "‰", "unverified": true }
+            ]
+          }
+        ]
+      },
+      "escalate_when": {
+        "level": "khan",
+        "logic": "OR",
+        "clauses": [
+          {
+            "logic": "AND",
+            "clauses": [
+              { "index": "crop", "op": "==", "value": "dau_xanh" },
+              { "index": "salinity_forecast_max", "op": ">=", "value": 1.0 }
+            ]
+          },
+          {
+            "logic": "AND",
+            "clauses": [
+              { "index": "crop", "op": "==", "value": "bap" },
+              { "index": "salinity_forecast_max", "op": ">=", "value": 1.5 }
+            ]
+          }
+        ]
+      },
+      "block_when": {
+        "logic": "OR",
+        "clauses": [
+          { "index": "heavy_rain_forecast_48h", "op": "==", "value": true }
+        ]
+      },
+      "skip_when": [],
+      "options": [
+        { "id": "lui_ve_thoi_tiet_tham_liep", "label": "Khi vệ tinh đo độ khát cây màu bị mây che hoặc quá hạn 16 ngày: lùi về xem nắng mưa vùng và ra thăm lá héo" },
+        { "id": "hoan_tuoi_mo_ranh_khi_mua_to", "label": "Nếu sắp có mưa lớn: hoãn tưới và mở ngay rãnh thoát nước quanh liếp chống úng" },
+        { "id": "man_thang_khoa_cong", "label": "Nếu vừa khát vừa mặn vượt ngưỡng cây màu: luật mặn thắng, tuyệt đối không mở cống lấy nước kênh" }
+      ],
+      "farmer_title": "Xử lý xung đột mặn–hạn, mưa lớn và mây che trên cây màu",
+      "farmer_reason": "Ảnh đo độ khát của cây màu dễ bị mây che hoặc lọt bờ mương vì ô đo rộng tới 70 mét; còn khi trời sắp mưa lớn hay nước kênh đã mặn thì tuyệt đối không tưới liều.",
+      "farmer_action": "Ra liếp kiểm tra lá đậu/bắp lúc trưa nắng và bới đất xem độ ẩm; nếu kênh đang mặn hoặc sắp mưa lớn thì khóa cống và khơi rãnh thoát ngay.",
+      "field_check": "Bới đất trên liếp sâu một lóng tay kiểm tra ẩm độ thật và thử mặn nước kênh trước mọi lần mở nước.",
+      "satellite_check": "ecostress MAX_AGE_DAYS = 16; lui ve water_deficit_7d + soil_moisture_anomaly",
+      "_verification_status": "partial",
+      "_unverified_params": ["Ngưỡng mặn kênh >= 1.0‰ đậu xanh / >= 1.5‰ bắp"],
+      "_source": "pipeline/indices/ecostress.py (MAX_AGE_DAYS = 16); pipeline/run_day.py; he-thong-hoa-y-tuong.md mục 3.4; bao-cao-cay-luan-canh-dau-xanh-bap-dbscl.md D.1"
+    }
+  },
+  "conflict_matrix": {
+    "block_bom_man": {
+      "overrides_rules": ["cho_nuoc", "han_nong_tro", "awd_rut_nuoc", "bon_thuc_1", "bon_thuc_2", "bon_don_dong", "chon_ngam_u_giong", "quan_ly_co_oc_buou_vang", "giu_am_ngam_sua"],
+      "constraint_on_overridden": "Khóa toàn bộ tùy chọn bơm hoặc mở cống lấy nước ngoài sông; giữ phương án đóng kín bờ bao và dùng ao trữ ngọt độc lập nếu có. Không lấy nước kênh mặn để ngâm ủ giống, nhử nước ém cỏ hay giữ ẩm lúc hạt ngậm sữa.",
+      "explanation_farmer": "Ruộng đang thiếu nước hoặc gặp nắng nóng nhưng nước kênh ngoài sông đã nhiễm mặn vượt mức an toàn của lúa ở giai đoạn hiện tại, nên không được mở cống bơm vô ruộng."
+    },
+    "tru_nuoc_ngot": {
+      "overrides_rules": ["awd_rut_nuoc"],
+      "constraint_on_overridden": "Hủy lịch rút khô xen kẽ AWD; nếu nước kênh còn < 1 phần ngàn thì bơm trữ ngay tối đa 5 phân.",
+      "explanation_farmer": "Sắp tới mặn 1 phần ngàn có thể về tới cống đúng lúc lúa làm đòng, trổ bông nên ngưng rút khô ruộng để tranh thủ giữ nước ngọt lại."
+    },
+    "canh_bao_dao_on": {
+      "overrides_rules": ["bon_thuc_2", "bon_don_dong", "awd_rut_nuoc"],
+      "constraint_on_overridden": "Cắt Urê/phân bón lá giàu đạm; chặn rút khô AWD để giữ mực nước 3–5 phân giúp cây hút khoáng chống nấm.",
+      "explanation_farmer": "Thời tiết đang thuận cho bệnh đạo ôn nên phải ngưng bón phân đạm và không để ruộng khô nứt nhằm giữ sức đề kháng cho lúa."
+    },
+    "canh_bao_bac_la": {
+      "overrides_rules": ["bon_thuc_2", "bon_don_dong"],
+      "constraint_on_overridden": "Ngưng hoàn toàn phân đạm Urê và giữ mực nước ổn định vừa phải, tránh ngập sâu.",
+      "explanation_farmer": "Đang có nguy cơ cháy bìa lá vi khuẩn nên không bón thêm đạm làm lá non mềm dễ rách."
+    },
+    "canh_bao_ray_nau": {
+      "overrides_rules": ["bon_thuc_2", "bon_don_dong", "awd_rut_nuoc", "chon_ngam_u_giong"],
+      "constraint_on_overridden": "Ngưng bón đạm và không rút khô ruộng khi mật số rầy cao; dâng giữ nước 3–5 phân che gốc; cấm thuốc sâu phổ rộng dưới 40 ngày sau sạ. Hoãn ngâm ủ giống khi bẫy đèn đang rộ rầy.",
+      "explanation_farmer": "Khi rầy nâu có nguy cơ bùng phát, giữ mực nước 3–5 phân và cắt đạm giúp hạn chế rầy chích gốc và giữ thiên địch."
+    },
+    "ngo_doc_huu_co_phen": {
+      "overrides_rules": ["bon_thuc_1", "awd_rut_nuoc", "quan_ly_co_oc_buou_vang", "dam_tia_mat_do"],
+      "constraint_on_overridden": "Cấm bón Urê cho tới khi rễ trắng mọc lại; cấm phơi nứt đất trên nền phèn chua dưới 4,5. Không phun xử lý cỏ khi mạ đang ngộ độc; hoãn dặm tỉa tới khi rễ trắng lại.",
+      "explanation_farmer": "Cây vàng do rễ bị đen thối hoặc ngộ độc phèn không hút được phân; rải thêm Urê lúc này chỉ làm cháy rễ nặng thêm."
+    },
+    "R-DX-01": {
+      "overrides_rules": ["R-DX-02", "R-DX-03"],
+      "constraint_on_overridden": "Nếu nước kênh >= 1,0 phần ngàn thì khóa toàn bộ phương án mở cống tưới thấm từ kênh; chỉ được dùng ao trữ ngọt độc lập nếu có.",
+      "explanation_farmer": "Đậu xanh đang cần nước hoặc gặp nắng gắt nhưng nước kênh đã mặn từ 1 phần ngàn trở lên, tuyệt đối không mở cống tưới vào liếp."
+    },
+    "R-BP-01": {
+      "overrides_rules": ["R-BP-02"],
+      "constraint_on_overridden": "Nếu nước kênh >= 1,5 phần ngàn thì khóa toàn bộ phương án lấy nước kênh tưới bắp.",
+      "explanation_farmer": "Nước kênh đã vượt 1,5 phần ngàn, không được mở cống bơm vào liếp bắp đang thiếu ẩm."
+    },
+    "xu_ly_do_tin_cay_thap": {
+      "overrides_rules": [],
+      "constraint_on_overridden": "Hạ độ chắc chắn hiển thị, đính kèm nhãn 'kiểm theo cánh đồng' nếu đọc theo cụm, không tự phát lệnh bơm/tháo cứng khi thiếu ảnh mặt nước.",
+      "explanation_farmer": "Ảnh vệ tinh bị mây che hoặc ruộng nhỏ phải đọc gộp cả cánh đồng xung quanh nên bà con cần ngó thực tế ruộng nhà trước khi làm."
+    },
+    "mua_bao_luc_tro": {
+      "overrides_rules": ["cho_nuoc", "canh_bao_dao_on", "canh_bao_bac_la", "canh_bao_lem_lep_hat", "canh_bao_kho_van", "canh_bao_ray_nau", "canh_bao_dom_soc_vi_khuan", "canh_bao_lem_than"],
+      "constraint_on_overridden": "Không bơm thêm nước khi đang mưa bão; giữ 2–3 phân ẩm mặt, không rút khô kiệt; hoãn mọi việc phun theo hướng dẫn BVTV tới khi tạnh ráo.",
+      "explanation_farmer": "Đang mưa bão gió lớn lúc lúa trổ nên tạm ngưng bơm nước và phun xịt, chỉ hạ bớt nước ngập cao cho lúa khỏi ngã."
+    },
+    "giu_am_ngam_sua": {
+      "overrides_rules": ["rut_nuoc_chot_gat"],
+      "constraint_on_overridden": "Chưa tháo cạn khi còn hơn 15–18 ngày mới cắt (hạt còn ngậm sữa).",
+      "explanation_farmer": "Hạt còn ngậm sữa, rút cạn sớm làm lép lửng và bạc bụng gạo nên giữ ẩm thêm ít ngày."
+    },
+    "canh_bao_dom_soc_vi_khuan": {
+      "overrides_rules": ["bon_don_dong"],
+      "constraint_on_overridden": "Bón đón đòng cân đối, không bón dư đạm.",
+      "explanation_farmer": "Thời tiết dễ phát đốm sọc vi khuẩn nên không bón dư phân đạm cho lá khỏi mềm yếu."
+    },
+    "canh_bao_vang_la_chin_som": {
+      "overrides_rules": ["bon_don_dong"],
+      "constraint_on_overridden": "Không bón dư đạm cuối vụ.",
+      "explanation_farmer": "Mưa ẩm kéo dài dễ phát vàng lá chín sớm nên không bón thêm đạm cuối vụ."
+    },
+    "canh_bao_dom_nau": {
+      "overrides_rules": ["awd_rut_nuoc"],
+      "constraint_on_overridden": "Hoãn phơi khô ruộng khi nguy cơ đốm nâu, nhất là đất nghèo, đất phèn; bón đủ lân và kali.",
+      "explanation_farmer": "Ruộng khô hạn làm bệnh đốm nâu nặng hơn nên tạm giữ nước, chưa phơi ruộng."
+    }
+  }
+}

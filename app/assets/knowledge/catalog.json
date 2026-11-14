@@ -1,0 +1,1381 @@
+{
+  "schema_version": "0.1.0",
+  "_note": "Bản mẫu cho app chạy được trước khi có kho tri thức thật. Mọi ngưỡng và lịch là minh họa [chưa xác minh]; Nông học thay bằng số có nguồn trong knowledge/, rồi chép vào đây.",
+  "crops": {
+    "lua": {
+      "name": "Lúa",
+      "stages": [
+        {
+          "id": "nay_mam",
+          "name": "Nảy mầm",
+          "from_day": 0
+        },
+        {
+          "id": "de_nhanh",
+          "name": "Đẻ nhánh",
+          "from_day": 10
+        },
+        {
+          "id": "lam_dong",
+          "name": "Làm đòng",
+          "from_day": 40
+        },
+        {
+          "id": "tro_bong",
+          "name": "Trổ bông",
+          "from_day": 60
+        },
+        {
+          "id": "chin",
+          "name": "Chín",
+          "from_day": 75
+        }
+      ],
+      "sow_windows": [
+        {
+          "name": "Đông Xuân",
+          "from": "10-10",
+          "to": "01-10"
+        },
+        {
+          "name": "Hè Thu",
+          "from": "04-15",
+          "to": "05-31"
+        },
+        {
+          "name": "Thu Đông",
+          "from": "07-05",
+          "to": "10-15"
+        }
+      ],
+      "length_days": [
+        85,
+        110
+      ],
+      "source": "Lịch Đông Xuân theo CV 2504/2026 [toàn văn]; Thu Đông theo Sở NN&MT Vĩnh Long TĐ 2026 [toàn văn]; Hè Thu và ngưỡng giai đoạn là [tham số nhóm]"
+    },
+    "dau_xanh": {
+      "name": "Đậu xanh",
+      "stages": [
+        {
+          "id": "cay_con",
+          "name": "Cây con",
+          "from_day": 0
+        },
+        {
+          "id": "ra_hoa",
+          "name": "Ra hoa",
+          "from_day": 20
+        },
+        {
+          "id": "tao_qua",
+          "name": "Tạo quả",
+          "from_day": 35
+        },
+        {
+          "id": "chin",
+          "name": "Chín",
+          "from_day": 58
+        }
+      ],
+      "sow_windows": [
+        {
+          "name": "Mùa khô",
+          "from": "11-20",
+          "to": "02-28"
+        }
+      ],
+      "length_days": [
+        55,
+        80
+      ],
+      "source": "[chưa xác minh]"
+    },
+    "bap": {
+      "name": "Bắp",
+      "stages": [
+        {
+          "id": "cay_con",
+          "name": "Cây con",
+          "from_day": 0
+        },
+        {
+          "id": "tro_co",
+          "name": "Trổ cờ",
+          "from_day": 30
+        },
+        {
+          "id": "chin",
+          "name": "Chín",
+          "from_day": 55
+        }
+      ],
+      "sow_windows": [
+        {
+          "name": "Mùa khô",
+          "from": "11-20",
+          "to": "02-15"
+        },
+        {
+          "name": "Đầu mùa mưa",
+          "from": "04-01",
+          "to": "05-31"
+        }
+      ],
+      "length_days": [
+        80,
+        105
+      ],
+      "source": "[chưa xác minh]"
+    },
+    "dua_leo": {
+      "name": "Dưa leo",
+      "stages": [
+        {
+          "id": "cay_con",
+          "name": "Cây con",
+          "from_day": 0
+        },
+        {
+          "id": "cho_qua",
+          "name": "Cho quả",
+          "from_day": 35
+        }
+      ],
+      "sow_windows": [
+        {
+          "name": "Mùa khô",
+          "from": "11-01",
+          "to": "03-31"
+        },
+        {
+          "name": "Mùa mưa",
+          "from": "05-01",
+          "to": "08-31"
+        }
+      ],
+      "length_days": [
+        60,
+        75
+      ],
+      "source": "Thu quả từ 34–35 ngày sau gieo, kéo dài khoảng 35 ngày: ĐH Nông Lâm TP.HCM, Tạp chí Nông nghiệp và Phát triển (jad.hcmuaf.edu.vn). Gieo tháng 11–3 hay 5–8: bài hướng dẫn chung, không riêng ĐBSCL [chưa xác minh cho ĐBSCL]."
+    },
+    "kho_qua": {
+      "name": "Khổ qua",
+      "stages": [
+        {
+          "id": "cay_con",
+          "name": "Cây con",
+          "from_day": 0
+        },
+        {
+          "id": "cho_qua",
+          "name": "Cho quả",
+          "from_day": 40
+        }
+      ],
+      "sow_windows": [
+        {
+          "name": "Mùa khô",
+          "from": "10-01",
+          "to": "03-31"
+        }
+      ],
+      "length_days": [
+        90,
+        110
+      ],
+      "source": "Thu quả từ 40–45 ngày sau gieo, kéo dài khoảng 60 ngày (bài trồng khổ qua VietGAP ở Gia Lai, nhanongxanh.vn; khoahockythuat.ninhbinh.gov.vn ghi 45–50 ngày). Gieo tháng 10 tới tháng 3 năm sau: một nguồn cho miền Nam, các nguồn chưa thống nhất [chưa xác minh cho ĐBSCL]."
+    },
+    "dau_phong": {
+      "name": "Đậu phộng",
+      "stages": [
+        {
+          "id": "cay_con",
+          "name": "Cây con",
+          "from_day": 0
+        },
+        {
+          "id": "thu_hoach",
+          "name": "Thu hoạch",
+          "from_day": 90
+        }
+      ],
+      "sow_windows": [
+        {
+          "name": "Mùa khô",
+          "from": "12-01",
+          "to": "02-28"
+        }
+      ],
+      "length_days": [
+        90,
+        100
+      ],
+      "source": "Giống L14: vụ Đông Xuân 98–100 ngày, Hè Thu 90–95 ngày (gap.org.vn, khuyennongdaklak.com.vn; vaas.vn ghi L14 hợp ĐBSCL). Tháng gieo chưa có nguồn cho ĐBSCL, đang để theo mùa khô sau lúa Đông Xuân [chưa xác minh cho ĐBSCL]. Trà Vinh trồng nhiều đậu phộng trên đất giồng cát (Cầu Ngang, Trà Cú)."
+    },
+    "me": {
+      "name": "Mè",
+      "stages": [
+        {
+          "id": "cay_con",
+          "name": "Cây con",
+          "from_day": 0
+        },
+        {
+          "id": "thu_hoach",
+          "name": "Thu hoạch",
+          "from_day": 70
+        }
+      ],
+      "sow_windows": [
+        {
+          "name": "Sau lúa Đông Xuân",
+          "from": "02-01",
+          "to": "04-15"
+        }
+      ],
+      "length_days": [
+        70,
+        80
+      ],
+      "source": "Giống VDM2, VDM10: 73–75 ngày trên đất xám Đồng Tháp Mười; gieo sớm ngay sau gặt lúa Đông Xuân cho năng suất cao hơn (thí nghiệm Hậu Giang); mô hình 2 vụ lúa 1 vụ mè (Tạp chí Khoa học ĐH Cần Thơ, ctujsvn.ctu.edu.vn) [chưa xác minh cho ĐBSCL]."
+    }
+  },
+  "indicators": {
+    "gdd": {
+      "name": "Nhiệt tích lũy",
+      "term": "gdd"
+    },
+    "progress_lag_days": {
+      "name": "Tiến độ so với dự kiến"
+    },
+    "water_deficit_7d": {
+      "name": "Thiếu nước 7 ngày",
+      "term": "et",
+      "window_days": 7
+    },
+    "rain_10d": {
+      "name": "Mưa 10 ngày",
+      "window_days": 10
+    },
+    "ndvi": {
+      "name": "Độ xanh của ruộng",
+      "term": "ndvi"
+    },
+    "field_water": {
+      "name": "Ruộng có nước"
+    },
+    "soil_moisture_anomaly": {
+      "name": "Ẩm đất so với mọi năm",
+      "term": "am"
+    },
+    "salinity_forecast_max": {
+      "name": "Mặn dự báo tại cống",
+      "term": "man"
+    },
+    "heat_days_35c": {
+      "name": "Ngày nóng trên 35 °C"
+    },
+    "rh2m": {
+      "name": "Độ ẩm không khí"
+    },
+    "flood_frequency": {
+      "name": "Tần suất ngập mùa lũ"
+    },
+    "neighbor_flooded_pct": {
+      "name": "Ruộng xung quanh còn ngập"
+    },
+    "consecutive_rice_seasons": {
+      "name": "Số vụ lúa liền nhau"
+    },
+    "fallow_days_per_year": {
+      "name": "Ngày ruộng nghỉ mỗi năm"
+    },
+    "cash_crop_seasons_5y": {
+      "name": "Số vụ cây màu 5 năm qua"
+    },
+    "straw_burn_count": {
+      "name": "Số lần đốt rơm trong 15 vụ gần nhất"
+    },
+    "soil_texture": {
+      "name": "Nền đất"
+    },
+    "peer_ndvi_gap": {
+      "name": "So với ruộng bên cạnh",
+      "term": "ndvi",
+      "warn_below": -0.1,
+      "_source": "[chưa xác minh] Cùng ngưỡng với pipeline (config/rules.sample.json, crop_type.peer_gap_warn): chênh độ xanh từ −0,1 trở xuống là kém hơn ruộng cùng cây cùng đợt quanh đây (tài liệu ý tưởng mục 3.4)"
+    },
+    "peer_same_crop_pct": {
+      "name": "Ruộng quanh đây cùng cây"
+    },
+    "crop_group": {
+      "name": "Nhóm cây vệ tinh thấy"
+    }
+  },
+  "fallback_plan": {
+    "_note": "Mẫu câu cố định khi AI lỗi, mất mạng, hoặc soạn sai 3 lần (mục 4.4). Câu chữ do nhóm viết, số do code điền từ file chỉ số. Thứ tự trong 'variants' là thứ tự ưu tiên khi chọn cách B và C.",
+    "evidence_lines": {
+      "consecutive_rice_seasons": "Ruộng nhà mình đã làm lúa liền {consecutive_rice_seasons} vụ.",
+      "rain_10d": "10 ngày qua mưa {rain_10d} mm, mọi năm cùng lúc khoảng {rain_10d.normal} mm.",
+      "salinity_forecast_max": "Mặn dự báo khoảng {salinity_forecast_max} phần ngàn tới cống gần ruộng.",
+      "neighbor_flooded_pct": "Khoảng {neighbor_flooded_pct}% ruộng quanh đây còn giữ nước."
+    },
+    "confidence_reason": "mẫu câu cố định của app, chưa có lời giải thích chi tiết",
+    "variants": {
+      "lua": [
+        {
+          "id": "lua_nhu_cu",
+          "current": true,
+          "crop": "lua",
+          "title": "Lúa như cũ",
+          "fallow_days": 10,
+          "length_days": 95,
+          "evidence": [
+            "salinity_forecast_max",
+            "rain_10d",
+            "consecutive_rice_seasons"
+          ],
+          "benefits": [
+            "Quen làm, không tốn thêm tiền giống mới."
+          ],
+          "soil_benefit": "Đất làm liên tục thêm một vụ.",
+          "risks": [
+            "Nếu thời tiết xấu hơn dự báo, lúa vẫn có thể bị hại."
+          ],
+          "info_gaps": [
+            "Dự báo còn có thể đổi. App sẽ báo nếu đổi."
+          ],
+          "prep": [
+            "Chuẩn bị giống và công làm đất như mọi năm."
+          ]
+        },
+        {
+          "id": "dau_xanh",
+          "crop": "dau_xanh",
+          "title": "Trồng đậu xanh rồi quay lại lúa",
+          "fallow_days": 8,
+          "length_days": 70,
+          "evidence": [
+            "consecutive_rice_seasons",
+            "neighbor_flooded_pct",
+            "rain_10d"
+          ],
+          "benefits": [
+            "Cắt vòng sâu bệnh của lúa."
+          ],
+          "soil_benefit": "Vụ lúa sau bớt được một phần phân đạm.",
+          "risks": [
+            "Ruộng úng thì đậu dễ chết rễ."
+          ],
+          "info_gaps": [
+            "Giá bán đậu lúc gặt chưa biết chắc. Nên hỏi thương lái trong xã."
+          ],
+          "prep": [
+            "Giống đậu, công lên liếp."
+          ]
+        },
+        {
+          "id": "lua_gieo_som",
+          "crop": "lua",
+          "title": "Lúa gieo sớm",
+          "fallow_days": 4,
+          "length_days": 92,
+          "evidence": [
+            "rain_10d",
+            "salinity_forecast_max"
+          ],
+          "benefits": [
+            "Gặt sớm, tránh rủi ro cuối vụ."
+          ],
+          "soil_benefit": "Đất làm liên tục thêm một vụ, ít ngày nghỉ.",
+          "risks": [
+            "Ruộng nghỉ ít ngày giữa hai vụ."
+          ],
+          "info_gaps": [
+            "Giống ngắn ngày nào hợp ruộng nhà mình. Nên hỏi cán bộ khuyến nông xã."
+          ],
+          "prep": [
+            "Đặt giống trước khi gặt vụ này.",
+            "Làm đất gấp ngay sau gặt."
+          ]
+        },
+        {
+          "id": "bap",
+          "crop": "bap",
+          "title": "Trồng bắp rồi quay lại lúa",
+          "fallow_days": 8,
+          "length_days": 90,
+          "evidence": [
+            "consecutive_rice_seasons",
+            "rain_10d"
+          ],
+          "benefits": [
+            "Đổi cây giúp đất được nghỉ khỏi ngập nước."
+          ],
+          "soil_benefit": "Đất được nghỉ khỏi ngập nước một vụ.",
+          "risks": [
+            "Mưa to đầu vụ dễ làm úng."
+          ],
+          "info_gaps": [
+            "Giá bắp lúc gặt chưa biết chắc."
+          ],
+          "prep": [
+            "Lên luống, đào rãnh thoát nước."
+          ]
+        },
+        {
+          "id": "lua_chiu_man",
+          "crop": "lua",
+          "title": "Lúa giống chịu mặn",
+          "fallow_days": 6,
+          "length_days": 95,
+          "evidence": [
+            "salinity_forecast_max",
+            "rain_10d"
+          ],
+          "benefits": [
+            "Bớt thiệt nếu mặn về sớm."
+          ],
+          "soil_benefit": "Đất làm liên tục thêm một vụ.",
+          "risks": [
+            "Giống chịu mặn giá cao hơn giống thường."
+          ],
+          "info_gaps": [
+            "Giống chịu mặn nào hợp ruộng nhà mình. Nên hỏi cán bộ khuyến nông xã."
+          ],
+          "prep": [
+            "Đặt giống chịu mặn trước khi gặt vụ này."
+          ]
+        },
+        {
+          "id": "dua_leo",
+          "crop": "dua_leo",
+          "title": "Trồng dưa leo rồi quay lại lúa",
+          "fallow_days": 10,
+          "length_days": 70,
+          "evidence": [
+            "consecutive_rice_seasons",
+            "neighbor_flooded_pct",
+            "rain_10d"
+          ],
+          "benefits": [
+            "Thu tiền sớm, dưa cho quả chỉ sau hơn một tháng."
+          ],
+          "soil_benefit": "Đất được nghỉ lúa một vụ, tơi xốp hơn.",
+          "risks": [
+            "Ruộng úng thì dưa dễ chết rũ."
+          ],
+          "info_gaps": [
+            "Giá dưa lúc thu chưa biết chắc. Nên hỏi thương lái trong xã."
+          ],
+          "prep": [
+            "Giống dưa, màng phủ, công lên liếp."
+          ]
+        },
+        {
+          "id": "me",
+          "crop": "me",
+          "title": "Trồng mè sau lúa",
+          "fallow_days": 15,
+          "length_days": 75,
+          "evidence": [
+            "consecutive_rice_seasons",
+            "neighbor_flooded_pct",
+            "rain_10d"
+          ],
+          "benefits": [
+            "Mè ít tốn công và tiền đầu tư."
+          ],
+          "soil_benefit": "Đất được nghỉ lúa một vụ.",
+          "risks": [
+            "Mưa trái mùa lúc mè còn nhỏ thì dễ úng rễ."
+          ],
+          "info_gaps": [
+            "Giá mè lúc thu chưa biết chắc. Nên hỏi thương lái trong xã."
+          ],
+          "prep": [
+            "Giống mè, công làm đất ngay sau gặt."
+          ]
+        }
+      ]
+    }
+  },
+  "notifications": {
+    "brief_time": "05:30",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "pinned_salinity_from": 1.0,
+    "remind_after_days": 3,
+    "_note": "Giờ bản tin mặc định khoảng 5–6 giờ sáng [chưa xác minh, nên hỏi nông dân thật] (mục 7.2). Ngưỡng mặn để bật thông báo ghim (N3) [chưa xác minh]."
+  },
+  "banned_terms": [
+    "NDVI",
+    "GDD",
+    "ET",
+    "ET₀",
+    "ESI",
+    "Kc",
+    "SMAP",
+    "LSWI",
+    "NDWI",
+    "HLS",
+    "IMERG"
+  ],
+  "decision": {
+    "lead_days": 21,
+    "check_early_days": 15,
+    "check_late_days": 30,
+    "_note": "Mốc quyết định khoảng 3–4 tuần trước gặt (mục 6.1). Số ngày cụ thể [chưa xác minh]. Kiểm lại cây đã chọn (mục 3.4): xét dấu hiệu từ 15 ngày trước ngày gieo dự kiến (làm đất, cho nước); quá ngày gieo 30 ngày mà chưa thấy ngập hay cây lên thì ghi chưa thấy dấu hiệu gieo [chưa xác minh]."
+  },
+  "transitions": [
+    {
+      "from": "lua",
+      "to": "lua",
+      "min_fallow_days": 20,
+      "locks": [],
+      "cautions": [
+        {
+          "index": "rain_onset_15d_prob",
+          "op": ">=",
+          "value": 70,
+          "lower_confidence": true,
+          "prep": "Mưa sớm dễ gây úng mạ non. Gieo sạ đồng loạt để né rầy. Cày vùi rạ kỹ, bón lót lân, vôi để hạ phèn và giải độc rơm rạ."
+        }
+      ],
+      "rotation_hint": {
+        "index": "consecutive_rice_seasons",
+        "op": ">=",
+        "value": 3,
+        "text": "Đất đã làm lúa 3 vụ liên tục dễ sinh bệnh lùn xoắn lá, ngộ độc rơm rạ. Nên đổi sang trồng màu một vụ để cắt đứt mầm bệnh.",
+        "gain": "Cắt đứt mầm bệnh rầy nâu, tuyến trùng; cho đất có thời gian nghỉ ngơi phục hồi."
+      },
+      "note": "Sau Đông Xuân giữ khô tối thiểu 14 ngày (QĐ 4043/2025); Sở NN&MT Vĩnh Long khuyến cáo cách ly 2–3 tuần giữa các vụ.",
+      "source": "Bảng luân canh của Nông học: Viện Lúa ĐBSCL, Khuyến nông Quốc gia [chưa xác minh]. Cột 'Cảnh báo khi early_rain_prob ≥ 70' đọc bằng rain_onset_15d_prob (khả năng mùa mưa về trong 15 ngày, tính từ NASA POWER nhiều năm). Bỏ khóa 'salinity_forecast ≥ 4': app chưa có chỉ số mặn (chờ dự báo SIWRR). Bỏ 'hoặc nuôi tôm' trong lời gợi ý: kho cây chưa có tôm."
+    },
+    {
+      "from": "lua",
+      "to": "dau_xanh",
+      "min_fallow_days": 15,
+      "locks": [
+        {
+          "index": "flood_frequency",
+          "op": ">=",
+          "value": 0.15,
+          "reason": "Ruộng trũng, hay ngập dù nhẹ: đậu dễ úng thối rễ nếu mưa trái mùa."
+        }
+      ],
+      "cautions": [
+        {
+          "index": "neighbor_flooded_pct",
+          "op": ">=",
+          "value": 20,
+          "lower_confidence": true,
+          "prep": "Ruộng xung quanh còn giữ nước. Chọn giống chịu hạn tốt, lên luống cao, làm đất tơi xốp và làm cỏ kỹ lúc cây còn nhỏ."
+        }
+      ],
+      "rotation_hint": {
+        "index": "consecutive_rice_seasons",
+        "op": ">=",
+        "value": 2,
+        "text": "Vào cao điểm mùa khô, đổi sang trồng đậu tiết kiệm nước tưới và giúp đất màu mỡ trở lại.",
+        "gain": "Tiết kiệm 50–65% nước so với lúa. Rễ đậu giữ lại 30–60 kg đạm mỗi héc-ta, bồi đạm tự nhiên cho vụ lúa sau."
+      },
+      "source": "Bảng luân canh của Nông học: dòng 'Cây họ đậu (Đậu xanh, Đậu nành, Đậu phộng)', Bộ NN&PTNT; lời chuẩn bị và lời gợi ý lấy thêm từ dòng 'Cây họ đậu / Mè' (Bộ NN&PTNT, Dữ liệu canh tác ĐBSCL) [chưa xác minh]. Bỏ khóa 'salinity_forecast ≥ 2': app chưa có chỉ số mặn."
+    },
+    {
+      "from": "lua",
+      "to": "bap",
+      "min_fallow_days": 15,
+      "locks": [
+        {
+          "index": "flood_frequency",
+          "op": ">=",
+          "value": 0.15,
+          "reason": "Ruộng hay ngập: bắp sợ úng, dễ thối rễ."
+        }
+      ],
+      "cautions": [
+        {
+          "index": "neighbor_flooded_pct",
+          "op": ">=",
+          "value": 30,
+          "lower_confidence": true,
+          "prep": "Ruộng xung quanh còn giữ nước. Cày ải lên luống, bón lót phân hữu cơ."
+        }
+      ],
+      "rotation_hint": {
+        "index": "consecutive_rice_seasons",
+        "op": ">=",
+        "value": 2,
+        "text": "Trồng bắp một vụ để cắt đứt lây lan rầy nâu.",
+        "gain": "Thân lá bắp vùi lại giúp cải tạo đất."
+      },
+      "source": "Bảng luân canh của Nông học: dòng 'Lúa → Bắp (Ngô)', Viện Lúa ĐBSCL [chưa xác minh]."
+    },
+    {
+      "from": "dau_xanh",
+      "to": "lua",
+      "min_fallow_days": 3,
+      "locks": [],
+      "cautions": [],
+      "note": "Được ưu tiên: đất có thêm đạm [chưa xác minh lượng]."
+    },
+    {
+      "from": "bap",
+      "to": "lua",
+      "min_fallow_days": 3,
+      "locks": [],
+      "cautions": []
+    },
+    {
+      "from": "dau_xanh",
+      "to": "bap",
+      "min_fallow_days": 3,
+      "locks": [],
+      "cautions": []
+    },
+    {
+      "from": "bap",
+      "to": "dau_xanh",
+      "min_fallow_days": 3,
+      "locks": [],
+      "cautions": []
+    },
+    {
+      "from": "dau_xanh",
+      "to": "dau_xanh",
+      "min_fallow_days": 3,
+      "locks": [],
+      "cautions": [
+        {
+          "lower_confidence": true,
+          "prep": "Trồng đậu liền vụ dễ tích tụ sâu bệnh [chưa xác minh]."
+        }
+      ]
+    },
+    {
+      "from": "lua",
+      "to": "dua_leo",
+      "min_fallow_days": 10,
+      "locks": [
+        {
+          "index": "flood_frequency",
+          "op": ">=",
+          "value": 0.1,
+          "reason": "Dưa leo không chịu được ngập. Đất dễ ngập thì dưa chết rũ."
+        }
+      ],
+      "cautions": [
+        {
+          "index": "neighbor_flooded_pct",
+          "op": ">=",
+          "value": 20,
+          "lower_confidence": true,
+          "prep": "Ruộng xung quanh còn giữ nước. Lên liếp cao, đánh rãnh rút nước sâu, trải màng phủ."
+        }
+      ],
+      "rotation_hint": {
+        "index": "consecutive_rice_seasons",
+        "op": ">=",
+        "value": 2,
+        "text": "Đổi sang dưa leo một vụ để tăng thu nhập, phá tầng đế cày.",
+        "gain": "Phá vỡ tầng đế cày, đất tơi xốp."
+      },
+      "source": "Bảng luân canh của Nông học: dòng 'Lúa → Dưa leo', Tài liệu IPM [chưa xác minh]. Bỏ khóa 'salinity_forecast ≥ 2': app chưa có chỉ số mặn."
+    },
+    {
+      "from": "dua_leo",
+      "to": "lua",
+      "min_fallow_days": 15,
+      "locks": [],
+      "cautions": [
+        {
+          "prep": "Thu gom màng phủ, bơm nước ngâm ruộng diệt tuyến trùng."
+        }
+      ],
+      "note": "Tiêu diệt nấm bệnh và tuyến trùng của cây cạn.",
+      "source": "Bảng luân canh của Nông học: dòng 'Dưa leo → Lúa', Viện Lúa ĐBSCL [chưa xác minh]."
+    },
+    {
+      "from": "lua",
+      "to": "kho_qua",
+      "min_fallow_days": 10,
+      "locks": [
+        {
+          "index": "flood_frequency",
+          "op": ">=",
+          "value": 0.1,
+          "reason": "Đất trũng, hay ngập dù nhẹ, khó đánh rãnh thoát nước: trồng màu sẽ úng rễ."
+        }
+      ],
+      "cautions": [
+        {
+          "index": "neighbor_flooded_pct",
+          "op": ">=",
+          "value": 20,
+          "lower_confidence": true,
+          "prep": "Ruộng xung quanh còn giữ nước. Lên liếp cao mái vòm, đánh rãnh thoát nước, trải màng phủ xám bạc, làm giàn chữ A cho khổ qua. Phải dự trữ nước ngọt."
+        }
+      ],
+      "rotation_hint": {
+        "index": "consecutive_rice_seasons",
+        "op": ">=",
+        "value": 2,
+        "text": "Luân canh rau màu sau 1–2 vụ lúa giúp cải tạo đất và cắt đứt vòng đời sâu bệnh trên lúa.",
+        "gain": "Giảm áp lực sâu bệnh của lúa, tăng thu nhập phụ từ rau màu."
+      },
+      "source": "Bảng luân canh của Nông học: dòng 'Lúa → Rau màu (Dưa, Khổ qua, Ớt, Xà lách)', TS. Trần Thị Ba (ĐH Cần Thơ), IPM ĐBSCL [chưa xác minh]. Bỏ lưu ý 'salinity_forecast ≥ 2': app chưa có chỉ số mặn."
+    },
+    {
+      "from": "lua",
+      "to": "dau_phong",
+      "min_fallow_days": 15,
+      "locks": [
+        {
+          "index": "flood_frequency",
+          "op": ">=",
+          "value": 0.15,
+          "reason": "Ruộng trũng, hay ngập dù nhẹ: đậu phộng dễ úng thối rễ nếu mưa trái mùa."
+        }
+      ],
+      "cautions": [
+        {
+          "index": "neighbor_flooded_pct",
+          "op": ">=",
+          "value": 20,
+          "lower_confidence": true,
+          "prep": "Ruộng xung quanh còn giữ nước. Chọn giống chịu hạn, lên luống cao."
+        }
+      ],
+      "rotation_hint": {
+        "index": "consecutive_rice_seasons",
+        "op": ">=",
+        "value": 2,
+        "text": "Mùa khô nên trồng đậu tiết kiệm nước.",
+        "gain": "Tiết kiệm 50–65% nước so với lúa. Rễ đậu giữ lại 30–60 kg đạm mỗi héc-ta, bồi đạm tự nhiên cho vụ lúa sau."
+      },
+      "source": "Bảng luân canh của Nông học: dòng 'Cây họ đậu (Đậu xanh, Đậu nành, Đậu phộng)', Bộ NN&PTNT [chưa xác minh]. Bỏ khóa 'salinity_forecast ≥ 2': app chưa có chỉ số mặn."
+    },
+    {
+      "from": "lua",
+      "to": "me",
+      "min_fallow_days": 15,
+      "locks": [
+        {
+          "index": "flood_frequency",
+          "op": ">=",
+          "value": 0.15,
+          "reason": "Ruộng trũng, hay ngập dù nhẹ: mè dễ úng thối rễ nếu mưa trái mùa."
+        }
+      ],
+      "cautions": [
+        {
+          "index": "neighbor_flooded_pct",
+          "op": ">=",
+          "value": 20,
+          "lower_confidence": true,
+          "prep": "Ruộng xung quanh còn giữ nước. Chọn giống chịu hạn tốt, lên luống cao, làm đất tơi xốp và làm cỏ kỹ lúc cây còn nhỏ."
+        }
+      ],
+      "rotation_hint": {
+        "index": "consecutive_rice_seasons",
+        "op": ">=",
+        "value": 2,
+        "text": "Vào cao điểm mùa khô, đổi sang trồng mè tiết kiệm nước tưới và giúp đất màu mỡ trở lại.",
+        "gain": "Tiết kiệm 50–65% nước so với lúa."
+      },
+      "source": "Bảng luân canh của Nông học: dòng 'Cây họ đậu / Mè', Bộ NN&PTNT, Dữ liệu canh tác ĐBSCL [chưa xác minh]. Bỏ câu bồi đạm của dòng này cho mè (mè không phải cây họ đậu); bỏ khóa mặn: app chưa có chỉ số mặn."
+    }
+  ],
+  "diseases": {
+    "dao_on": {
+      "name": "Đạo ôn",
+      "image": "assets/knowledge/benh-dao-on-1.webp",
+      "images": [
+        "assets/knowledge/benh-dao-on-1.webp",
+        "assets/knowledge/benh-dao-on-2.webp",
+        "assets/knowledge/benh-dao-on-3.webp"
+      ],
+      "image_credit": null,
+      "crop": "lua",
+      "what": "Bệnh nấm hại lá và cổ bông lúa, lây nhanh khi trời âm u, ẩm, có sương nhiều ngày liền.",
+      "look": "Trên lá có vết hình thoi, giữa xám trắng, viền nâu đỏ; nặng thì các vết dính lại thành mảng cháy. Ở cổ bông có vết xám hay nâu đen, bông dễ khô, gãy, hạt lép lửng.",
+      "now": [
+        "Thăm đồng sáng sớm, xem kỹ lá và cổ bông.",
+        "Không bón thêm phân đạm.",
+        "Giữ nước ruộng thường xuyên.",
+        "Dọn cỏ và tàn dư cây bệnh quanh bờ."
+      ],
+      "if_seen": "Báo cán bộ BVTV xã để được hướng dẫn. Chỉ dùng biện pháp, sản phẩm được khuyến cáo cho bệnh này trên lúa.",
+      "source": "Bản tin Khuyến nông Việt Nam / Viện Bảo vệ thực vật (2018); tài liệu chẩn đoán IRRI (2003); theo bảng tổng hợp của Nông học 12/11. Cần ghi tên bài và đường dẫn. [chưa xác minh]",
+      "stages": [
+        "de_nhanh",
+        "tro_bong"
+      ],
+      "seasons": [
+        "Đông Xuân"
+      ]
+    },
+    "bac_la": {
+      "name": "Bạc lá vi khuẩn",
+      "image": "assets/knowledge/benh-bac-la-1.webp",
+      "images": [
+        "assets/knowledge/benh-bac-la-1.webp",
+        "assets/knowledge/benh-bac-la-2.webp"
+      ],
+      "image_credit": null,
+      "crop": "lua",
+      "what": "Bệnh do vi khuẩn, phát mạnh khi trời nóng, ẩm, có mưa gió làm rách lá.",
+      "look": "Vết bệnh bắt đầu ở mép lá, từ phía trên lan vào trong, dài, màu trắng xám, rìa gợn sóng. Sáng sớm có thể thấy giọt nhựa trắng đục; khi khô thì vàng hay nâu. Nặng thì cả lá cháy khô.",
+      "now": [
+        "Thăm đồng sau mỗi đợt mưa gió.",
+        "Giữ mực nước ruộng khoảng 3–5 cm.",
+        "Tạm ngưng bón phân đạm ở ruộng có bệnh."
+      ],
+      "if_seen": "Báo cán bộ BVTV xã. Bệnh khó trị, nên làm theo hướng dẫn của họ, đừng tự ý xử lý.",
+      "source": "Khuyến nông Việt Nam (thông báo địa phương); tài liệu chẩn đoán IRRI; theo bảng tổng hợp của Nông học 12/11. Cần ghi tên bài và đường dẫn. [chưa xác minh]",
+      "stages": [
+        "lam_dong",
+        "tro_bong"
+      ],
+      "seasons": [
+        "Hè Thu",
+        "Thu Đông"
+      ]
+    },
+    "dom_soc_vi_khuan": {
+      "name": "Đốm sọc vi khuẩn",
+      "image": "assets/knowledge/benh-dom-soc-vi-khuan-1.webp",
+      "images": [
+        "assets/knowledge/benh-dom-soc-vi-khuan-1.webp",
+        "assets/knowledge/benh-dom-soc-vi-khuan-2.webp",
+        "assets/knowledge/benh-dom-soc-vi-khuan-3.webp"
+      ],
+      "image_credit": null,
+      "crop": "lua",
+      "what": "Bệnh do vi khuẩn, hay phát sau các đợt mưa giông khi trời nóng ẩm.",
+      "look": "Trên lá có những vệt ngắn, trông như thấm nước, nằm giữa các gân lá. Dễ nhầm với bạc lá.",
+      "now": [
+        "Thăm đồng sau mưa giông.",
+        "Bón phân cân đối, không bón dư đạm."
+      ],
+      "if_seen": "Báo cán bộ BVTV xã để xem có đúng bệnh không, vì dễ nhầm với bạc lá. Làm theo hướng dẫn của họ.",
+      "source": "Khuyến nông Việt Nam; tài liệu chẩn đoán IRRI; theo bảng tổng hợp của Nông học 12/11. Cần ghi tên bài và đường dẫn. [chưa xác minh]",
+      "stages": [
+        "lam_dong",
+        "tro_bong"
+      ],
+      "seasons": []
+    },
+    "thoi_be": {
+      "name": "Thối bẹ",
+      "image": "assets/knowledge/benh-thoi-be-1.webp",
+      "images": [
+        "assets/knowledge/benh-thoi-be-1.webp",
+        "assets/knowledge/benh-thoi-be-2.webp"
+      ],
+      "image_credit": null,
+      "crop": "lua",
+      "what": "Bệnh nấm hại bẹ lá ôm bông non, phát mạnh khi trời nóng, mưa bão nhiều, ẩm cao, nhất là ruộng sạ dày.",
+      "look": "Trên bẹ ôm bông non có vết thối hình bầu dục hay không đều, giữa xám đến nâu nhạt, viền nâu đỏ sẫm. Vết lan rộng làm bông và hạt phát triển không bình thường.",
+      "now": [
+        "Thăm đồng từ lúc làm đòng tới trổ, xem kỹ bẹ lá.",
+        "Lần sau sạ thưa hơn."
+      ],
+      "if_seen": "Báo cán bộ BVTV xã để kiểm tra ruộng trước khi làm gì thêm.",
+      "source": "Theo bảng tổng hợp của Nông học 12/11 (nhiệt độ 28–32 °C, giai đoạn làm đòng tới trổ). Cần ghi tên tài liệu và đường dẫn. [chưa xác minh]",
+      "stages": [
+        "lam_dong",
+        "tro_bong"
+      ],
+      "seasons": []
+    },
+    "vang_la_chin_som": {
+      "name": "Vàng lá chín sớm",
+      "image": "assets/knowledge/benh-vang-la-chin-som-1.webp",
+      "images": [
+        "assets/knowledge/benh-vang-la-chin-som-1.webp",
+        "assets/knowledge/benh-vang-la-chin-som-2.webp",
+        "assets/knowledge/benh-vang-la-chin-som-3.webp"
+      ],
+      "image_credit": null,
+      "crop": "lua",
+      "what": "Bệnh nấm làm lá vàng và cháy sớm từ chóp, phát mạnh khi mưa nhiều, có sương mù, ẩm cao.",
+      "look": "Có vệt vàng cam đến vàng chanh chạy dọc theo gân lá, từ chóp lá kéo xuống. Lá cháy khô sớm từ chóp, lúa trổ không thoát, hạt lép lửng.",
+      "now": [
+        "Bón phân cân đối, không bón dư đạm giai đoạn cuối vụ.",
+        "Giữ mực nước ruộng ổn định."
+      ],
+      "if_seen": "Báo cán bộ BVTV xã khi bệnh mới chớm, trước và sau trổ, để được hướng dẫn xử lý.",
+      "source": "Theo bảng tổng hợp của Nông học 12/11. Cần ghi tên tài liệu và đường dẫn. [chưa xác minh]",
+      "stages": [
+        "lam_dong",
+        "tro_bong",
+        "chin"
+      ],
+      "seasons": []
+    },
+    "kho_van": {
+      "name": "Khô vằn",
+      "image": "assets/knowledge/benh-kho-van-1.webp",
+      "images": [
+        "assets/knowledge/benh-kho-van-1.webp",
+        "assets/knowledge/benh-kho-van-2.webp",
+        "assets/knowledge/benh-kho-van-3.webp"
+      ],
+      "image_credit": null,
+      "crop": "lua",
+      "what": "Bệnh nấm hại bẹ và lá lúa, phát triển khi trời mưa ướt, ấm đến nóng, ẩm cao.",
+      "look": "Trên cây có vết bệnh màu vàng và những vùng đổi màu loang lổ xen kẽ.",
+      "now": [
+        "Thăm đồng, xem kỹ phần bẹ lá sát gốc.",
+        "Dọn sạch tàn dư cây bệnh sau gặt.",
+        "Bón phân cân đối."
+      ],
+      "if_seen": "Báo cán bộ BVTV xã để xác định đúng bệnh rồi mới xử lý.",
+      "source": "Theo bảng tổng hợp của Nông học 12/11 (tài liệu có Hình 10.4). Cần ghi tên tài liệu và đường dẫn. [chưa xác minh]",
+      "stages": [
+        "de_nhanh",
+        "lam_dong",
+        "tro_bong"
+      ],
+      "seasons": []
+    },
+    "dom_nau": {
+      "name": "Đốm nâu",
+      "image": "assets/knowledge/benh-dom-nau-1.webp",
+      "images": [
+        "assets/knowledge/benh-dom-nau-1.webp",
+        "assets/knowledge/benh-dom-nau-2.webp",
+        "assets/knowledge/benh-dom-nau-3.webp"
+      ],
+      "image_credit": null,
+      "crop": "lua",
+      "what": "Bệnh nấm hại lá và hạt, phát mạnh khi trời nóng ẩm, nặng nhất ở ruộng đất nghèo, đất phèn, thiếu phân hay khô hạn giữ nước kém.",
+      "look": "Cây con có đốm nâu tròn nhỏ, lá non có thể biến dạng. Cây lớn có đốm tròn đến bầu dục, giữa nâu nhạt hay xám, viền nâu đỏ; nặng thì các đốm dính lại, vỏ hạt có đốm nâu đen.",
+      "now": [
+        "Bón phân cân đối, chú ý đủ lân và kali.",
+        "Giữ nước ruộng, tránh để ruộng khô hạn."
+      ],
+      "if_seen": "Báo cán bộ BVTV xã để xem giống và tình trạng ruộng rồi mới chọn cách xử lý.",
+      "source": "Tài liệu IRRI; theo bảng tổng hợp của Nông học 12/11. Cần ghi tên tài liệu và đường dẫn. [chưa xác minh]",
+      "stages": [
+        "nay_mam",
+        "de_nhanh",
+        "lam_dong",
+        "tro_bong",
+        "chin"
+      ],
+      "seasons": []
+    },
+    "vang_lun": {
+      "name": "Vàng lùn",
+      "image": "assets/knowledge/benh-vang-lun-1.webp",
+      "images": [
+        "assets/knowledge/benh-vang-lun-1.webp",
+        "assets/knowledge/benh-vang-lun-2.webp"
+      ],
+      "image_credit": null,
+      "crop": "lua",
+      "what": "Bệnh do vi-rút, rầy nâu truyền từ cây này sang cây khác. Rầy bùng phát khi trời nắng nóng xen mưa to, ẩm cao.",
+      "look": "Lá chuyển từ xanh nhạt, vàng nhạt, vàng cam tới vàng khô, vàng từ chóp và mép lá lan vào, lá xòe ngang. Cây lùn, ít chồi, cao thấp không đều trong ruộng.",
+      "now": [
+        "Thăm đồng, xem có rầy nâu dưới gốc lúa không.",
+        "Nhổ bỏ cây bệnh sớm.",
+        "Vụ sau sạ tập trung để né rầy, dọn gốc rạ và để ruộng nghỉ giữa hai vụ."
+      ],
+      "if_seen": "Báo cán bộ BVTV xã. Cây đã nhiễm vi-rút thì không chữa được; trừ rầy phải theo hướng dẫn của họ.",
+      "source": "Theo bảng tổng hợp của Nông học 12/11 (nhiệt độ 25–30 °C, giai đoạn mạ tới đẻ nhánh). Cần ghi tên tài liệu và đường dẫn. [chưa xác minh]",
+      "stages": [
+        "nay_mam",
+        "de_nhanh"
+      ],
+      "seasons": []
+    },
+    "lem_than": {
+      "name": "Lem than",
+      "image": "assets/knowledge/benh-lem-than-1.webp",
+      "images": [
+        "assets/knowledge/benh-lem-than-1.webp",
+        "assets/knowledge/benh-lem-than-2.webp"
+      ],
+      "image_credit": null,
+      "crop": "lua",
+      "what": "Bệnh nấm biến một số hạt trên bông thành cục bào tử, hay thấy khi trời ẩm, ấm lúc lúa trổ.",
+      "look": "Một số hạt trên bông thành khối tròn, mặt như nhung, lúc đầu nhỏ rồi to dần, màu cam rồi vàng xanh hay xanh đen.",
+      "now": [
+        "Thăm đồng lúc lúa trổ tới chín, xem bông."
+      ],
+      "if_seen": "Báo cán bộ BVTV xã để được hướng dẫn, chỉ dùng biện pháp được khuyến cáo hiện hành.",
+      "source": "Tài liệu IRRI; theo bảng tổng hợp của Nông học 12/11. Cần ghi tên tài liệu và đường dẫn. [chưa xác minh]",
+      "stages": [
+        "tro_bong"
+      ],
+      "seasons": []
+    }
+  },
+  "tasks": [
+    {
+      "id": "cho_nuoc",
+      "crop": "lua",
+      "stages": [
+        "lam_dong",
+        "tro_bong"
+      ],
+      "level": "chuan_bi",
+      "title": "Cho nước vào ruộng",
+      "when": [
+        {
+          "index": "water_deficit_7d",
+          "op": ">=",
+          "value": 20
+        },
+        {
+          "index": "field_water",
+          "op": "==",
+          "value": false
+        }
+      ],
+      "reason": "10 ngày qua mưa {rain_10d} mm, mọi năm cùng lúc khoảng {rain_10d.normal} mm. Lúa đang cần ruộng có nước.",
+      "options": [
+        {
+          "id": "bom",
+          "label": "Bơm nước vào hôm nay",
+          "check": {
+            "event": "water_up",
+            "within_days": 7
+          },
+          "short": "Bơm hôm nay"
+        },
+        {
+          "id": "cong",
+          "label": "Chờ triều lên, mở cống lấy nước",
+          "check": {
+            "event": "water_up",
+            "within_days": 7
+          },
+          "short": "Chờ triều"
+        },
+        {
+          "id": "khong",
+          "label": "Không làm lần này",
+          "skip": true,
+          "short": "Không làm"
+        }
+      ],
+      "source": "Ngưỡng thiếu nước 20 mm [chưa xác minh]; pha làm đòng, trổ bông theo QĐ 4043/2025 [toàn văn]",
+      "icon": "nuoc"
+    },
+    {
+      "id": "tru_nuoc_ngot",
+      "crop": "lua",
+      "stages": [
+        "lam_dong",
+        "tro_bong"
+      ],
+      "level": "chuan_bi",
+      "title": "Trữ nước ngọt vào ruộng",
+      "when": [
+        {
+          "index": "salinity_forecast_max",
+          "op": ">=",
+          "value": 1
+        }
+      ],
+      "reason": "Mặn dự báo khoảng {salinity_forecast_max} phần ngàn tới cống gần ruộng. Lúa đang ở giai đoạn dễ bị mặn hại.",
+      "options": [
+        {
+          "id": "bom",
+          "label": "Bơm trữ nước hôm nay",
+          "check": {
+            "event": "water_up",
+            "within_days": 5
+          },
+          "short": "Bơm trữ nước"
+        },
+        {
+          "id": "dong_cong",
+          "label": "Đóng cống, giữ nước đang có",
+          "short": "Đóng cống"
+        },
+        {
+          "id": "khong",
+          "label": "Không làm lần này",
+          "skip": true,
+          "short": "Không làm"
+        }
+      ],
+      "source": "Chi cục TT&BVTV TP Cần Thơ 2026 [toàn văn] (lúc làm đòng, trổ bông chỉ dùng nước < 1‰)",
+      "icon": "nuoc_ngot",
+      "pending_data": "Chờ dữ liệu dự báo mặn: pipeline chưa xuất chỉ số salinity_forecast_max (chưa có nguồn máy đọc được, bảng việc 'Rủi ro mặn'). Chưa có thì việc này không bao giờ hiện."
+    },
+    {
+      "id": "han_nong_tro",
+      "crop": "lua",
+      "stages": [
+        "tro_bong"
+      ],
+      "level": "chuan_bi",
+      "escalate_when": {
+        "level": "khan",
+        "conditions": [
+          {
+            "index": "rh2m",
+            "op": ">=",
+            "value": 85
+          }
+        ]
+      },
+      "title": "Giữ nước mát ruộng khi trổ gặp nóng",
+      "when": [
+        {
+          "index": "heat_days_35c",
+          "op": ">=",
+          "value": 1
+        }
+      ],
+      "reason": "Từ đầu vụ đã có {heat_days_35c} ngày nắng trên 35 °C và độ ẩm không khí khoảng {rh2m}%. Lúa đang trổ gặp nóng ẩm rất dễ bị lép.",
+      "options": [
+        {
+          "id": "giu_nuoc",
+          "label": "Giữ nước ngọt tối đa 5 cm hạ nhiệt tán lá (khi nước < 1‰)",
+          "check": {
+            "event": "water_up",
+            "within_days": 5
+          }
+        },
+        {
+          "id": "giu_am",
+          "label": "Đóng kín giữ ẩm ruộng vì ngoài kênh đang mặn"
+        },
+        {
+          "id": "khong",
+          "label": "Không làm lần này",
+          "skip": true
+        }
+      ],
+      "source": "Jagadish 2007 [tóm tắt] (≥ 35 °C); QĐ 18/2021 [toàn văn]; Weerakoon 2008 [tóm tắt] (RH ≥ 85% tăng lép do nóng); QĐ 4043/2025 [toàn văn] (tối đa 5 cm)",
+      "icon": "nuoc_ngot"
+    },
+    {
+      "id": "rut_nuoc_phoi_ruong",
+      "crop": "lua",
+      "stages": [
+        "de_nhanh"
+      ],
+      "days_in_season": [
+        30,
+        40
+      ],
+      "level": "chuan_bi",
+      "title": "Rút nước phơi ruộng",
+      "when": [
+        {
+          "index": "stage_by_heat",
+          "op": "==",
+          "value": "de_nhanh"
+        },
+        {
+          "index": "water_deficit_7d",
+          "op": "<",
+          "value": 20
+        }
+      ],
+      "reason": "Lúa ngày {day_in_season} sau gieo, cuối giai đoạn đẻ nhánh (nhiệt tích lũy từ lúc gieo cũng cho thấy vậy). Ruộng còn nước thì rút nước phơi ruộng 5–7 ngày: rễ ăn sâu, bớt chồi không ra bông.",
+      "options": [
+        {
+          "id": "rut",
+          "label": "Rút nước phơi ruộng 5–7 ngày",
+          "short": "Rút nước",
+          "check": {
+            "event": "water_down",
+            "within_days": 7
+          }
+        },
+        {
+          "id": "cho",
+          "label": "Để nước, xem lại sau vài ngày",
+          "short": "Để sau"
+        },
+        {
+          "id": "khong",
+          "label": "Không làm lần này",
+          "short": "Không làm",
+          "skip": true
+        }
+      ],
+      "source": "Rút nước phơi ruộng cuối đẻ nhánh khoảng ngày 30–40 sau sạ, 5–7 ngày [chưa xác minh: chờ Nông học, theo quy trình canh tác lúa ở ĐBSCL] Điều kiện dùng giai đoạn theo nhiệt tích lũy, không dùng 'ruộng có nước': lúa đã rậm thì ảnh vệ tinh không thấy nước dưới lá (indices/water.py, canopy_ndvi). Không báo khi ruộng đang thiếu nước (cùng ngưỡng 20 mm của việc 'Cho nước vào ruộng'), để hai việc không trái nhau.",
+      "icon": "nuoc"
+    },
+    {
+      "id": "thao_nuoc_truoc_gat",
+      "crop": "lua",
+      "stages": [
+        "chin"
+      ],
+      "days_to_harvest": [
+        7,
+        15
+      ],
+      "level": "chuan_bi",
+      "title": "Tháo cạn nước trước khi gặt",
+      "when": [
+        {
+          "index": "stage_by_heat",
+          "op": "==",
+          "value": "chin"
+        }
+      ],
+      "reason": "Lúa đang chín, còn khoảng 1–2 tuần nữa là gặt (nhiệt tích lũy từ lúc gieo cũng cho thấy lúa đã vào giai đoạn chín). Ruộng còn nước thì tháo cạn để lúa chín đều, ruộng khô dễ gặt.",
+      "options": [
+        {
+          "id": "thao",
+          "label": "Tháo cạn nước hôm nay",
+          "short": "Tháo nước",
+          "check": {
+            "event": "water_down",
+            "within_days": 7
+          }
+        },
+        {
+          "id": "cho",
+          "label": "Để vài hôm nữa mới tháo",
+          "short": "Để sau"
+        },
+        {
+          "id": "khong",
+          "label": "Không làm lần này",
+          "short": "Không làm",
+          "skip": true
+        }
+      ],
+      "source": "Tháo cạn nước khoảng 7–15 ngày trước gặt [chưa xác minh: chờ Nông học] Điều kiện dùng giai đoạn theo nhiệt tích lũy, không dùng 'ruộng có nước' (lúa rậm che nước).",
+      "icon": "gat"
+    },
+    {
+      "id": "cho_mua_moi_sa",
+      "crop": "lua",
+      "stages": [
+        "nghi"
+      ],
+      "level": "chuan_bi",
+      "title": "Chờ mưa rồi mới sạ",
+      "when": [
+        {
+          "index": "rain_onset_15d_prob",
+          "op": "<=",
+          "value": 50
+        }
+      ],
+      "reason": "Mưa chưa về. Các năm trước, tới cùng lúc này mà chưa có mưa thì chỉ {rain_onset_15d_prob}% số năm mưa về trong 15 ngày sau. Sạ sớm khi chưa có nước ngọt dễ thiếu nước cho mạ.",
+      "options": [
+        {
+          "id": "cho",
+          "label": "Hoãn sạ, chờ mưa về",
+          "short": "Chờ mưa"
+        },
+        {
+          "id": "sa",
+          "label": "Vẫn sạ, có nước tưới sẵn",
+          "short": "Vẫn sạ",
+          "check": {
+            "event": "flooded",
+            "within_days": 14
+          }
+        },
+        {
+          "id": "khong",
+          "label": "Không làm lần này",
+          "short": "Không làm",
+          "skip": true
+        }
+      ],
+      "source": "Ngưỡng 50% [chưa xác minh]. Khả năng mưa về tính từ NASA POWER nhiều năm (indices/climate.py, rain_onset_15d_prob)",
+      "icon": "gieo"
+    }
+  ],
+  "glossary": {
+    "_note": "Bản nháp theo mục 10.3 của tài liệu ý tưởng. Nhóm viết, Nông học duyệt; AI không tự sinh. {mã} là số của ruộng, code điền; thiếu số thì không hiện câu ví dụ.",
+    "ndvi": {
+      "name": "Độ xanh của ruộng",
+      "technical": "NDVI",
+      "text": "Vệ tinh chụp ruộng từ trên cao và đo xem ruộng xanh tốt cỡ nào, từ 0 tới 10. Lúa đang lớn khỏe thì xanh cao; lúa yếu, bệnh hoặc mới gặt thì thấp.",
+      "example": "Ruộng nhà mình đang xanh {ndvi*10} trên 10. Mọi năm cùng lúc khoảng {ndvi.normal*10}."
+    },
+    "gdd": {
+      "name": "Độ ấm cây đã nhận",
+      "technical": "nhiệt tích lũy",
+      "text": "Cây lớn theo độ ấm chứ không chỉ theo số ngày. Trời ấm thì lúa trổ sớm hơn, trời mát thì trổ muộn hơn.",
+      "example": "Từ lúc gieo, ruộng nhà mình đã nhận khoảng {gdd} độ-ngày. Mọi năm cùng lúc khoảng {gdd.normal}."
+    },
+    "et": {
+      "name": "Nước ruộng mất mỗi ngày",
+      "technical": "bốc thoát hơi",
+      "text": "Nắng gió làm nước trên ruộng bay hơi, cây cũng hút nước rồi thải qua lá. Cộng lại là lượng nước ruộng mất. Trời càng nắng gió, mất càng nhiều.",
+      "example": "7 ngày qua ruộng nhà mình thiếu khoảng {water_deficit_7d} mm nước so với cây cần."
+    },
+    "am": {
+      "name": "Đất khô hay ướt hơn mọi năm",
+      "technical": "dị thường ẩm đất",
+      "text": "Vệ tinh đo độ ẩm đất cả vùng rộng, không riêng ruộng nhà mình, rồi so với mọi năm cùng thời điểm.",
+      "example": "Đất cả vùng đang lệch {soil_moisture_anomaly}% so với mọi năm."
+    },
+    "man": {
+      "name": "Phần ngàn",
+      "technical": "độ mặn",
+      "text": "4 phần ngàn là 4 gam muối trong 1 lít nước. Theo FAO-29, lúa bắt đầu giảm năng suất quanh 1,3 phần ngàn và mất khoảng một nửa quanh 3,1–3,8 phần ngàn; lúc làm đòng, trổ bông cần nước dưới 1 phần ngàn (Chi cục Cần Thơ 2026).",
+      "example": "Mặn dự báo cao nhất tại cống gần ruộng: {salinity_forecast_max} phần ngàn."
+    },
+    "tincay": {
+      "name": "Chắc cỡ nào",
+      "technical": "độ tin cậy",
+      "text": "App chắc cỡ nào về điều mình nói. Ảnh bị mây hay dự báo còn xa thì app ghi \"vừa\" hoặc \"thấp\"."
+    },
+    "nguyco": {
+      "name": "Dễ bị bệnh",
+      "technical": "nguy cơ bệnh",
+      "text": "App tính từ thời tiết và giai đoạn của lúa xem bệnh nào dễ phát. \"Dễ bị\" chưa có nghĩa là ruộng đã bị, nên cần ra thăm đồng."
+    },
+    "luancanh": {
+      "name": "Đổi cây giữa các vụ",
+      "technical": "luân canh",
+      "text": "Trồng cây khác sau vụ lúa để đất nghỉ, cắt vòng sâu bệnh của lúa, có khi còn giúp đất tốt lên."
+    },
+    "botrong": {
+      "name": "Cho ruộng nghỉ",
+      "technical": "bỏ trống",
+      "text": "Khoảng thời gian ruộng không trồng gì, để làm đất hoặc tránh lúc rủi ro cao."
+    },
+    "radar": {
+      "name": "Vệ tinh nhìn xuyên mây",
+      "technical": "ảnh radar",
+      "text": "Có loại vệ tinh tự phát sóng xuống rồi đo sóng dội lại, nên trời mây vẫn thấy ruộng có nước hay không."
+    },
+    "sodat": {
+      "name": "Sổ đất",
+      "technical": "sổ đất",
+      "text": "App xem lại ảnh vệ tinh nhiều năm của ruộng: làm lúa liền mấy vụ, có cho đất nghỉ không, có đốt rơm không."
+    }
+  },
+  "soil": {
+    "state_rules": [
+      {
+        "min_consecutive_rice": 9,
+        "label": "Đất làm liên tục lâu năm",
+        "level": "act"
+      },
+      {
+        "min_consecutive_rice": 3,
+        "label": "Đất làm liên tục",
+        "level": "watch"
+      },
+      {
+        "min_consecutive_rice": 0,
+        "label": "Đất được nghỉ đủ",
+        "level": "ok"
+      }
+    ],
+    "source": "Ngưỡng theo bản demo [chưa xác minh] (mục 3.1)"
+  }
+}
