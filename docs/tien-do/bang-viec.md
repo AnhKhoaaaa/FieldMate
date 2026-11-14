@@ -282,5 +282,7 @@ Theo tài liệu ý tưởng mục 14. Mỗi dòng ghi nhánh chứa code.
 - [ ] Nút chuyển tiếng Anh / tiếng Việt cho Ban giám khảo (`app_en.arb`, chữ của kho tri thức)
 - [ ] Nhóm chốt: lựa chọn ở bản tin sáng có đổi số các ngày sau không; đổi cây lúc cài đặt có tính lại chỉ số không (tài liệu ý tưởng mục 14)
 - [ ] Nông học: "Được gì" của nhánh lúa → lúa (lúa gieo sớm, lúa chịu mặn) đang ghi "Cắt đứt mầm bệnh rầy nâu…", không hợp với lúa nối lúa
-- [ ] Viết lại kịch bản video 30 giây theo hướng mới (Bài nộp)
+- [x] Viết lại kịch bản video 30 giây theo hướng mới (Bài nộp): bản nháp `submission/video-demo/kich-ban-video-30s.md`
+- [ ] Nhóm chốt 6 điểm ở mục 0 của kịch bản video 30 giây, rồi đối chiếu điểm 3 cách làm trên bản web ngày 16/12/2019
+- [ ] Dựng video demo 30 giây theo kịch bản đã chốt (hình và âm thanh)
 

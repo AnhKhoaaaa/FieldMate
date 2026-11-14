@@ -64,10 +64,10 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
 
 /// Header of each step: "Bước 1/3 · Chọn ruộng", title, one explanatory sentence.
 class _StepHeader extends StatelessWidget {
-  const _StepHeader({required this.step, required this.name, required this.title, required this.hint, this.total = 3});
+  const _StepHeader({required this.step, required this.name, required this.title, required this.hint});
 
   final int step;
-  final int total;
+  static const total = 3;
   final String name;
   final String title;
   final String hint;
