@@ -2,7 +2,7 @@
 # The web build always runs the 365-day Tra Cu demo bundled in app/assets/demo, so there is no backend to deploy.
 #
 # Repository secrets:
-#   FIREBASE_SERVICE_ACCOUNT  service account JSON with the Firebase Hosting Admin role on project field-mate
+#   FIREBASE_SERVICE_ACCOUNT  service account JSON with the Firebase Hosting Admin role on project field-mate-71055
 #   GEMINI_API_KEY            Gemini key. It ends up in the public JavaScript bundle: restrict it in Google Cloud
 #                             to the field-mate.web.app referrer and the Generative Language API, with a quota.
 #                             Without it the app uses the fixed sentence templates for the 3 plans.
@@ -42,5 +42,5 @@ jobs:
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          projectId: field-mate
+          projectId: field-mate-71055
           channelId: live
