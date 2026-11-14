@@ -411,7 +411,7 @@ void main() {
 
     expect(find.text('Mốc chọn cách làm vụ tới'), findsOneWidget);
     expect(find.text('So 3 cách làm'), findsOneWidget);
-    expect(find.text('Ưu tiên của bạn'), findsOneWidget);
+    expect(find.byType(Slider), findsOneWidget);
     expect(find.textContaining('AI'), findsNothing);
     final choose = find.text('Chọn cách A');
     await _scrollTo(tester, choose);
@@ -421,7 +421,7 @@ void main() {
     expect(find.text('Đã chọn cách này'), findsOneWidget);
   });
 
-  testWidgets('trước mốc: vẫn xem được 3 cách làm, ghi là xem trước, chưa chọn được; đổi ưu tiên ngay trên màn hình', (tester) async {
+  testWidgets('trước mốc: vẫn xem được 3 cách làm, ghi là xem trước, chưa chọn được; kéo thanh trượt lời ↔ đất ngay cạnh bảng', (tester) async {
     _phone(tester);
     final profiles = MemoryFieldProfileStore(const FieldProfile(setupDone: true));
     await tester.pumpWidget(_app(sampleData: false, day: DateTime(2026, 10, 1), profiles: profiles));
@@ -434,11 +434,14 @@ void main() {
     final list = find.descendant(of: find.byType(PlanScreen), matching: find.byType(Scrollable)).first;
     await tester.scrollUntilVisible(find.textContaining('Chọn được từ 9/11'), 300, scrollable: list);
     expect(find.text('Chọn cách A'), findsNothing);
-    await tester.scrollUntilVisible(find.text('Lời nhiều là chính'), -300, scrollable: list);
-    await tester.tap(find.text('Lời nhiều là chính'));
+    // Upright slider beside the comparison table: drag it to the top (profit end).
+    final slider = find.byType(Slider);
+    await tester.scrollUntilVisible(slider, -300, scrollable: list);
+    expect(find.text('Đang xếp theo: Cân bằng'), findsOneWidget);
+    await tester.drag(slider, const Offset(0, -400));
     await tester.pumpAndSettle();
-    expect(container.read(fieldProfileProvider).value?.priority, 'loi_nhieu');
-    expect(find.text('Xếp theo ưu tiên của bạn: Lời nhiều là chính.'), findsNothing);
+    expect(container.read(fieldProfileProvider).value?.balance, 0);
+    expect(find.text('Đang xếp theo: Lời nhiều'), findsOneWidget);
   });
 
   testWidgets('nguồn chỉ hiện khi chạm: chấm độ tin cậy ghi nguồn NASA và độ phân giải', (tester) async {
@@ -774,9 +777,9 @@ void main() {
     await tester.pumpAndSettle();
     expect((await store.load()).bigText, isTrue);
     expect(tester.view.platformDispatcher.textScaleFactor, 1, reason: 'chỉ phóng chữ trong app, không đổi cài đặt của máy');
-    await tester.tap(find.text('Lời nhiều là chính'));
+    await tester.tap(find.text('Lời nhiều'));
     await tester.pumpAndSettle();
-    expect((await store.load()).priority, 'loi_nhieu');
+    expect((await store.load()).balance, 0);
 
     await tester.tap(find.text('Chọn lại ruộng'));
     await tester.pumpAndSettle();

@@ -211,17 +211,15 @@ class _SettingsPanel extends ConsumerWidget {
         const SizedBox(height: 16),
         Text(l.setupPriorityName, style: AppText.label),
         const SizedBox(height: 8),
-        OptionButton(
-          label: l.prioritySafe,
-          selected: profile.priority == 'an_toan',
-          onTap: () => save(profile.copyWith(priority: 'an_toan')),
-        ),
-        const SizedBox(height: 8),
-        OptionButton(
-          label: l.priorityProfit,
-          selected: profile.priority == 'loi_nhieu',
-          onTap: () => save(profile.copyWith(priority: 'loi_nhieu')),
-        ),
+        // Same 3 stops as the setup step; the plan screen's slider also has the in-between ones.
+        for (final (i, (b, label)) in [
+          (0.0, l.balanceProfit),
+          (0.5, l.balanceMiddle),
+          (1.0, l.balanceSoil),
+        ].indexed) ...[
+          if (i > 0) const SizedBox(height: 8),
+          OptionButton(label: label, selected: profile.balance == b, onTap: () => save(profile.copyWith(balance: b))),
+        ],
         const SizedBox(height: 16),
         GlassBarButton(
           icon: Icons.edit_location_alt_rounded,

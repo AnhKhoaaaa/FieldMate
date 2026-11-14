@@ -38,3 +38,12 @@ String? sourceLabel(AppLocalizations l, List<String> sources) {
   ];
   return labels.isEmpty ? null : labels.join(' + ');
 }
+
+/// Name of the slider stop nearest to [balance] (0 = profit, 1 = soil), in steps of a quarter.
+String balanceName(AppLocalizations l, double balance) => switch ((balance.clamp(0.0, 1.0) * 4).round()) {
+      0 => l.balanceProfit,
+      1 => l.balanceLeanProfit,
+      2 => l.balanceMiddle,
+      3 => l.balanceLeanSoil,
+      _ => l.balanceSoil,
+    };

@@ -74,7 +74,7 @@ class _PlanViewState extends ConsumerState<_PlanView> {
     final catalog = ref.watch(catalogProvider).value;
     final day = ref.watch(todayResultProvider).value;
     final decided = chosenKeyIn(plan, day?.decisionMade);
-    final priority = ref.watch(fieldProfileProvider).value?.priority ?? 'an_toan';
+    final balance = ref.watch(fieldProfileProvider).value?.balance ?? 0.5;
     final key = _viewing ?? decided ?? 'A';
     final option = plan.options.where((o) => o.key == key).firstOrNull ?? plan.options.first;
     final data = day?.indices;
@@ -95,8 +95,7 @@ class _PlanViewState extends ConsumerState<_PlanView> {
           )
         else
           DotChip(color: AppColors.lime, label: l.planOfficialChip),
-        _PrioritySwitch(priority: priority),
-        _ScoreTable(plan: plan, catalog: catalog),
+        _ScoreTable(plan: plan, catalog: catalog, balance: balance),
         if (wide)
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -426,50 +425,17 @@ class _RulesCardState extends State<_RulesCard> {
 
 /// AI drafting wait screen (design doc §8.9), modeled on the reference's leaf analysis screen.
 
-/// "An toàn là chính" / "Lời nhiều là chính" right on the plan screen: changing it ranks the plans again at once,
-/// since the score weights depend on it (domain/rotation_engine.dart).
-class _PrioritySwitch extends ConsumerWidget {
-  const _PrioritySwitch({required this.priority});
-
-  final String priority;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = AppLocalizations.of(context);
-    Future<void> pick(String p) async {
-      final profile = ref.read(fieldProfileProvider).value;
-      if (profile == null || profile.priority == p) return;
-      await ref.read(fieldProfileProvider.notifier).save(profile.copyWith(priority: p));
-    }
-
-    Widget option(String p, String label) => Expanded(
-      child: OptionButton(label: label, selected: priority == p, onTap: () => pick(p)),
-    );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(l.priorityQuick, style: AppText.label),
-        const SizedBox(height: 6),
-        Row(
-          children: [
-            option('an_toan', l.prioritySafe),
-            const SizedBox(width: 8),
-            option('loi_nhieu', l.priorityProfit),
-          ],
-        ),
-      ],
-    );
-  }
-}
-
 /// Comparison of the 3 plans: the score for the farmer's priority as a big number with a bar, then one short bar per
 /// criterion that has data, the best cell of each row in lime. Criteria with no number for any plan collapse into one
 /// "waiting for numbers" line instead of rows of "Chưa có số". The note says the score is computed, not measured.
 class _ScoreTable extends StatelessWidget {
-  const _ScoreTable({required this.plan, required this.catalog});
+  const _ScoreTable({required this.plan, required this.catalog, required this.balance});
 
   final PlanOptions plan;
   final KnowledgeCatalog? catalog;
+
+  /// Position of the profit-versus-soil slider drawn on the left of the table.
+  final double balance;
 
   @override
   Widget build(BuildContext context) {
@@ -590,11 +556,11 @@ class _ScoreTable extends StatelessWidget {
       ),
     );
 
-    return GlassCard(
-      child: Column(
+    final table = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(l.scoreTitle, style: AppText.title.copyWith(fontSize: 18)),
+          Text(l.balanceNow(balanceName(l, balance)), style: AppText.caption.copyWith(color: AppColors.lime)),
           const SizedBox(height: 12),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -630,6 +596,76 @@ class _ScoreTable extends StatelessWidget {
           const SizedBox(height: 10),
           Text(l.scoreNote, style: AppText.caption.copyWith(color: AppColors.textSecondary)),
         ],
+      );
+    // The slider stands upright beside the table, as tall as the table: profit at the top, soil at the bottom.
+    return GlassCard(
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _BalanceSlider(balance: balance),
+            const SizedBox(width: 12),
+            Expanded(child: table),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Upright slider between "Lời nhiều" (top) and "Tốt cho đất" (bottom), 5 stops. Moving it saves the farmer's
+/// balance, and the plans are ranked again at once (domain/rotation_engine.dart).
+class _BalanceSlider extends ConsumerWidget {
+  const _BalanceSlider({required this.balance});
+
+  final double balance;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    Future<void> save(double b) async {
+      final profile = ref.read(fieldProfileProvider).value;
+      if (profile == null || profile.balance == b) return;
+      await ref.read(fieldProfileProvider.notifier).save(profile.copyWith(balance: b));
+    }
+
+    Widget end(String text, bool active) => Text(
+      text,
+      textAlign: TextAlign.center,
+      style: AppText.caption.copyWith(
+        color: active ? AppColors.lime : AppColors.textSecondary,
+        fontWeight: active ? FontWeight.w700 : null,
+      ),
+    );
+    return SizedBox(
+      width: 64,
+      child: Column(
+        children: [
+          end(l.balanceProfit, balance <= 0.25),
+          Expanded(
+            child: RotatedBox(
+              // Turned clockwise: the slider's start (0 = profit) sits at the top.
+              quarterTurns: 1,
+              child: SliderTheme(
+                data: SliderTheme.of(context).copyWith(
+                  activeTrackColor: const Color(0x66FFFFFF),
+                  inactiveTrackColor: const Color(0x33FFFFFF),
+                  thumbColor: AppColors.lime,
+                  overlayColor: const Color(0x33D4F26E),
+                  activeTickMarkColor: AppColors.text,
+                  inactiveTickMarkColor: AppColors.textSecondary,
+                ),
+                child: Slider(
+                  value: balance.clamp(0.0, 1.0),
+                  divisions: 4,
+                  semanticFormatterCallback: (v) => balanceName(l, v),
+                  onChanged: save,
+                ),
+              ),
+            ),
+          ),
+          end(l.balanceSoil, balance >= 0.75),
+        ],
       ),
     );
   }
@@ -646,27 +682,25 @@ class _Bar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final h = thin ? 6.0 : 8.0;
-    return LayoutBuilder(
-      builder: (context, c) {
-        final fill = score == null ? 0.0 : c.maxWidth * (score! / 100).clamp(0.02, 1.0);
-        return Container(
-          height: h,
-          width: c.maxWidth,
-          alignment: Alignment.centerLeft,
-          decoration: BoxDecoration(
-            color: score == null ? const Color(0x14FFFFFF) : const Color(0x26FFFFFF),
-            borderRadius: BorderRadius.circular(h),
-          ),
-          child: Container(
-            width: fill,
-            height: h,
-            decoration: BoxDecoration(
-              color: highlight ? AppColors.lime : const Color(0xB3FFFFFF),
-              borderRadius: BorderRadius.circular(h),
+    return Container(
+      height: h,
+      alignment: Alignment.centerLeft,
+      decoration: BoxDecoration(
+        color: score == null ? const Color(0x14FFFFFF) : const Color(0x26FFFFFF),
+        borderRadius: BorderRadius.circular(h),
+      ),
+      child: score == null
+          ? null
+          : FractionallySizedBox(
+              widthFactor: (score! / 100).clamp(0.02, 1.0),
+              child: Container(
+                height: h,
+                decoration: BoxDecoration(
+                  color: highlight ? AppColors.lime : const Color(0xB3FFFFFF),
+                  borderRadius: BorderRadius.circular(h),
+                ),
+              ),
             ),
-          ),
-        );
-      },
     );
   }
 }

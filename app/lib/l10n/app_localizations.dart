@@ -2290,6 +2290,60 @@ abstract class AppLocalizations {
   /// **'Hợp nhất'**
   String get scoreBest;
 
+  /// No description provided for @balanceProfit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lời nhiều'**
+  String get balanceProfit;
+
+  /// No description provided for @balanceProfitSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'ưu tiên tiền lời của vụ tới'**
+  String get balanceProfitSub;
+
+  /// No description provided for @balanceLeanProfit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghiêng về lời'**
+  String get balanceLeanProfit;
+
+  /// No description provided for @balanceMiddle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cân bằng'**
+  String get balanceMiddle;
+
+  /// No description provided for @balanceMiddleSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'vừa có lời vừa giữ đất'**
+  String get balanceMiddleSub;
+
+  /// No description provided for @balanceLeanSoil.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghiêng về đất'**
+  String get balanceLeanSoil;
+
+  /// No description provided for @balanceSoil.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tốt cho đất'**
+  String get balanceSoil;
+
+  /// No description provided for @balanceSoilSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'ưu tiên đất khỏe cho các vụ sau'**
+  String get balanceSoilSub;
+
+  /// No description provided for @balanceNow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang xếp theo: {mode}'**
+  String balanceNow(String mode);
+
   /// No description provided for @scoreWaiting.
   ///
   /// In vi, this message translates to:

@@ -1121,6 +1121,22 @@
   "scoreProfit": "Tiền lời",
   "scoreSoil": "Lợi cho đất",
   "scoreBest": "Hợp nhất",
+  "balanceProfit": "Lời nhiều",
+  "balanceProfitSub": "ưu tiên tiền lời của vụ tới",
+  "balanceLeanProfit": "Nghiêng về lời",
+  "balanceMiddle": "Cân bằng",
+  "balanceMiddleSub": "vừa có lời vừa giữ đất",
+  "balanceLeanSoil": "Nghiêng về đất",
+  "balanceSoil": "Tốt cho đất",
+  "balanceSoilSub": "ưu tiên đất khỏe cho các vụ sau",
+  "balanceNow": "Đang xếp theo: {mode}",
+  "@balanceNow": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
   "scoreWaiting": "Đang chờ số: {axes}",
   "@scoreWaiting": {
     "placeholders": {

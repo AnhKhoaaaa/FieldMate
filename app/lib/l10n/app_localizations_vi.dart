@@ -1336,6 +1336,35 @@ class AppLocalizationsVi extends AppLocalizations {
   String get scoreBest => 'Hợp nhất';
 
   @override
+  String get balanceProfit => 'Lời nhiều';
+
+  @override
+  String get balanceProfitSub => 'ưu tiên tiền lời của vụ tới';
+
+  @override
+  String get balanceLeanProfit => 'Nghiêng về lời';
+
+  @override
+  String get balanceMiddle => 'Cân bằng';
+
+  @override
+  String get balanceMiddleSub => 'vừa có lời vừa giữ đất';
+
+  @override
+  String get balanceLeanSoil => 'Nghiêng về đất';
+
+  @override
+  String get balanceSoil => 'Tốt cho đất';
+
+  @override
+  String get balanceSoilSub => 'ưu tiên đất khỏe cho các vụ sau';
+
+  @override
+  String balanceNow(String mode) {
+    return 'Đang xếp theo: $mode';
+  }
+
+  @override
   String scoreWaiting(String axes) {
     return 'Đang chờ số: $axes';
   }
