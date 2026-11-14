@@ -3,7 +3,7 @@
   "_meta": {
     "changelog_1_0_3": "App đọc thẳng bảng này (app/assets/knowledge/action_rules.json là bản chép, test báo khi lệch). catalog_task_id: rut_nuoc_chot_gat -> thao_nuoc_truoc_gat, awd_rut_nuoc -> rut_nuoc_phoi_ruong (cùng việc với kho việc của app, app giữ bản trong kho để khỏi báo trùng); quyet_dinh_luan_canh_dat -> transitions (luân canh có phần riêng).",
     "title": "Bảng băm quy đổi chỉ số sang hành động gợi ý cho nông hộ ĐBSCL",
-    "owner": "Dev1 (Data/Pipeline & Demo)",
+    "owner": "Dev1 + Dev2 (Data/Pipeline & Demo)",
     "purpose": "Cấu trúc tra cứu O(1) kiểu bảng băm cho hàm suggest_actions(daily_indices), ánh xạ từ (crop, stage, indicator_buckets) sang luật kích hoạt, điều kiện chặn/bỏ qua, mức ưu tiên, giải quyết xung đột và lời khuyên mộc mạc không chứa thuật ngữ cấm.",
     "lookup_complexity": "O(1) theo khóa hash_buckets.by_crop_stage, hash_buckets.by_indicator và hash_buckets.by_state_signature; O(k) đánh giá điều kiện trên tập k luật ứng viên (k <= 22 mỗi giai đoạn lúa).",
     "contract_alignment": {
