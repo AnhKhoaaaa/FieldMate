@@ -8,7 +8,7 @@ Prebuilt 365-day demo package, read by the app (demo mode, timeline scrubber) an
 
 Layout follows the "365-day demo package" contract in `contracts/README.md`: `manifest.json` at the package root (`contracts/demo-manifest.schema.json`), day files in `fields/<field_id>/<YYYY-MM-DD>.json` (`contracts/daily-indices.schema.json`). There is no `latest.json`. Every file follows the no-look-ahead rule (idea doc §11.1).
 
-The package uses real NASA data: POWER (weather and rain), SMAP soil moisture, HLS and ECOSTRESS images via AppEEARS, OPERA RTC-S1 radar. NASADEM is no longer used (since 14/11/2026). Mekong Rynan station indicators are present with value null until Agronomy adds `knowledge/local-sources/rynan-*.json`. The sowing date of each season comes from satellite and is listed in `manifest.json`. Only processed JSON is committed, no raw data (hard rule 8).
+The package uses real NASA data: POWER (weather and rain), SMAP soil moisture, HLS and ECOSTRESS images via AppEEARS, OPERA RTC-S1 radar and NASADEM. The sowing date of each season comes from satellite and is listed in `manifest.json`. Only processed JSON is committed, no raw data (hard rule 8).
 
 ## Rebuild
 
@@ -17,7 +17,7 @@ Rebuild and recommit whenever index code or input data changes; `tests/test_khoa
 ```bash
 PYTHONUTF8=1 .venv/Scripts/python -m demo.build_year --start 2019-09-01 --end 2020-08-31 --source power \
   --sat-dir data/raw/tra-cu/appeears-A-evi --radar-dir data/raw/tra-cu/rtc-s1-thua/clip \
-  --smap-dir data/raw/tra-cu/appeears-C \
+  --smap-dir data/raw/tra-cu/appeears-C --dem data/raw/tra-cu/nasadem/n09e106.hgt \
   --forecast-archive demo/du-bao/tra-cu-2019-2020.json \
   --out demo/goi/tra-cu-2019-2020
 ```
