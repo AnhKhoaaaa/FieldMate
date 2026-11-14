@@ -52,13 +52,14 @@ def test_so_qua_cu_thi_trong_co_ly_do():
     assert "trong 3 ngày qua" in ind["salinity_canal"].confidence.reason
 
 
-def test_khong_co_tram_gan_thi_du_5_chi_so_gia_tri_rong():
+def test_khong_co_tram_gan_thi_du_chi_so_gia_tri_rong():
     far = _station(R, lat=LAT + 1.0)  # about 110 km away
     for stations in ((), (far,)):
         ind, last = rynan.indicators(LAT, LON, date(2020, 3, 20), stations)
-        assert set(ind) == set(rynan.UNITS) and last is None
+        assert set(ind) == set(rynan.UNITS) | {rynan.SURGE_KEY} and last is None
         for key, i in ind.items():
-            assert i.value is None and i.unit == rynan.UNITS[key] and i.confidence.reason == rynan.NO_STATION
+            unit = rynan.UNITS.get(key, rynan.SURGE_UNIT)
+            assert i.value is None and i.unit == unit and i.confidence.reason == rynan.NO_STATION
 
 
 def test_chon_tram_gan_nhat():
@@ -146,7 +147,7 @@ def _run(day, stations):
 def test_run_xuat_chi_so_tram_va_ngay_so_lieu():
     doc = _run(date(2020, 3, 20), (_station(R),))
     idx = doc["indices"]
-    for key in rynan.UNITS:
+    for key in set(rynan.UNITS) | {rynan.SURGE_KEY}:
         assert {"value", "unit", "confidence"} <= set(idx[key])
     assert idx["salinity_canal"]["value"] == 4.1
     assert doc["data_as_of"]["mekong_rynan"] == "2020-03-20"
@@ -156,3 +157,53 @@ def test_run_khong_co_tram_thi_khong_ghi_ngay_so_lieu():
     doc = _run(date(2020, 3, 20), ())
     assert "mekong_rynan" not in doc["data_as_of"]
     assert doc["indices"]["salinity_canal"]["value"] is None
+
+
+def test_don_vi_theo_dac_ta_nong_hoc():
+    """Units of docs/02-nghien-cuu/rynan-iot-specs-tra-cu.md (lane A): EC in dS/m (FAO-29), alkalinity in mg/L CaCO3."""
+    assert rynan.UNITS["ec_canal"] == "dS/m" and rynan.UNITS["alkalinity_canal"] == "mg/L CaCO3"
+    with pytest.raises(ValueError, match="dS/m"):
+        _station(R, units={**UNITS, "ec_canal": "mS/cm"})
+    ind, _ = rynan.indicators(LAT, LON, date(2020, 3, 20), (_station([{"date": "2020-03-20", "alkalinity_canal": 110}]),))
+    assert ind["alkalinity_canal"].value == 110 and ind["alkalinity_canal"].unit == "mg/L CaCO3"
+
+
+TRAP = [{"date": f"2020-03-{d:02d}", "bph_light_trap": n} for d, n in zip(range(10, 18), (100, 120, 80, 100, 90, 110, 100, 410))]
+
+
+def test_ty_le_ray_tang_dot_bien_so_voi_7_dem_truoc():
+    ind, _ = rynan.indicators(LAT, LON, date(2020, 3, 17), (_station(TRAP),))
+    surge = ind[rynan.SURGE_KEY]
+    assert surge.value == 4.1 and surge.unit == "lần" and surge.confidence.level == "vua"  # 410 / mean(100..100) = 410 / 100
+    assert "so với trung bình 7 đêm trước đó" in surge.confidence.reason
+    assert run_day.trusted_value(surge) == 4.1
+
+
+def test_ty_le_ray_khong_nhin_truoc_va_can_du_7_dem():
+    st = (_station(TRAP),)
+    # On 16/3 the 410 of 17/3 is in the future; 16/3 has only 6 nights before it in the file.
+    ind, _ = rynan.indicators(LAT, LON, date(2020, 3, 16), st)
+    assert ind["bph_light_trap"].value == 100
+    assert ind[rynan.SURGE_KEY].value is None and "7 đêm liền trước" in ind[rynan.SURGE_KEY].confidence.reason
+    gap = [r for r in TRAP if r["date"] != "2020-03-13"]
+    ind, _ = rynan.indicators(LAT, LON, date(2020, 3, 17), (_station(gap),))
+    assert ind[rynan.SURGE_KEY].value is None
+    zero = [{**r, "bph_light_trap": 0} for r in TRAP[:-1]] + [TRAP[-1]]
+    ind, _ = rynan.indicators(LAT, LON, date(2020, 3, 17), (_station(zero),))
+    assert ind[rynan.SURGE_KEY].value is None and "không bắt được" in ind[rynan.SURGE_KEY].confidence.reason
+
+
+def test_ty_le_ray_cua_tram_chua_xac_minh_khong_dung_de_bao_benh():
+    ind, _ = rynan.indicators(LAT, LON, date(2020, 3, 17), (_station(TRAP, verified=False),))
+    assert ind[rynan.SURGE_KEY].value == 4.1 and run_day.trusted_value(ind[rynan.SURGE_KEY]) is None
+
+
+def test_so_uoc_tinh_ghi_ro_va_tin_cay_thap():
+    raw = {"station": {"id": "a", "name": "cống thử", "lat": LAT, "lon": LON}, "max_distance_km": 15, "max_age_days": 3,
+           "verified": True, "simulated": True, "units": UNITS, "readings": R}
+    ind, _ = rynan.indicators(LAT, LON, date(2020, 3, 20), (rynan.parse_station(raw),))
+    sal = ind["salinity_canal"]
+    assert sal.value == 4.1 and sal.confidence.level == "thap" and rynan.SIMULATED in sal.confidence.reason
+    assert "số ước tính" in sal.sources[0] and run_day.trusted_value(sal) is None
+    with pytest.raises(ValueError, match="simulated"):
+        rynan.parse_station({**raw, "simulated": "true"})

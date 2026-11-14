@@ -10,11 +10,13 @@ so far plus the consecutive favorable forecast days reach `days_for_chuan_bi`, t
 A provincial plant protection (BVTV) bulletin reporting the disease raises the level by one more step (at least "prepare"), up to `bulletin_raises_to`;
 without a bulletin the level is capped at `max_level_without_bulletin`.
 
-Brown planthopper light trap (Mekong Rynan station, `bph_light_trap`, ingest/rynan.py): when a disease in knowledge/benh.json
-has `"risk_rule": {..., "light_trap_rule": {"chuan_bi_from": n, "khan_from": m}}` (inside `risk_rule`, not at the top level of
-the disease; e.g. diseases spread by planthoppers), a catch at or above the
-threshold during a susceptible stage sets the level to at least that step (still capped by `max_level_without_bulletin`).
-Without that rule in the knowledge base the trap count does nothing: the pipeline does not invent thresholds (hard rule 2).
+Brown planthopper surge at the light trap (Mekong Rynan station, `bph_surge_ratio`, ingest/rynan.py): tonight's catch divided by
+the mean of the 7 nights before. The Agronomy spec (docs/02-nghien-cuu/rynan-iot-specs-tra-cu.md section 4.2) uses this relative
+surge instead of absolute counts, which do not convert to field density. When a disease in knowledge/benh.json has
+`"risk_rule": {..., "light_trap_rule": {"theo_doi_from": 2.0, "chuan_bi_from": 3.5}}` (inside `risk_rule`; e.g. viruses
+spread by brown planthoppers; `khan_from` is also accepted), a surge at or above a threshold during a susceptible stage sets
+the level to at least that step (still capped by `max_level_without_bulletin`). Without that rule in the knowledge base the
+surge does nothing: the pipeline does not invent thresholds (hard rule 2).
 
 The greenness gap with same-crop fields nearby (`peer_ndvi_gap`) raises confidence by one step, except for fields under
 `peer_min_area_ha` (0.5 ha): their 30 m pixels all touch the dikes, so the gap is not trusted for disease warnings.
@@ -63,7 +65,7 @@ WEATHER_REASON = "tính từ thời tiết cả vùng, chưa biết ruộng nhà
 FORECAST_REASON = "dự báo mấy ngày tới trời còn thuận cho bệnh"
 SEASON_REASON = "mới dựa vào mùa hay gặp bệnh này, trời chưa thuận cho bệnh"
 PEER_REASON = "ảnh vệ tinh thấy ruộng mình kém xanh hơn ruộng cùng cây quanh đây"
-TRAP_REASON = "bẫy đèn của trạm gần ruộng bắt {n} con rầy nâu một đêm"
+TRAP_REASON = "rầy nâu vào bẫy đèn của trạm gần ruộng tăng gấp {x} lần so với trung bình 7 đêm trước"
 SYNTHETIC_REASON = "tính từ số giả để thử app, không phải số đo thật"
 
 
@@ -146,7 +148,7 @@ def disease_risk(
     peer_gap_warn: float | None = None,
     field_area_ha: float | None = None,
     peer_min_area_ha: float | None = None,
-    light_trap: float | None = None,
+    bph_surge: float | None = None,
 ) -> list[dict]:
     """Diseases at watch level or above, highest level first. Low levels are not listed (the app does not mention them).
 
@@ -154,7 +156,7 @@ def disease_risk(
     of the field's province, signed up to [day]. [peer_gap]: the `peer_ndvi_gap` indicator (indices/peers.py), this field's greenness
     minus that of same-crop, same-wave fields nearby; at or below [peer_gap_warn] the field is doing worse on its own,
     which raises confidence by one step (idea doc §9.4: "the field's greenness drops abnormally"), unless [field_area_ha] is below
-    [peer_min_area_ha]. [light_trap]: brown planthoppers per trap per night at the nearest station (`bph_light_trap`), or None."""
+    [peer_min_area_ha]. [bph_surge]: the trusted `bph_surge_ratio` of the nearest station, or None."""
     if day < sow:
         return []
     diseases = load_diseases() if diseases is None else diseases
@@ -189,9 +191,9 @@ def disease_risk(
             level = "theo_doi"
         trap_rule = rule.get("light_trap_rule")
         by_trap = False
-        if trap_rule and light_trap is not None and in_stage:
-            for step, key in (("khan", "khan_from"), ("chuan_bi", "chuan_bi_from")):
-                if key in trap_rule and light_trap >= trap_rule[key]:
+        if trap_rule and bph_surge is not None and in_stage:
+            for step, key in (("khan", "khan_from"), ("chuan_bi", "chuan_bi_from"), ("theo_doi", "theo_doi_from")):
+                if key in trap_rule and bph_surge >= trap_rule[key]:
                     by_trap = LEVELS.index(step) > LEVELS.index(level)
                     level = _at_least(level, step)
                     break
@@ -214,7 +216,7 @@ def disease_risk(
             if by_forecast:
                 reasons.append(FORECAST_REASON)
             if by_trap:
-                reasons.append(TRAP_REASON.format(n=round(light_trap)))
+                reasons.append(TRAP_REASON.format(x=f"{bph_surge:.1f}".rstrip("0").rstrip(".").replace(".", ",")))
         if reported:
             reasons.append(bulletin_reason(bulletin))
         # POWER is a regional grid cell (idea doc §9.4): weather alone gives "medium"; with a BVTV bulletin it is "high".

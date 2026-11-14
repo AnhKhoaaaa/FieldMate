@@ -160,14 +160,26 @@
     },
     "ec_canal": {
       "value": 0.8,
-      "unit": "mS/cm",
+      "unit": "dS/m",
       "confidence": { "level": "vua", "reason": "trạm đo ở cống Cần Chông, cách ruộng chừng 6 km, đo ngày 29/9/2026; số của cống, không đo riêng trong ruộng" },
       "sources": ["Mekong Rynan cống Cần Chông"]
+    },
+    "alkalinity_canal": {
+      "value": null,
+      "unit": "mg/L CaCO3",
+      "confidence": { "level": "thap", "reason": "trạm đo ở cống Cần Chông, cách ruộng chừng 6 km; trạm chưa có số độ kiềm của nước ở cống trong 3 ngày qua" },
+      "sources": ["Mekong Rynan"]
     },
     "bph_light_trap": {
       "value": null,
       "unit": "con/bẫy/đêm",
       "confidence": { "level": "thap", "reason": "trạm đo ở cống Cần Chông, cách ruộng chừng 6 km; trạm chưa có số rầy nâu vào bẫy đèn trong 3 ngày qua" },
+      "sources": ["Mekong Rynan"]
+    },
+    "bph_surge_ratio": {
+      "value": null,
+      "unit": "lần",
+      "confidence": { "level": "thap", "reason": "trạm đo ở cống Cần Chông, cách ruộng chừng 6 km; chưa có số rầy nâu vào bẫy đèn để so" },
       "sources": ["Mekong Rynan"]
     }
   },

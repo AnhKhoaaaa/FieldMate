@@ -307,8 +307,8 @@ def run(
     fc = forecast.block(forecast_archive, day)
     news = bulletin.latest(lat, field["centroid"]["lon"], day)
     # When this field is less green than same-crop, same-wave fields nearby, raise the confidence of the warning (idea doc §9.4);
-    # not for fields under 0.5 ha, whose 30 m pixels all touch the dikes. The light trap count raises the level only for
-    # diseases with a risk_rule.light_trap_rule in knowledge/benh.json, and only when the count is trusted (see trusted_value).
+    # not for fields under 0.5 ha, whose 30 m pixels all touch the dikes. The light-trap surge (bph_surge_ratio) raises the level only for
+    # diseases with a risk_rule.light_trap_rule in knowledge/benh.json, and only when it is trusted (see trusted_value).
     peer = sat.get("peer_ndvi_gap") if sat_dir is not None else None
     rules = load_rules()
     risks = (
@@ -316,7 +316,7 @@ def run(
                      peer_gap=peer.value if peer is not None else None,
                      peer_gap_warn=rules["crop_type"]["peer_gap_warn"],
                      field_area_ha=field_area_ha(field), peer_min_area_ha=rules["small_field"]["min_area_ha"],
-                     light_trap=trusted_value(station["bph_light_trap"]))
+                     bph_surge=trusted_value(station[rynan.SURGE_KEY]))
         if crop == "lua" and sow is not None
         else None
     )

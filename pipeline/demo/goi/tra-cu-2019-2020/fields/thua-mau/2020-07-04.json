@@ -335,7 +335,18 @@
     },
     "ec_canal": {
       "value": null,
-      "unit": "mS/cm",
+      "unit": "dS/m",
+      "confidence": {
+        "level": "thap",
+        "reason": "chưa có số đo của trạm quan trắc ở cống gần ruộng"
+      },
+      "sources": [
+        "Mekong Rynan"
+      ]
+    },
+    "alkalinity_canal": {
+      "value": null,
+      "unit": "mg/L CaCO3",
       "confidence": {
         "level": "thap",
         "reason": "chưa có số đo của trạm quan trắc ở cống gần ruộng"
@@ -347,6 +358,17 @@
     "bph_light_trap": {
       "value": null,
       "unit": "con/bẫy/đêm",
+      "confidence": {
+        "level": "thap",
+        "reason": "chưa có số đo của trạm quan trắc ở cống gần ruộng"
+      },
+      "sources": [
+        "Mekong Rynan"
+      ]
+    },
+    "bph_surge_ratio": {
+      "value": null,
+      "unit": "lần",
       "confidence": {
         "level": "thap",
         "reason": "chưa có số đo của trạm quan trắc ở cống gần ruộng"

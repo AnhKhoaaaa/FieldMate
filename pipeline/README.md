@@ -19,7 +19,7 @@ ingest/ (one reader per source) → core/series.py (shared table) → indices/ (
 | `ingest/imerg.py` | Dev1 | IMERG Final rain for one cell via OPeNDAP, or a Giovanni CSV (kept for reference; rain currently comes from POWER only) |
 | `ingest/opera_rtc.py` | Dev1 | OPERA RTC-S1 radar (VH, VV): search, download, clip to the field box, read as dB series |
 | `ingest/dem.py` | Dev1 | NASADEM relative elevation; no longer used by the field computation (meter-level error, measured in 2000; replaced by `flood_frequency`) |
-| `ingest/rynan.py` | Dev1 | Mekong Rynan station readings at the sluice gate (`salinity_canal`, `tide_level`, `ph_canal`, `ec_canal`, `bph_light_trap`) from `knowledge/local-sources/rynan-*.json`; null until Agronomy adds the station file |
+| `ingest/rynan.py` | Dev1 | Mekong Rynan station readings at the sluice gate (`salinity_canal`, `tide_level`, `ph_canal`, `ec_canal` in dS/m, `alkalinity_canal`, `bph_light_trap`, and `bph_surge_ratio` = tonight / mean of the 7 nights before) from `knowledge/local-sources/rynan-*.json`, units per `docs/02-nghien-cuu/rynan-iot-specs-tra-cu.md`; null until Agronomy adds the station file |
 | `ingest/forecast.py` | Dev1 | Open-Meteo forecast for live runs; simulated forecast archive (observations plus noise) for the demo |
 | `ingest/bulletin.py` | Dev1 | Provincial plant protection (BVTV) bulletins from `knowledge/local-sources/` |
 | `ingest/firestore_fields.py` | Dev1 | Field files uploaded by the app to Cloud Firestore |
