@@ -114,7 +114,7 @@ class _PhotoFrame extends StatelessWidget {
                         fit: BoxFit.cover,
                         width: double.infinity,
                         height: double.infinity,
-                        errorBuilder: (_, _, _) => waiting,
+                        errorBuilder: (context, error, stackTrace) => waiting,
                       ),
                     ),
             ),

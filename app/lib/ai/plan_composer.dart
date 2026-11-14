@@ -128,9 +128,11 @@ Object? _tidyJsonValues(Object? value, Set<String> glossary) {
   if (value is String) {
     return tidyAiText(value, glossary);
   } else if (value is Map) {
-    return {for (final e in value.entries) e.key: _tidyJsonValues(e.value, glossary)};
+    return <String, dynamic>{
+      for (final e in value.entries) e.key.toString(): _tidyJsonValues(e.value, glossary),
+    };
   } else if (value is List) {
-    return [for (final item in value) _tidyJsonValues(item, glossary)];
+    return <dynamic>[for (final item in value) _tidyJsonValues(item, glossary)];
   }
   return value;
 }
@@ -139,10 +141,11 @@ PlanOptions? _parse(String raw, Set<String> glossary) {
   try {
     final clean = _stripCodeFences(raw);
     final decoded = jsonDecode(clean);
-    if (decoded is! Map<String, dynamic>) return null;
-    final tidied = _tidyJsonValues(decoded, glossary) as Map<String, dynamic>;
+    if (decoded is! Map) return null;
+    final tidied = _tidyJsonValues(decoded, glossary);
+    if (tidied is! Map<String, dynamic>) return null;
     return PlanOptions.fromJson(tidied);
-  } on FormatException {
+  } catch (_) {
     return null;
   }
 }

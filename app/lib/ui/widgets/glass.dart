@@ -32,7 +32,7 @@ class AppBackground extends StatelessWidget {
     );
     Widget image = gradient;
     if (asset != null) {
-      image = Image.asset(asset!, fit: BoxFit.cover, errorBuilder: (_, _, _) => gradient);
+      image = Image.asset(asset!, fit: BoxFit.cover, errorBuilder: (context, error, stackTrace) => gradient);
       if (blur > 0) {
         image = ImageFiltered(
           imageFilter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),

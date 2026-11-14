@@ -19,7 +19,7 @@ DailyIndices _data({List<SeasonEvent> events = const [], DateTime? satelliteUnti
       schemaVersion: '0.1.0',
       fieldId: 'thua-mau',
       date: DateTime(2026, 10, 10),
-      dataAsOf: {'sentinel1_rtc': ?satelliteUntil},
+      dataAsOf: {if (satelliteUntil != null) 'sentinel1_rtc': satelliteUntil},
       indices: const {},
       seasonEvents: events,
     );
