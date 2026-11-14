@@ -32,10 +32,11 @@ import '../platform/throttled_widget_bridge.dart';
 // Each part can be replaced with an override: switching the data source (sample file → Firebase Hosting →
 // demo pack) or the clock (today → scrubber) needs no screen changes.
 
-/// 365-day demo mode, enabled at build time: --dart-define=DEMO=true. This is the only place that reads
+/// 365-day demo mode, enabled at build time: --dart-define=DEMO=true. The web build always runs it: the web
+/// version is the judges' entry point and has no device field or background work. This is the only place that reads
 /// the flag (hard rule 6: the two modes differ only in data source, clock and storage). Read through a
 /// provider so the background container follows it too, and tests can enable it with an override.
-final demoModeProvider = Provider<bool>((ref) => const bool.fromEnvironment('DEMO'));
+final demoModeProvider = Provider<bool>((ref) => kIsWeb || const bool.fromEnvironment('DEMO'));
 
 /// Day selected on the demo scrubber. Null until it is set to the pack's first day.
 class DemoDayNotifier extends Notifier<DateTime?> {

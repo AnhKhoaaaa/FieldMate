@@ -1,0 +1,46 @@
+# Builds the Flutter web app and deploys it to Firebase Hosting (https://field-mate.web.app).
+# The web build always runs the 365-day Tra Cu demo bundled in app/assets/demo, so there is no backend to deploy.
+#
+# Repository secrets:
+#   FIREBASE_SERVICE_ACCOUNT  service account JSON with the Firebase Hosting Admin role on project field-mate
+#   GEMINI_API_KEY            Gemini key. It ends up in the public JavaScript bundle: restrict it in Google Cloud
+#                             to the field-mate.web.app referrer and the Generative Language API, with a quota.
+#                             Without it the app uses the fixed sentence templates for the 3 plans.
+name: Deploy web
+
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", "firebase.json", ".firebaserc", ".github/workflows/web-deploy.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: web-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.44.0"
+          channel: stable
+          cache: true
+
+      - name: Build web
+        working-directory: app
+        env:
+          AI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          flutter pub get
+          flutter build web --release --dart-define=AI_API_KEY="$AI_API_KEY" --dart-define=AI_MODEL=gemini-2.5-flash
+
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: field-mate
+          channelId: live
