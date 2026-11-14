@@ -88,7 +88,7 @@ class SqfliteIndicesCache implements IndicesCache {
 }
 
 /// Indices source for real mode: only reads what is stored on device.
-/// Downloading new versions is done by [HostingSyncer], called from background work or FCM.
+/// Downloading new versions is done by [HostingSyncer], called from background work or on app open.
 class CachedIndicesSource implements IndicesSource {
   const CachedIndicesSource(this.cache, this.fieldId);
 

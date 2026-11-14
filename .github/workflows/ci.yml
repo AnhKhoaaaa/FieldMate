@@ -90,13 +90,10 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: Run Flutter Tests
+      - name: Analyze, test and build web
+        working-directory: app
         run: |
-          if [ -d "app" ] && [ -f "app/pubspec.yaml" ]; then
-            cd app
-            flutter pub get
-            flutter test
-          else
-            echo "App source code not found."
-            exit 1
-          fi
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test
+          flutter build web --release
