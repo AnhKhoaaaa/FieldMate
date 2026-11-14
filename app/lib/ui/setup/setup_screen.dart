@@ -203,7 +203,9 @@ class _PickFieldStepState extends ConsumerState<_PickFieldStep> {
   Future<void> _skipDemo() async {
     final profile = await ref.read(fieldProfileProvider.future);
     await ref.read(fieldProfileProvider.notifier).save(profile.copyWith(
+      name: 'Thửa mẫu',
       corners: demoFieldCorners,
+      areaM2: 2700,
       cropConfirmed: true,
       setupDone: true,
     ));
@@ -219,9 +221,11 @@ class _PickFieldStepState extends ConsumerState<_PickFieldStep> {
     final shape = _shape, area = _area;
     if (shape == null || area == null) return;
     final profile = await ref.read(fieldProfileProvider.future);
-    await ref
-        .read(fieldProfileProvider.notifier)
-        .save(profile.copyWith(corners: [for (final c in shape) (c.latitude, c.longitude)], areaM2: area));
+    await ref.read(fieldProfileProvider.notifier).save(profile.copyWith(
+          name: _demo && profile.name.isEmpty ? 'Thửa mẫu' : profile.name,
+          corners: [for (final c in shape) (c.latitude, c.longitude)],
+          areaM2: area,
+        ));
     widget.onDone();
   }
 

@@ -69,22 +69,23 @@ class DemoIndicesSource implements IndicesSource {
 
   Future<MemoryIndicesSource> _load() async {
     final m = await manifest();
-    final items = <DailyIndices>[];
-    for (final day in m.days) {
-      final String raw;
-      try {
-        raw = await bundle.loadString('$root/${m.fileFor(day)}', cache: false);
-      } catch (_) {
-        continue; // Pack is missing this day: use the latest earlier version, as when Hosting has nothing new yet.
-      }
-      final d = DailyIndices.fromJson(jsonDecode(raw) as Map<String, dynamic>);
-      final reason = rejectReason(d, fieldId: fieldId);
-      if (reason != null) {
-        debugPrint('[demo] bỏ ${m.fileFor(day)}: $reason');
-        continue;
-      }
-      items.add(d);
-    }
+    final entries = await Future.wait(
+      m.days.map((day) async {
+        try {
+          final raw = await bundle.loadString('$root/${m.fileFor(day)}', cache: false);
+          final d = DailyIndices.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+          final reason = rejectReason(d, fieldId: fieldId);
+          if (reason != null) {
+            debugPrint('[demo] bỏ ${m.fileFor(day)}: $reason');
+            return null;
+          }
+          return d;
+        } catch (_) {
+          return null; // Pack is missing this day: use the latest earlier version, as when Hosting has nothing new yet.
+        }
+      }),
+    );
+    final items = entries.whereType<DailyIndices>().toList();
     return MemoryIndicesSource(items);
   }
 
