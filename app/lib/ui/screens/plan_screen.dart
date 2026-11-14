@@ -34,7 +34,37 @@ class PlanScreen extends ConsumerWidget {
           data: (r) => r?.plan == null
               ? ScreenFrame(
                   title: l.planTitle,
-                  children: [EmptyCard(r == null ? l.planNotOpen : l.planFailed, icon: Icons.event_busy_rounded)],
+                  children: [
+                    EmptyCard(r == null ? l.planNotOpen : l.planFailed, icon: Icons.event_busy_rounded),
+                    if (r == null && ref.watch(demoModeProvider)) ...[
+                      const SizedBox(height: 16),
+                      GlassCard(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Trải nghiệm mốc quyết định luân canh (Demo)',
+                              style: AppText.title.copyWith(fontSize: 16, fontWeight: FontWeight.w600),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              'Hệ thống mở 3 chiến lược luân canh trước ngày gặt 21 ngày dựa trên dữ liệu viễn thám NASA (POWER, HLS, OPERA, SMAP). Bạn có thể nhảy nhanh tới mốc vụ Đông Xuân 2019-2020 để kiểm tra đối chiếu.',
+                              style: AppText.body.copyWith(color: AppColors.muted),
+                            ),
+                            const SizedBox(height: 12),
+                            LimeButton(
+                              icon: Icons.fast_forward_rounded,
+                              label: 'Tới mốc luân canh (16/12/2019)',
+                              onTap: () {
+                                ref.read(demoDayProvider.notifier).set(DateTime(2019, 12, 16));
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ],
                 )
               : _PlanView(result: r!),
         );
