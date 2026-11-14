@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../ai/plan_composer.dart';
+import '../ai/plan_options.dart';
 import '../core/clock.dart';
 import '../data/choice_store.dart';
 import '../data/decision_store.dart';
@@ -21,6 +22,7 @@ import '../domain/rotation_engine.dart';
 import '../domain/season_history.dart';
 import '../domain/update_engine.dart';
 import '../knowledge/catalog.dart';
+import '../knowledge/rotation_scoring.dart';
 import '../platform/latest_only_notifications.dart';
 import '../platform/background.dart';
 import 'open_request.dart';
@@ -303,8 +305,8 @@ final seasonHistoryProvider = FutureProvider<SeasonHistory?>((ref) async {
 
 /// 3 plans for the next season, computed by code every day of the year (domain/rotation_engine.dart). Inside the
 /// decision milestone they are the real choice; before it they are a preview from the data up to today, marked
-/// [PlanOptions.isSimulationPreview]. Moving the profit-versus-soil slider ranks again at once. Null when the indices file has no
-/// crop yet, or the knowledge base has no strategy for it.
+/// [PlanOptions.isSimulationPreview]. Moving one of the 4 sliders, or "Tự chỉnh theo ruộng" on a new day, ranks again at
+/// once. Null when the indices file has no crop yet, or the knowledge base has no strategy for it.
 final planProvider = FutureProvider.autoDispose<ComposeResult?>((ref) async {
   final result = await ref.watch(todayResultProvider.future);
   final data = result.indices;
@@ -322,11 +324,15 @@ final planProvider = FutureProvider.autoDispose<ComposeResult?>((ref) async {
     currentCrop: crop,
     today: result.day,
     harvestOn: harvestOn,
-    balance: profile.balance,
+    priority: priorityFor(catalog, data, levels: levelsOf(profile.weights)),
     preview: result.decision == null,
   );
   return ComposeResult(plan: plan);
 });
+
+/// The farmer's saved slider levels keyed by axis; null means "Tự chỉnh theo ruộng".
+Map<ScoreAxisId, int>? levelsOf(Map<String, int>? weights) =>
+    weights == null ? null : RotationScoring.levelsFromJson(weights);
 
 /// Reschedule background work for the bulletin time (on app open and when the farmer changes it).
 Future<void> scheduleBackground(ProviderContainer container, {int? previousBriefMinutes}) async {

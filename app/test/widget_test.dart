@@ -182,21 +182,22 @@ void main() {
     await tester.tap(find.text('Sơ đồ vụ'));
     await tester.pumpAndSettle();
     await _scrollTo(tester, find.text('nên nghỉ lúa'));
-    // Open: mung bean, corn, peanut, sesame. Locked by flood frequency 0,1: cucumber, bitter melon.
-    expect(find.text('nên đổi'), findsNWidgets(4));
-    expect(find.textContaining('Tiết kiệm 50–65% nước so với lúa'), findsNWidgets(3));
-    expect(find.text('ruộng nghỉ ít nhất 20 ngày'), findsOneWidget);
-    expect(find.text('ruộng nghỉ ít nhất 15 ngày'), findsNWidgets(4));
+    // Open: mung bean, corn, peanut, sesame, Tết watermelon, resting the land. Locked by flood frequency 0,1: cucumber,
+    // bitter melon.
+    expect(find.text('nên đổi'), findsNWidgets(6));
+    expect(find.textContaining('Tiết kiệm 50–65% nước so với lúa'), findsNWidgets(2));
+    expect(find.text('ruộng nghỉ ít nhất 14 ngày'), findsOneWidget);
+    expect(find.text('ruộng nghỉ ít nhất 7 ngày'), findsNWidgets(3));
     expect(find.text('khóa'), findsNWidgets(2));
     expect(find.text('Dưa leo'), findsOneWidget);
 
-    // Frequently flooded field: beans and corn locked, no suggestion to switch to a locked crop.
-    await tester.pumpWidget(_app(sampleData: false, editData: (j) => ((j['indices'] as Map)['flood_frequency'] as Map)['value'] = 0.3));
+    // Frequently flooded field (from 0,5): every upland crop locked, only watermelon on raised beds and resting stay.
+    await tester.pumpWidget(_app(sampleData: false, editData: (j) => ((j['indices'] as Map)['flood_frequency'] as Map)['value'] = 0.5));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Sơ đồ vụ'));
     await tester.pumpAndSettle();
     await _scrollTo(tester, find.text('nên nghỉ lúa'));
-    expect(find.text('nên đổi'), findsNothing);
+    expect(find.text('nên đổi'), findsNWidgets(2));
     expect(find.text('khóa'), findsNWidgets(6));
   });
 
@@ -410,8 +411,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Mốc chọn cách làm vụ tới'), findsOneWidget);
-    expect(find.text('So 3 cách làm'), findsOneWidget);
-    expect(find.byType(Slider), findsOneWidget);
+    expect(find.text('Bạn coi trọng điều gì?'), findsOneWidget);
+    expect(find.byType(Slider), findsNWidgets(4));
     expect(find.textContaining('AI'), findsNothing);
     final choose = find.text('Chọn cách A');
     await _scrollTo(tester, choose);
@@ -421,7 +422,7 @@ void main() {
     expect(find.text('Đã chọn cách này'), findsOneWidget);
   });
 
-  testWidgets('trước mốc: vẫn xem được 3 cách làm, ghi là xem trước, chưa chọn được; kéo thanh trượt lời ↔ đất ngay cạnh bảng', (tester) async {
+  testWidgets('trước mốc: vẫn xem được 3 cách làm, ghi là xem trước, chưa chọn được; 4 thanh ưu tiên tự chỉnh, kéo tay rồi trả lại', (tester) async {
     _phone(tester);
     final profiles = MemoryFieldProfileStore(const FieldProfile(setupDone: true));
     await tester.pumpWidget(_app(sampleData: false, day: DateTime(2026, 10, 1), profiles: profiles));
@@ -432,16 +433,26 @@ void main() {
     expect(find.textContaining('Xem trước theo số liệu tới hôm nay'), findsOneWidget);
     // The plan screen's own list (pushed over the tabs).
     final list = find.descendant(of: find.byType(PlanScreen), matching: find.byType(Scrollable)).first;
+    expect(find.byType(Slider), findsNWidgets(4));
+    // A new field lets the app set the sliders, and says why with the field's numbers.
+    expect(find.text('Đang tự chỉnh theo ruộng'), findsWidgets);
+    expect(find.text('Ruộng đã làm lúa 9 vụ liền.'), findsOneWidget);
+    expect(find.text('Hạng 1'), findsWidgets);
+    // Drag the top slider to 0: the farmer's own levels are saved and the app stops adjusting them.
+    await tester.drag(find.byType(Slider).first, const Offset(-600, 0));
+    await tester.pumpAndSettle();
+    final saved = container.read(fieldProfileProvider).value?.weights;
+    expect(saved, isNotNull);
+    expect(saved!.values, contains(0));
+    expect(find.text('Đang tự chỉnh theo ruộng'), findsNothing);
+    await tester.tap(find.text('Tự chỉnh theo ruộng'));
+    await tester.pumpAndSettle();
+    expect(container.read(fieldProfileProvider).value?.weights, isNull);
+    // Every strategy of the rotation table is ranked under the table.
+    await tester.scrollUntilVisible(find.text('Xếp hạng mọi cách làm'), 300, scrollable: list);
+    expect(find.text('Cách A'), findsOneWidget);
     await tester.scrollUntilVisible(find.textContaining('Chọn được từ 9/11'), 300, scrollable: list);
     expect(find.text('Chọn cách A'), findsNothing);
-    // Upright slider beside the comparison table: drag it to the top (profit end).
-    final slider = find.byType(Slider);
-    await tester.scrollUntilVisible(slider, -300, scrollable: list);
-    expect(find.text('Đang xếp theo: Cân bằng'), findsOneWidget);
-    await tester.drag(slider, const Offset(0, -400));
-    await tester.pumpAndSettle();
-    expect(container.read(fieldProfileProvider).value?.balance, 0);
-    expect(find.text('Đang xếp theo: Lời nhiều'), findsOneWidget);
   });
 
   testWidgets('nguồn chỉ hiện khi chạm: chấm độ tin cậy ghi nguồn NASA và độ phân giải', (tester) async {
@@ -481,6 +492,9 @@ void main() {
 
     await tester.tap(_centerButton);
     await tester.pumpAndSettle();
+    // Sliders beside the comparison table, then the ranking, then the 3 plans side by side.
+    expect(tester.getTopLeft(find.text('So 3 cách làm')).dx, greaterThan(tester.getTopLeft(find.text('Bạn coi trọng điều gì?')).dx));
+    await _scrollTo(tester, find.text('Chọn cách A'));
     for (final k in ['A', 'B', 'C']) {
       expect(find.text('Chọn cách $k'), findsOneWidget);
     }
@@ -779,7 +793,7 @@ void main() {
     expect(tester.view.platformDispatcher.textScaleFactor, 1, reason: 'chỉ phóng chữ trong app, không đổi cài đặt của máy');
     await tester.tap(find.text('Lời nhiều'));
     await tester.pumpAndSettle();
-    expect((await store.load()).balance, 0);
+    expect((await store.load()).weights, {'salinity': 5, 'water': 4, 'soil': 2, 'profit': 10});
 
     await tester.tap(find.text('Chọn lại ruộng'));
     await tester.pumpAndSettle();

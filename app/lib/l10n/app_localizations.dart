@@ -2302,30 +2302,6 @@ abstract class AppLocalizations {
   /// **'ưu tiên tiền lời của vụ tới'**
   String get balanceProfitSub;
 
-  /// No description provided for @balanceLeanProfit.
-  ///
-  /// In vi, this message translates to:
-  /// **'Nghiêng về lời'**
-  String get balanceLeanProfit;
-
-  /// No description provided for @balanceMiddle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Cân bằng'**
-  String get balanceMiddle;
-
-  /// No description provided for @balanceMiddleSub.
-  ///
-  /// In vi, this message translates to:
-  /// **'vừa có lời vừa giữ đất'**
-  String get balanceMiddleSub;
-
-  /// No description provided for @balanceLeanSoil.
-  ///
-  /// In vi, this message translates to:
-  /// **'Nghiêng về đất'**
-  String get balanceLeanSoil;
-
   /// No description provided for @balanceSoil.
   ///
   /// In vi, this message translates to:
@@ -2338,11 +2314,113 @@ abstract class AppLocalizations {
   /// **'ưu tiên đất khỏe cho các vụ sau'**
   String get balanceSoilSub;
 
-  /// No description provided for @balanceNow.
+  /// No description provided for @balanceAuto.
   ///
   /// In vi, this message translates to:
-  /// **'Đang xếp theo: {mode}'**
-  String balanceNow(String mode);
+  /// **'Tự chỉnh theo ruộng'**
+  String get balanceAuto;
+
+  /// No description provided for @balanceAutoSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'app đọc số liệu ruộng mỗi ngày để chỉnh'**
+  String get balanceAutoSub;
+
+  /// No description provided for @weightsTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn coi trọng điều gì?'**
+  String get weightsTitle;
+
+  /// No description provided for @weightsHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kéo thanh nào lên cao thì điều đó được tính nặng hơn khi xếp hạng các cách làm.'**
+  String get weightsHint;
+
+  /// No description provided for @weightsAutoButton.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tự chỉnh theo ruộng'**
+  String get weightsAutoButton;
+
+  /// No description provided for @weightsAutoOn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tự chỉnh theo ruộng'**
+  String get weightsAutoOn;
+
+  /// No description provided for @weightsManual.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đang tự chỉnh tay'**
+  String get weightsManual;
+
+  /// No description provided for @weightsAutoNothing.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ruộng chưa có dấu hiệu gì đặc biệt, giữ mức mặc định của Nông học.'**
+  String get weightsAutoNothing;
+
+  /// No description provided for @weightsRank.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hạng {rank}'**
+  String weightsRank(String rank);
+
+  /// No description provided for @weightsLevel.
+  ///
+  /// In vi, this message translates to:
+  /// **'{level}/{max}'**
+  String weightsLevel(String level, String max);
+
+  /// No description provided for @rankingTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xếp hạng mọi cách làm'**
+  String get rankingTitle;
+
+  /// No description provided for @rankingHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Theo 4 thanh ở trên. Cách bị khóa là cách bảng luân canh không cho làm với ruộng hôm nay.'**
+  String get rankingHint;
+
+  /// No description provided for @rankingLocked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bị khóa: {reason}'**
+  String rankingLocked(String reason);
+
+  /// No description provided for @rankingWait.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phải chờ tới {date} mới gieo được'**
+  String rankingWait(String date);
+
+  /// No description provided for @rankingMissing.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thiếu số: {axes}'**
+  String rankingMissing(String axes);
+
+  /// No description provided for @rankingPlan.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cách {key}'**
+  String rankingPlan(String key);
+
+  /// No description provided for @restFromShort.
+  ///
+  /// In vi, this message translates to:
+  /// **'nghỉ {date}'**
+  String restFromShort(String date);
+
+  /// No description provided for @restToShort.
+  ///
+  /// In vi, this message translates to:
+  /// **'làm lại {date}'**
+  String restToShort(String date);
 
   /// No description provided for @scoreWaiting.
   ///
@@ -2359,7 +2437,7 @@ abstract class AppLocalizations {
   /// No description provided for @scoreNote.
   ///
   /// In vi, this message translates to:
-  /// **'Điểm 0–100 do công thức của app tính theo ưu tiên của bạn, không phải số đo. Trọng số chờ cán bộ nông nghiệp duyệt.'**
+  /// **'Điểm 0–100 do công thức của app tính theo 4 thanh ưu tiên, không phải số đo. Số của từng cây lấy từ bảng luân canh của Nông học (FAO-56, FAO-29, Sở NN Trà Vinh); tiền lời và điểm cắt vòng sâu bệnh còn chờ xác minh.'**
   String get scoreNote;
 
   /// No description provided for @scoreSources.

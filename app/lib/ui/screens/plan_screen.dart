@@ -74,7 +74,6 @@ class _PlanViewState extends ConsumerState<_PlanView> {
     final catalog = ref.watch(catalogProvider).value;
     final day = ref.watch(todayResultProvider).value;
     final decided = chosenKeyIn(plan, day?.decisionMade);
-    final balance = ref.watch(fieldProfileProvider).value?.balance ?? 0.5;
     final key = _viewing ?? decided ?? 'A';
     final option = plan.options.where((o) => o.key == key).firstOrNull ?? plan.options.first;
     final data = day?.indices;
@@ -95,7 +94,25 @@ class _PlanViewState extends ConsumerState<_PlanView> {
           )
         else
           DotChip(color: AppColors.lime, label: l.planOfficialChip),
-        _ScoreTable(plan: plan, catalog: catalog, balance: balance),
+        if (plan.priority case final priority?)
+          if (wide)
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(width: 360, child: _PriorityPanel(priority: priority)),
+                  const SizedBox(width: AppSpace.gap),
+                  Expanded(child: _ScoreTable(plan: plan, catalog: catalog)),
+                ],
+              ),
+            )
+          else ...[
+            _PriorityPanel(priority: priority),
+            _ScoreTable(plan: plan, catalog: catalog),
+          ]
+        else
+          _ScoreTable(plan: plan, catalog: catalog),
+        if (plan.ranking.isNotEmpty) _RankingCard(plan: plan, catalog: catalog),
         if (wide)
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -149,7 +166,11 @@ class _PlanViewState extends ConsumerState<_PlanView> {
         Text(l.optionTitle(option.key, option.title), style: AppText.title.copyWith(fontSize: 22)),
         if (option.calendar != null && harvestOn != null) ...[
           const SizedBox(height: 14),
-          _CalendarBar(harvestOn: harvestOn, calendar: option.calendar!),
+          _CalendarBar(
+            harvestOn: harvestOn,
+            calendar: option.calendar!,
+            restsLand: catalog?.crops[option.crop]?.isFallow ?? false,
+          ),
         ],
         FieldLabel(l.whyThis),
         for (final e in option.evidence)
@@ -312,10 +333,13 @@ class _TermBullets extends StatelessWidget {
 
 /// Small calendar bar [added from the reference]: harvest this season → fallow → sow → harvest next season.
 class _CalendarBar extends StatelessWidget {
-  const _CalendarBar({required this.harvestOn, required this.calendar});
+  const _CalendarBar({required this.harvestOn, required this.calendar, this.restsLand = false});
 
   final DateTime harvestOn;
   final PlanCalendar calendar;
+
+  /// The plan rests the land: the bar reads "nghỉ … làm lại …" instead of "gieo … gặt …".
+  final bool restsLand;
 
   @override
   Widget build(BuildContext context) {
@@ -359,10 +383,18 @@ class _CalendarBar extends StatelessWidget {
           children: [
             Expanded(child: Text(l.harvestShort(dm(harvestOn)), style: AppText.caption)),
             Expanded(
-              child: Text(l.sowShort(dm(calendar.sow)), style: AppText.caption, textAlign: TextAlign.center),
+              child: Text(
+                (restsLand ? l.restFromShort : l.sowShort)(dm(calendar.sow)),
+                style: AppText.caption,
+                textAlign: TextAlign.center,
+              ),
             ),
             Expanded(
-              child: Text(l.harvestShort(dm(calendar.harvest)), style: AppText.caption, textAlign: TextAlign.end),
+              child: Text(
+                (restsLand ? l.restToShort : l.harvestShort)(dm(calendar.harvest)),
+                style: AppText.caption,
+                textAlign: TextAlign.end,
+              ),
             ),
           ],
         ),
@@ -429,13 +461,10 @@ class _RulesCardState extends State<_RulesCard> {
 /// criterion that has data, the best cell of each row in lime. Criteria with no number for any plan collapse into one
 /// "waiting for numbers" line instead of rows of "Chưa có số". The note says the score is computed, not measured.
 class _ScoreTable extends StatelessWidget {
-  const _ScoreTable({required this.plan, required this.catalog, required this.balance});
+  const _ScoreTable({required this.plan, required this.catalog});
 
   final PlanOptions plan;
   final KnowledgeCatalog? catalog;
-
-  /// Position of the profit-versus-soil slider drawn on the left of the table.
-  final double balance;
 
   @override
   Widget build(BuildContext context) {
@@ -556,11 +585,13 @@ class _ScoreTable extends StatelessWidget {
       ),
     );
 
-    final table = Column(
+    return GlassCard(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(l.scoreTitle, style: AppText.title.copyWith(fontSize: 18)),
-          Text(l.balanceNow(balanceName(l, balance)), style: AppText.caption.copyWith(color: AppColors.lime)),
+          if (plan.priority case final p?)
+            Text(p.auto ? l.weightsAutoOn : l.weightsManual, style: AppText.caption.copyWith(color: AppColors.lime)),
           const SizedBox(height: 12),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -596,75 +627,225 @@ class _ScoreTable extends StatelessWidget {
           const SizedBox(height: 10),
           Text(l.scoreNote, style: AppText.caption.copyWith(color: AppColors.textSecondary)),
         ],
-      );
-    // The slider stands upright beside the table, as tall as the table: profit at the top, soil at the bottom.
-    return GlassCard(
-      child: IntrinsicHeight(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _BalanceSlider(balance: balance),
-            const SizedBox(width: 12),
-            Expanded(child: table),
-          ],
-        ),
       ),
     );
   }
 }
 
-/// Upright slider between "Lời nhiều" (top) and "Tốt cho đất" (bottom), 5 stops. Moving it saves the farmer's
-/// balance, and the plans are ranked again at once (domain/rotation_engine.dart).
-class _BalanceSlider extends ConsumerWidget {
-  const _BalanceSlider({required this.balance});
+/// Names of the 4 criteria, shared by the sliders, the table and the ranking.
+Map<ScoreAxisId, String> _axisNames(AppLocalizations l) => {
+      ScoreAxisId.salinity: l.scoreSalt,
+      ScoreAxisId.water: l.scoreWater,
+      ScoreAxisId.soil: l.scoreSoil,
+      ScoreAxisId.profit: l.scoreProfit,
+    };
 
-  final double balance;
+/// The 4 priority sliders, 0–10 each, highest first. Dragging one saves the farmer's levels (the app stops adjusting
+/// them); "Tự chỉnh theo ruộng" hands them back to the app, which sets them from the day's indices and says why.
+/// The plans are ranked again at once (domain/rotation_engine.dart).
+class _PriorityPanel extends ConsumerStatefulWidget {
+  const _PriorityPanel({required this.priority});
+
+  final PriorityWeights priority;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = AppLocalizations.of(context);
-    Future<void> save(double b) async {
-      final profile = ref.read(fieldProfileProvider).value;
-      if (profile == null || profile.balance == b) return;
-      await ref.read(fieldProfileProvider.notifier).save(profile.copyWith(balance: b));
-    }
+  ConsumerState<_PriorityPanel> createState() => _PriorityPanelState();
+}
 
-    Widget end(String text, bool active) => Text(
-      text,
-      textAlign: TextAlign.center,
-      style: AppText.caption.copyWith(
-        color: active ? AppColors.lime : AppColors.textSecondary,
-        fontWeight: active ? FontWeight.w700 : null,
-      ),
-    );
-    return SizedBox(
-      width: 64,
-      child: Column(
-        children: [
-          end(l.balanceProfit, balance <= 0.25),
-          Expanded(
-            child: RotatedBox(
-              // Turned clockwise: the slider's start (0 = profit) sits at the top.
-              quarterTurns: 1,
-              child: SliderTheme(
-                data: SliderTheme.of(context).copyWith(
-                  activeTrackColor: const Color(0x66FFFFFF),
-                  inactiveTrackColor: const Color(0x33FFFFFF),
-                  thumbColor: AppColors.lime,
-                  overlayColor: const Color(0x33D4F26E),
-                  activeTickMarkColor: AppColors.text,
-                  inactiveTickMarkColor: AppColors.textSecondary,
+class _PriorityPanelState extends ConsumerState<_PriorityPanel> {
+  /// Levels while a thumb is being dragged, before they are saved.
+  Map<ScoreAxisId, int>? _dragging;
+
+  Future<void> _save({Map<ScoreAxisId, int>? levels}) async {
+    final profile = ref.read(fieldProfileProvider).value;
+    if (profile == null) return;
+    await ref
+        .read(fieldProfileProvider.notifier)
+        .save(profile.copyWith(weights: levels?.map((a, v) => MapEntry(a.name, v)), autoWeights: levels == null));
+    if (mounted) setState(() => _dragging = null);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final p = widget.priority;
+    final names = _axisNames(l);
+    final levels = _dragging ?? p.levels;
+    // Highest slider first, by the saved levels so a row does not jump while its thumb is held.
+    final order = [...names.keys]..sort((a, b) => p.level(b).compareTo(p.level(a)));
+
+    Widget slider(ScoreAxisId id) {
+      final level = levels[id] ?? 0;
+      final rank = p.rankOf(id);
+      return Padding(
+        padding: const EdgeInsets.only(top: 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: rank == 1 ? AppColors.lime : const Color(0x26FFFFFF),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    l.weightsRank(rank.toString()),
+                    style: AppText.caption.copyWith(
+                      color: rank == 1 ? AppColors.onLime : AppColors.text,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                 ),
-                child: Slider(
-                  value: balance.clamp(0.0, 1.0),
-                  divisions: 4,
-                  semanticFormatterCallback: (v) => balanceName(l, v),
-                  onChanged: save,
+                const SizedBox(width: 8),
+                Expanded(child: Text(names[id]!, style: AppText.label)),
+                Text(
+                  l.weightsLevel(level.toString(), p.maxLevel.toString()),
+                  style: AppText.caption.copyWith(color: AppColors.lime),
                 ),
+              ],
+            ),
+            SliderTheme(
+              data: SliderTheme.of(context).copyWith(
+                activeTrackColor: AppColors.lime,
+                inactiveTrackColor: const Color(0x33FFFFFF),
+                thumbColor: AppColors.lime,
+                overlayColor: const Color(0x33D4F26E),
+                activeTickMarkColor: AppColors.onLime,
+                inactiveTickMarkColor: AppColors.textSecondary,
+                trackHeight: 4,
+              ),
+              child: Slider(
+                value: level.toDouble(),
+                max: p.maxLevel.toDouble(),
+                divisions: p.maxLevel,
+                label: '$level',
+                semanticFormatterCallback: (v) => '${names[id]} ${v.round()}/${p.maxLevel}',
+                onChanged: (v) => setState(() => _dragging = {...levels, id: v.round()}),
+                onChangeEnd: (v) => _save(levels: {...levels, id: v.round()}),
               ),
             ),
-          ),
-          end(l.balanceSoil, balance >= 0.75),
+          ],
+        ),
+      );
+    }
+
+    return GlassCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l.weightsTitle, style: AppText.title.copyWith(fontSize: 18)),
+          const SizedBox(height: 2),
+          Text(l.weightsHint, style: AppText.caption.copyWith(color: AppColors.textSecondary)),
+          for (final id in order) slider(id),
+          const SizedBox(height: 12),
+          if (p.auto) ...[
+            DotChip(color: AppColors.lime, label: l.weightsAutoOn),
+            const SizedBox(height: 8),
+            for (final r in p.reasons.isEmpty ? [l.weightsAutoNothing] : p.reasons)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Padding(
+                      padding: EdgeInsets.only(top: 2),
+                      child: Icon(Icons.auto_awesome_rounded, size: 14, color: AppColors.lime),
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(child: Text(r, style: AppText.caption)),
+                  ],
+                ),
+              ),
+          ] else
+            GlassBarButton(icon: Icons.auto_awesome_rounded, label: l.weightsAutoButton, onTap: () => _save()),
+        ],
+      ),
+    );
+  }
+}
+
+/// Every strategy of the rotation table, best first for the current sliders: the 3 plans marked A/B/C, the others
+/// with their score, the ones that must wait for their planting window, and the locked ones with the reason.
+class _RankingCard extends StatelessWidget {
+  const _RankingCard({required this.plan, required this.catalog});
+
+  final PlanOptions plan;
+  final KnowledgeCatalog? catalog;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final names = _axisNames(l);
+    var place = 0;
+    Widget row(RankedStrategy r) {
+      final open = !r.locked;
+      if (open) place++;
+      final notes = [
+        if (r.locked) l.rankingLocked(r.lockReasons.join(' ')),
+        if (r.waitUntil case final d?) l.rankingWait(dm(d)),
+        if (open && r.missingAxes.isNotEmpty) l.rankingMissing(r.missingAxes.map((a) => names[a]!).join(', ')),
+      ];
+      final inPlan = r.planKey != null;
+      return Padding(
+        padding: const EdgeInsets.only(top: 10),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: 26,
+              child: Text(
+                open ? '$place' : '–',
+                style: AppText.label.copyWith(color: inPlan ? AppColors.lime : AppColors.textSecondary),
+              ),
+            ),
+            Container(
+              width: 10,
+              height: 10,
+              margin: const EdgeInsets.only(top: 5, right: 8),
+              decoration: BoxDecoration(color: AppColors.crop(r.crop), shape: BoxShape.circle),
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    r.title,
+                    style: AppText.body.copyWith(
+                      fontWeight: inPlan ? FontWeight.w600 : null,
+                      color: open ? AppColors.text : AppColors.textMuted,
+                    ),
+                  ),
+                  for (final n in notes) Text(n, style: AppText.caption.copyWith(color: AppColors.textSecondary)),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                // A total over fewer axes is not comparable with the others: shown as a dash with "Thiếu số".
+                Text(
+                  r.total == null || r.missingAxes.isNotEmpty ? '—' : '${r.total!.round()}',
+                  style: AppText.label.copyWith(color: inPlan ? AppColors.lime : AppColors.text),
+                ),
+                if (r.planKey case final k?) Text(l.rankingPlan(k), style: AppText.caption.copyWith(color: AppColors.lime)),
+              ],
+            ),
+          ],
+        ),
+      );
+    }
+
+    return GlassCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l.rankingTitle, style: AppText.title.copyWith(fontSize: 18)),
+          const SizedBox(height: 2),
+          Text(l.rankingHint, style: AppText.caption.copyWith(color: AppColors.textSecondary)),
+          for (final r in plan.ranking) row(r),
         ],
       ),
     );

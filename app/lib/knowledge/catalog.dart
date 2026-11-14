@@ -173,7 +173,7 @@ class SoilStateRule {
 
 class CropInfo {
   const CropInfo(this.id, this.name, this.stages,
-      {this.sowWindows = const [], this.minLengthDays, this.maxLengthDays, this.profile});
+      {this.sowWindows = const [], this.minLengthDays, this.maxLengthDays, this.profile, this.isFallow = false});
 
   final String id;
   final String name;
@@ -186,6 +186,10 @@ class CropInfo {
 
   /// Agronomic numbers of the crop for the rotation score; a strategy's own profile takes precedence.
   final StrategyProfile? profile;
+
+  /// Managed fallow (rest the land, cover with straw): an option of the rotation table, not a crop to sow.
+  /// It needs no irrigation water, so canal salinity cannot hurt it.
+  final bool isFallow;
 
   factory CropInfo.fromJson(String id, Map m) {
     final len = m['length_days'] is List ? m['length_days'] as List : const [];
@@ -205,6 +209,7 @@ class CropInfo {
       minLengthDays: len.length == 2 ? (len[0] as num).toInt() : null,
       maxLengthDays: len.length == 2 ? (len[1] as num).toInt() : null,
       profile: StrategyProfile.fromJson(m['profile']),
+      isFallow: m['fallow'] == true,
     );
   }
 

@@ -715,7 +715,8 @@ String satelliteSawSince(AppLocalizations l, String date, String reason) {
   return '${l.setupCropGreenSince(date)}. $why.';
 }
 
-/// Step 3: where the farmer stands between profit and soil, used to rank the 3 plans (slider on the plan screen).
+/// Step 3: how the farmer wants the 3 plans ranked: the app sets the 4 sliders from the field, or a named setting.
+/// The sliders themselves sit on the plan screen.
 class _PriorityStep extends ConsumerWidget {
   const _PriorityStep({required this.onDone});
 
@@ -725,21 +726,17 @@ class _PriorityStep extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final profile = ref.watch(fieldProfileProvider).value;
-    final balance = profile?.balance ?? 0.5;
-    Future<void> pick(double b) async {
+    final catalog = ref.watch(catalogProvider).value;
+    Future<void> pick(Map<String, int>? levels) async {
       final current = await ref.read(fieldProfileProvider.future);
-      await ref.read(fieldProfileProvider.notifier).save(current.copyWith(balance: b));
+      await ref.read(fieldProfileProvider.notifier).save(current.copyWith(weights: levels, autoWeights: levels == null));
     }
 
     return _StepPage(
       header: _StepHeader(step: 3, name: l.setupPriorityName, title: l.setupPriorityTitle, hint: l.setupPriorityHint),
       content: [
-        for (final (b, label, sub) in [
-          (0.0, l.balanceProfit, l.balanceProfitSub),
-          (0.5, l.balanceMiddle, l.balanceMiddleSub),
-          (1.0, l.balanceSoil, l.balanceSoilSub),
-        ])
-          OptionButton(label: label, sub: sub, selected: balance == b, onTap: () => pick(b)),
+        for (final (label, sub, levels) in priorityChoices(l, catalog))
+          OptionButton(label: label, sub: sub, selected: samePriority(profile?.weights, levels), onTap: () => pick(levels)),
       ],
       actions: [LimeButton(expand: true, label: l.next, onTap: onDone)],
     );

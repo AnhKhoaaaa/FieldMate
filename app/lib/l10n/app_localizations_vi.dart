@@ -1342,26 +1342,82 @@ class AppLocalizationsVi extends AppLocalizations {
   String get balanceProfitSub => 'ưu tiên tiền lời của vụ tới';
 
   @override
-  String get balanceLeanProfit => 'Nghiêng về lời';
-
-  @override
-  String get balanceMiddle => 'Cân bằng';
-
-  @override
-  String get balanceMiddleSub => 'vừa có lời vừa giữ đất';
-
-  @override
-  String get balanceLeanSoil => 'Nghiêng về đất';
-
-  @override
   String get balanceSoil => 'Tốt cho đất';
 
   @override
   String get balanceSoilSub => 'ưu tiên đất khỏe cho các vụ sau';
 
   @override
-  String balanceNow(String mode) {
-    return 'Đang xếp theo: $mode';
+  String get balanceAuto => 'Tự chỉnh theo ruộng';
+
+  @override
+  String get balanceAutoSub => 'app đọc số liệu ruộng mỗi ngày để chỉnh';
+
+  @override
+  String get weightsTitle => 'Bạn coi trọng điều gì?';
+
+  @override
+  String get weightsHint =>
+      'Kéo thanh nào lên cao thì điều đó được tính nặng hơn khi xếp hạng các cách làm.';
+
+  @override
+  String get weightsAutoButton => 'Tự chỉnh theo ruộng';
+
+  @override
+  String get weightsAutoOn => 'Đang tự chỉnh theo ruộng';
+
+  @override
+  String get weightsManual => 'Bạn đang tự chỉnh tay';
+
+  @override
+  String get weightsAutoNothing =>
+      'Ruộng chưa có dấu hiệu gì đặc biệt, giữ mức mặc định của Nông học.';
+
+  @override
+  String weightsRank(String rank) {
+    return 'Hạng $rank';
+  }
+
+  @override
+  String weightsLevel(String level, String max) {
+    return '$level/$max';
+  }
+
+  @override
+  String get rankingTitle => 'Xếp hạng mọi cách làm';
+
+  @override
+  String get rankingHint =>
+      'Theo 4 thanh ở trên. Cách bị khóa là cách bảng luân canh không cho làm với ruộng hôm nay.';
+
+  @override
+  String rankingLocked(String reason) {
+    return 'Bị khóa: $reason';
+  }
+
+  @override
+  String rankingWait(String date) {
+    return 'Phải chờ tới $date mới gieo được';
+  }
+
+  @override
+  String rankingMissing(String axes) {
+    return 'Thiếu số: $axes';
+  }
+
+  @override
+  String rankingPlan(String key) {
+    return 'Cách $key';
+  }
+
+  @override
+  String restFromShort(String date) {
+    return 'nghỉ $date';
+  }
+
+  @override
+  String restToShort(String date) {
+    return 'làm lại $date';
   }
 
   @override
@@ -1376,7 +1432,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get scoreNote =>
-      'Điểm 0–100 do công thức của app tính theo ưu tiên của bạn, không phải số đo. Trọng số chờ cán bộ nông nghiệp duyệt.';
+      'Điểm 0–100 do công thức của app tính theo 4 thanh ưu tiên, không phải số đo. Số của từng cây lấy từ bảng luân canh của Nông học (FAO-56, FAO-29, Sở NN Trà Vinh); tiền lời và điểm cắt vòng sâu bệnh còn chờ xác minh.';
 
   @override
   String scoreSources(String sources) {

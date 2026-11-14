@@ -1123,16 +1123,81 @@
   "scoreBest": "Hợp nhất",
   "balanceProfit": "Lời nhiều",
   "balanceProfitSub": "ưu tiên tiền lời của vụ tới",
-  "balanceLeanProfit": "Nghiêng về lời",
-  "balanceMiddle": "Cân bằng",
-  "balanceMiddleSub": "vừa có lời vừa giữ đất",
-  "balanceLeanSoil": "Nghiêng về đất",
   "balanceSoil": "Tốt cho đất",
   "balanceSoilSub": "ưu tiên đất khỏe cho các vụ sau",
-  "balanceNow": "Đang xếp theo: {mode}",
-  "@balanceNow": {
+  "balanceAuto": "Tự chỉnh theo ruộng",
+  "balanceAutoSub": "app đọc số liệu ruộng mỗi ngày để chỉnh",
+  "weightsTitle": "Bạn coi trọng điều gì?",
+  "weightsHint": "Kéo thanh nào lên cao thì điều đó được tính nặng hơn khi xếp hạng các cách làm.",
+  "weightsAutoButton": "Tự chỉnh theo ruộng",
+  "weightsAutoOn": "Đang tự chỉnh theo ruộng",
+  "weightsManual": "Bạn đang tự chỉnh tay",
+  "weightsAutoNothing": "Ruộng chưa có dấu hiệu gì đặc biệt, giữ mức mặc định của Nông học.",
+  "weightsRank": "Hạng {rank}",
+  "@weightsRank": {
     "placeholders": {
-      "mode": {
+      "rank": {
+        "type": "String"
+      }
+    }
+  },
+  "weightsLevel": "{level}/{max}",
+  "@weightsLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "rankingTitle": "Xếp hạng mọi cách làm",
+  "rankingHint": "Theo 4 thanh ở trên. Cách bị khóa là cách bảng luân canh không cho làm với ruộng hôm nay.",
+  "rankingLocked": "Bị khóa: {reason}",
+  "@rankingLocked": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "rankingWait": "Phải chờ tới {date} mới gieo được",
+  "@rankingWait": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "rankingMissing": "Thiếu số: {axes}",
+  "@rankingMissing": {
+    "placeholders": {
+      "axes": {
+        "type": "String"
+      }
+    }
+  },
+  "rankingPlan": "Cách {key}",
+  "@rankingPlan": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "restFromShort": "nghỉ {date}",
+  "@restFromShort": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "restToShort": "làm lại {date}",
+  "@restToShort": {
+    "placeholders": {
+      "date": {
         "type": "String"
       }
     }
@@ -1153,7 +1218,7 @@
       }
     }
   },
-  "scoreNote": "Điểm 0–100 do công thức của app tính theo ưu tiên của bạn, không phải số đo. Trọng số chờ cán bộ nông nghiệp duyệt.",
+  "scoreNote": "Điểm 0–100 do công thức của app tính theo 4 thanh ưu tiên, không phải số đo. Số của từng cây lấy từ bảng luân canh của Nông học (FAO-56, FAO-29, Sở NN Trà Vinh); tiền lời và điểm cắt vòng sâu bệnh còn chờ xác minh.",
   "scoreSources": "Nguồn: {sources}",
   "@scoreSources": {
     "placeholders": {

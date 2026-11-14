@@ -36,28 +36,23 @@ DailyIndices _data({double? salinity}) {
   return DailyIndices.fromJson(j);
 }
 
-/// Test profiles: numbers made up for the test only, never shipped.
-void _profiles(Map<String, dynamic> j) {
-  Map<String, dynamic> v(num x) => {'value': x, 'source': 'test'};
-  final crops = j['crops'] as Map<String, dynamic>;
-  crops['lua']['profile'] = {'water_m3_ha': v(12000), 'profit_million_vnd_ha': v(20), 'salt_tolerance_ppt': v(4)};
-  crops['dau_xanh']['profile'] = {
-    'water_m3_ha': v(3000),
-    'profit_million_vnd_ha': v(30),
-    'nitrogen_kg_ha': v(40),
-    'salt_tolerance_ppt': v(2),
-  };
-  crops['bap']['profile'] = {'water_m3_ha': v(4500), 'profit_million_vnd_ha': v(40), 'salt_tolerance_ppt': v(3)};
-}
+Map<ScoreAxisId, int> _only(ScoreAxisId axis) => {for (final a in ScoreAxisId.values) a: a == axis ? 10 : 0};
 
-PlanOptions _plan(KnowledgeCatalog c, DailyIndices d, {double balance = 0.5, DateTime? today, bool preview = false}) =>
+PlanOptions _plan(
+  KnowledgeCatalog c,
+  DailyIndices d, {
+  Map<ScoreAxisId, int>? levels,
+  DateTime? today,
+  DateTime? harvestOn,
+  bool preview = false,
+}) =>
     composeRotationPlan(
       catalog: c,
       data: d,
       currentCrop: 'lua',
       today: today ?? DateTime(2026, 11, 10),
-      harvestOn: DateTime(2026, 11, 30),
-      balance: balance,
+      harvestOn: harvestOn ?? DateTime(2026, 11, 30),
+      priority: levels == null ? null : priorityFor(c, d, levels: levels),
       preview: preview,
     )!;
 
@@ -68,41 +63,76 @@ void main() {
     expect([for (final o in plan.options) o.key], ['A', 'B', 'C']);
     expect(plan.options.first.isCurrentPractice, isTrue);
     expect(plan.options.first.crop, 'lua');
-    // Locked by flood frequency 0,1 in the rotation table.
-    expect(plan.options.map((o) => o.crop), isNot(anyOf(contains('dua_leo'), contains('kho_qua'))));
     expect(plan.isSimulationPreview, isFalse);
     expect(validatePlan(plan, catalog: c, data: d, currentCrop: 'lua'), isEmpty);
-  });
-
-  test('chưa có thông số: điểm chỉ theo lợi cho đất, các trục thiếu ghi vào "App chưa biết chắc"', () {
-    final plan = _plan(_catalog(), _data());
-    // Rice 9 seasons in a row: the table advises switching, so other crops score above rice on soil.
-    expect(plan.options.skip(1).every((o) => o.crop != 'lua'), isTrue);
+    // Every axis has a sourced number from the agronomy lane's table: nothing waits.
     for (final o in plan.options) {
-      expect(o.score!.axis(ScoreAxisId.water)!.missing, isTrue);
-      expect(o.score!.axis(ScoreAxisId.soil)!.missing, isFalse);
-      expect(o.infoGaps.any((g) => g.contains('nhu cầu nước') && g.contains('tiền lời')), isTrue);
+      expect(o.score!.missingAxes, isEmpty, reason: o.crop);
     }
   });
 
-  test('kéo thanh trượt thì đổi thứ tự: phía đất chọn đậu xanh trước, phía lời chọn bắp trước', () {
-    final c = _catalog(_profiles), d = _data();
-    final safe = _plan(c, d, balance: 1), profit = _plan(c, d, balance: 0);
-    expect(safe.options[1].crop, 'dau_xanh');
-    expect(profit.options[1].crop, 'bap');
-    expect(safe.options[1].score!.total, greaterThan(safe.options[2].score!.total!));
-    expect(profit.options[1].score!.balance, 0);
-    // The comparison table gets the sourced number behind each axis.
-    final water = safe.options[1].score!.axis(ScoreAxisId.water)!;
-    expect((water.value, water.unit, water.source), (3000, 'm³/ha', 'test'));
-    expect(validatePlan(safe, catalog: c, data: d, currentCrop: 'lua'), isEmpty);
+  test('tự chỉnh theo ruộng: bắt đầu từ mức của Nông học, ruộng lúa 9 vụ liền thì thanh "lợi cho đất" lên, có lý do kèm số', () {
+    final c = _catalog(), d = _data();
+    final p = priorityFor(c, d);
+    expect(p.auto, isTrue);
+    expect(p.level(ScoreAxisId.soil), greaterThan(c.rotationScoring!.defaultLevels[ScoreAxisId.soil]!));
+    expect(p.rankOf(ScoreAxisId.soil), 1);
+    expect(p.reasons, contains('Ruộng đã làm lúa 9 vụ liền.'));
+    expect(_plan(c, d).priority!.auto, isTrue);
   });
 
-  test('mặn đo ở cống tới ngưỡng chịu của lúa: trục mặn 0 điểm, có câu rủi ro', () {
-    final plan = _plan(_catalog(_profiles), _data(salinity: 5));
+  test('mức tay: 4 thanh 0–10, trọng số theo tỉ lệ, cùng mức thì cùng hạng', () {
+    final c = _catalog(), d = _data();
+    final p = priorityFor(c, d, levels: {ScoreAxisId.water: 12, ScoreAxisId.soil: 4, ScoreAxisId.profit: 4});
+    expect(p.auto, isFalse);
+    expect(p.level(ScoreAxisId.water), 10);
+    expect(p.rankOf(ScoreAxisId.soil), p.rankOf(ScoreAxisId.profit));
+    final w = c.rotationScoring!.weightsFor(p.levels);
+    expect(w.values.reduce((a, b) => a + b), closeTo(1, 1e-9));
+    expect(w[ScoreAxisId.water], closeTo(10 / (10 + 5 + 4 + 4), 1e-9));
+  });
+
+  test('kéo thanh nào thì cách hợp điều đó lên đầu', () {
+    final c = _catalog(), d = _data();
+    // No salinity measured: tolerance is compared with 1‰, the level at which the sluice gate closes.
+    expect(_plan(c, d, levels: _only(ScoreAxisId.salinity)).options[1].crop, 'nghi_dat');
+    expect(_plan(c, d, levels: _only(ScoreAxisId.water)).options[1].crop, 'nghi_dat');
+    // Soil: resting the land and mung bean lead (mung bean loses a few points: the fields around still hold water).
+    expect(_plan(c, d, levels: _only(ScoreAxisId.soil)).options.skip(1).map((o) => o.crop), ['nghi_dat', 'dau_xanh']);
+    final profit = _plan(c, d, levels: _only(ScoreAxisId.profit));
+    expect(profit.options[1].crop, 'dau_xanh');
+    // Harvest on 30/11: watermelon cannot be sown by 05/12 to sell at Tết, so it waits for next year and ranks last.
+    final melon = profit.ranking.firstWhere((r) => r.crop == 'dua_hau');
+    expect(melon.waitUntil, isNotNull);
+    expect(profit.ranking.indexWhere((r) => r.crop == 'dua_hau'), greaterThan(profit.ranking.indexWhere((r) => r.crop == 'bap')));
+    // Crops without numbers (peanut) rank after every crop with a full score.
+    final open = profit.ranking.where((r) => !r.locked && r.waitUntil == null).toList();
+    expect(open.last.missingAxes, isNotEmpty);
+    // The comparison table gets the sourced number behind each axis.
+    final water = profit.options[1].score!.axis(ScoreAxisId.water)!;
+    expect((water.value, water.unit), (3200, 'm³/ha'));
+    expect(water.source, contains('FAO-56'));
+    expect(validatePlan(profit, catalog: c, data: d, currentCrop: 'lua'), isEmpty);
+  });
+
+  test('gặt sớm kịp lịch dưa Tết: thanh "tiền lời" đưa dưa hấu lên B', () {
+    final c = _catalog(), d = _data();
+    final plan = _plan(c, d, levels: _only(ScoreAxisId.profit), today: DateTime(2026, 10, 25), harvestOn: DateTime(2026, 11, 10));
+    expect(plan.options[1].crop, 'dua_hau');
+    expect(plan.options[1].calendar!.sow.isBefore(DateTime(2026, 12, 6)), isTrue);
+  });
+
+  test('mặn đo ở kênh 1,6‰: khóa đậu xanh và dưa hấu, lúa có câu rủi ro, xếp hạng ghi lý do khóa', () {
+    final plan = _plan(_catalog(), _data(salinity: 1.6));
+    final locked = {for (final r in plan.ranking.where((r) => r.locked)) r.crop: r.lockReasons.join()};
+    expect(locked.keys, containsAll(['dau_xanh', 'dua_hau']));
+    expect(locked['dau_xanh'], contains('1,5‰'));
+    expect(plan.options.map((o) => o.crop), isNot(contains('dau_xanh')));
     final a = plan.options.first;
     expect(a.score!.axis(ScoreAxisId.salinity)!.score, 0);
     expect(a.risks, contains('Độ mặn đo ở cống đã tới mức cây này khó chịu được.'));
+    final p = priorityFor(_catalog(), _data(salinity: 1.6));
+    expect(p.reasons, contains('Mặn ở kênh đang 1,6‰, từ 1‰ là cống phải đóng.'));
   });
 
   test('trước mốc vẫn có 3 cách làm, đánh dấu mô phỏng, lịch gieo sau ngày gặt và đủ ngày nghỉ', () {
@@ -117,10 +147,12 @@ void main() {
     }
   });
 
-  test('hồ sơ cũ chỉ có ưu tiên chữ vẫn đọc ra vị trí thanh trượt', () {
-    expect(FieldProfile.fromJson({'priority': 'loi_nhieu'}).balance, 0);
-    expect(FieldProfile.fromJson({'priority': 'an_toan'}).balance, 0.5);
-    expect(FieldProfile.fromJson({'balance': 0.75}).priority, 'an_toan');
-    expect(const FieldProfile().copyWith(priority: 'loi_nhieu').balance, 0);
+  test('hồ sơ cũ chưa có 4 thanh thì để app tự chỉnh; ưu tiên gửi pipeline suy từ thanh lời và đất', () {
+    expect(FieldProfile.fromJson({'priority': 'loi_nhieu', 'balance': 0}).weights, isNull);
+    expect(const FieldProfile(weights: {'profit': 10, 'soil': 2}).priority, 'loi_nhieu');
+    expect(const FieldProfile().priority, 'an_toan');
+    final back = FieldProfile.fromJson(const FieldProfile(weights: {'water': 7}).toJson());
+    expect(back.weights, {'water': 7});
+    expect(back.copyWith(autoWeights: true).weights, isNull);
   });
 }

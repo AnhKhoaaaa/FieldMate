@@ -1,5 +1,8 @@
+import 'package:flutter/foundation.dart';
+
 import '../data/models.dart';
 import '../domain/rules.dart';
+import '../knowledge/catalog.dart';
 import '../l10n/app_localizations.dart';
 
 /// "1/10": Vietnamese day/month.
@@ -39,11 +42,20 @@ String? sourceLabel(AppLocalizations l, List<String> sources) {
   return labels.isEmpty ? null : labels.join(' + ');
 }
 
-/// Name of the slider stop nearest to [balance] (0 = profit, 1 = soil), in steps of a quarter.
-String balanceName(AppLocalizations l, double balance) => switch ((balance.clamp(0.0, 1.0) * 4).round()) {
-      0 => l.balanceProfit,
-      1 => l.balanceLeanProfit,
-      2 => l.balanceMiddle,
-      3 => l.balanceLeanSoil,
-      _ => l.balanceSoil,
-    };
+/// Ways to set the 4 priority sliders at setup and in quick settings: "Tự chỉnh theo ruộng" (null levels, the app
+/// moves the sliders from the day's indices) and the catalog's named settings. Each as (label, sub, levels).
+List<(String, String, Map<String, int>?)> priorityChoices(AppLocalizations l, KnowledgeCatalog? catalog) {
+  Map<String, int>? preset(String id) => switch (catalog?.rotationScoring?.presets[id]) {
+        final p? => {for (final e in p.entries) e.key.name: e.value},
+        null => null,
+      };
+  return [
+    (l.balanceAuto, l.balanceAutoSub, null),
+    if (preset('loi_nhieu') case final p?) (l.balanceProfit, l.balanceProfitSub, p),
+    if (preset('tot_cho_dat') case final p?) (l.balanceSoil, l.balanceSoilSub, p),
+  ];
+}
+
+/// Whether the saved slider levels [saved] are the choice [levels] of [priorityChoices].
+bool samePriority(Map<String, int>? saved, Map<String, int>? levels) =>
+    saved == null || levels == null ? saved == levels : mapEquals(saved, levels);

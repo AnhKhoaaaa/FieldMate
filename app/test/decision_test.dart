@@ -17,7 +17,8 @@ final _catalog = KnowledgeCatalog.fromJson(_json('assets/knowledge/catalog.json'
 DailyIndices _data({Map<String, Object?> set = const {}, List<String> remove = const []}) {
   final j = _json('assets/sample/daily-indices.example.json');
   final idx = j['indices'] as Map<String, dynamic>;
-  set.forEach((k, v) => (idx[k] as Map<String, dynamic>)['value'] = v);
+  // Indices missing from the sample (e.g. canal salinity, not in the file yet) are added with a plain confidence.
+  set.forEach((k, v) => ((idx[k] ??= <String, dynamic>{'confidence': {'level': 'vua', 'reason': 'test'}}) as Map<String, dynamic>)['value'] = v);
   remove.forEach(idx.remove);
   return DailyIndices.fromJson(j);
 }
@@ -51,33 +52,36 @@ void main() {
 
   group('bảng chuyển đổi', () {
     test('chỉ có các cặp trong bảng; cặp lạ là không hợp lệ', () {
-      // Agronomy rotation table: rice → mung bean needs at least 15 fallow days, rice → rice 20 days.
-      expect(_catalog.transition('lua', 'dau_xanh')?.minFallowDays, 15);
-      expect(_catalog.transition('lua', 'lua')?.minFallowDays, 20);
+      // Agronomy lane's rotation table: rice → mung bean needs at least 7 fallow days, rice → rice 14 days (QĐ 4043).
+      expect(_catalog.transition('lua', 'dau_xanh')?.minFallowDays, 7);
+      expect(_catalog.transition('lua', 'lua')?.minFallowDays, 14);
       expect(_catalog.transition('lua', 'bap')?.source, contains('Viện Lúa'));
       expect(_catalog.transition('dau_xanh', 'lua')?.note, contains('đạm'));
       expect(_catalog.transition('lua', 'ca_phe'), isNull);
-      expect(checkBranches(_catalog, _data(), 'lua').map((b) => b.transition.to), ['lua', 'dau_xanh', 'bap', 'dua_leo', 'kho_qua', 'dau_phong', 'me']);
+      expect(checkBranches(_catalog, _data(), 'lua').map((b) => b.transition.to), ['lua', 'dau_xanh', 'bap', 'dua_leo', 'kho_qua', 'dau_phong', 'me', 'dua_hau', 'nghi_dat']);
       // Newly added crops are in the crop catalog, with planting calendar and season length, sourced.
-      for (final id in ['dua_leo', 'kho_qua', 'dau_phong', 'me']) {
+      for (final id in ['dua_leo', 'kho_qua', 'dau_phong', 'me', 'dua_hau', 'nghi_dat']) {
         final c = _catalog.crops[id]!;
         expect(c.sowWindows, isNotEmpty);
         expect(c.minLengthDays, isNotNull);
       }
     });
 
-    test('ruộng quanh ngập từ 20%: mở nhánh đậu, thêm lưu ý, hạ độ tin cậy', () {
+    test('ruộng quanh ngập từ 30% tới 70%: mở nhánh đậu, thêm lưu ý, hạ độ tin cậy; trên 70% thì khóa', () {
       final b = _branch(_data(), 'dau_xanh');
       expect(b.status, BranchStatus.caution);
-      expect(b.prepNotes.single, contains('lên luống cao'));
+      expect(b.prepNotes.single, contains('Lên liếp cao'));
       expect(b.lowerConfidence, isTrue);
+      expect(_branch(_data(set: {'neighbor_flooded_pct': 71}), 'dau_xanh').status, BranchStatus.locked);
     });
 
-    test('ruộng quanh ngập dưới 20%: mở bình thường', () {
-      final b = _branch(_data(set: {'neighbor_flooded_pct': 15}), 'dau_xanh');
+    test('ruộng quanh ngập dưới 30%: mở bình thường; chưa có số mặn ở kênh thì hạ độ tin cậy', () {
+      final b = _branch(_data(set: {'neighbor_flooded_pct': 25}), 'dau_xanh');
       expect(b.status, BranchStatus.open);
       expect(b.prepNotes, isEmpty);
-      expect(b.lowerConfidence, isFalse);
+      expect(b.missingIndices, ['salinity_canal']);
+      expect(b.lowerConfidence, isTrue);
+      expect(_branch(_data(set: {'neighbor_flooded_pct': 25, 'salinity_canal': 0.3}), 'dau_xanh').lowerConfidence, isFalse);
     });
 
     test('bắp: lưu ý từ 30% ruộng quanh ngập, dưới thì mở bình thường', () {
@@ -87,15 +91,25 @@ void main() {
       expect(b.prepNotes.single, contains('Cày ải lên luống'));
     });
 
-    test('ruộng hay ngập (từ 0,15): khóa nhánh cây màu, kèm lý do', () {
-      final dau = _branch(_data(set: {'flood_frequency': 0.15}), 'dau_xanh');
+    test('ruộng hay ngập (từ 0,5): khóa nhánh đậu và bắp, kèm lý do', () {
+      final dau = _branch(_data(set: {'flood_frequency': 0.5}), 'dau_xanh');
       expect(dau.status, BranchStatus.locked);
       expect(dau.lockReasons.single, contains('hay ngập'));
-      expect(_branch(_data(set: {'flood_frequency': 0.2}), 'bap').lockReasons.single, contains('thối rễ'));
-      expect(_branch(_data(set: {'flood_frequency': 0.1}), 'bap').status, isNot(BranchStatus.locked));
+      expect(_branch(_data(set: {'flood_frequency': 0.6}), 'bap').lockReasons.single, contains('thối rễ'));
+      expect(_branch(_data(set: {'flood_frequency': 0.4}), 'bap').status, isNot(BranchStatus.locked));
     });
 
-    test('lúa sang lúa không bị khóa', () {
+    test('mặn đo ở kênh: khóa theo ngưỡng chịu mặn của từng cây (bảng luân canh Luồng A)', () {
+      expect(_branch(_data(set: {'salinity_canal': 1.3}), 'dua_hau').status, BranchStatus.locked);
+      expect(_branch(_data(set: {'salinity_canal': 1.3}), 'dau_xanh').status, isNot(BranchStatus.locked));
+      expect(_branch(_data(set: {'salinity_canal': 1.5}), 'dau_xanh').status, BranchStatus.locked);
+      expect(_branch(_data(set: {'salinity_canal': 2.0}), 'bap').status, isNot(BranchStatus.locked));
+      expect(_branch(_data(set: {'salinity_canal': 2.1}), 'bap').status, BranchStatus.locked);
+      expect(_branch(_data(set: {'salinity_canal': 2.0}), 'lua').status, BranchStatus.locked);
+      expect(_branch(_data(set: {'salinity_canal': 5.0}), 'nghi_dat').status, isNot(BranchStatus.locked));
+    });
+
+    test('lúa sang lúa không bị khóa vì ngập', () {
       expect(_branch(_data(set: {'neighbor_flooded_pct': 95, 'flood_frequency': 0.9}), 'lua').status, BranchStatus.open);
     });
 
@@ -125,9 +139,9 @@ void main() {
     test('nhánh sang cây màu gợi ý từ 2 vụ lúa liền, kèm "được gì"; nhánh bị khóa thì không gợi ý', () {
       final dau = _branch(_data(set: {'consecutive_rice_seasons': 2}), 'dau_xanh');
       expect(dau.suggested, isTrue);
-      expect(dau.transition.rotationGain, contains('Tiết kiệm 50–65% nước'));
+      expect(dau.transition.rotationGain, contains('Đỡ tốn nước'));
       expect(_branch(_data(set: {'consecutive_rice_seasons': 1}), 'dau_xanh').suggested, isFalse);
-      expect(_branch(_data(set: {'flood_frequency': 0.3}), 'dau_xanh').suggested, isFalse);
+      expect(_branch(_data(set: {'flood_frequency': 0.5}), 'dau_xanh').suggested, isFalse);
       expect(_branch(_data(set: {'consecutive_rice_seasons': 2}), 'lua').suggested, isFalse);
       expect(_branch(_data(), 'lua').suggested, isTrue);
     });
