@@ -62,7 +62,7 @@ import 'app_localizations_vi.dart';
 /// property.
 abstract class AppLocalizations {
   AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -85,11 +85,11 @@ abstract class AppLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('vi')];
@@ -1423,13 +1423,13 @@ abstract class AppLocalizations {
   /// No description provided for @rulesTapToSee.
   ///
   /// In vi, this message translates to:
-  /// **'AI soạn lời từ chỉ số. Bấm để xem 6 luật.'**
+  /// **'Code tạo lời từ chỉ số. Bấm để xem 6 luật.'**
   String get rulesTapToSee;
 
   /// No description provided for @rulesExplain.
   ///
   /// In vi, this message translates to:
-  /// **'AI soạn lời, code kiểm. Sai thì AI soạn lại tối đa 2 lần, rồi dùng mẫu câu soạn sẵn.'**
+  /// **'Lời và số do code tạo từ kho tri thức và chỉ số đã tính, rồi tự kiểm 6 luật trước khi hiện ra. Không dùng AI.'**
   String get rulesExplain;
 
   /// No description provided for @rule1.
@@ -1465,7 +1465,7 @@ abstract class AppLocalizations {
   /// No description provided for @rule6.
   ///
   /// In vi, this message translates to:
-  /// **'Mỗi lý do gắn với một chỉ số, không có chữ khó'**
+  /// **'Mỗi lý do gắn với một chỉ số; chữ khó có thẻ giải thích'**
   String get rule6;
 
   /// No description provided for @rollingPlanNote.
@@ -2205,6 +2205,138 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Xong'**
   String get ok;
+
+  /// No description provided for @planNotReady.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa đủ số liệu để so 3 cách làm: chưa biết ruộng đang trồng cây gì.'**
+  String get planNotReady;
+
+  /// No description provided for @planPreviewChip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem trước theo số liệu tới hôm nay · mốc chọn thật từ {date}'**
+  String planPreviewChip(String date);
+
+  /// No description provided for @planPreviewChipNoDate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem trước theo số liệu tới hôm nay'**
+  String get planPreviewChipNoDate;
+
+  /// No description provided for @planOfficialChip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mốc chọn cách làm vụ tới'**
+  String get planOfficialChip;
+
+  /// No description provided for @choosePreviewLocked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn được từ {date}, khi tới mốc'**
+  String choosePreviewLocked(String date);
+
+  /// No description provided for @priorityQuick.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ưu tiên của bạn'**
+  String get priorityQuick;
+
+  /// No description provided for @scoreTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'So 3 cách làm'**
+  String get scoreTitle;
+
+  /// No description provided for @scoreTotal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Điểm hợp với ưu tiên'**
+  String get scoreTotal;
+
+  /// No description provided for @scoreWater.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nước cần cả vụ'**
+  String get scoreWater;
+
+  /// No description provided for @scoreSalt.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chịu mặn tới'**
+  String get scoreSalt;
+
+  /// No description provided for @scoreNitrogen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đạm để lại cho đất'**
+  String get scoreNitrogen;
+
+  /// No description provided for @scoreProfit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiền lời'**
+  String get scoreProfit;
+
+  /// No description provided for @scoreSoil.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lợi cho đất'**
+  String get scoreSoil;
+
+  /// No description provided for @scoreOutOf.
+  ///
+  /// In vi, this message translates to:
+  /// **'{score}/100'**
+  String scoreOutOf(String score);
+
+  /// No description provided for @scoreNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Điểm 0–100 do công thức của app tính từ các số trên theo ưu tiên của bạn, không phải số đo. Ô \"Chưa có số\" không được tính. Trọng số đang là tham số của nhóm, chờ cán bộ nông nghiệp duyệt.'**
+  String get scoreNote;
+
+  /// No description provided for @scoreSources.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nguồn: {sources}'**
+  String scoreSources(String sources);
+
+  /// No description provided for @srcPower.
+  ///
+  /// In vi, this message translates to:
+  /// **'NASA POWER · ô ~50 km'**
+  String get srcPower;
+
+  /// No description provided for @srcHls.
+  ///
+  /// In vi, this message translates to:
+  /// **'NASA HLS · 30 m, theo cụm ruộng'**
+  String get srcHls;
+
+  /// No description provided for @srcOpera.
+  ///
+  /// In vi, this message translates to:
+  /// **'NASA OPERA radar · 30 m'**
+  String get srcOpera;
+
+  /// No description provided for @srcSmap.
+  ///
+  /// In vi, this message translates to:
+  /// **'NASA SMAP · ô 9 km, cả vùng'**
+  String get srcSmap;
+
+  /// No description provided for @srcEcostress.
+  ///
+  /// In vi, this message translates to:
+  /// **'NASA ECOSTRESS · 70 m'**
+  String get srcEcostress;
+
+  /// No description provided for @srcDem.
+  ///
+  /// In vi, this message translates to:
+  /// **'NASA NASADEM · 30 m'**
+  String get srcDem;
 }
 
 class _AppLocalizationsDelegate
@@ -2232,9 +2364,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-    'an issue with the localizations generation tool. Please file an issue '
-    'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
-  );
+      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+      'an issue with the localizations generation tool. Please file an issue '
+      'on GitHub with a reproducible sample app and the gen-l10n configuration '
+      'that was used.');
 }

@@ -22,3 +22,18 @@ String diseaseReasonLine(AppLocalizations l, DiseaseRisk r) {
   if (r.bulletinIssued case final issued?) return l.diseaseBulletin(dm(issued));
   return l.diseaseSeasonOnly;
 }
+
+/// Short label of the satellite data behind an index, with its real resolution (POWER ~50 km, SMAP 9 km for the whole
+/// area, HLS 30 m read over the field cluster…), from the index's `sources`. Null when no NASA source is named.
+String? sourceLabel(AppLocalizations l, List<String> sources) {
+  final s = sources.join(' ');
+  final labels = [
+    if (s.contains('HLS')) l.srcHls,
+    if (s.contains('OPERA')) l.srcOpera,
+    if (s.contains('SMAP')) l.srcSmap,
+    if (s.contains('ECOSTRESS')) l.srcEcostress,
+    if (s.contains('NASADEM')) l.srcDem,
+    if (s.contains('POWER')) l.srcPower,
+  ];
+  return labels.isEmpty ? null : labels.join(' + ');
+}

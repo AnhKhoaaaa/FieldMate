@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -19,6 +20,7 @@ import 'package:app/platform/services.dart';
 import 'package:app/ui/map/geocoder.dart';
 import 'package:app/ui/app_shell.dart';
 import 'package:app/ui/map/map_config.dart';
+import 'package:app/ui/screens/plan_screen.dart';
 import 'package:app/ui/setup/setup_screen.dart';
 import 'package:app/ui/widgets/glass.dart';
 import 'package:app/ui/widgets/task_icon.dart';
@@ -389,13 +391,14 @@ void main() {
     expect(find.text('Chưa có số. Nhóm dữ liệu đang làm phần này.'), findsNWidgets(5));
   });
 
-  testWidgets('chưa tới mốc thì nút giữa báo ngày mốc mở', (tester) async {
+  testWidgets('chưa tới mốc thì nút giữa vẫn mở 3 cách làm, ghi xem trước và ngày mốc mở', (tester) async {
     _phone(tester);
     await tester.pumpWidget(_app(sampleData: false));
     await tester.pumpAndSettle();
     await tester.tap(_centerButton);
-    await tester.pump();
-    expect(find.text('Chưa tới lúc chọn cách làm vụ tới. Mốc mở khoảng 9/11.'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.byType(PlanScreen), findsOneWidget);
+    expect(find.text('Xem trước theo số liệu tới hôm nay · mốc chọn thật từ 9/11'), findsOneWidget);
   });
 
   testWidgets('tới mốc: nút giữa mở 3 cách làm do code xếp hạng, chọn được và lưu', (tester) async {
@@ -406,14 +409,36 @@ void main() {
     await tester.tap(_centerButton);
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('3 cách làm'), findsOneWidget);
-    expect(find.text('AI chưa dùng được, đây là mẫu câu soạn sẵn'), findsNothing);
+    expect(find.text('Mốc chọn cách làm vụ tới'), findsOneWidget);
+    expect(find.text('So 3 cách làm'), findsOneWidget);
+    expect(find.text('Ưu tiên của bạn'), findsOneWidget);
+    expect(find.textContaining('AI'), findsNothing);
     final choose = find.text('Chọn cách A');
     await _scrollTo(tester, choose);
     await tester.tap(choose);
     await tester.pumpAndSettle();
     expect((await decisions.forMilestone(DateTime(2026, 11, 30), DateTime(2026, 11, 10)))?.optionKey, 'A');
     expect(find.text('Đã chọn cách này'), findsOneWidget);
+  });
+
+  testWidgets('trước mốc: vẫn xem được 3 cách làm, ghi là xem trước, chưa chọn được; đổi ưu tiên ngay trên màn hình', (tester) async {
+    _phone(tester);
+    final profiles = MemoryFieldProfileStore(const FieldProfile(setupDone: true));
+    await tester.pumpWidget(_app(sampleData: false, day: DateTime(2026, 10, 1), profiles: profiles));
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(tester.element(find.byType(AppShell)));
+    unawaited(Navigator.of(tester.element(find.byType(AppShell))).push(MaterialPageRoute<void>(builder: (_) => const PlanScreen())));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Xem trước theo số liệu tới hôm nay'), findsOneWidget);
+    // The plan screen's own list (pushed over the tabs).
+    final list = find.descendant(of: find.byType(PlanScreen), matching: find.byType(Scrollable)).first;
+    await tester.scrollUntilVisible(find.textContaining('Chọn được từ 9/11'), 300, scrollable: list);
+    expect(find.text('Chọn cách A'), findsNothing);
+    await tester.scrollUntilVisible(find.text('Lời nhiều là chính'), -300, scrollable: list);
+    await tester.tap(find.text('Lời nhiều là chính'));
+    await tester.pumpAndSettle();
+    expect(container.read(fieldProfileProvider).value?.priority, 'loi_nhieu');
+    expect(find.text('Xếp theo ưu tiên của bạn: Lời nhiều là chính.'), findsNothing);
   });
 
   testWidgets('màn hình laptop: 3 cách làm xếp 3 cột, 4 tab nằm trong cột giữa, không tràn chữ', (tester) async {

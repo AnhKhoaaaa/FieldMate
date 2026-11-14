@@ -8,6 +8,8 @@ import '../../ai/plan_options.dart';
 import '../../app/providers.dart';
 import '../../core/clock.dart';
 import '../../data/decision_store.dart';
+import '../../data/models.dart';
+import '../../domain/decision.dart';
 import '../../knowledge/catalog.dart';
 import '../../l10n/app_localizations.dart';
 import '../format.dart';
@@ -25,10 +27,11 @@ class PlanScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    // The plans are computed by code in a few milliseconds; loading only covers reading the day's data.
     return ref
         .watch(planProvider)
         .when(
-          loading: () => const _Composing(),
+          loading: () => ScreenFrame(title: l.planTitle, children: const [ShimmerCard(height: 220), ShimmerCard(height: 320)]),
           error: (e, _) => ScreenFrame(
             title: l.planTitle,
             children: [EmptyCard(l.planFailed, icon: Icons.error_outline_rounded)],
@@ -36,37 +39,7 @@ class PlanScreen extends ConsumerWidget {
           data: (r) => r?.plan == null
               ? ScreenFrame(
                   title: l.planTitle,
-                  children: [
-                    EmptyCard(r == null ? l.planNotOpen : l.planFailed, icon: Icons.event_busy_rounded),
-                    if (r == null && ref.watch(demoModeProvider)) ...[
-                      const SizedBox(height: 16),
-                      GlassCard(
-                        padding: const EdgeInsets.all(16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Trải nghiệm mốc quyết định luân canh (Demo)',
-                              style: AppText.title.copyWith(fontSize: 16, fontWeight: FontWeight.w600),
-                            ),
-                            const SizedBox(height: 6),
-                            Text(
-                              'Hệ thống mở 3 chiến lược luân canh trước ngày gặt 21 ngày dựa trên dữ liệu viễn thám NASA (POWER, HLS, OPERA, SMAP). Bạn có thể nhảy nhanh tới mốc vụ Đông Xuân 2019-2020 để kiểm tra đối chiếu.',
-                              style: AppText.body.copyWith(color: AppColors.textMuted),
-                            ),
-                            const SizedBox(height: 12),
-                            LimeButton(
-                              icon: Icons.fast_forward_rounded,
-                              label: 'Tới mốc luân canh (16/12/2019)',
-                              onTap: () {
-                                ref.read(demoDayProvider.notifier).set(DateTime(2019, 12, 16));
-                              },
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ],
+                  children: [EmptyCard(l.planNotReady, icon: Icons.event_busy_rounded)],
                 )
               : _PlanView(result: r!),
         );
@@ -104,20 +77,33 @@ class _PlanViewState extends ConsumerState<_PlanView> {
     final priority = ref.watch(fieldProfileProvider).value?.priority ?? 'an_toan';
     final key = _viewing ?? decided ?? 'A';
     final option = plan.options.where((o) => o.key == key).firstOrNull ?? plan.options.first;
-    final harvestOn = day?.decision?.harvestOn;
+    final data = day?.indices;
+    // Before the milestone opens the plans are a preview: same engine, data up to today, but the choice waits.
+    final milestone =
+        day?.decision ?? (data == null || catalog == null ? null : milestoneFor(data.season, leadDays: catalog.decisionLeadDays));
+    final harvestOn = milestone?.harvestOn;
+    final canChoose = day?.decision != null;
     final wide = MediaQuery.sizeOf(context).width >= AppWidth.planColumns;
     return ScreenFrame(
       title: [l.planTitle, if (plan.nextSeasonName != null) plan.nextSeasonName!].join(' · '),
       maxWidth: wide ? AppWidth.plans : AppWidth.content,
       children: [
-        Text(l.planRankedBy(priority == 'loi_nhieu' ? l.priorityProfit : l.prioritySafe), style: AppText.label),
+        if (plan.isSimulationPreview)
+          DotChip(
+            color: AppColors.info,
+            label: milestone == null ? l.planPreviewChipNoDate : l.planPreviewChip(dm(milestone.opensOn)),
+          )
+        else
+          DotChip(color: AppColors.lime, label: l.planOfficialChip),
+        _PrioritySwitch(priority: priority),
+        _ScoreTable(plan: plan, catalog: catalog),
         if (wide)
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               for (final (i, o) in plan.options.indexed) ...[
                 if (i > 0) const SizedBox(width: AppSpace.gap),
-                Expanded(child: _detail(l, o, catalog, decided, harvestOn)),
+                Expanded(child: _detail(l, o, catalog, decided, harvestOn, canChoose, milestone?.opensOn, data)),
               ],
             ],
           )
@@ -138,7 +124,7 @@ class _PlanViewState extends ConsumerState<_PlanView> {
               ],
             ],
           ),
-          _detail(l, option, catalog, decided, harvestOn),
+          _detail(l, option, catalog, decided, harvestOn, canChoose, milestone?.opensOn, data),
         ],
         // Tapping the "Code đã kiểm" card expands how it was checked and the 6 rules.
         const _RulesCard(),
@@ -154,6 +140,9 @@ class _PlanViewState extends ConsumerState<_PlanView> {
     KnowledgeCatalog? catalog,
     String? decided,
     DateTime? harvestOn,
+    bool canChoose,
+    DateTime? opensOn,
+    DailyIndices? data,
   ) => GlassCard(
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -172,7 +161,12 @@ class _PlanViewState extends ConsumerState<_PlanView> {
               children: [
                 TermText(e.text),
                 const SizedBox(height: 4),
-                IndexTag(catalog?.indicatorName(e.index) ?? e.index),
+                IndexTag(
+                  [
+                    catalog?.indicatorName(e.index) ?? e.index,
+                    if (sourceLabel(l, data?[e.index]?.sources ?? const []) case final src?) src,
+                  ].join(' · '),
+                ),
               ],
             ),
           ),
@@ -203,6 +197,11 @@ class _PlanViewState extends ConsumerState<_PlanView> {
         const SizedBox(height: 18),
         if (option.key == decided)
           DotChip(color: AppColors.lime, label: l.optionChosen)
+        else if (!canChoose)
+          DotChip(
+            color: AppColors.info,
+            label: opensOn == null ? l.planPreviewChipNoDate : l.choosePreviewLocked(dm(opensOn)),
+          )
         else
           LimeButton(
             expand: true,
@@ -426,74 +425,128 @@ class _RulesCardState extends State<_RulesCard> {
 }
 
 /// AI drafting wait screen (design doc §8.9), modeled on the reference's leaf analysis screen.
-class _Composing extends StatefulWidget {
-  const _Composing();
+
+/// "An toàn là chính" / "Lời nhiều là chính" right on the plan screen: changing it ranks the plans again at once,
+/// since the score weights depend on it (domain/rotation_engine.dart).
+class _PrioritySwitch extends ConsumerWidget {
+  const _PrioritySwitch({required this.priority});
+
+  final String priority;
 
   @override
-  State<_Composing> createState() => _ComposingState();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    Future<void> pick(String p) async {
+      final profile = ref.read(fieldProfileProvider).value;
+      if (profile == null || profile.priority == p) return;
+      await ref.read(fieldProfileProvider.notifier).save(profile.copyWith(priority: p));
+    }
+
+    Widget option(String p, String label) => Expanded(
+      child: OptionButton(label: label, selected: priority == p, onTap: () => pick(p)),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(l.priorityQuick, style: AppText.label),
+        const SizedBox(height: 6),
+        Row(
+          children: [
+            option('an_toan', l.prioritySafe),
+            const SizedBox(width: 8),
+            option('loi_nhieu', l.priorityProfit),
+          ],
+        ),
+      ],
+    );
+  }
 }
 
-class _ComposingState extends State<_Composing> {
-  static const _ticks = 10;
-  int _filled = 1;
-  Timer? _timer;
+/// Comparison of the 3 plans on the score axes: the overall score for the farmer's priority, then the sourced number
+/// behind each axis. A missing number says so; the note under the table says the score is computed, not measured.
+class _ScoreTable extends StatelessWidget {
+  const _ScoreTable({required this.plan, required this.catalog});
 
-  @override
-  void initState() {
-    super.initState();
-    _timer = Timer.periodic(const Duration(milliseconds: 500), (_) => setState(() => _filled = _filled % _ticks + 1));
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
+  final PlanOptions plan;
+  final KnowledgeCatalog? catalog;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final pad = MediaQuery.paddingOf(context);
-    return Scaffold(
-      backgroundColor: AppColors.bgBottom,
-      body: AppBackground(
-        asset: 'assets/images/nen-ngang.webp',
-        blur: 22,
-        child: Padding(
-          padding: EdgeInsets.fromLTRB(AppSpace.gutter, pad.top + 8, AppSpace.gutter, pad.bottom + 16),
-          child: Column(
+    String axisText(PlanOption o, ScoreAxisId id) {
+      final a = o.score?.axis(id);
+      if (a == null || a.value == null) return l.noNumber;
+      return '${vnNum(a.value!)} ${a.unit ?? ''}'.trim();
+    }
+
+    String totalText(PlanOption o) {
+      final t = o.score?.total;
+      return t == null ? l.noNumber : l.scoreOutOf('${t.round()}');
+    }
+
+    String soilText(PlanOption o) {
+      final s = o.score?.axis(ScoreAxisId.soil)?.score;
+      return s == null ? l.noNumber : l.scoreOutOf('${s.round()}');
+    }
+
+    final rows = <(String, String Function(PlanOption))>[
+      (l.scoreTotal, totalText),
+      (l.scoreWater, (o) => axisText(o, ScoreAxisId.water)),
+      (l.scoreSalt, (o) => axisText(o, ScoreAxisId.salinity)),
+      (l.scoreNitrogen, (o) => axisText(o, ScoreAxisId.soil)),
+      (l.scoreSoil, soilText),
+      (l.scoreProfit, (o) => axisText(o, ScoreAxisId.profit)),
+    ];
+    final sources = {
+      for (final o in plan.options)
+        for (final a in o.score?.axes ?? const <ScoreAxis>[])
+          if (a.source case final s? when s.isNotEmpty) s,
+    };
+    Widget cell(String text, {bool head = false, bool strong = false}) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
+      child: Text(
+        text,
+        style: (head ? AppText.label : AppText.body).copyWith(
+          color: head ? AppColors.lime : AppColors.text,
+          fontWeight: strong ? FontWeight.w600 : null,
+          fontSize: head ? null : 14,
+        ),
+      ),
+    );
+    return GlassCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l.scoreTitle, style: AppText.title.copyWith(fontSize: 18)),
+          const SizedBox(height: 8),
+          Table(
+            columnWidths: const {0: FlexColumnWidth(1.4)},
+            defaultVerticalAlignment: TableCellVerticalAlignment.middle,
             children: [
-              Align(
-                alignment: Alignment.centerLeft,
-                child: CircleIconButton(
-                  icon: Icons.arrow_back_rounded,
-                  tooltip: l.back,
-                  onTap: () => Navigator.of(context).maybePop(),
-                ),
+              TableRow(
+                children: [
+                  cell('', head: true),
+                  for (final o in plan.options) cell('${o.key} · ${catalog?.crops[o.crop]?.name ?? o.crop}', head: true),
+                ],
               ),
-              const Spacer(),
-              Container(
-                width: 220,
-                height: 220,
-                decoration: BoxDecoration(
-                  color: const Color(0x26FFFFFF),
-                  borderRadius: BorderRadius.circular(28),
-                  border: Border.all(color: Colors.white, width: 2),
+              for (final (i, (label, value)) in rows.indexed)
+                TableRow(
+                  decoration: BoxDecoration(
+                    border: Border(top: BorderSide(color: AppColors.glassBorder, width: i == 0 ? 0 : 0.5)),
+                  ),
+                  children: [cell(label), for (final o in plan.options) cell(value(o), strong: i == 0)],
                 ),
-                child: const Icon(Icons.agriculture_rounded, size: 84, color: AppColors.lime),
-              ),
-              const SizedBox(height: 22),
-              SegmentTicks(count: _ticks, filled: _filled),
-              const SizedBox(height: 16),
-              LimeButton(soft: true, icon: Icons.auto_awesome_rounded, label: l.composing, onTap: () {}),
-              const SizedBox(height: 10),
-              Text(l.composingHint, style: AppText.label, textAlign: TextAlign.center),
-              const Spacer(),
-              GlassBarButton(label: l.later, onTap: () => Navigator.of(context).maybePop()),
             ],
           ),
-        ),
+          const SizedBox(height: 8),
+          Text(l.scoreNote, style: AppText.caption.copyWith(color: AppColors.textSecondary)),
+          if (sources.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Text(l.scoreSources(sources.join('; ')), style: AppText.caption.copyWith(color: AppColors.textSecondary)),
+          ],
+        ],
       ),
     );
   }
 }
+

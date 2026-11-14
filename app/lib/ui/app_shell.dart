@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app/providers.dart';
-import '../domain/decision.dart';
 import '../l10n/app_localizations.dart';
-import 'format.dart';
 import 'demo_bar.dart';
 import 'navigation.dart';
 import 'open_target.dart';
@@ -103,7 +101,6 @@ class _NavBar extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final tab = ref.watch(shellTabProvider);
     final result = ref.watch(todayResultProvider).value;
-    final decisionOpen = result?.decision != null;
     final pending = result?.decisionPending ?? false;
     Widget item(ShellTab t, Widget Function(Color color) icon, String label, {bool dot = false}) => Expanded(
       child: _NavItem(
@@ -140,22 +137,8 @@ class _NavBar extends ConsumerWidget {
             ),
             Positioned(
               top: 0,
-              child: _CenterButton(
-                enabled: decisionOpen,
-                tooltip: l.planTitle,
-                onTap: () {
-                  if (decisionOpen) {
-                    openPlan(context);
-                    return;
-                  }
-                  final data = result?.indices;
-                  final catalog = ref.read(catalogProvider).value;
-                  final m = milestoneFor(data?.season, leadDays: catalog?.decisionLeadDays ?? 21);
-                  ScaffoldMessenger.of(context)
-                    ..hideCurrentSnackBar()
-                    ..showSnackBar(SnackBar(content: Text(m == null ? l.decisionUnknown : l.decisionNotYet(dm(m.opensOn)))));
-                },
-              ),
+              // Opens the 3 plans every day of the year; before the milestone the screen marks them as a preview.
+              child: _CenterButton(tooltip: l.planTitle, onTap: () => openPlan(context)),
             ),
           ],
         ),
@@ -215,29 +198,25 @@ class _NavItem extends StatelessWidget {
   }
 }
 
-/// Round lime button in the middle (like the reference design's scan button): opens the 3 plans. Faded before the milestone.
+/// Round lime button in the middle (like the reference design's scan button): opens the 3 plans.
 class _CenterButton extends StatelessWidget {
-  const _CenterButton({required this.enabled, required this.onTap, required this.tooltip});
+  const _CenterButton({required this.onTap, required this.tooltip});
 
-  final bool enabled;
   final VoidCallback onTap;
   final String tooltip;
 
   @override
   Widget build(BuildContext context) => Tooltip(
     message: tooltip,
-    child: Opacity(
-      opacity: enabled ? 1 : 0.5,
-      child: Material(
-        color: AppColors.lime,
-        shape: const CircleBorder(side: BorderSide(color: Color(0x33000000), width: 4)),
-        elevation: 0,
-        child: InkWell(
-          customBorder: const CircleBorder(),
-          onTap: onTap,
-          // The middle button keeps Material's fork icon (bold, easy to see on lime).
-          child: const SizedBox(width: 60, height: 60, child: Icon(Icons.call_split_rounded, color: AppColors.onLime, size: 28)),
-        ),
+    child: Material(
+      color: AppColors.lime,
+      shape: const CircleBorder(side: BorderSide(color: Color(0x33000000), width: 4)),
+      elevation: 0,
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onTap,
+        // The middle button keeps Material's fork icon (bold, easy to see on lime).
+        child: const SizedBox(width: 60, height: 60, child: Icon(Icons.call_split_rounded, color: AppColors.onLime, size: 28)),
       ),
     ),
   );
