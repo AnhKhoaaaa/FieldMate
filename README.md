@@ -1,0 +1,155 @@
+# FieldMate: Space-Powered Cropping Assistant for Climate-Adaptive Agriculture
+
+[![NASA Space Apps Challenge](https://img.shields.io/badge/NASA%20Space%20Apps%20Challenge-2026-0B3D91?style=for-the-badge&logo=nasa&logoColor=white)](https://www.spaceappschallenge.org/2026/challenges/adapting-farms-with-nasa-data/)
+[![Challenge](https://img.shields.io/badge/Challenge-Field%20Shift%3A%20Adapting%20Farms%20with%20NASA%20Data-107C41?style=for-the-badge)](https://www.spaceappschallenge.org/2026/challenges/adapting-farms-with-nasa-data/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+[![Flutter](https://img.shields.io/badge/Flutter-3.44+-02569B?style=for-the-badge&logo=flutter&logoColor=white)](app/)
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](pipeline/)
+[![NASA Earthdata](https://img.shields.io/badge/NASA-Earthdata%20Integrated-0B3D91?style=for-the-badge&logo=nasa&logoColor=white)](https://earthdata.nasa.gov/)
+[![CI Status](https://img.shields.io/badge/CI-Automated%20Validation-green?style=for-the-badge&logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
+
+> **FieldMate** is a proactive mobile assistant tailored for smallholder farmers in vulnerable agricultural deltas (demonstrated across the Mekong Delta, Vietnam). By synthesizing multi-mission NASA Earth observation data with local agronomic bulletins, FieldMate autonomously tracks crop phenology, issues early warnings for weather extremes and plant disease outbreaks, maintains a multi-season "Soil Health Ledger", and recommends 3 climate-adaptive crop rotation pathways before the end of each season.
+
+---
+
+## 🛰️ Challenge Alignment: Field Shift
+
+* **Competition:** [NASA Space Apps Challenge 2026](https://www.spaceappschallenge.org/)
+* **Challenge:** [Field Shift: Adapting Farms with NASA Data](https://www.spaceappschallenge.org/2026/challenges/adapting-farms-with-nasa-data/)
+* **Target Users:** Smallholder rice and cash-crop farmers vulnerable to seasonal drought, saltwater intrusion, and climatic volatility.
+* **Core Principle:** *"NASA Data First, Local Knowledge Grounded, Zero-Friction Input for Farmers."* Farmers do not manually enter complex parameters or take leaf photos; they simply drag a polygon boundary over satellite imagery during initial setup and passively receive actionable morning bulletins and lock-screen widget updates.
+
+---
+
+## 🌟 Key Capabilities
+
+```
+  ┌─────────────────┐       ┌─────────────────┐       ┌─────────────────┐
+  │  NASA Earthdata │ ────▶ │ Pipeline Engine │ ────▶ │  Contracts JSON │
+  │ (POWER/HLS/etc) │       │ (Indices/Rules) │       │ (Version 0.1.1) │
+  └─────────────────┘       └─────────────────┘       └─────────────────┘
+                                                               │
+                                                               ▼
+  ┌─────────────────┐       ┌─────────────────┐       ┌─────────────────┐
+  │ Farmer Screen   │ ◀──── │ Mobile App Core │ ◀──── │  AI Recommender │
+  │ Widget & Alerts │       │ (Flutter/SQLite)│       │  (Gemini API)   │
+  └─────────────────┘       └─────────────────┘       └─────────────────┘
+```
+
+1. **Adaptive Crop Rotation (3 AI-Synthesized Pathways):**
+   * 3–4 weeks prior to harvest, FieldMate evaluates soil moisture, temperature accumulation, and historical risk to propose **3 clear pathways** (e.g., maintaining rice vs. shifting to green beans or sweet corn).
+   * Recommendations are grounded in strict agronomic transition rules and validated by 6 algorithmic safety guardrails.
+2. **Satellite-Derived "Soil Ledger" (*Sổ Đất*):**
+   * Automatically reconstructs up to 15 seasons of plot history from optical (HLS) and SAR (OPERA RTC-S1) backscatter.
+   * Tracks annual fallow days, cropping intensity, crop group classifications, and historical flood/dry frequencies.
+3. **Pre-Emptive Disease & Extreme Weather Forecasts:**
+   * Predicts fungal and bacterial risks (e.g., Rice Blast, Bacterial Leaf Blight, Sheath Blight) before symptoms emerge, combining NASA POWER microclimate trends, 5-day humidity forecasts, and local plant protection bulletins.
+4. **Zero-Burden User Experience:**
+   * One-touch plot selection with satellite polygon snapping (`flutter_map` + Esri World Imagery).
+   * Android Glance home/lock-screen widgets (2×2, 4×2, and 4×3 formats) for glanceable status without opening the app.
+   * Big-font mode (1.25x scaling) and simplified folk-language explanations for elderly farmers.
+
+---
+
+## 📡 NASA Earth Observations & Datasets
+
+| Dataset | Sensor / Platform | Spatial / Temporal Resolution | Project Application |
+|---|---|---|---|
+| **NASA POWER** | MERRA-2, GEOS FP-IT | 0.5° × 0.5° / Daily (30-year climate norm) | Daily precipitation, T2M, RH2M, solar radiation, growing degree days (GDD). |
+| **HLS (Harmonized Landsat Sentinel)** | Landsat 8/9 OLI, Sentinel-2 MSI | 30 m / 2–3 days | NDVI, EVI, NDWI, LSWI phenology tracking, and green-up detection. |
+| **OPERA RTC-S1** | Sentinel-1 SAR (C-band) | 30 m / 6–12 days | All-weather, cloud-penetrating radar backscatter (VV, VH) for flooding and rice water monitoring. |
+| **SMAP L4** | Soil Moisture Active Passive | 9 km / 3-hourly | Root-zone soil moisture anomaly, water deficit, and drought stress assessment. |
+| **ECOSTRESS** | ISS Thermal Radiometer | 70 m / Irregular (overpass) | Evaporative Stress Index (ESI) secondary validation for dry-season cash crops. |
+| **NASADEM** | SRTM radar reprocessing | 30 m / Static elevation | Relative topographic elevation and micro-depression drainage profiling. |
+
+---
+
+## 🗂️ Project Modules & Team Division
+
+The codebase is partitioned into decoupled modules adhering to standard data contracts, allowing parallel development:
+
+```text
+├── .github/                  # CI/CD Workflows & Pull Request templates
+├── app/                      # Flutter Android client & Kotlin Glance widgets
+├── pipeline/                 # Python NASA Earthdata ingestion & index engines
+├── ai/                       # AI prompts, Gemini client specs, and 6-rule validation testbed
+├── knowledge/                # Agronomic database: crop catalog, transition rules, disease library
+├── contracts/                # Unified JSON Schemas & data contract examples (v0.1.1)
+├── submission/               # Space Apps pitch deck, video scripts, project page assets
+├── web-fallback/             # Static web simulator mirror for presentation fallback
+└── docs/                     # Comprehensive Vietnamese deep-dive technical specifications
+```
+
+| Module | Primary Directory | Lead Role | Core Responsibilities |
+|---|---|---|---|
+| **NASA Pipeline** | `pipeline/` | **Dev1** | Earthdata Login/AppEEARS integration, NASA POWER/HLS/OPERA ingestion, daily execution runner. |
+| **Indices & Contracts**| `pipeline/indices/`, `contracts/` | **Dev2** | Phenology, disease risk, soil ledger computation, JSON schema maintenance. |
+| **App Core & AI** | `app/lib/`, `ai/` | **Dev3** | Flutter project setup, SQLite caching, WorkManager background sync, Gemini 3-option AI generation. |
+| **UI & Widgets** | `app/lib/ui/`, `app/android/` | **Dev4** | 4-tab UI, polygon farm selection, Jetpack Glance widgets, static web backup mirror. |
+| **Agronomy Lead** | `knowledge/` | **Agronomy** | Crop database, crop rotation matrix, disease thresholds, local Mekong Delta bulletins. |
+| **Submission Lead** | `submission/` | **Submission** | Space Apps project page, 7-scene presentation script, video recording, demo testing. |
+
+---
+
+## 📋 Data Contracts (v0.1.1)
+
+To ensure seamless coordination between pipeline and mobile engineers, all inter-module boundaries are governed by formal JSON Schemas located in [`contracts/`](contracts/README.md):
+
+* **[`daily-indices.schema.json`](contracts/daily-indices.schema.json)**: Daily plot payload containing 25+ indices, crop classification, peer group comparison, disease risk scores, and 5-day weather forecast.
+* **[`field.example.json`](contracts/field.example.json)**: Boundary polygon geometry (`boundary.corners`), center coordinates, area, and farmer-reported priors.
+* **[`plan-options.schema.json`](contracts/plan-options.schema.json)**: AI-generated 3 rotation strategies (`A`, `B`, `C`) with evidence citations, calendar, and soil benefits.
+* **[`demo-manifest.schema.json`](contracts/demo-manifest.schema.json)**: 365-day historical replay manifest for the Trà Cú demo plot (historical 2019–2020 drought/salinity season).
+* **[`web-snapshot.schema.json`](contracts/web-snapshot.schema.json)**: Serialized widget and notification states for the web fallback simulator.
+
+---
+
+## 🚀 Quickstart & Setup Guide
+
+### 1. Prerequisites
+* **Python**: 3.11+
+* **Flutter**: 3.44+ (Dart 3.12+)
+* **Android Studio**: Android SDK (API 26+), JDK 17+
+* **NASA Earthdata Account**: Free registration at [urs.earthdata.nasa.gov](https://urs.earthdata.nasa.gov/)
+
+### 2. Validating Contracts
+Validate all JSON schemas and mock payloads locally:
+```bash
+python -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+pip install jsonschema
+python -c "
+import json, jsonschema
+schema = json.load(open('contracts/daily-indices.schema.json'))
+data = json.load(open('contracts/daily-indices.example.json'))
+jsonschema.validate(data, schema)
+print('Contracts validated successfully!')
+"
+```
+
+### 3. Module Development Guides
+Refer to the dedicated documentation in each module:
+* **Mobile Client**: Read [`app/README.md`](app/README.md)
+* **Data Pipeline**: Read [`pipeline/README.md`](pipeline/README.md)
+* **AI Evaluation**: Read [`ai/README.md`](ai/README.md)
+* **Agronomic Knowledge**: Read [`knowledge/README.md`](knowledge/README.md)
+* **Detailed Technical Specs (Vietnamese)**: Read [`docs/01-y-tuong/he-thong-hoa-y-tuong.md`](docs/01-y-tuong/he-thong-hoa-y-tuong.md)
+
+---
+
+## 🛠️ Contribution & Pull Request Workflow
+
+We maintain a strict code collaboration model to guarantee build stability:
+1. **Branch Naming**: `<module>/<feature-name>` (e.g., `pipeline/power-ingest`, `app/glance-widget`, `knowledge/rice-blast`).
+2. **Commit Standard**: `[module] brief description in present tense` (e.g., `[pipeline] ingest T2M and RH2M from POWER`).
+3. **No Secrets Policy**: Never commit `.env`, `.netrc`, keystores, or raw heavy HDF5/GeoTIFF files (enforced by [`.gitignore`](.gitignore)).
+4. **Pull Requests**: Open PR against `main` using the [Pull Request Template](.github/pull_request_template.md).
+
+For complete guidelines, see [**CONTRIBUTING.md**](CONTRIBUTING.md).
+
+---
+
+## ⚖️ License & Acknowledgments
+
+* **Code License:** Distributed under the [MIT License](LICENSE).
+* **Data Sources:** We gratefully acknowledge NASA Earth Science Division, NASA POWER Project, LP DAAC, ASF DAAC, GES DISC, and ESA Copernicus for open satellite data access.
+* **Special Thanks:** Vietnam Southern Institute of Water Resources Research (SIWRR) and local agricultural extension centers across the Mekong Delta for ground-truth reference data.
