@@ -1153,7 +1153,7 @@
     }
   },
   "rankingTitle": "Xếp hạng mọi cách làm",
-  "rankingHint": "Theo 4 thanh ở trên. Cách bị khóa là cách bảng luân canh không cho làm với ruộng hôm nay.",
+  "rankingHint": "Điểm theo 4 thanh ở trên, cao xếp trước. Cách B và C là 2 cách điểm cao nhất có đủ số. Cách lỡ lịch gieo hoặc bị khóa nằm cuối.",
   "rankingLocked": "Bị khóa: {reason}",
   "@rankingLocked": {
     "placeholders": {
@@ -1162,7 +1162,7 @@
       }
     }
   },
-  "rankingWait": "Phải chờ tới {date} mới gieo được",
+  "rankingWait": "Lỡ lịch gieo vụ này, phải chờ tới {date}",
   "@rankingWait": {
     "placeholders": {
       "date": {
@@ -1178,6 +1178,7 @@
       }
     }
   },
+  "rankingSameAsCurrent": "Cùng số với cách đang làm, chỉ khác lịch gieo",
   "rankingPlan": "Cách {key}",
   "@rankingPlan": {
     "placeholders": {

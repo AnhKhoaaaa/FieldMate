@@ -1388,7 +1388,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get rankingHint =>
-      'Theo 4 thanh ở trên. Cách bị khóa là cách bảng luân canh không cho làm với ruộng hôm nay.';
+      'Điểm theo 4 thanh ở trên, cao xếp trước. Cách B và C là 2 cách điểm cao nhất có đủ số. Cách lỡ lịch gieo hoặc bị khóa nằm cuối.';
 
   @override
   String rankingLocked(String reason) {
@@ -1397,13 +1397,17 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String rankingWait(String date) {
-    return 'Phải chờ tới $date mới gieo được';
+    return 'Lỡ lịch gieo vụ này, phải chờ tới $date';
   }
 
   @override
   String rankingMissing(String axes) {
     return 'Thiếu số: $axes';
   }
+
+  @override
+  String get rankingSameAsCurrent =>
+      'Cùng số với cách đang làm, chỉ khác lịch gieo';
 
   @override
   String rankingPlan(String key) {

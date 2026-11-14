@@ -1827,7 +1827,7 @@
     "nitrogen_points_per_kg": 0.5,
     "nitrogen_max_points": 30,
     "rotation_points": 20,
-    "max_wait_days": 45,
+    "max_wait_days": 90,
     "axis_names": {
       "water": "nhu cầu nước",
       "salinity": "sức chịu mặn",

@@ -788,12 +788,13 @@ class _RankingCard extends StatelessWidget {
     final names = _axisNames(l);
     var place = 0;
     Widget row(RankedStrategy r) {
-      final open = !r.locked;
+      final open = r.placed;
       if (open) place++;
       final notes = [
         if (r.locked) l.rankingLocked(r.lockReasons.join(' ')),
         if (r.waitUntil case final d?) l.rankingWait(dm(d)),
-        if (open && r.missingAxes.isNotEmpty) l.rankingMissing(r.missingAxes.map((a) => names[a]!).join(', ')),
+        if (!r.locked && r.missingAxes.isNotEmpty) l.rankingMissing(r.missingAxes.map((a) => names[a]!).join(', ')),
+        if (r.sameNumbersAsCurrent) l.rankingSameAsCurrent,
       ];
       final inPlan = r.planKey != null;
       return Padding(
@@ -853,7 +854,9 @@ class _RankingCard extends StatelessWidget {
           Text(l.rankingTitle, style: AppText.title.copyWith(fontSize: 18)),
           const SizedBox(height: 2),
           Text(l.rankingHint, style: AppText.caption.copyWith(color: AppColors.textSecondary)),
-          for (final r in plan.ranking) row(r),
+          // Strategies that can be sown this season, by score; then the ones that miss their window or are locked.
+          for (final r in plan.ranking.where((r) => r.placed)) row(r),
+          for (final r in plan.ranking.where((r) => !r.placed)) row(r),
         ],
       ),
     );

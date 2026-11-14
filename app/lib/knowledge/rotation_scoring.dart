@@ -146,8 +146,8 @@ class RotationScoring {
   /// Soil axis: points added when the rotation table suggests switching crops (same crop: taken off).
   final double rotationPoints;
 
-  /// A plan whose sowing must wait longer than this after the earliest possible day ranks after the plans that can
-  /// start on time (its planting window is still far away).
+  /// A strategy whose sowing must wait longer than this after the earliest possible day misses its planting window this
+  /// season: it is listed apart, without a place, and offered as B or C only when nothing else is left.
   final int maxWaitDays;
 
   /// Farmer-facing name of each axis, for information-gap sentences.

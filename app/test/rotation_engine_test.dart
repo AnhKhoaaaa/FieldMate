@@ -122,6 +122,25 @@ void main() {
     expect(plan.options[1].calendar!.sow.isBefore(DateTime(2026, 12, 6)), isTrue);
   });
 
+  test('xếp theo điểm: cao xếp trước; B, C là 2 cách điểm cao nhất có đủ số, không lấy giống lúa chung số với A', () {
+    final c = _catalog(), d = _data();
+    for (final (today, harvest) in [
+      (DateTime(2026, 11, 10), DateTime(2026, 11, 30)),
+      // Before Thu Đông harvest: only rice can be sown soon, the dry-season crops wait about 3 months.
+      (DateTime(2026, 8, 1), DateTime(2026, 8, 20)),
+    ]) {
+      final plan = _plan(c, d, today: today, harvestOn: harvest);
+      final placed = plan.ranking.where((r) => r.placed && r.missingAxes.isEmpty).toList();
+      for (var i = 1; i < placed.length; i++) {
+        expect(placed[i - 1].total!, greaterThanOrEqualTo(placed[i].total!), reason: '$harvest');
+      }
+      final bc = plan.ranking.where((r) => r.planKey == 'B' || r.planKey == 'C').toList();
+      expect(bc.every((r) => !r.sameNumbersAsCurrent && r.missingAxes.isEmpty), isTrue, reason: '$harvest');
+      final best = placed.where((r) => r.planKey != 'A').take(2).map((r) => r.strategyId);
+      expect(bc.map((r) => r.strategyId), unorderedEquals(best), reason: '$harvest');
+    }
+  });
+
   test('mặn đo ở kênh 1,6‰: khóa đậu xanh và dưa hấu, lúa có câu rủi ro, xếp hạng ghi lý do khóa', () {
     final plan = _plan(_catalog(), _data(salinity: 1.6));
     final locked = {for (final r in plan.ranking.where((r) => r.locked)) r.crop: r.lockReasons.join()};

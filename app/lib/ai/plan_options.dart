@@ -101,6 +101,7 @@ class RankedStrategy {
     this.lockReasons = const [],
     this.waitUntil,
     this.missingAxes = const [],
+    this.sameNumbersAsCurrent = false,
   });
 
   final String strategyId;
@@ -116,9 +117,15 @@ class RankedStrategy {
   /// Why the rotation table locks this branch today; empty when open.
   final List<String> lockReasons;
 
-  /// Earliest sowing day when it is far after the harvest (planting window not open yet).
+  /// Earliest sowing day when the strategy misses its planting window this season (too far after the harvest).
   final DateTime? waitUntil;
   final List<ScoreAxisId> missingAxes;
+
+  /// A variety of the current crop without its own numbers: same score as plan A, only the calendar differs.
+  final bool sameNumbersAsCurrent;
+
+  /// Ranked with a place number: open, sowable this season.
+  bool get placed => !locked && waitUntil == null;
 
   bool get locked => lockReasons.isNotEmpty;
 }

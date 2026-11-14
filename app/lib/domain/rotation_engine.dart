@@ -27,10 +27,14 @@ class _Candidate {
   /// The measured canal salinity has reached what this crop tolerates.
   bool salinityReached = false;
 
-  /// Sowing has to wait for a planting window that opens far after the harvest.
+  /// The crop misses its planting window this season: sowing would wait longer than the knowledge base allows.
   bool late = false;
 
   bool get isCurrent => variant?.isCurrent ?? false;
+
+  /// A variety of the current crop with no numbers of its own (e.g. early-sown rice): it scores exactly like plan A,
+  /// so it is ranked but not offered as B or C.
+  bool sameNumbersAsCurrent = false;
   bool get locked => branch.status == BranchStatus.locked;
 }
 
@@ -103,15 +107,20 @@ PlanOptions? composeRotationPlan({
   if (!pool.contains(current) || pool.length < 3) return null;
 
   _score(pool, data, scoring, weights, currentCrop);
-  final others = pool.where((c) => c != current).toList();
-  // Ties keep the knowledge-base order.
-  final order = {for (final (i, c) in others.indexed) c: i};
-  others.sort((a, b) => _compare(a, b) ?? order[a]!.compareTo(order[b]!));
-
-  final chosen = [current, ...others.take(2)];
+  for (final c in pool) {
+    c.sameNumbersAsCurrent = !c.isCurrent && c.crop.id == currentCrop && c.variant?.profile == null;
+  }
+  // Highest score first; ties keep the knowledge-base order.
+  final order = {for (final (i, c) in pool.indexed) c: i};
+  final ranked = [...pool]..sort((a, b) => _compare(a, b) ?? order[a]!.compareTo(order[b]!));
+  // B and C: the two best other strategies that can be sown this season and have every number; when fewer than two
+  // exist, the next ones in the ranking fill in.
+  bool fits(_Candidate c) => !c.late && c.score.missingAxes.isEmpty && !c.sameNumbersAsCurrent;
+  final others = ranked.where((c) => c != current).toList();
+  final picks = [...others.where(fits), ...others.where((c) => !fits(c))].take(2);
+  final chosen = [current, ...picks];
   final keys = {for (final (i, c) in chosen.indexed) c: ['A', 'B', 'C'][i]};
   String title(_Candidate c) => c.variant?.title ?? (scoring.genericTitle ?? '{crop}').replaceAll('{crop}', c.crop.name);
-  final ranked = [...pool]..sort((a, b) => _compare(a, b) ?? 0);
   final window = current.crop.sowWindows.where((w) => w.contains(current.calendar.sow)).firstOrNull;
   return PlanOptions(
     fieldId: data.fieldId,
@@ -130,6 +139,7 @@ PlanOptions? composeRotationPlan({
           planKey: keys[c],
           waitUntil: c.late ? c.calendar.sow : null,
           missingAxes: c.score.missingAxes,
+          sameNumbersAsCurrent: c.sameNumbersAsCurrent,
         ),
       for (final c in candidates)
         if (c.locked) RankedStrategy(strategyId: c.id, crop: c.crop.id, title: title(c), lockReasons: c.branch.lockReasons),
@@ -140,8 +150,8 @@ PlanOptions? composeRotationPlan({
   );
 }
 
-/// Ranking order: plans that can start on time first, then plans with a number on every axis (a total over fewer
-/// axes is not comparable), then the highest score. Null when the two are equal on all three.
+/// Ranking order: strategies that can be sown this season first, then those with a number on every axis (a total
+/// over fewer axes is not comparable), then the highest score. Null when equal on all three.
 int? _compare(_Candidate a, _Candidate b) {
   if (a.late != b.late) return a.late ? 1 : -1;
   final fa = a.score.missingAxes.isEmpty, fb = b.score.missingAxes.isEmpty;
@@ -165,7 +175,8 @@ bool _setCalendar(_Candidate c, {required DateTime harvestOn, required DateTime 
   final fallow = math.max(c.variant?.fallowDays ?? 0, c.branch.transition.minFallowDays);
   final afterHarvest = _addDays(harvestOn, fallow);
   final earliest = afterHarvest.isAfter(today) ? afterHarvest : _addDays(today, 1);
-  final sow = _nextInWindow(c.crop, earliest);
+  // Resting the land starts right after the harvest: its "window" in the table is when resting helps, not a sowing date.
+  final sow = c.crop.isFallow ? earliest : _nextInWindow(c.crop, earliest);
   if (sow == null) return false;
   c.late = _days(earliest, sow) > maxWaitDays;
   c.calendar = PlanCalendar(

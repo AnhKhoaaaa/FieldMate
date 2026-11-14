@@ -2383,7 +2383,7 @@ abstract class AppLocalizations {
   /// No description provided for @rankingHint.
   ///
   /// In vi, this message translates to:
-  /// **'Theo 4 thanh ở trên. Cách bị khóa là cách bảng luân canh không cho làm với ruộng hôm nay.'**
+  /// **'Điểm theo 4 thanh ở trên, cao xếp trước. Cách B và C là 2 cách điểm cao nhất có đủ số. Cách lỡ lịch gieo hoặc bị khóa nằm cuối.'**
   String get rankingHint;
 
   /// No description provided for @rankingLocked.
@@ -2395,7 +2395,7 @@ abstract class AppLocalizations {
   /// No description provided for @rankingWait.
   ///
   /// In vi, this message translates to:
-  /// **'Phải chờ tới {date} mới gieo được'**
+  /// **'Lỡ lịch gieo vụ này, phải chờ tới {date}'**
   String rankingWait(String date);
 
   /// No description provided for @rankingMissing.
@@ -2403,6 +2403,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Thiếu số: {axes}'**
   String rankingMissing(String axes);
+
+  /// No description provided for @rankingSameAsCurrent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cùng số với cách đang làm, chỉ khác lịch gieo'**
+  String get rankingSameAsCurrent;
 
   /// No description provided for @rankingPlan.
   ///
