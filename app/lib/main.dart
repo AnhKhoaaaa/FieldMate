@@ -58,22 +58,25 @@ Future<void> _refresh(ProviderContainer container, {bool always = false}) async 
   }
 }
 
-class TroLyMuaVuApp extends StatelessWidget {
+class TroLyMuaVuApp extends ConsumerWidget {
   const TroLyMuaVuApp({super.key});
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-        onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-        locale: const Locale('vi'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        debugShowCheckedModeBanner: false,
-        // A single dark style (docs/03-thiet-ke/phong-cach-giao-dien.md, §1).
-        theme: buildAppTheme(),
-        scrollBehavior: const _AppScrollBehavior(),
-        builder: (context, child) => _BigText(child: child!),
-        home: const _Root(),
-      );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final locale = ref.watch(localeProvider);
+    return MaterialApp(
+      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+      locale: locale,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      debugShowCheckedModeBanner: false,
+      // A single dark style (docs/03-thiet-ke/phong-cach-giao-dien.md, §1).
+      theme: buildAppTheme(),
+      scrollBehavior: const _AppScrollBehavior(),
+      builder: (context, child) => _BigText(child: child!),
+      home: const _Root(),
+    );
+  }
 }
 
 /// Large text (N2): when enabled in settings, all app text is 1.25× larger, on top of the device font size.

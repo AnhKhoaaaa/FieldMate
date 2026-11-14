@@ -15,6 +15,7 @@ import '../map/geocoder.dart';
 import '../map/map_config.dart';
 import '../theme/tokens.dart';
 import '../widgets/glass.dart';
+import '../widgets/language_toggle.dart';
 import '../widgets/responsive.dart';
 import 'field_rect.dart';
 import 'field_polygon.dart';
@@ -78,9 +79,15 @@ class _StepHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          l.setupStep(step, total, name).toUpperCase(),
-          style: AppText.caption.copyWith(color: AppColors.lime, letterSpacing: 0.8),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              l.setupStep(step, total, name).toUpperCase(),
+              style: AppText.caption.copyWith(color: AppColors.lime, letterSpacing: 0.8),
+            ),
+            const LanguageToggleButton(),
+          ],
         ),
         const SizedBox(height: 6),
         Text(title, style: AppText.title.copyWith(fontSize: 26)),

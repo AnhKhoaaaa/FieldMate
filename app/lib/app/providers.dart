@@ -23,6 +23,8 @@ import '../domain/season_history.dart';
 import '../domain/update_engine.dart';
 import '../knowledge/catalog.dart';
 import '../knowledge/rotation_scoring.dart';
+import '../domain/rules.dart' show currentAppLocale;
+import 'package:flutter/widgets.dart' show Locale;
 import '../platform/latest_only_notifications.dart';
 import '../platform/background.dart';
 import 'open_request.dart';
@@ -39,6 +41,37 @@ import '../platform/throttled_widget_bridge.dart';
 /// the flag (hard rule 6: the two modes differ only in data source, clock and storage). Read through a
 /// provider so the background container follows it too, and tests can enable it with an override.
 final demoModeProvider = Provider<bool>((ref) => kIsWeb || const bool.fromEnvironment('DEMO'));
+
+/// Locale notifier supporting switching between Vietnamese and English.
+/// In web demo mode, supports ?lang=en URL query parameter.
+class LocaleNotifier extends Notifier<Locale> {
+  @override
+  Locale build() {
+    if (kIsWeb) {
+      try {
+        final lang = Uri.base.queryParameters['lang']?.toLowerCase();
+        if (lang == 'en') {
+          currentAppLocale = 'en';
+          return const Locale('en');
+        }
+      } catch (_) {}
+    }
+    currentAppLocale = 'vi';
+    return const Locale('vi');
+  }
+
+  void setLocale(Locale next) {
+    currentAppLocale = next.languageCode;
+    state = next;
+  }
+
+  void toggle() {
+    final next = state.languageCode == 'en' ? const Locale('vi') : const Locale('en');
+    setLocale(next);
+  }
+}
+
+final localeProvider = NotifierProvider<LocaleNotifier, Locale>(LocaleNotifier.new);
 
 /// Day selected on the demo scrubber. Null until it is set to the pack's first day.
 class DemoDayNotifier extends Notifier<DateTime?> {

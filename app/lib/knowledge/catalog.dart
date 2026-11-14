@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+import '../domain/rules.dart' show currentAppLocale;
 import '../data/models.dart';
 import 'action_rules.dart';
 import 'rotation_scoring.dart';
@@ -122,7 +123,43 @@ class KnowledgeCatalog {
   /// Display name of an index. New indices not yet in the catalog show their code.
   String indicatorName(String key) => indicators[key]?.name ?? key;
 
-  String diseaseName(String id) => diseases[id]?.name ?? id;
+  String diseaseName(String id, [String? localeCode]) {
+    final loc = localeCode ?? currentAppLocale;
+    if (loc == 'en') {
+      const enDiseases = {
+        'dom_nau': 'Brown spot',
+        'dao_on': 'Blast',
+        'bac_la': 'Bacterial leaf blight',
+        'dom_soc_vi_khuan': 'Bacterial leaf streak',
+        'thoi_be': 'Sheath rot',
+        'vang_la_chin_som': 'Yellow leaf',
+        'kho_van': 'Sheath blight',
+        'vang_lun': 'Rice grassy stunt',
+        'lem_than': 'Grain rot',
+      };
+      if (enDiseases.containsKey(id)) return enDiseases[id]!;
+    }
+    return diseases[id]?.name ?? id;
+  }
+
+  String cropName(String id, [String? localeCode]) {
+    final loc = localeCode ?? currentAppLocale;
+    if (loc == 'en') {
+      const enCrops = {
+        'lua': 'Rice',
+        'dau_xanh': 'Mung bean',
+        'bap': 'Corn',
+        'dua_leo': 'Cucumber',
+        'kho_qua': 'Bitter melon',
+        'dau_phong': 'Peanut',
+        'me': 'Sesame',
+        'dua_hau': 'Watermelon',
+        'nghi_dat': 'Rest the field',
+      };
+      if (enCrops.containsKey(id)) return enCrops[id]!;
+    }
+    return crops[id]?.name ?? id;
+  }
 
   /// Codes of concepts with an explanation card (§10): only these codes may be used in `[[code|text]]`.
   Set<String> get glossaryTerms => {for (final i in indicators.values) if (i.term != null) i.term!, ...glossary.keys};
@@ -213,8 +250,21 @@ class CropInfo {
     );
   }
 
-  String stageName(String? stageId) =>
-      stages.where((s) => s.id == stageId).map((s) => s.name).firstOrNull ?? (stageId ?? '');
+  String stageName(String? stageId, [String? localeCode]) {
+    final loc = localeCode ?? currentAppLocale;
+    if (loc == 'en') {
+      const enStages = {
+        'nay_mam': 'Germination',
+        'de_nhanh': 'Tillering',
+        'lam_dong': 'Panicle initiation',
+        'tro_bong': 'Flowering',
+        'chin': 'Ripening',
+        'fallow': 'Fallow',
+      };
+      if (enStages.containsKey(stageId)) return enStages[stageId]!;
+    }
+    return stages.where((s) => s.id == stageId).map((s) => s.name).firstOrNull ?? (stageId ?? '');
+  }
 }
 
 /// Day-of-year range as month-day; may wrap across the year end (e.g. 11-15 → 01-10).
@@ -340,6 +390,26 @@ class TaskOption {
   final String id;
   final String label;
 
+  String get localizedLabel {
+    if (currentAppLocale == 'en') {
+      const enOptions = {
+        'rut_nuoc': 'Drain',
+        'de_sau': 'Later',
+        'khong_lam': 'Skip',
+        'bom_ngay': 'Pump today',
+        'cho_trieu': 'Wait for tide',
+        'bom_tru': 'Pump & store',
+        'dong_cong': 'Close sluice',
+        'thao_can': 'Drain',
+        'giu_nuoc_sau': 'Keep deep water',
+        'cho_mua': 'Wait for rain',
+        'sa_luon': 'Sow anyway',
+      };
+      if (enOptions.containsKey(id)) return enOptions[id]!;
+    }
+    return label;
+  }
+
   /// Short label for the widget button, e.g. "Bơm hôm nay"; null uses [label].
   final String? short;
 
@@ -425,6 +495,21 @@ class TaskTemplate {
   static const restStage = 'nghi';
   final RiskLevel level;
   final String title;
+
+  String get localizedTitle {
+    if (currentAppLocale == 'en') {
+      const enTitles = {
+        'rut_nuoc_phoi_ruong': 'Drain the field',
+        'cho_nuoc': 'Let water into the field',
+        'tru_nuoc_ngot': 'Store fresh water',
+        'thao_nuoc_truoc_gat': 'Drain before harvest',
+        'han_nong_tro': 'Heat wave during flowering',
+        'cho_mua_moi_sa': 'Wait for rain before sowing',
+      };
+      if (enTitles.containsKey(id)) return enTitles[id]!;
+    }
+    return title;
+  }
 
   /// Every condition must hold to generate the task.
   final List<Condition> when;

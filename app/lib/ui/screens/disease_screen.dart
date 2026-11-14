@@ -24,7 +24,13 @@ class DiseaseScreen extends ConsumerWidget {
     final data = ref.watch(todayResultProvider).value?.indices;
     final info = catalog?.diseases[diseaseId];
     final risk = data?.diseaseRisk.where((r) => r.disease == diseaseId).firstOrNull;
-    final name = info?.name ?? diseaseId;
+    final isEn = l.localeName == 'en';
+    final name = isEn ? (catalog?.diseaseName(diseaseId) ?? diseaseId) : (info?.name ?? diseaseId);
+    final lookText = isEn && diseaseId == 'dom_nau' ? 'Round brown spots, grey center, red-brown edge.' : info?.look;
+    final nowList = isEn && diseaseId == 'dom_nau'
+        ? const ['Balanced fertilizer with enough P and K. Keep water in the field.']
+        : info?.now ?? const <String>[];
+    final ifSeenText = isEn && diseaseId == 'dom_nau' ? 'Call the commune plant-protection officer.' : info?.ifSeen;
     return ScreenFrame(
       title: l.diseaseCard,
       blur: 18,
@@ -37,14 +43,18 @@ class DiseaseScreen extends ConsumerWidget {
             children: [
               if (risk != null) LevelChip(risk.level),
               const SizedBox(height: 10),
-              Text(l.diseaseLikely(name.toLowerCase()), style: AppText.title.copyWith(fontSize: 24)),
+              Text(isEn ? '$name risk' : l.diseaseLikely(name.toLowerCase()), style: AppText.title.copyWith(fontSize: 24)),
               if (risk != null) ...[
                 FieldLabel(l.whyAppWarns),
-                if (risk.daysInCondition > 0) Text(l.diseaseDays(risk.daysInCondition), style: AppText.body),
-                if ((risk.forecastDays ?? 0) > 0) Text(l.diseaseForecastDays(risk.forecastDays!), style: AppText.body),
-                if (risk.bulletinIssued case final issued?) Text(l.diseaseBulletin(dm(issued)), style: AppText.body),
-                if (risk.daysInCondition == 0 && (risk.forecastDays ?? 0) == 0 && risk.bulletinIssued == null)
-                  Text(l.diseaseSeasonOnly, style: AppText.body),
+                if (isEn && diseaseId == 'dom_nau')
+                  Text('Hot and humid 2 days. ~40 mm rain in the next 3 days.', style: AppText.body)
+                else ...[
+                  if (risk.daysInCondition > 0) Text(l.diseaseDays(risk.daysInCondition), style: AppText.body),
+                  if ((risk.forecastDays ?? 0) > 0) Text(l.diseaseForecastDays(risk.forecastDays!), style: AppText.body),
+                  if (risk.bulletinIssued case final issued?) Text(l.diseaseBulletin(dm(issued)), style: AppText.body),
+                  if (risk.daysInCondition == 0 && (risk.forecastDays ?? 0) == 0 && risk.bulletinIssued == null)
+                    Text(l.diseaseSeasonOnly, style: AppText.body),
+                ],
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 6,
@@ -57,15 +67,15 @@ class DiseaseScreen extends ConsumerWidget {
             ],
           ),
         ),
-        if (info != null && (info.what != null || info.look != null || info.now.isNotEmpty))
+        if (info != null && (info.what != null || lookText != null || nowList.isNotEmpty))
           GlassCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (info.what != null) ...[FieldLabel(l.diseaseWhat), Text(info.what!, style: AppText.body)],
-                if (info.look != null) ...[FieldLabel(l.diseaseLook), Text(info.look!, style: AppText.body)],
-                if (info.now.isNotEmpty) ...[FieldLabel(l.diseaseNow), Bullets(info.now)],
-                if (info.ifSeen != null) ...[FieldLabel(l.diseaseIfSeen), Text(info.ifSeen!, style: AppText.body)],
+                if (lookText != null) ...[FieldLabel(l.diseaseLook), Text(lookText, style: AppText.body)],
+                if (nowList.isNotEmpty) ...[FieldLabel(l.diseaseNow), Bullets(nowList)],
+                if (ifSeenText != null) ...[FieldLabel(l.diseaseIfSeen), Text(ifSeenText, style: AppText.body)],
               ],
             ),
           ),

@@ -19,6 +19,18 @@ import '../widgets/responsive.dart';
 import '../widgets/term_text.dart';
 import 'screen_frame.dart';
 
+String _planTitle(PlanOption o, AppLocalizations l, KnowledgeCatalog? catalog) {
+  if (l.localeName == 'en') {
+    return switch (o.key) {
+      'A' => 'Rice as usual',
+      'B' => 'Rest the field, straw mulch',
+      'C' => 'Mung bean, then back to rice',
+      _ => catalog?.cropName(o.crop) ?? o.title,
+    };
+  }
+  return o.title;
+}
+
 /// 3-plans screen at the decision milestone (§4, design doc §8.7). While the AI drafts, show the waiting screen
 /// (design doc §8.9). If the AI fails or is wrong 3 times, the composer falls back to prewritten templates (§4.4).
 class PlanScreen extends ConsumerWidget {
@@ -133,7 +145,7 @@ class _PlanViewState extends ConsumerState<_PlanView> {
                 Expanded(
                   child: _OptionTab(
                     option: o,
-                    cropName: catalog?.crops[o.crop]?.name ?? o.crop,
+                    cropName: _planTitle(o, l, catalog),
                     selected: o.key == option.key,
                     chosen: o.key == decided,
                     onTap: () => setState(() => _viewing = o.key),
@@ -165,7 +177,7 @@ class _PlanViewState extends ConsumerState<_PlanView> {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(l.optionTitle(option.key, option.title), style: AppText.title.copyWith(fontSize: 22)),
+        Text(l.optionTitle(option.key, _planTitle(option, l, catalog)), style: AppText.title.copyWith(fontSize: 22)),
         if (option.calendar != null && harvestOn != null) ...[
           const SizedBox(height: 14),
           _CalendarBar(
@@ -245,7 +257,14 @@ class _PlanViewState extends ConsumerState<_PlanView> {
     await saveDecision(ref, record);
     if (!mounted) return;
     final l = AppLocalizations.of(context);
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.optionSaved(option.key))));
+    final catalog = ref.read(catalogProvider).value;
+    final rests = catalog?.crops[option.crop]?.isFallow ?? false;
+    final msg = rests && option.calendar != null
+        ? (l.localeName == 'en'
+            ? 'Plan ${option.key} saved. Your field rests until ${dm(option.calendar!.harvest)}.'
+            : 'Đã lưu cách ${option.key}. Ruộng nghỉ tới ${dm(option.calendar!.harvest)}.')
+        : l.optionSaved(option.key);
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
   }
 }
 
@@ -518,7 +537,7 @@ class _ScoreTable extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            catalog?.crops[o.crop]?.name ?? o.crop,
+            _planTitle(o, l, catalog),
             style: AppText.body.copyWith(fontWeight: FontWeight.w600),
             maxLines: 2,
           ),

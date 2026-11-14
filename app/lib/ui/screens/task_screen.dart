@@ -47,7 +47,7 @@ class TaskScreen extends ConsumerWidget {
             children: [
               Row(children: [TaskIcon(template.icon, size: 44), const SizedBox(width: 10), LevelChip(template.level)]),
               const SizedBox(height: 10),
-              Text(template.title, style: AppText.title.copyWith(fontSize: 24)),
+              Text(template.localizedTitle, style: AppText.title.copyWith(fontSize: 24)),
               if (task == null) ...[
                 const SizedBox(height: 8),
                 Text(l.taskNotToday, style: AppText.label),
@@ -76,7 +76,7 @@ class TaskScreen extends ConsumerWidget {
                 const SizedBox(height: 12),
                 for (final o in template.options) ...[
                   OptionButton(
-                    label: o.label,
+                    label: o.localizedLabel,
                     sub: checkSignText(l, o) == null ? null : l.satelliteChecks(checkSignText(l, o)!),
                     selected: chosen == o.id,
                     trailing: chosen == o.id ? l.chosen : null,

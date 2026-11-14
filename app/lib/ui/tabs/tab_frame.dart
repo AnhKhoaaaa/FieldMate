@@ -14,6 +14,7 @@ import '../../platform/widget_snapshot.dart' show isStale;
 import '../widgets/expand.dart';
 import '../widgets/glass.dart';
 import '../widgets/info_sheet.dart';
+import '../widgets/language_toggle.dart';
 
 /// Shared frame of the 4 tabs: header (design doc §8.1), scrolling list, pull to refresh.
 class TabFrame extends ConsumerWidget {
@@ -187,6 +188,20 @@ class _SettingsPanel extends ConsumerWidget {
           selected: profile.bigText,
           trailing: profile.bigText ? l.on : l.off,
           onTap: () => save(profile.copyWith(bigText: !profile.bigText)),
+        ),
+        const SizedBox(height: 12),
+        GlassCard(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                ref.watch(localeProvider).languageCode == 'en' ? 'Language' : 'Ngôn ngữ',
+                style: AppText.label.copyWith(color: AppColors.text, fontWeight: FontWeight.w600),
+              ),
+              const LanguageToggleButton(),
+            ],
+          ),
         ),
         // Morning bulletin time (§7.2): a row like "Chữ to", tap to open the time picker. Only where the app posts
         // notifications (Android): elsewhere (web) the row would change nothing.

@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart' as intl;
+
 import '../data/models.dart';
 import '../knowledge/action_rules.dart';
 import '../knowledge/catalog.dart';
@@ -118,12 +120,30 @@ String fillTemplate(String template, DailyIndices data) =>
 /// Strips hard-term markup `[[code|text]]`, keeping the text: for notifications and the widget, which cannot underline.
 String plainTerms(String s) => s.replaceAllMapped(RegExp(r'\[\[[a-z0-9_]+\|([^\]]*)\]\]'), (m) => m.group(1)!);
 
-/// Vietnamese number style: decimal comma, no trailing zeros (0.6 becomes "0,6", not "0,60").
-String formatValue(Object v) {
-  if (v is int) return '$v';
+/// Active app locale code ('vi' or 'en') for domain formatting.
+String currentAppLocale = 'vi';
+
+/// Locale-aware number style:
+/// In Vietnamese: decimal comma, no trailing zeros (0.6 becomes "0,6", not "0,60").
+/// In English: decimal dot, thousands comma (0.6 becomes "0.6", 5500 becomes "5,500").
+String formatValue(Object v, [String? localeCode]) {
+  final loc = localeCode ?? currentAppLocale;
+  if (v is int) {
+    if (loc == 'en' && v.abs() >= 1000) {
+      return intl.NumberFormat('#,##0', 'en_US').format(v);
+    }
+    return '$v';
+  }
   if (v is double) {
-    if (v == v.roundToDouble()) return v.toStringAsFixed(0);
+    if (v == v.roundToDouble()) {
+      final i = v.round();
+      if (loc == 'en' && i.abs() >= 1000) {
+        return intl.NumberFormat('#,##0', 'en_US').format(i);
+      }
+      return '$i';
+    }
     final s = v.toStringAsFixed(v.abs() < 1 ? 2 : 1).replaceFirst(RegExp(r'0+$'), '');
+    if (loc == 'en') return s;
     return s.replaceAll('.', ',');
   }
   return '$v';

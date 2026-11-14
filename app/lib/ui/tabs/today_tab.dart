@@ -47,7 +47,7 @@ class TodayTab extends ConsumerWidget {
             // Urgent tasks go on top, before the progress card.
             for (final t in urgentTasks)
               TaskAlertPill(
-                title: t.template.title,
+                title: t.template.localizedTitle,
                 body: plainTerms(t.reason),
                 onOpen: () => openTask(context, t),
               ),
@@ -801,7 +801,7 @@ class _TaskCardState extends ConsumerState<TaskCard> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        task.template.title,
+                        task.template.localizedTitle,
                         style: AppText.title.copyWith(fontSize: 16),
                         maxLines: _open ? null : 1,
                         overflow: _open ? null : TextOverflow.ellipsis,
@@ -844,7 +844,7 @@ class _TaskCardState extends ConsumerState<TaskCard> {
                           const SizedBox(height: 8),
                           for (final o in task.template.options) ...[
                             OptionButton(
-                              label: o.label,
+                              label: o.localizedLabel,
                               selected: chosen == o.id,
                               trailing: chosen == o.id ? l.chosen : null,
                               onTap: () => ref.read(choicesProvider.notifier).choose(task.template.id, o.id),

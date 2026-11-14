@@ -9,6 +9,7 @@ import '../demo/scrubber.dart';
 import '../l10n/app_localizations.dart';
 import 'theme/tokens.dart';
 import 'widgets/glass.dart';
+import 'widgets/language_toggle.dart';
 
 /// Space reserved at the top of tabs for the demo bar (one row of buttons and a slider, plus spacing).
 const demoBarReserve = 64.0;
@@ -109,6 +110,8 @@ class _DemoBarState extends ConsumerState<DemoBar> {
                         ),
                       ),
                     ),
+                    const SizedBox(width: 8),
+                    const LanguageToggleButton(),
                   ],
                 ),
                 if (event != null)

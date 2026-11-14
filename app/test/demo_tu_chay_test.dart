@@ -52,6 +52,8 @@ void main() {
     expect([for (final e in events) '${iso(e.day)} ${e.kind.name} ${e.names.join(',')}'], [
       '2019-09-01 decision ',
       '2019-11-02 task Rút nước phơi ruộng',
+      '2019-12-06 task Cho nước vào ruộng',
+      '2019-12-15 task Trữ nước ngọt',
       '2019-12-16 decision ',
       '2019-12-22 task Tháo cạn nước trước khi gặt',
       '2020-03-08 task Cho nước vào ruộng',

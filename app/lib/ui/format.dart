@@ -5,11 +5,31 @@ import '../domain/rules.dart';
 import '../knowledge/catalog.dart';
 import '../l10n/app_localizations.dart';
 
-/// "1/10": Vietnamese day/month.
-String dm(DateTime d) => '${d.day}/${d.month}';
+const _enMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-/// Vietnamese number style, reusing the rule layer's formatter so screens and notifications print the same.
-String vnNum(num v, {int decimals = 1}) => v is int ? '$v' : formatValue(double.parse(v.toStringAsFixed(decimals)));
+/// "1/10" in Vietnamese, or "Oct 3" in English.
+String dm(DateTime d, [String? localeCode]) {
+  final loc = localeCode ?? currentAppLocale;
+  if (loc == 'en') {
+    final m = d.month >= 1 && d.month <= 12 ? _enMonths[d.month - 1] : '${d.month}';
+    return '$m ${d.day}';
+  }
+  return '${d.day}/${d.month}';
+}
+
+/// Locale-aware number style: in English 5,500 and 1.5; in Vietnamese 5.500 and 1,5.
+String vnNum(num v, {int decimals = 1, String? localeCode}) {
+  final loc = localeCode ?? currentAppLocale;
+  if (loc == 'en') {
+    if (v is int) {
+      if (v.abs() >= 1000) return formatValue(v, 'en');
+      return '$v';
+    }
+    final s = v.toStringAsFixed(decimals).replaceFirst(RegExp(r'\.?0+$'), '');
+    return s;
+  }
+  return v is int ? '$v' : formatValue(double.parse(v.toStringAsFixed(decimals)), 'vi');
+}
 
 /// One "công" in the Mekong Delta is 1,000 m² [unverified: some places use a transplanting công of 1,296 m²].
 const m2PerCong = 1000.0;

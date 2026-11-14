@@ -1,0 +1,1257 @@
+{
+  "@@locale": "en",
+  "appTitle": "FieldMate",
+  "fieldName": "My Field",
+  "statusOk": "OK",
+  "statusWatch": "Watch",
+  "statusAct": "Act now",
+  "statusNoData": "No data yet",
+  "dayInSeason": "day {day}/{length}",
+  "@dayInSeason": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "todayTasks": "Today's tasks",
+  "noTasks": "No urgent tasks today.",
+  "chooseBeforeStart": "Choose an option before starting. Satellites will verify.",
+  "chosen": "chosen",
+  "diseaseTitle": "Plant disease",
+  "noDiseaseRisk": "No alarming disease risk today.",
+  "diseaseDays": "{days} days in a row favor the disease",
+  "@diseaseDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "riskPrepare": "Prepare",
+  "riskUrgent": "Urgent",
+  "normalValue": "normal {value}",
+  "@normalValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "confidenceUnknown": "unknown",
+  "confidenceLine": "Confidence: {level} ({reason})",
+  "@confidenceLine": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "dataAsOf": "Data as of {date}",
+  "@dataAsOf": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "whatToDo": "What to do",
+  "fieldCheckLabel": "Check the field",
+  "noDataYet": "Could not load data. Reopen app when online.",
+  "firstDataPending": "Reading satellite imagery for your field. First run takes 1–2 hours to analyze 5-year history. You will be notified when ready.",
+  "loadError": "Could not load data: {error}",
+  "@loadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "sampleDataNote": "Using sample data, not real measurements.",
+  "notifBriefTitle": "Morning brief · {date}",
+  "@notifBriefTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifStatusLine": "Field: {crop} {stage}, day {day}/{length}.",
+  "@notifStatusLine": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "stage": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      },
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetSowOn": "Sown {date}",
+  "@widgetSowOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetHarvestAbout": "Harvest ≈ {date}",
+  "@widgetHarvestAbout": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetWeatherCell": "{date} {tmin}–{tmax}°",
+  "@widgetWeatherCell": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "tmin": {
+        "type": "String"
+      },
+      "tmax": {
+        "type": "String"
+      }
+    }
+  },
+  "notifWithLevel": "{title} · {level}",
+  "@notifWithLevel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSubText": "{season} · day {day}/{length}",
+  "@notifSubText": {
+    "placeholders": {
+      "season": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      },
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "notifWeatherLine": "Weather: Next {days} days ~{rain} mm rain, {tmin}–{tmax} °C.",
+  "@notifWeatherLine": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "rain": {
+        "type": "String"
+      },
+      "tmin": {
+        "type": "String"
+      },
+      "tmax": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMore": "{line} · +{count} more",
+  "@notifMore": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifFallowLine": "Your field is resting between seasons.",
+  "notifTaskLine": "Today: {task}.",
+  "@notifTaskLine": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "notifNoTask": "No urgent tasks today.",
+  "notifDiseaseLine": "Disease: {names} risk this week.",
+  "@notifDiseaseLine": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "notifChosenLine": "Chosen: {option}. Satellites keep watching.",
+  "@notifChosenLine": {
+    "placeholders": {
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "notifUrgentTaskTitle": "Act now · {task}",
+  "@notifUrgentTaskTitle": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "notifUrgentDiseaseTitle": "Act now · {name} risk",
+  "@notifUrgentDiseaseTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDecisionTitle": "Time to plan next season",
+  "notifDecisionBody": "About {days} days to harvest.",
+  "@notifDecisionBody": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "notifDecisionAction": "See 3 plans",
+  "notifPinnedTitle": "Canal salinity forecast near field: {value} ‰",
+  "@notifPinnedTitle": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPinnedBody": "Updated daily during saline season.",
+  "channelBrief": "Morning brief",
+  "channelUrgent": "Urgent alerts",
+  "channelDecision": "Decision milestones",
+  "channelPinned": "Saline tracking",
+  "widgetFallow": "Field resting between seasons",
+  "widgetDecision": "Plan next season",
+  "widgetUpdatedAt": "Updated at {time}",
+  "@widgetUpdatedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetStale": "Not updated yet, open app when online",
+  "notifRemindTitle": "Reminder: {task}",
+  "@notifRemindTitle": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "notifRemindBody": "This task was suggested {days} days ago, no satellite verification yet.",
+  "@notifRemindBody": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "channelRemind": "Task reminders",
+  "tabToday": "Today",
+  "tabFlow": "Season map",
+  "tabStatus": "Crop status",
+  "tabStatusShort": "Crop",
+  "tabSoil": "Soil ledger",
+  "back": "Back",
+  "close": "Close",
+  "next": "Next",
+  "later": "Later",
+  "today": "Today",
+  "fieldWithArea": "{name} · {ha} ha",
+  "@fieldWithArea": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "ha": {
+        "type": "String"
+      }
+    }
+  },
+  "dayLabel": "day {date}",
+  "@dayLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dayUnit": "days",
+  "mm": "{value} mm",
+  "@mm": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "daysN": "{value} days",
+  "@daysN": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "percent": "{value}%",
+  "@percent": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "perMille": "{value} ‰",
+  "@perMille": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonsN": "{value} seasons",
+  "@seasonsN": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "noNumber": "No number",
+  "noNumberYet": "No number yet. Data team is working on this.",
+  "riskWatch": "Watch",
+  "riskLow": "Low",
+  "confLevelHigh": "high",
+  "confLevelMedium": "medium",
+  "confLevelLow": "low",
+  "confShort": "conf: {level}",
+  "@confShort": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "howSure": "Confidence",
+  "reason": "Reason",
+  "why": "WHY?",
+  "fallowNow": "Field is resting between seasons",
+  "sowOn": "sow {date}",
+  "@sowOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "harvestAround": "harvest ≈ {date}",
+  "@harvestAround": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherNextDays": "Weather in the next few days",
+  "forecastIssued": "forecast issued {date}",
+  "@forecastIssued": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "rainMm": "{value} mm",
+  "@rainMm": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "humidityMax": "humidity {value}%",
+  "@humidityMax": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "nightLow": "night {value}°",
+  "@nightLow": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "tempRange": "{low}–{high}°",
+  "@tempRange": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "rain10d": "10-day rain",
+  "waterDeficit7d": "7-day water deficit",
+  "hotDays35": "Days > 35 °C",
+  "noTasksLong": "No urgent tasks today. The app will notify you in the morning brief when tasks arise.",
+  "diseaseLikely": "{name} risk",
+  "@diseaseLikely": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "diseaseWatching": "Watching: {names}",
+  "@diseaseWatching": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "satelliteChecked": "Satellite just checked",
+  "checkOfTask": "Check: {task}",
+  "@checkOfTask": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "dataAsOfParts": "Data as of: weather {weather}, satellite {satellite}",
+  "@dataAsOfParts": {
+    "placeholders": {
+      "weather": {
+        "type": "String"
+      },
+      "satellite": {
+        "type": "String"
+      }
+    }
+  },
+  "checkDoneSure": "Done (verified): satellite confirmed chosen option",
+  "checkDoneBySatellite": "Done (by satellite): satellite confirmed completion",
+  "checkOtherOption": "Satellite detected signs of a different option",
+  "checkNotMatched": "Images acquired for required days without detection",
+  "checkSkipSure": "Skipped, satellite saw no action taken",
+  "checkUnclear": "Unclear",
+  "checkPending": "Pending: satellite pass not yet arrived",
+  "checkUncheckable": "This task cannot be directly checked by satellite",
+  "eventFlooded": "Satellite: field flooded · {date}",
+  "eventGreenUp": "Satellite: field greening up · {date}",
+  "eventWaterUp": "Satellite: water level up · {date}",
+  "eventWaterDown": "Satellite: water level down · {date}",
+  "eventHarvested": "Satellite: field harvested · {date}",
+  "signWaterUp": "water level up",
+  "signWaterDown": "water level down",
+  "signOther": "image pattern",
+  "satelliteChecks": "satellite check: {sign}",
+  "@satelliteChecks": {
+    "placeholders": {
+      "sign": {
+        "type": "String"
+      }
+    }
+  },
+  "taskCard": "Task card",
+  "alertCard": "Alert card",
+  "diseaseCard": "Disease card",
+  "taskNotToday": "Not suggested for today.",
+  "chooseHow": "Choose an option",
+  "chooseHowHint": "Choose before starting. No need to tap 'Done': satellites verify automatically.",
+  "callExtensionNoNumber": "Call extension · commune number unavailable",
+  "whyAppWarns": "Why the alert",
+  "diseaseForecastDays": "Weather favors disease for the next {days} days",
+  "@diseaseForecastDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "diseaseBulletin": "Plant Protection Department reports this disease in your province (bulletin {date})",
+  "@diseaseBulletin": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "diseaseSeasonOnly": "Common disease this season; weather not favorable yet",
+  "diseaseRiskTag": "disease risk",
+  "diseaseWhat": "What is this disease",
+  "diseaseLook": "What it looks like",
+  "diseaseNow": "Do now",
+  "diseaseIfSeen": "If you see it",
+  "waitingPhoto": "Awaiting licensed disease photo",
+  "flowNoSeason": "Sowing date unknown, season map cannot be drawn.",
+  "legendDone": "done",
+  "legendNow": "you are here",
+  "legendNext": "upcoming",
+  "legendDecision": "plan next season",
+  "stageWithSow": "Sown · {stage}",
+  "@stageWithSow": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "doneOn": "done · {date}",
+  "@doneOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "expectedOn": "expected {date}",
+  "@expectedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "hereNow": "YOU ARE HERE · day {day}/{length}",
+  "@hereNow": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "susceptible": "susceptible: {names}",
+  "@susceptible": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "noOptionChosen": "{date} · no option chosen",
+  "@noOptionChosen": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "chosenLine": "Chosen: {option}",
+  "@chosenLine": {
+    "placeholders": {
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "decisionNode": "Plan next season",
+  "decisionChosen": "Chosen plan {key}: {crop}",
+  "@decisionChosen": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "decisionOpenNow": "Open now · 3–4 weeks before harvest",
+  "harvest": "Harvest",
+  "seeThreeWays": "See 3 plans",
+  "branchCaution": "preparation needed",
+  "branchLocked": "locked",
+  "branchSuggested": "recommended change",
+  "branchRestCrop": "rest from {crop}",
+  "@branchRestCrop": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "minFallow": "rest field for at least {days} days",
+  "@minFallow": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "branchesLegend": "Dashed: fallow · Solid: crop season · Dim: locked or unselected",
+  "flowFootnote": "Upcoming tasks appear when in forecast. Expected date from satellite-detected sowing.",
+  "progress": "Progress",
+  "slowerThanPlan": "behind schedule",
+  "fasterThanPlan": "ahead of schedule",
+  "onPlan": "on schedule",
+  "onTime": "On time",
+  "lagDays": "{value} days",
+  "@lagDays": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "greenness": "Weekly greenness",
+  "outOf10": "out of 10",
+  "rainByWeek": "Weekly rain",
+  "weekN": "Week {week}",
+  "@weekN": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "thisSeasonValue": "this season {value}",
+  "@thisSeasonValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "salinityForecast": "Salinity forecast",
+  "diseaseRiskToday": "Disease risk today",
+  "diseaseBarHint": "Bar length shows consecutive weather-favorable days. Blue: watch, Yellow: prepare, Red: urgent.",
+  "tasksInSeason": "Season tasks",
+  "tasksReported": "Suggested tasks",
+  "tasksChosen": "Options chosen",
+  "tasksChecked": "Satellite verified",
+  "chartTapHint": "Tap chart to see weekly values.",
+  "backToField": "Back to field",
+  "soilBookTitle": "Field soil ledger",
+  "soilBookIntro": "Built automatically from satellite data since 2015. No soil health score, as satellites cannot measure soil chemistry directly.",
+  "riceInARow": "Consecutive rice seasons",
+  "floodYears": "Flooded seasons",
+  "ofYears": "years",
+  "soilLines": "Breakdown",
+  "fallowPerYear": "Fallow days per year",
+  "cashCrops5y": "Upland crops (5 yr)",
+  "strawBurning": "Straw burning",
+  "soilBase": "Soil baseline",
+  "last15Seasons": "Last 15 seasons",
+  "srcIntensity": "cropping intensity",
+  "srcNdviRadar": "greenness & radar",
+  "srcSatellite": "satellite imagery",
+  "soilRulesNote": "Thresholds for 3 soil status levels are pending source verification.",
+  "planTitle": "3 plans",
+  "planFailed": "Could not compose 3 plans. Reopen later.",
+  "planNotOpen": "Not time to plan next season yet.",
+  "planRankedBy": "Ranked by your priority: {priority}.",
+  "@planRankedBy": {
+    "placeholders": {
+      "priority": {
+        "type": "String"
+      }
+    }
+  },
+  "planFromTemplate": "AI unavailable, using rule-based templates",
+  "optionTitle": "Plan {key}: {title}",
+  "@optionTitle": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "whyThis": "Why this plan",
+  "gains": "Benefits",
+  "soilGain": "Soil benefits",
+  "risks": "Potential risks",
+  "prep": "Preparation",
+  "infoGaps": "Uncertain data",
+  "fallowTitle": "Field fallow",
+  "fallowDays": "{days} days, from harvest {from} to sow {to}",
+  "@fallowDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "fallowDaysOnly": "{days} days",
+  "@fallowDaysOnly": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "optionChosen": "Plan selected",
+  "chooseOption": "Choose plan {key}",
+  "@chooseOption": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "optionSaved": "Plan {key} saved. Sowing on {date}.",
+  "@optionSaved": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "currentPractice": "current practice",
+  "harvestShort": "harvest {date}",
+  "@harvestShort": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sowShort": "sow {date}",
+  "@sowShort": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesChecked": "Code-checked · 6/6 rules passed",
+  "rulesPassed": "Passed",
+  "rulesTapToSee": "Code generates advice from indices. Tap to see 6 rules.",
+  "rulesExplain": "Text and numbers are generated by deterministic code from the knowledge base and indices, verified against 6 rules before display. No generative hallucinations.",
+  "rule1": "Crop is in agronomic crop catalog",
+  "rule2": "Transition is valid per rotation table",
+  "rule3": "Sowing and harvest dates fall within crop window",
+  "rule4": "All numbers match computed indices",
+  "rule5": "Plan A is the current practice",
+  "rule6": "Every reason is tied to an index; technical terms have glossaries",
+  "rollingPlanNote": "Only the next season is committed. Subsequent seasons are indicative and recalculated at the next milestone.",
+  "composing": "Building 3 plans",
+  "composingHint": "Formulated from field data, code-checked across all figures.",
+  "decisionNotYet": "Not time to plan next season yet. Opens around {date}.",
+  "@decisionNotYet": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "decisionUnknown": "Harvest date unknown, planning milestone not yet scheduled.",
+  "prioritySafe": "Safety first",
+  "prioritySafeSub": "low risk",
+  "priorityProfit": "Max profit",
+  "priorityProfitSub": "higher risk tolerance",
+  "setupStep": "Step {step}/{total} · {name}",
+  "@setupStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setupPickName": "Select field",
+  "setupPickTitle": "My field is here",
+  "setupLocating": "Locating phone…",
+  "setupNoLocation": "Could not get location. Pan map to your field and tap.",
+  "setupTapField": "Tap your field to outline boundary.",
+  "setupDemoHint": "Demo: map opens at Tra Cu sample plot. Tap field to place frame. Demo data is from this plot.",
+  "demoSkipSetup": "Skip setup (demo)",
+  "setupDragHint": "Drag handles to fit field bounds. ↻ to rotate. Tap 'Edit corners' for non-rectangular fields.",
+  "setupNoRect": "No field selected",
+  "areaLine": "About {ha} ha",
+  "@areaLine": {
+    "placeholders": {
+      "cong": {
+        "type": "String"
+      },
+      "ha": {
+        "type": "String"
+      }
+    }
+  },
+  "areaTooSmall": "Frame smaller than one satellite pixel. Verify field bounds.",
+  "areaTooLarge": "Frame larger than 5 ha. Verify field bounds.",
+  "redraw": "Redraw",
+  "setupPickDone": "Done, this is my field",
+  "myLocation": "My location",
+  "setupCropName": "Current crop",
+  "setupCropTitle": "Is this field growing {crop}?",
+  "@setupCropTitle": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "setupCropHint": "One tap to confirm. If incorrect, app marks as 'farmer-reported'.",
+  "setupCropGuess": "Satellite observed flooding then greening up around {date}. Likely growing {crop}.",
+  "@setupCropGuess": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "setupCropGuessNoDate": "According to satellite imagery, field is likely growing {crop}.",
+  "@setupCropGuessNoDate": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "setupCropYes": "Yes, growing {crop}",
+  "@setupCropYes": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "setupCropNo": "No, different crop",
+  "setupCropUnknownTitle": "No satellite imagery yet",
+  "setupCropUnknown": "App will detect current crop once imagery is processed, then confirm with one tap.",
+  "setupPriorityName": "Priorities",
+  "setupPriorityTitle": "What matters most to you?",
+  "setupPriorityHint": "Used to rank the 3 plans at each seasonal planning milestone.",
+  "setupHomeName": "Home screen widgets",
+  "setupHomeTitle": "Stay informed on salinity and tasks",
+  "setupHomeHint": "Check key updates without opening the app: notifications and home screen widget.",
+  "allowNotifications": "Allow notifications",
+  "allowNotificationsSub": "for morning brief and urgent alerts",
+  "pinWidget": "Add to home screen",
+  "pinWidgetSub": "pin assistant widget with one tap",
+  "setupFinish": "Done",
+  "setupHomeWebNote": "Notifications and widgets are supported on Android. On web, tasks, alerts, and diseases appear directly in tabs.",
+  "dataAsOfWeather": "Weather data as of {date}",
+  "@dataAsOfWeather": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTitle": "Settings",
+  "bigText": "Large text",
+  "bigTextSub": "enlarge text across entire app",
+  "on": "on",
+  "off": "off",
+  "pickFieldAgain": "Select field again",
+  "waitingSoilData": "Awaiting data: {items}.",
+  "@waitingSoilData": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "gddByWeek": "Weekly Growing Degree Days",
+  "unitGdd": "°C·day",
+  "unitMmWeek": "mm/week",
+  "labelThisSeason": "this season",
+  "labelNormal": "normal",
+  "searchHint": "Search commune, hamlet, address…",
+  "searchButton": "Search",
+  "searchNoResult": "Not found. Try adding district or province name.",
+  "searchError": "Search failed. Check connection and retry.",
+  "editCorners": "Edit corners",
+  "setupPolygonHint": "Drag corners to match borders. Drag + to add a corner, hold to remove.",
+  "noForecast": "No new forecast available.",
+  "noSatelliteNews": "No new changes detected by satellite over the last 2 weeks.",
+  "pastHarvestDays": "{days} days past expected harvest",
+  "@pastHarvestDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "harvestInDays": "about {days} days to harvest",
+  "@harvestInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "cropRice": "Rice",
+  "cropBean": "Mung bean",
+  "cropCorn": "Corn",
+  "cropFallowSeason": "Fallow",
+  "cropUplandSeason": "Upland crop",
+  "cropUnknownSeason": "Unknown",
+  "seasonStripTip": "{label}: {crop}",
+  "@seasonStripTip": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "strawBurnedLegend": "Straw burned",
+  "confLegendTitle": "Dot beside number:",
+  "confLegendHigh": "high",
+  "confLegendMedium": "medium",
+  "confLegendLow": "low",
+  "cropOther": "Other crop",
+  "setupPickCropTitle": "What crop is growing in this field?",
+  "planCheckTitle": "Verify chosen plan: {crop}",
+  "@planCheckTitle": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "planMatchesRice": "Matches choice: satellite saw field flooded at sowing.",
+  "planMatchesUpland": "Matches choice: field unflooded, crop emerged.",
+  "planDiffersRice": "Differs from choice: unflooded with crop emergence, resembles upland crop.",
+  "planDiffersUpland": "Differs from choice: satellite saw field flooded, resembles rice.",
+  "planNotSeen": "Past expected sowing date {date}, but satellite has not detected sowing.",
+  "@planNotSeen": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "peerTitle": "Neighboring fields",
+  "peerWeaker": "Less green than neighbors",
+  "peerStronger": "Greener than neighbors",
+  "peerSame": "Similar greenness to neighbors",
+  "peerGap": "{value} / 10 difference",
+  "@peerGap": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "peerShare": "{pct}% of nearby fields also grow {crop}",
+  "@peerShare": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "setupCropUplandHint": "Satellite saw unflooded field with crop emergence, looks like upland crop. Select crop. App marks as 'farmer-reported'.",
+  "setupNotFieldTitle": "Is this your field?",
+  "setupNotFieldHint": "Satellite imagery indicates this area does not resemble rice or upland crop fields. Verify boundary on map.",
+  "setupCropFloodSince": "Satellite saw flooding and greening up since ~{date}",
+  "@setupCropFloodSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "setupCropGreenSince": "Satellite saw crop greening up since ~{date}",
+  "@setupCropGreenSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "setupSatelliteSaw": "Satellite: {reason}.",
+  "@setupSatelliteSaw": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "setupPickCropHint": "App marks as 'farmer-reported'. Demo currently optimized for rice; other crops coming soon.",
+  "setupSowTitle": "About when was it sown?",
+  "setupSowHint": "Satellite has not confirmed sowing date yet. Select approximate range; marked as 'farmer-reported'.",
+  "sowWithin2Weeks": "Within last 2 weeks",
+  "sow2to4Weeks": "2 to 4 weeks ago",
+  "sow1to2Months": "1 to 2 months ago",
+  "sowOver2Months": "More than 2 months ago",
+  "sowRange": "from {from} to {to}",
+  "@sowRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "sowBefore": "before {date}",
+  "@sowBefore": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sowDontRemember": "Not sure, let satellite detect",
+  "reportedCropLine": "Crop: {crop} (farmer-reported)",
+  "@reportedCropLine": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "reportedSowLine": "Sown ~{date} (farmer-reported)",
+  "@reportedSowLine": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "briefTimeLabel": "Morning brief delivery time",
+  "briefTimeSub": "tap to change time",
+  "demoPlay": "Play demo",
+  "demoPause": "Pause demo",
+  "demoDate": "Date {day}/{month}/{year}",
+  "@demoDate": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "month": {
+        "type": "int"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "demoEventDecision": "Plan next season",
+  "demoEventTask": "Suggested task: {names}",
+  "@demoEventTask": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "demoEventDisease": "Urgent disease: {names}",
+  "@demoEventDisease": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "cancel": "Cancel",
+  "ok": "OK",
+  "planNotReady": "Insufficient data to compare 3 plans: current crop unknown.",
+  "planPreviewChip": "Preview based on data to date · official milestone from {date}",
+  "@planPreviewChip": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "planPreviewChipNoDate": "Preview based on data to date",
+  "planOfficialChip": "Next season planning milestone",
+  "choosePreviewLocked": "Available from {date}, when milestone opens",
+  "@choosePreviewLocked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "priorityQuick": "Your priorities",
+  "scoreTitle": "Compare 3 plans",
+  "scoreTotal": "Fit to your priorities",
+  "scoreWater": "WATER",
+  "scoreSalt": "SALT LIMIT",
+  "scoreNitrogen": "NITROGEN",
+  "scoreProfit": "PROFIT",
+  "scoreSoil": "Soil benefit",
+  "scoreBest": "Best fit",
+  "balanceProfit": "Max profit",
+  "balanceProfitSub": "prioritize net income next season",
+  "balanceSoil": "Good for soil",
+  "balanceSoilSub": "prioritize soil health for future seasons",
+  "balanceAuto": "Auto-tune to my field",
+  "balanceAutoSub": "app analyzes field data daily to tune weights",
+  "weightsTitle": "What matters to you?",
+  "weightsHint": "Higher slider weight gives more influence when ranking rotation options.",
+  "weightsAutoButton": "Auto-tune to my field",
+  "weightsAutoOn": "Tuned to your field",
+  "weightsManual": "Manually adjusted",
+  "weightsAutoNothing": "No special field anomalies detected, using agronomic baseline.",
+  "weightsRank": "Rank {rank}",
+  "@weightsRank": {
+    "placeholders": {
+      "rank": {
+        "type": "String"
+      }
+    }
+  },
+  "weightsLevel": "{level}/{max}",
+  "@weightsLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "rankingTitle": "Rank all rotation plans",
+  "rankingHint": "Scored by the 4 priority sliders above, highest first. Plans B and C are the top two with sufficient data. Window-missed or locked plans appear at the bottom.",
+  "rankingLocked": "Locked: {reason}",
+  "@rankingLocked": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "rankingWait": "Missed sowing window, must wait until {date}",
+  "@rankingWait": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "rankingMissing": "Missing data: {axes}",
+  "@rankingMissing": {
+    "placeholders": {
+      "axes": {
+        "type": "String"
+      }
+    }
+  },
+  "rankingSameAsCurrent": "Same metrics as current practice, different sowing calendar",
+  "rankingPlan": "Plan {key}",
+  "@rankingPlan": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "restFromShort": "rest {date}",
+  "@restFromShort": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "restToShort": "replant {date}",
+  "@restToShort": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreWaiting": "Awaiting data: {axes}",
+  "@scoreWaiting": {
+    "placeholders": {
+      "axes": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreOutOf": "{score}/100",
+  "@scoreOutOf": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreNote": "0–100 score calculated by app algorithm from the 4 priority sliders, not a direct field measurement. Values sourced from FAO-56, FAO-29, and Tra Vinh DARD rotation tables; profit and pest cycle disruption awaiting local verification.",
+  "scoreSources": "Sources: {sources}",
+  "@scoreSources": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "srcPower": "NASA POWER · ~50 km grid",
+  "srcImerg": "NASA GPM IMERG · ~10 km grid",
+  "forecastSource": "Forecast source: {source}",
+  "@forecastSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastSimulated": "Demo pack: simulated forecast, based on NASA POWER observations with error perturbation; not real historical forecast bulletins.",
+  "srcHls": "NASA HLS · crop greenness · 30 m",
+  "srcOpera": "NASA OPERA radar · water on the field · 30 m",
+  "srcSmap": "NASA SMAP · soil moisture · 9 km",
+  "srcEcostress": "NASA ECOSTRESS · 70 m",
+  "srcDem": "NASA NASADEM · 30 m"
+}

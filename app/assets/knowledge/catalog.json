@@ -1430,11 +1430,12 @@
       "title": "Trữ nước ngọt vào ruộng",
       "when": [
         {
-          "index": "salinity_canal",
+          "index": "salinity_forecast_max",
           "op": ">=",
           "value": 1
         }
       ],
+      "pending_data": "chờ mô hình dự báo mặn 7 ngày",
       "reason": "Mặn ở cống gần ruộng {salinity_canal} phần ngàn. Lúa đang ở giai đoạn dễ bị mặn hại, nên đóng cống trữ nước ngọt.",
       "options": [
         {

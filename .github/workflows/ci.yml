@@ -95,5 +95,6 @@ jobs:
         run: |
           flutter pub get
           flutter analyze --no-fatal-infos
+          flutter test test/web_export_test.dart --dart-define=XUAT_WEB=test/fixtures
           flutter test
           flutter build web --release
