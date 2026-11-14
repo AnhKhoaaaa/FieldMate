@@ -312,6 +312,30 @@
     },
     "crop_group": {
       "name": "Nhóm cây vệ tinh thấy"
+    },
+    "rain_onset": {
+      "name": "Ngày vào mùa mưa"
+    },
+    "rain_onset_lag_days": {
+      "name": "Mùa mưa về sớm hay muộn"
+    },
+    "rain_onset_15d_prob": {
+      "name": "Khả năng vào mùa mưa trong 15 ngày tới"
+    },
+    "soil_rest_status": {
+      "name": "Trạng thái đất"
+    },
+    "sow_date_estimate": {
+      "name": "Ngày gieo vệ tinh đoán"
+    },
+    "stage_by_heat": {
+      "name": "Giai đoạn theo nhiệt độ"
+    },
+    "upland_water_stress": {
+      "name": "Cây màu thiếu nước (ảnh nhiệt)"
+    },
+    "measure_scope": {
+      "name": "Phạm vi số liệu"
     }
   },
   "fallback_plan": {
@@ -1363,19 +1387,45 @@
       {
         "min_consecutive_rice": 9,
         "label": "Đất làm liên tục lâu năm",
+    "code": "lam_lien_tuc_lau_nam",
         "level": "act"
       },
       {
         "min_consecutive_rice": 3,
         "label": "Đất làm liên tục",
+    "code": "lam_lien_tuc",
         "level": "watch"
       },
       {
         "min_consecutive_rice": 0,
         "label": "Đất được nghỉ đủ",
+    "code": "nghi_du",
         "level": "ok"
       }
     ],
-    "source": "Ngưỡng theo bản demo [chưa xác minh] (mục 3.1)"
+    "source": "Ngưỡng theo bản demo [chưa xác minh] (mục 3.1). Mã `code` trùng giá trị chỉ số soil_rest_status của pipeline (pipeline/indices/soil_log.py, xét cả số vụ lúa liền nhau và số ngày nghỉ); có chỉ số đó thì app hiện theo chỉ số, không có thì xếp theo số vụ lúa liền nhau."
+  },
+  "rotation_scoring": {
+    "_note": "Chấm điểm đa tiêu chí (MCDA) cho 3 cách làm, code ở app/lib/domain/rotation_engine.dart. Điểm 0–100 do công thức tính, không phải số đo. Thông số từng phương án do Luồng A (Nông học) điền, mỗi số có nguồn hoặc nhãn [chưa xác minh], đặt ở `profile` của cây trong `crops` hoặc của phương án trong `fallback_plan.variants`, dạng {\"value\": số, \"source\": \"...\", \"status\": \"nguon\" | \"chua_xac_minh\"}: water_m3_ha (nước cả vụ, m³/ha), nitrogen_kg_ha (đạm để lại cho đất, kg N/ha, âm khi cây lấy bớt), salt_tolerance_ppt (mặn ở cống cây chịu được, ‰), profit_million_vnd_ha (lời, triệu đồng/ha). Thiếu số nào thì trục đó không tính, trọng số các trục còn lại được chia lại, và cách làm ghi rõ thiếu gì.",
+    "fixed_weights": {
+      "water": 0.2,
+      "salinity": 0.2
+    },
+    "balance_share": 0.6,
+    "salinity_index": "salinity_canal",
+    "caution_penalty": 10,
+    "nitrogen_points_per_kg": 0.5,
+    "nitrogen_max_points": 30,
+    "rotation_points": 20,
+    "axis_names": {
+      "water": "nhu cầu nước",
+      "salinity": "sức chịu mặn",
+      "soil": "lợi cho đất",
+      "profit": "tiền lời"
+    },
+    "missing_gap": "Chưa có số {axis} để so cách này với các cách khác; nên hỏi cán bộ khuyến nông xã.",
+    "salinity_risk": "Độ mặn đo ở cống đã tới mức cây này khó chịu được.",
+    "generic_title": "Đổi sang trồng {crop}",
+    "source": "Trọng số và điểm cộng là [tham số nhóm] [chưa xác minh], chờ Nông học duyệt. Nước và mặn giữ trọng số cố định (an toàn); phần balance_share chia giữa tiền lời và lợi cho đất theo thanh trượt của nông hộ (0 = lời nhiều, 1 = tốt cho đất)."
   }
 }
