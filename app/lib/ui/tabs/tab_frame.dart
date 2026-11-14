@@ -107,7 +107,8 @@ class TabHeader extends ConsumerWidget {
               ),
             ),
             const SizedBox(width: 8),
-            StatusChip(result?.status ?? FieldStatus.noData),
+            // Flexible: on a narrow phone with large text the status chip wraps instead of squeezing the field chip.
+            Flexible(child: StatusChip(result?.status ?? FieldStatus.noData)),
           ],
         ),
         if (result != null) ...[
