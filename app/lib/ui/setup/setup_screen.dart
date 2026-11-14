@@ -769,11 +769,15 @@ class _HomeScreenStepState extends ConsumerState<_HomeScreenStep> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    // Notifications and the home screen widget exist only where the platform services do (Android). Elsewhere (web)
+    // the step says so instead of showing buttons that would do nothing.
+    final native = ref.watch(platformServicesProvider);
     return _StepPage(
       header: _StepHeader(step: 4, name: l.setupHomeName, title: l.setupHomeTitle, hint: l.setupHomeHint),
       content: [
         const _WidgetPreview(),
-        OptionButton(
+        if (!native) Text(l.setupHomeWebNote, style: AppText.body.copyWith(color: AppColors.textSecondary)),
+        if (native) OptionButton(
           label: l.allowNotifications,
           sub: l.allowNotificationsSub,
           selected: _notif,
@@ -784,7 +788,7 @@ class _HomeScreenStepState extends ConsumerState<_HomeScreenStep> {
             if (mounted) setState(() => _notif = true);
           },
         ),
-        OptionButton(
+        if (native) OptionButton(
           label: l.pinWidget,
           sub: l.pinWidgetSub,
           selected: _widget,

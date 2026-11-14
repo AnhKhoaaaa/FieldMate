@@ -1738,6 +1738,12 @@ abstract class AppLocalizations {
   /// **'Xong'**
   String get setupFinish;
 
+  /// No description provided for @setupHomeWebNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thông báo và ô trợ lý trên màn hình chính có ở bản Android. Trên web, việc, cảnh báo và bệnh hiện ngay trong các tab.'**
+  String get setupHomeWebNote;
+
   /// No description provided for @dataAsOfWeather.
   ///
   /// In vi, this message translates to:

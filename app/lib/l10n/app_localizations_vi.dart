@@ -1006,6 +1006,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get setupFinish => 'Xong';
 
   @override
+  String get setupHomeWebNote =>
+      'Thông báo và ô trợ lý trên màn hình chính có ở bản Android. Trên web, việc, cảnh báo và bệnh hiện ngay trong các tab.';
+
+  @override
   String dataAsOfWeather(String date) {
     return 'Số liệu thời tiết tính đến $date';
   }

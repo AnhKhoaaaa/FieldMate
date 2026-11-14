@@ -877,6 +877,7 @@
   "pinWidget": "Đưa ra màn hình chính",
   "pinWidgetSub": "gắn ô trợ lý sau một lần bấm",
   "setupFinish": "Xong",
+  "setupHomeWebNote": "Thông báo và ô trợ lý trên màn hình chính có ở bản Android. Trên web, việc, cảnh báo và bệnh hiện ngay trong các tab.",
   "dataAsOfWeather": "Số liệu thời tiết tính đến {date}",
   "@dataAsOfWeather": {
     "placeholders": {

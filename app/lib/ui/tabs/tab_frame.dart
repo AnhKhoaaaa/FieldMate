@@ -187,24 +187,27 @@ class _SettingsPanel extends ConsumerWidget {
           trailing: profile.bigText ? l.on : l.off,
           onTap: () => save(profile.copyWith(bigText: !profile.bigText)),
         ),
-        const SizedBox(height: 16),
-        const SizedBox(height: 8),
-        // Morning bulletin time (§7.2): a row like "Chữ to", tap to open the time picker.
-        OptionButton(
-          label: l.briefTimeLabel,
-          sub: l.briefTimeSub,
-          trailing: hhmm(brief),
-          onTap: () async {
-            final picked = await pickBriefTime(context, brief);
-            if (picked == null || picked == brief) return;
-            await save(profile.copyWith(briefMinutes: picked));
-            // Reschedule the bulletin at the new time, and move the background schedule with it (removing the old time's schedule).
-            ref.read(dataVersionProvider.notifier).bump();
-            if (context.mounted) {
-              unawaited(scheduleBackground(ProviderScope.containerOf(context), previousBriefMinutes: brief));
-            }
-          },
-        ),
+        // Morning bulletin time (§7.2): a row like "Chữ to", tap to open the time picker. Only where the app posts
+        // notifications (Android): elsewhere (web) the row would change nothing.
+        if (ref.watch(platformServicesProvider)) ...[
+          const SizedBox(height: 16),
+          const SizedBox(height: 8),
+          OptionButton(
+            label: l.briefTimeLabel,
+            sub: l.briefTimeSub,
+            trailing: hhmm(brief),
+            onTap: () async {
+              final picked = await pickBriefTime(context, brief);
+              if (picked == null || picked == brief) return;
+              await save(profile.copyWith(briefMinutes: picked));
+              // Reschedule the bulletin at the new time, and move the background schedule with it (removing the old time's schedule).
+              ref.read(dataVersionProvider.notifier).bump();
+              if (context.mounted) {
+                unawaited(scheduleBackground(ProviderScope.containerOf(context), previousBriefMinutes: brief));
+              }
+            },
+          ),
+        ],
         const SizedBox(height: 16),
         Text(l.setupPriorityName, style: AppText.label),
         const SizedBox(height: 8),

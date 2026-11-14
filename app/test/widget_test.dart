@@ -46,9 +46,11 @@ Widget _app({
   DecisionStore? decisions,
   void Function(Map<String, dynamic> json)? editData,
   FieldProfileStore? profiles,
+  bool? native,
 }) =>
     ProviderScope(
       overrides: [
+        if (native != null) platformServicesProvider.overrideWithValue(native),
         demoModeProvider.overrideWithValue(demo),
         clockProvider.overrideWithValue(FixedClock(day ?? DateTime(2026, 10, 1))),
         catalogProvider.overrideWith((ref) async => KnowledgeCatalog.fromJson(_json('assets/knowledge/catalog.json'))),
@@ -560,6 +562,29 @@ void main() {
     await tester.tap(find.text('Xong'));
     await tester.pumpAndSettle();
     expect(find.text('Lúa · Làm đòng'), findsOneWidget);
+  });
+
+  testWidgets('bản web: bước 4 ghi thông báo và widget có ở bản Android, không có nút giả; cài đặt nhỏ không có giờ bản tin', (tester) async {
+    _phone(tester);
+    await tester.pumpWidget(_app(sampleData: false, setupDone: false, native: false));
+    await tester.pumpAndSettle();
+    await tester.tapAt(const Offset(180, 420));
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Xong, đây là ruộng nhà tôi'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Đúng, ruộng lúa'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tiếp'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('có ở bản Android'), findsOneWidget);
+    expect(find.text('Cho phép gửi thông báo'), findsNothing);
+    expect(find.text('Đưa ra màn hình chính'), findsNothing);
+    await tester.tap(find.text('Xong'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('Ruộng nhà mình').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Giờ nhận bản tin sáng'), findsNothing);
   });
 
   testWidgets('bấm "Không phải" thì chọn cây khác; vệ tinh chưa rõ ngày gieo thì hỏi tuần gieo', (tester) async {
