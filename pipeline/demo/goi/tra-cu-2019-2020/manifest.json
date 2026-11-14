@@ -1,0 +1,44 @@
+{
+  "schema_version": "0.1.0",
+  "daily_schema_version": "0.1.1",
+  "field_id": "thua-mau",
+  "start": "2019-09-01",
+  "end": "2020-08-31",
+  "days": 366,
+  "path": "fields/thua-mau/<YYYY-MM-DD>.json",
+  "data_source": "power",
+  "seasons": [
+    {
+      "crop": "lua",
+      "sow_date": "2019-06-06",
+      "expected_length_days": 95
+    },
+    {
+      "crop": "lua",
+      "sow_date": "2019-10-03",
+      "expected_length_days": 95
+    },
+    {
+      "crop": "lua",
+      "sow_date": "2020-01-06",
+      "expected_length_days": 95
+    },
+    {
+      "crop": "lua",
+      "sow_date": "2020-01-22",
+      "expected_length_days": 95
+    },
+    {
+      "crop": "lua",
+      "sow_date": "2020-07-06",
+      "expected_length_days": 95
+    }
+  ],
+  "forecast_substitutes": [
+    {
+      "field": "forecast",
+      "method": "quan trắc cộng sai số",
+      "note": "NASA POWER cộng sai số (mô phỏng dự báo, mục 11.1): không có bản dự báo đã phát hành ở từng ngày của năm demo ở dạng máy đọc được. Mỗi ngày D lấy NASA POWER đo được của 5 ngày sau D rồi cộng sai số tăng theo số ngày đi trước (ingest/forecast.py). Nguy cơ bệnh có dùng khối này."
+    }
+  ]
+}

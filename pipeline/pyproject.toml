@@ -1,0 +1,4 @@
+# The pipeline runs in place and is not packaged. Libraries: requirements.txt (runtime), requirements-dev.txt (tests).
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
