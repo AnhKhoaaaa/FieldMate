@@ -620,16 +620,13 @@ void main() {
     expect(find.text('Ruộng đang trồng lúa, phải không?'), findsOneWidget);
     await tester.tap(find.text('Đúng, ruộng lúa'));
     await tester.pumpAndSettle();
-    expect(find.text('Nhà mình muốn làm theo kiểu nào?'), findsOneWidget);
-    await tester.tap(find.text('Tiếp'));
-    await tester.pumpAndSettle();
     expect(find.text('Để báo mặn về, báo việc cần làm'), findsOneWidget);
     await tester.tap(find.text('Xong'));
     await tester.pumpAndSettle();
     expect(find.text('Lúa · Làm đòng'), findsOneWidget);
   });
 
-  testWidgets('bản web: bước 4 ghi thông báo và widget có ở bản Android, không có nút giả; cài đặt nhỏ không có giờ bản tin', (tester) async {
+  testWidgets('bản web: bước 3 ghi thông báo và widget có ở bản Android, không có nút giả; cài đặt nhỏ không có giờ bản tin', (tester) async {
     _phone(tester);
     await tester.pumpWidget(_app(sampleData: false, setupDone: false, native: false));
     await tester.pumpAndSettle();
@@ -639,8 +636,6 @@ void main() {
     await tester.tap(find.text('Xong, đây là ruộng nhà tôi'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Đúng, ruộng lúa'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Tiếp'));
     await tester.pumpAndSettle();
     expect(find.textContaining('có ở bản Android'), findsOneWidget);
     expect(find.text('Cho phép gửi thông báo'), findsNothing);
@@ -680,7 +675,7 @@ void main() {
     expect(find.text('từ 3/9 tới 17/9'), findsOneWidget);
     await tester.tap(find.text('2 tới 4 tuần trước'));
     await tester.pumpAndSettle();
-    expect(find.text('Nhà mình muốn làm theo kiểu nào?'), findsOneWidget);
+    expect(find.text('Để báo mặn về, báo việc cần làm'), findsOneWidget);
 
     final p = await store.load();
     expect(p.cropConfirmed, isFalse);
@@ -756,7 +751,7 @@ void main() {
     await tester.tap(find.text('Đúng, ruộng lúa'));
     await tester.pumpAndSettle();
     expect(find.text('Gieo khoảng tuần nào?'), findsNothing);
-    expect(find.text('Nhà mình muốn làm theo kiểu nào?'), findsOneWidget);
+    expect(find.text('Để báo mặn về, báo việc cần làm'), findsOneWidget);
     expect((await store.load()).reportedSowDate, isNull);
   });
 

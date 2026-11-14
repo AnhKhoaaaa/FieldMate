@@ -22,7 +22,7 @@ import 'field_polygon_editor.dart';
 import 'field_rect_editor.dart';
 
 /// First-run setup (§2.2, §7.3; design doc §8.10): pick the field with a rectangle,
-/// confirm the crop, pick a priority, request notification permission and pin the widget. Then open the Today tab.
+/// confirm the crop, request notification permission and pin the widget. Then open the Today tab.
 class SetupScreen extends ConsumerStatefulWidget {
   const SetupScreen({super.key});
 
@@ -34,7 +34,7 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
   int _step = 0;
 
   Future<void> _next() async {
-    if (_step < 3) {
+    if (_step < 2) {
       setState(() => _step++);
       return;
     }
@@ -47,7 +47,6 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
     final body = switch (_step) {
       0 => _PickFieldStep(onDone: _next),
       1 => _CropStep(onDone: _next, onBack: () => setState(() => _step = 0)),
-      2 => _PriorityStep(onDone: _next),
       _ => _HomeScreenStep(onDone: _next),
     };
     return PopScope(
@@ -63,11 +62,12 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
   }
 }
 
-/// Header of each step: "Bước 1/4 · Chọn ruộng", title, one explanatory sentence.
+/// Header of each step: "Bước 1/3 · Chọn ruộng", title, one explanatory sentence.
 class _StepHeader extends StatelessWidget {
-  const _StepHeader({required this.step, required this.name, required this.title, required this.hint});
+  const _StepHeader({required this.step, required this.name, required this.title, required this.hint, this.total = 3});
 
   final int step;
+  final int total;
   final String name;
   final String title;
   final String hint;
@@ -79,7 +79,7 @@ class _StepHeader extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          l.setupStep(step, 4, name).toUpperCase(),
+          l.setupStep(step, total, name).toUpperCase(),
           style: AppText.caption.copyWith(color: AppColors.lime, letterSpacing: 0.8),
         ),
         const SizedBox(height: 6),
@@ -719,35 +719,7 @@ String satelliteSawSince(AppLocalizations l, String date, String reason) {
   return '${l.setupCropGreenSince(date)}. $why.';
 }
 
-/// Step 3: how the farmer wants the 3 plans ranked: the app sets the 4 sliders from the field, or a named setting.
-/// The sliders themselves sit on the plan screen.
-class _PriorityStep extends ConsumerWidget {
-  const _PriorityStep({required this.onDone});
-
-  final VoidCallback onDone;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = AppLocalizations.of(context);
-    final profile = ref.watch(fieldProfileProvider).value;
-    final catalog = ref.watch(catalogProvider).value;
-    Future<void> pick(Map<String, int>? levels) async {
-      final current = await ref.read(fieldProfileProvider.future);
-      await ref.read(fieldProfileProvider.notifier).save(current.copyWith(weights: levels, autoWeights: levels == null));
-    }
-
-    return _StepPage(
-      header: _StepHeader(step: 3, name: l.setupPriorityName, title: l.setupPriorityTitle, hint: l.setupPriorityHint),
-      content: [
-        for (final (label, sub, levels) in priorityChoices(l, catalog))
-          OptionButton(label: label, sub: sub, selected: samePriority(profile?.weights, levels), onTap: () => pick(levels)),
-      ],
-      actions: [LimeButton(expand: true, label: l.next, onTap: onDone)],
-    );
-  }
-}
-
-/// Step 4: request notification permission, pin the widget to the home screen with one tap (§7.3).
+/// Step 3: request notification permission, pin the widget to the home screen with one tap (§7.3).
 class _HomeScreenStep extends ConsumerStatefulWidget {
   const _HomeScreenStep({required this.onDone});
 
@@ -768,7 +740,7 @@ class _HomeScreenStepState extends ConsumerState<_HomeScreenStep> {
     // the step says so instead of showing buttons that would do nothing.
     final native = ref.watch(platformServicesProvider);
     return _StepPage(
-      header: _StepHeader(step: 4, name: l.setupHomeName, title: l.setupHomeTitle, hint: l.setupHomeHint),
+      header: _StepHeader(step: 3, name: l.setupHomeName, title: l.setupHomeTitle, hint: l.setupHomeHint),
       content: [
         const _WidgetPreview(),
         if (!native) Text(l.setupHomeWebNote, style: AppText.body.copyWith(color: AppColors.textSecondary)),
