@@ -103,9 +103,12 @@ class KnowledgeCatalog {
     );
   }
 
-  /// Soil status by number of consecutive rice seasons. Null when there is no number or no rule in the catalog.
-  SoilStateRule? soilState(num? consecutiveRice) =>
-      consecutiveRice == null ? null : soilRules.where((r) => consecutiveRice >= r.minConsecutiveRice).firstOrNull;
+  /// Soil status. [status] is the pipeline's `soil_rest_status` (consecutive rice seasons and rest days together); when it
+  /// matches a rule's code the app shows that, so the Soil Ledger and the AI read the same status. Otherwise falls back to
+  /// the number of consecutive rice seasons. Null when there is no number or no rule in the catalog.
+  SoilStateRule? soilState(num? consecutiveRice, {String? status}) =>
+      soilRules.where((r) => status != null && r.code == status).firstOrNull ??
+      (consecutiveRice == null ? null : soilRules.where((r) => consecutiveRice >= r.minConsecutiveRice).firstOrNull);
 
   Transition? transition(String from, String to) =>
       transitions.where((t) => t.from == from && t.to == to).firstOrNull;
@@ -143,10 +146,13 @@ class GlossaryEntry {
 }
 
 class SoilStateRule {
-  const SoilStateRule(this.minConsecutiveRice, this.label, this.level);
+  const SoilStateRule(this.minConsecutiveRice, this.label, this.level, {this.code});
 
   final int minConsecutiveRice;
   final String label;
+
+  /// Value of the pipeline's `soil_rest_status` index for this level, e.g. "nghi_du".
+  final String? code;
 
   /// "ok", "watch" or "act": the same 3 color levels as the field status.
   final String level;
@@ -155,6 +161,7 @@ class SoilStateRule {
         (m['min_consecutive_rice'] as num?)?.toInt() ?? 0,
         (m['label'] ?? '').toString(),
         (m['level'] ?? 'ok').toString(),
+        code: m['code']?.toString(),
       );
 }
 
