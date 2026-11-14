@@ -50,7 +50,7 @@ class PlanScreen extends ConsumerWidget {
                             const SizedBox(height: 6),
                             Text(
                               'Hệ thống mở 3 chiến lược luân canh trước ngày gặt 21 ngày dựa trên dữ liệu viễn thám NASA (POWER, HLS, OPERA, SMAP). Bạn có thể nhảy nhanh tới mốc vụ Đông Xuân 2019-2020 để kiểm tra đối chiếu.',
-                              style: AppText.body.copyWith(color: AppColors.muted),
+                              style: AppText.body.copyWith(color: AppColors.textMuted),
                             ),
                             const SizedBox(height: 12),
                             LimeButton(
