@@ -445,8 +445,10 @@ void main() {
     _phone(tester);
     await tester.pumpWidget(_app(sampleData: false));
     await tester.pumpAndSettle();
-    await _scrollTo(tester, find.textContaining('Nguồn: NASA POWER · ô ~50 km'));
-    expect(find.textContaining('Nguồn: NASA POWER · ô ~50 km'), findsOneWidget);
+    // Sample file: rain from GPM IMERG, water deficit and hot days from POWER.
+    final line = find.text('Nguồn: NASA GPM IMERG · ô ~10 km + NASA POWER · ô ~50 km');
+    await _scrollTo(tester, line);
+    expect(line, findsOneWidget);
   });
 
   testWidgets('màn hình laptop: 3 cách làm xếp 3 cột, 4 tab nằm trong cột giữa, không tràn chữ', (tester) async {
