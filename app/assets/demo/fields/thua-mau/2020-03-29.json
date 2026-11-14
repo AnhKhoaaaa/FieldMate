@@ -8,7 +8,8 @@
     "nasa_smap": "2020-03-29",
     "nasa_hls": "2020-03-10",
     "nasa_opera_rtc": "2020-03-26",
-    "nasa_ecostress": "2020-02-12"
+    "nasa_ecostress": "2020-02-12",
+    "mekong_rynan": "2020-03-29"
   },
   "season": {
     "crop": "lua",
@@ -320,80 +321,80 @@
       ]
     },
     "salinity_canal": {
-      "value": null,
+      "value": 4.09,
       "unit": "‰",
       "confidence": {
         "level": "thap",
-        "reason": "chưa có số đo của trạm quan trắc ở cống gần ruộng"
+        "reason": "trạm đo ở cống Cần Chông, cách ruộng chừng 3,9 km, đo ngày 29/3/2020; số của cống, không đo riêng trong ruộng; số ước tính, không phải số trạm đo thật; số của trạm chưa được nhóm đối chiếu với nguồn gốc"
       },
       "sources": [
-        "Mekong Rynan"
+        "Mekong Rynan cống Cần Chông (số ước tính)"
       ]
     },
     "tide_level": {
-      "value": null,
+      "value": 83.0,
       "unit": "cm",
       "confidence": {
         "level": "thap",
-        "reason": "chưa có số đo của trạm quan trắc ở cống gần ruộng"
+        "reason": "trạm đo ở cống Cần Chông, cách ruộng chừng 3,9 km, đo ngày 29/3/2020; số của cống, không đo riêng trong ruộng; số ước tính, không phải số trạm đo thật; số của trạm chưa được nhóm đối chiếu với nguồn gốc"
       },
       "sources": [
-        "Mekong Rynan"
+        "Mekong Rynan cống Cần Chông (số ước tính)"
       ]
     },
     "ph_canal": {
-      "value": null,
+      "value": 7.29,
       "unit": "pH",
       "confidence": {
         "level": "thap",
-        "reason": "chưa có số đo của trạm quan trắc ở cống gần ruộng"
+        "reason": "trạm đo ở cống Cần Chông, cách ruộng chừng 3,9 km, đo ngày 29/3/2020; số của cống, không đo riêng trong ruộng; số ước tính, không phải số trạm đo thật; số của trạm chưa được nhóm đối chiếu với nguồn gốc"
       },
       "sources": [
-        "Mekong Rynan"
+        "Mekong Rynan cống Cần Chông (số ước tính)"
       ]
     },
     "ec_canal": {
-      "value": null,
+      "value": 5.48,
       "unit": "dS/m",
       "confidence": {
         "level": "thap",
-        "reason": "chưa có số đo của trạm quan trắc ở cống gần ruộng"
+        "reason": "trạm đo ở cống Cần Chông, cách ruộng chừng 3,9 km, đo ngày 29/3/2020; số của cống, không đo riêng trong ruộng; số ước tính, không phải số trạm đo thật; số của trạm chưa được nhóm đối chiếu với nguồn gốc"
       },
       "sources": [
-        "Mekong Rynan"
+        "Mekong Rynan cống Cần Chông (số ước tính)"
       ]
     },
     "alkalinity_canal": {
-      "value": null,
+      "value": 136.6,
       "unit": "mg/L CaCO3",
       "confidence": {
         "level": "thap",
-        "reason": "chưa có số đo của trạm quan trắc ở cống gần ruộng"
+        "reason": "trạm đo ở cống Cần Chông, cách ruộng chừng 3,9 km, đo ngày 29/3/2020; số của cống, không đo riêng trong ruộng; số ước tính, không phải số trạm đo thật; số của trạm chưa được nhóm đối chiếu với nguồn gốc"
       },
       "sources": [
-        "Mekong Rynan"
+        "Mekong Rynan cống Cần Chông (số ước tính)"
       ]
     },
     "bph_light_trap": {
-      "value": null,
+      "value": 65.0,
       "unit": "con/bẫy/đêm",
       "confidence": {
         "level": "thap",
-        "reason": "chưa có số đo của trạm quan trắc ở cống gần ruộng"
+        "reason": "trạm đo ở cống Cần Chông, cách ruộng chừng 3,9 km, đo ngày 29/3/2020; số của cống, không đo riêng trong ruộng; số ước tính, không phải số trạm đo thật; số của trạm chưa được nhóm đối chiếu với nguồn gốc"
       },
       "sources": [
-        "Mekong Rynan"
+        "Mekong Rynan cống Cần Chông (số ước tính)"
       ]
     },
     "bph_surge_ratio": {
-      "value": null,
+      "value": 1.64,
       "unit": "lần",
       "confidence": {
         "level": "thap",
-        "reason": "chưa có số đo của trạm quan trắc ở cống gần ruộng"
+        "reason": "rầy nâu vào bẫy đêm 29/3/2020 so với trung bình 7 đêm trước đó; trạm đo ở cống Cần Chông, cách ruộng chừng 3,9 km, đo ngày 29/3/2020; số của cống, không đo riêng trong ruộng; số ước tính, không phải số trạm đo thật; số của trạm chưa được nhóm đối chiếu với nguồn gốc"
       },
       "sources": [
-        "Mekong Rynan"
+        "Mekong Rynan cống Cần Chông (số ước tính)"
       ]
     }
   },

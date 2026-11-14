@@ -49,7 +49,7 @@
       },
       "external_or_field_inputs": [
         "salinity_forecast_max",
-        "canal_salinity_now",
+        "salinity_canal",
         "soil_salinity",
         "ph",
         "lcc_score",
@@ -488,7 +488,7 @@
         { "token": "days_to_harvest:gt_18", "flags": ["days_to_harvest:gt_15", "days_to_harvest:gt_18"], "min_exclusive": 18 }
       ]
     },
-    "canal_salinity_now": {
+    "salinity_canal": {
       "unit": "‰",
       "unit_aliases": ["g/l"],
       "source_note": "Độ mặn đo tại miệng cống (bút đo / trạm SIWRR); mốc 1,0‰ (Cần Thơ 2026) và 2,0‰ cấm ngâm ủ giống [chưa xác minh].",
@@ -921,7 +921,7 @@
         "xu_ly_phen_man_truoc_vu",
         "quan_ly_co_oc_buou_vang"
       ],
-      "canal_salinity_now": [
+      "salinity_canal": [
         "chon_ngam_u_giong",
         "tru_nuoc_ngot",
         "block_bom_man"
@@ -1545,7 +1545,7 @@
       "block_when": {
         "logic": "OR",
         "clauses": [
-          { "index": "canal_salinity_now", "op": ">", "value": 2.0, "unit": "‰", "unverified": true, "note": "CẤM ngâm ủ giống bằng nước mặn > 2,0‰ (tốt nhất < 1,0‰)" },
+          { "index": "salinity_canal", "op": ">", "value": 2.0, "unit": "‰", "unverified": true, "note": "CẤM ngâm ủ giống bằng nước mặn > 2,0‰ (tốt nhất < 1,0‰)" },
           { "index": "seed_germination_pct", "op": "<", "value": 80, "unit": "%", "unverified": false, "note": "Không ngâm lô giống nảy mầm < 80%; đổi lô giống xác nhận" },
           { "index": "light_trap_peak", "op": "==", "value": true, "unverified": false, "note": "Hoãn ngâm khi bẫy đèn rầy nâu đang rộ, chờ thông báo Chi cục BVTV" },
           { "index": "storm_alert_48h", "op": "==", "value": true, "unverified": false, "note": "Hoãn ngâm khi dự báo bão đúng ngày sạ" },
@@ -1587,7 +1587,7 @@
       "field_check": "Coi bao bì giống xác nhận, thử nảy mầm một nắm hạt; đo mặn nước dùng ngâm; hỏi lịch xuống giống và tin bẫy đèn rầy của xã.",
       "satellite_check": "neighbor_flooded_pct giam ve muc binh thuong; rain_onset da xac lap neu vung nuoc troi",
       "_verification_status": "partial",
-      "_unverified_params": ["days_to_sow <= 5 (cửa sổ T−5 đến T−2) [mốc nhóm]", "canal_salinity_now > 2.0‰ cấm ngâm ủ", "salinity_forecast_max >= 2.0‰ trùng làm đòng–trổ", "rain_onset_15d_prob < 50% khi kênh >= 1,5‰", "neighbor_flooded_pct > 70%"],
+      "_unverified_params": ["days_to_sow <= 5 (cửa sổ T−5 đến T−2) [mốc nhóm]", "salinity_canal > 2.0‰ cấm ngâm ủ", "salinity_forecast_max >= 2.0‰ trùng làm đòng–trổ", "rain_onset_15d_prob < 50% khi kênh >= 1,5‰", "neighbor_flooded_pct > 70%"],
       "_source": "QĐ 4043/QĐ-BNNMT [toàn văn] (1.2 giống xác nhận; mục 3 nghỉ sau ĐX >= 14 ngày); ST145 II.2d (ngâm 24–48 giờ, thay nước sau 12 giờ, ủ 12–24 giờ, mầm 0,5–1,0 mm); QCVN 01-54:2011 dẫn ở TB 196 Hà Tĩnh 2025 (nảy mầm >= 80%, hiệu lực QCVN chưa kiểm); VL-TĐ26 (cách ly 2–3 tuần, sạ tập trung <= 7 ngày); VOV 2026 (7 giống OM chịu mặn 2–4‰); bao-cao-quy-trinh-va-chi-so-lua-dbscl.md Việc 1.4"
     },
     "rut_nuoc_gieo_sa": {
@@ -2088,7 +2088,7 @@
       "block_when": {
         "logic": "AND",
         "clauses": [
-          { "index": "canal_salinity_now", "op": ">=", "value": 1.0, "unit": "‰", "unverified": false }
+          { "index": "salinity_canal", "op": ">=", "value": 1.0, "unit": "‰", "unverified": false }
         ]
       },
       "skip_when": [
@@ -2138,7 +2138,7 @@
       "block_when": {
         "logic": "AND",
         "clauses": [
-          { "index": "canal_salinity_now", "op": "<", "value": 1.0, "unit": "‰", "note": "Chỉ cho mở thoáng qua nếu đo thực tế miệng cống lúc ròng kiệt < 1,0‰" }
+          { "index": "salinity_canal", "op": "<", "value": 1.0, "unit": "‰", "note": "Chỉ cho mở thoáng qua nếu đo thực tế miệng cống lúc ròng kiệt < 1,0‰" }
         ]
       },
       "skip_when": [
