@@ -11,7 +11,7 @@ Chi tiết từng việc (đã làm gì, bước tiếp theo, ai giữ) nằm tr
 | **FE** | Màn hình app, widget, giao diện thông báo | `app/lib/ui/`, widget Kotlin trong `app/android/` |
 | **BE** | Logic trong app, chạy nền, thông báo, FCM, AI, Firebase | `app/lib/` (trừ `ui/`), `ai/` |
 | **Data** | Lấy dữ liệu NASA, tính chỉ số, xuất file, kho tri thức | `pipeline/`, `knowledge/`, `contracts/` |
-| **Demo** | Gói 365 ngày, thanh tua, bản web dự phòng, video, bài nộp | `pipeline/demo/`, `app/lib/demo/`, `web-fallback/`, `submission/` |
+| **Demo** | Gói 365 ngày, thanh tua, bản web, video, bài nộp | `pipeline/demo/`, `app/lib/demo/`, `app/web/`, `submission/` |
 
 Bảng việc khởi động theo dõi tiến độ dự án. Các việc cần tài khoản (Firebase, FCM, model AI, Earthdata): xem [huong-dan-thiet-lap.md](../huong-dan-thiet-lap.md).
 
@@ -256,11 +256,28 @@ Làm theo [huong-dan-thiet-lap.md](../huong-dan-thiet-lap.md), đúng số bư�
 - [ ] Thông báo theo ngày giả lập khi chạy demo: lớp thông báo nhận `simulatedDay` (chỉ demo), lịch tính theo ngày thanh tua, bản tin ngày đó hiện ngay; nút chọn phương án lưu qua chỗ lưu của app (demo: bộ nhớ, ngày demo), app tắt mà là bản demo thì không ghi SQLite; cập nhật đè không kêu lại nhờ `onlyAlertOnce`; test (`app-thong-bao-che-do-demo`)
 - [ ] Kết quả AI lưu sẵn cho từng mốc của năm demo (`ai-ket-qua-du-phong`)
 - [ ] App xuất dữ liệu widget và thông báo cho bản web, có test (`app-xuat-ban-chup-web`)
-- [ ] Xây dựng bản web dự phòng mô phỏng màn hình khóa và widget (`web-ban-du-phong`)
-- [ ] Bản web dự phòng chạy bằng gói thật: 366 ngày, đã thử trên Chrome; xuất lại sau khi sửa lỗi quá ngày vụ, 6 ngày sự kiện (`web-ban-du-phong`)
-- [ ] Thử bản web rút mạng trên laptop trình bày (`web-ban-du-phong`)
+- ~~Bản web HTML dự phòng (`web-ban-du-phong`)~~: bỏ 14/11/2026, thay bằng bản Flutter Web ở mục dưới
 - [ ] Soạn thảo kịch bản thuyết trình: 7 phân cảnh bám sát dữ liệu demo (`submission-sua-kich-ban`)
 - [ ] Kịch bản: cảnh bệnh và cảnh 3 cách làm chờ kho bệnh và kết quả AI (`submission-sua-kich-ban`)
 - [ ] Thử demo trên điện thoại thật (`submission-thu-may-that`)
 - [ ] Quay và dựng video (`submission-quay-video`)
 - [ ] Trang mô tả dự án (`submission-trang-mo-ta`)
+
+## Đổi hướng 14/11/2026: bản web Flutter
+
+Theo tài liệu ý tưởng mục 14. Mỗi dòng ghi nhánh chứa code.
+
+- [x] Gỡ Firestore, Đăng nhập ẩn danh, FCM khỏi app; 362 test đạt; APK debug build được (`app/flutter-web`)
+- [x] Bật Flutter Web: thư mục `app/web/`, tên và biểu tượng FieldMate; web luôn chạy gói demo Trà Cú (`app/flutter-web`)
+- [x] `firebase.json`, `.firebaserc` (dự án `field-mate`) và GitHub Actions `web-deploy.yml`; CI chạy analyze, test, build web (`app/flutter-web`)
+- [x] Kiểm Gemini gọi được thẳng từ `field-mate.web.app` (CORS đạt) (`app/flutter-web`)
+- [x] Giao diện co giãn: cột đọc 720 px trên màn hình rộng, 3 cách làm xếp 3 cột; có test cỡ laptop; đã xem bằng Chrome (`app/responsive-ui`)
+- [x] Gỡ bản web HTML dự phòng, giữ bản chụp 365 ngày làm dữ liệu khóa kết quả trong `app/test/fixtures/` (`web/remove-fallback`)
+- [x] Chép tài liệu thiết kế, báo cáo nghiên cứu, hướng dẫn Earthdata, bảng luân canh, kịch bản thuyết trình; bỏ tên người và ngày cũ (`docs/strategy-pivot`)
+- [ ] Tạo bí mật `FIREBASE_SERVICE_ACCOUNT` (quyền Firebase Hosting Admin, dự án `field-mate`) và `GEMINI_API_KEY` trên GitHub, rồi deploy lần đầu
+- [ ] Giới hạn khóa Gemini trong Google Cloud: chỉ tên miền `field-mate.web.app`, chỉ Generative Language API, đặt hạn mức
+- [ ] Nút chuyển tiếng Anh / tiếng Việt cho Ban giám khảo (`app_en.arb`, chữ của kho tri thức)
+- [ ] Nhóm chốt: lựa chọn ở bản tin sáng có đổi số các ngày sau không; đổi cây lúc cài đặt có tính lại chỉ số không (tài liệu ý tưởng mục 14)
+- [ ] Nông học: "Được gì" của nhánh lúa → lúa (lúa gieo sớm, lúa chịu mặn) đang ghi "Cắt đứt mầm bệnh rầy nâu…", không hợp với lúa nối lúa
+- [ ] Viết lại kịch bản video 30 giây theo hướng mới (Bài nộp)
+

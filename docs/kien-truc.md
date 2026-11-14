@@ -1,5 +1,7 @@
 # Kiến trúc kỹ thuật
 
+> **Đổi hướng 14/11/2026:** bản nộp chính là Flutter Web trên Firebase Hosting, luôn chạy gói demo Trà Cú; bỏ Firestore, FCM, lịch chạy pipeline hằng ngày và bản web HTML dự phòng (tài liệu ý tưởng mục 14). Các dòng dưới đây nói về chạy thật hằng ngày giờ là phần sau thi.
+
 File này nói hệ thống gồm những phần nào, phần nào nằm ở thư mục nào, và chúng nối với nhau ở đâu. Sản phẩm làm gì thì xem [tài liệu ý tưởng](01-y-tuong/he-thong-hoa-y-tuong.md) (mục 2: kiến trúc 7 lớp; mục 14: phạm vi và công nghệ).
 
 ## 1. Sơ đồ
@@ -20,7 +22,7 @@ pipeline/ (Python, chạy mỗi ngày) app/ (Flutter)
  │── gói demo, cùng định dạng ───────▶ │
  └── app xuất bản chụp từng ngày demo
  ▼
- web-fallback/: mô phỏng màn hình khóa và widget (Dev4)
+ app/web/: bản Flutter Web trên Firebase Hosting (Dev3, Dev4)
 ```
 
 ## 2. Bảy lớp của tài liệu ý tưởng nằm ở đâu
@@ -32,7 +34,7 @@ pipeline/ (Python, chạy mỗi ngày) app/ (Flutter)
 | ③ AI đề xuất | `ai/` (prompt, ca kiểm thử, kết quả dự phòng) và phần gọi AI trong `app/` | Dev3 |
 | ④ Nông hộ chọn | Màn hình 3 cách làm trong `app/` | Dev4 |
 | ⑤ Trợ lý trong vụ | Luật sinh việc và cảnh báo trong `app/` | Dev3 |
-| ⑥ Hiển thị | Màn hình, thông báo, widget trong `app/`; `web-fallback/` | Dev4 |
+| ⑥ Hiển thị | Màn hình, thông báo, widget trong `app/`; bản web `app/web/` | Dev4 |
 | ⑦ Phản hồi | Chọn phương án trong bản tin sáng và bước khớp với mốc vụ từ vệ tinh trong `app/` | Dev3 (luật), Dev4 (nút) |
 
 ## 3. Chỗ nối giữa các phần
@@ -64,8 +66,9 @@ Chế độ demo chỉ thay **nguồn** dữ liệu (một lớp nguồn dữ li
 | App | Flutter (Dart), mã app `vn.fieldmate.app`; project có Android và iOS, bản nộp chỉ Android | minSdk 26 (Android 8). Đổi từ Kotlin theo thiết kế |
 | Widget | Jetpack Glance (Kotlin), nối với Flutter qua `home_widget` **[đề xuất]** | 2 cỡ, mục 7.3 |
 | Thông báo trong máy | `flutter_local_notifications` **[đề xuất]** | Nút trong thông báo, thông báo ghim, bản tin hẹn giờ |
-| Gửi file thửa lên | Cloud Firestore (`cloud_firestore`) và Đăng nhập ẩn danh (`firebase_auth`), gói Spark | Đã thống nhất. Mỗi máy ghi một tài liệu `fields/<mã máy>`; luật ở `firestore.rules` |
-| Thông báo đẩy | FCM tối thiểu (`firebase_messaging`), gói Spark | Pipeline gửi tin sau mỗi lần chạy: đánh thức app tải dữ liệu, báo khẩn ngay. Đã cấu hình |
+| Bản web | Flutter Web, Firebase Hosting gói Spark (`firebase.json`, `.github/workflows/web-deploy.yml`) | Đổi 14/11/2026. Web luôn chạy gói demo đóng gói trong app |
+| Gửi file thửa lên | ~~Cloud Firestore, Đăng nhập ẩn danh~~ | Bỏ 14/11/2026: không còn máy chủ; ranh thửa chỉ lưu trong máy |
+| Thông báo đẩy | ~~FCM tối thiểu~~ | Bỏ 14/11/2026. Thông báo chỉ còn tạo trong máy (bản Android) |
 | Quản lý trạng thái | Riverpod | Đã thống nhất. Đổi nguồn dữ liệu bằng override, dễ test |
 | Chạy nền | WorkManager qua gói `workmanager` **[đề xuất]** | Tải dữ liệu, sinh việc, làm mới widget, đặt giờ bản tin sáng |
 | Lưu trong máy | SQLite qua `sqflite` | Mất sóng vẫn xem được bản gần nhất |
@@ -76,13 +79,12 @@ Chế độ demo chỉ thay **nguồn** dữ liệu (một lớp nguồn dữ li
 
 | Việc | Lựa chọn đang có | Ai quyết |
 |---|---|---|
-| ~~Chỗ đặt file chỉ số hằng ngày để app tải về~~ | **Đã chốt: Firebase Hosting, gói miễn phí Spark.** Dự án `field-mate`, địa chỉ https://field-mate.web.app. Pipeline đẩy file lên sau mỗi lần chạy, app tải qua link công khai, không cần token. Không dùng Cloud Storage for Firebase vì từ 10/2024 phải nâng lên gói Blaze. Hạn mức Spark: lưu 10 GB, tải 360 MB/ngày; vượt hạn mức thì Hosting tắt tới hết tháng | Dev2 + Dev3 |
+| ~~Chỗ đặt file chỉ số hằng ngày để app tải về~~ | **Đã chốt: Firebase Hosting, gói miễn phí Spark.** Dự án `field-mate`, địa chỉ https://field-mate.web.app. Pipeline đẩy file lên sau mỗi lần chạy, app tải qua link công khai, không cần token. Không dùng Cloud Storage for Firebase vì từ 10/2024 phải nâng lên gói Blaze. Hạn mức Spark: lưu 10 GB, tải 360 MB/ngày; vượt hạn mức thì Hosting tắt tới hết tháng. Từ 14/11/2026 Hosting chứa bản web: lần mở đầu tải khoảng 5 MB, tức khoảng 70 lượt mở đầu mỗi ngày trong hạn mức **[ước lượng trên bản build thử]**; trình duyệt giữ bộ nhớ đệm nên lần sau nhẹ hơn | Dev2 + Dev3 |
 | ~~Cách app gửi file thửa lên cho pipeline~~ | **Đã chốt: Cloud Firestore, gói Spark.** App đăng nhập ẩn danh (Firebase Authentication), ghi file thửa vào `fields/<mã máy>`; luật `firestore.rules` chỉ cho máy đó ghi tài liệu của mình, không cho app nào đọc. Pipeline đọc cả bộ `fields` bằng khóa tài khoản dịch vụ (bí mật, không vào repo). Mất sóng thì Firestore giữ bản ghi trong máy và tự gửi khi có mạng. Hạn mức gói Spark (Firebase): Firestore lưu 1 GiB, 20.000 lượt ghi và 50.000 lượt đọc mỗi ngày; Đăng nhập ẩn danh 3.000 người dùng mỗi ngày; vượt hạn mức thì dịch vụ đó tắt tới hết tháng. Bản demo vẫn dùng thửa mẫu viết tay | Dev2 + Dev3 |
 | Chỗ chạy pipeline hằng ngày | Ví dụ GitHub Actions theo lịch, hoặc máy của một thành viên. **Đã có sẵn cho cả hai :** script `pipeline/run_daily.py` chạy được ở bất cứ đâu; file `.github/workflows/pipeline-hang-ngay.yml` chạy nó lúc 3 giờ sáng giờ Việt Nam, đẩy Hosting rồi gửi FCM, khóa lấy từ bí mật `FIREBASE_SERVICE_ACCOUNT` của repo. Chưa chạy thử | Dev1 |
 | Định dạng kho tri thức Nông học điền | Bảng tính (CSV) rồi script chuyển sang JSON, hoặc điền thẳng JSON theo mẫu | Nông học + Dev2 |
-| Giữ khóa API của AI | Lúc demo đọc từ `local.properties`. Khóa nằm trong APK thì lấy ra được, nên bản phát hành thật phải gọi qua máy chủ trung gian. | Dev3 |
+| Giữ khóa API của AI | Truyền lúc build (`--dart-define`). Khóa nằm trong APK và trong JavaScript của bản web nên ai cũng lấy ra được: giới hạn khóa trong Google Cloud theo tên miền `field-mate.web.app`, chỉ cho Generative Language API, đặt hạn mức. Bản phát hành thật phải gọi qua máy chủ trung gian | Dev3 |
 | Gói Flutter cụ thể (bảng trên ghi [đề xuất]) | Kiểm tra từng gói làm được việc cần trên Android 8 trở lên, rồi ghi vào `app/README.md` | Dev3 + Dev4 |
-| Nơi đặt thanh tua 365 ngày | Cách (a), (b), (c) ở mục 11.1 | Cả nhóm |
 
 ## 7. Mở rộng khi quy mô người dùng tăng
 

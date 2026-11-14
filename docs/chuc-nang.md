@@ -33,7 +33,7 @@ Hệ thống thiết kế theo nguyên tắc "Hai chế độ, một bộ máy" 
 | 18 | Phụ | Giờ bản tin tùy chọn | Nông hộ chọn giờ nhận bản tin sáng | Cài đặt nhỏ | [MVP] | Bộ hẹn giờ linh hoạt trước thời điểm nông hộ ra đồng |
 | 19 | Phụ | Mất sóng vẫn xem | Lưu bản số liệu gần nhất trong máy | Mọi màn hình | [MVP] | Lưu trữ cục bộ bằng SQLite (sqflite) |
 | 20 | Phụ | Định danh thửa theo thiết bị | Mỗi thiết bị gắn với một hoặc nhiều thửa ruộng | Thiết lập ban đầu | [MVP] | Cấu hình định danh thiết bị ẩn danh (Firebase Auth) |
-| 21 | Phụ | Bản web dự phòng | Mô phỏng màn hình khóa và widget theo từng ngày demo | `web-fallback/` | [MVP] | Xây dựng giao diện web tĩnh phục vụ trình chiếu dự phòng |
+| 21 | Chính | Bản web (Flutter Web) | Cùng app chạy trên trình duyệt, luôn ở chế độ demo Trà Cú; giao diện co giãn, 3 cách làm xếp 3 cột | `app/web/`, `firebase.json` | [MVP] | Bản nộp chính cho Ban giám khảo, thay bản web HTML dự phòng (đổi 14/11/2026) |
 | 22 | Phụ | Gọi khuyến nông | Nút gọi ở thẻ cảnh báo khẩn | Thẻ khẩn | [Mở rộng] | Danh bạ hỗ trợ kỹ thuật và khuyến nông địa phương |
 | 23 | Phụ | Kiểm lại cây đã chọn | Sau mốc quyết định, vệ tinh xem ruộng có gieo đúng cây đã chọn | Tab Hôm nay | [MVP] | Đối chiếu tín hiệu viễn thám đầu vụ mới với kế hoạch luân canh |
 

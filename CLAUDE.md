@@ -4,7 +4,7 @@ Ngữ cảnh cho Claude khi làm việc trong repo này. Trả lời và viết 
 
 ## Dự án
 
-**Trợ lý mùa vụ cho nông hộ**: app Android cho nông hộ Đồng bằng sông Cửu Long, dự thi NASA Space Apps Challenge 2026, đề **Field Shift: Adapting Farms with NASA Data**. App báo việc tiếp theo, cảnh báo rủi ro, báo trước bệnh cây, và gần hết vụ thì đưa 3 cách làm cho vụ tới. Nông hộ nhận tin qua thông báo đẩy và widget, gần như không phải nhập gì.
+**FieldMate, trợ lý mùa vụ cho nông hộ**: app Flutter (bản web cho Ban giám khảo và bản Android) cho nông hộ Đồng bằng sông Cửu Long, dự thi NASA Space Apps Challenge 2026, đề **Field Shift: Adapting Farms with NASA Data**. App báo việc tiếp theo, cảnh báo rủi ro, báo trước bệnh cây, và gần hết vụ thì đưa 3 cách làm cho vụ tới. Nông hộ nhận tin qua thông báo đẩy và widget, gần như không phải nhập gì.
 
 - Dự thi NASA Space Apps Challenge 2026, đề Field Shift: Adapting Farms with NASA Data. Đối chiếu danh sách dữ liệu với `docs/02-nghien-cuu/du-lieu-nasa-field-shift.md`.
 - Nhóm 6 người: **Dev1** dữ liệu NASA, **Dev2** chỉ số, **Dev3** app lõi và AI, **Dev4** giao diện, **Nông học**, **Bài nộp**. Chi tiết: `docs/phan-cong.md`.
@@ -26,8 +26,8 @@ Ngữ cảnh cho Claude khi làm việc trong repo này. Trả lời và viết 
 ## Trạng thái
 
 - **Kiến trúc dự án:** `app/` (Flutter) và `pipeline/` (Python). Cấu trúc và nhiệm vụ xem trong README từng thư mục; tiến độ chung theo dõi tại `docs/tien-do/bang-viec.md`. Các thư mục khác mới có README mô tả việc cần làm.
-- Tài liệu ý tưởng chỉ còn để mở nơi đặt thanh tua 365 ngày. Thửa mẫu (Trà Cú, Trà Vinh cũ) và năm demo (9/2019 – 8/2020) đã chốt. Model AI đã chốt: Gemini (tạm dùng `gemini-2.5-flash`).
-- Việc kỹ thuật chưa quyết (không thuộc ý tưởng): chỗ chạy pipeline. File chỉ số hằng ngày đặt trên Firebase Hosting, gói miễn phí Spark. Xem mục 6 của `docs/kien-truc.md`.
+- **Đổi hướng 14/11/2026** (tài liệu ý tưởng mục 1 và 14): bản nộp chính là Flutter Web trên Firebase Hosting (`https://field-mate.web.app`), luôn chạy gói demo Trà Cú đóng gói trong app; bản Android để quay video widget và thông báo. Đã bỏ Firestore, FCM, lịch chạy pipeline hằng ngày và bản web HTML dự phòng. Còn hai điểm chờ nhóm chốt, ghi ở mục 14.
+- Thửa mẫu (Trà Cú, Trà Vinh cũ) và năm demo (9/2019 – 8/2020) đã chốt. Model AI đã chốt: Gemini (tạm dùng `gemini-2.5-flash`), gọi thẳng từ app; khóa nằm trong bản web nên phải giới hạn theo tên miền và hạn mức (mục 6 của `docs/kien-truc.md`).
 - Khi dựng xong khung pipeline hoặc app, thêm lệnh build, chạy, test vào mục **Lệnh** ở cuối file này.
 
 ## Luật cứng
@@ -45,7 +45,7 @@ Ngữ cảnh cho Claude khi làm việc trong repo này. Trả lời và viết 
 ## Quy ước
 
 - **Ngôn ngữ:** tài liệu và chữ hiện trên app bằng tiếng Việt; tên biến, hàm, lớp, file code bằng tiếng Anh; chú thích trong code tiếng Việt hoặc tiếng Anh đều được. Tên file tài liệu viết không dấu, nối bằng gạch ngang.
-- **App:** Flutter (Dart), mã app `vn.fieldmate.app`, Riverpod, SQLite (`sqflite`), FCM tối thiểu. Project có Android và iOS; bản nộp và video chỉ trên Android (máy ảo hoặc máy mượn), minSdk 26 (Android 8). Phần riêng của hệ điều hành (thông báo, widget, chạy nền) gói sau interface để sau này thêm iOS. Widget viết bằng Kotlin (Jetpack Glance), nối với Flutter qua `home_widget`. Chạy nền bằng WorkManager, lưu trong máy bằng SQLite. Tên gói cụ thể xem `app/README.md`. Chữ hiển thị để trong file ARB (`lib/l10n/`), chữ của widget trong `res/values/strings*.xml`; không viết cứng trong code.
+- **App:** Flutter (Dart), mã app `vn.fieldmate.app`, Riverpod, SQLite (`sqflite`; bản web và demo lưu trong bộ nhớ). Project có web, Android và iOS; bản nộp chính là web, video quay trên Android (máy ảo hoặc máy mượn), minSdk 26 (Android 8). Giao diện co giãn: màn hình rộng giữ cột đọc 720 px, 3 cách làm xếp 3 cột (`lib/ui/widgets/responsive.dart`). Phần riêng của hệ điều hành (thông báo, widget, chạy nền) gói sau interface để sau này thêm iOS. Widget viết bằng Kotlin (Jetpack Glance), nối với Flutter qua `home_widget`. Chạy nền bằng WorkManager, lưu trong máy bằng SQLite. Tên gói cụ thể xem `app/README.md`. Chữ hiển thị để trong file ARB (`lib/l10n/`), chữ của widget trong `res/values/strings*.xml`; không viết cứng trong code.
 - **Pipeline:** Python, chạy theo lịch mỗi ngày, xuất file theo `contracts/`.
 - **Commit:** `[khu-vuc] mô tả ngắn bằng tiếng Việt`, khu vực là một trong `pipeline`, `app`, `ai`, `knowledge`, `contracts`, `web`, `docs`, `submission`, `repo`.
 - **Nhánh:** `<khu-vuc>/<mo-ta-ngan>`, mở PR vào `main`. Chi tiết: `CONTRIBUTING.md`.
@@ -76,6 +76,8 @@ flutter run --dart-define=DEMO=true # chế độ demo 365 ngày, đọc gói tr
 flutter run --dart-define-from-file=.env --dart-define=FIELD_ID=thua-mau # chế độ kết nối trực tiếp với file chỉ số trên Hosting
 flutter test test/web_export_test.dart --dart-define=XUAT_WEB=test/fixtures # xuất lại bản chụp từng ngày demo (khóa kết quả)
 flutter build apk --debug # build bản cài thử
+flutter run -d chrome # chạy bản web (web luôn ở chế độ demo)
+flutter build web --release --dart-define=AI_API_KEY=<khóa> # build bản web; deploy: firebase deploy --only hosting (ở gốc repo), hoặc GitHub Actions `.github/workflows/web-deploy.yml` khi merge vào main
 ```
 
 Sửa `contracts/daily-indices.example.json` thì chép lại sang `app/assets/sample/`; test sẽ báo nếu hai bản lệch nhau. Sửa bảng luật hành động `pipeline/config/action_hash_table.json` thì chép sang `app/assets/knowledge/action_rules.json` (app sinh việc từ bảng này; test báo khi lệch). Làm mới gói demo trong app: chạy lệnh gói demo của pipeline (dưới đây) với `--out ../app/assets/demo`.
@@ -93,6 +95,6 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt # cài m�
 
 Kho dự báo mô phỏng của gói demo (quan trắc POWER cộng sai số, mục 11.1), dựng một lần, có commit: `.venv/bin/python -m demo.forecast_archive --start 2019-09-01 --end 2020-08-31 --out demo/du-bao/tra-cu-2019-2020.json`. Chạy `run_day.py --source power` cho đúng hôm nay thì tự lấy dự báo Open-Meteo. Bản tin sâu bệnh BVTV đọc từ `knowledge/local-sources/bvtv-*.json`.
 
-Chạy hằng ngày cho mọi thửa (đọc Firestore, cập nhật ảnh vệ tinh quanh từng thửa, tính, ghi `pipeline/out` cho Hosting): `.venv/bin/python run_daily.py --from-firestore --key <khóa tài khoản dịch vụ> --fields data/fields --out out --satellite` (`--satellite` cần `~/.netrc` Earthdata; mỗi thửa lấy HLS, radar OPERA, ECOSTRESS, SMAP qua AppEEARS và NASADEM vào `data/sat/<field_id>/`, lần đầu lùi 5 năm, không commit). Chỉ cập nhật ảnh một thửa: `.venv/bin/python -m ingest.field_sat --field ../contracts/field.example.json --out data/sat`. Sau khi đẩy Hosting thì gửi tin: `.venv/bin/python -m export.fcm --key <khóa> --out out --date <YYYY-MM-DD>`. GitHub Actions `.github/workflows/pipeline-hang-ngay.yml` làm cả ba bước, cần bí mật `FIREBASE_SERVICE_ACCOUNT`.
+**Sau thi (đã bỏ khỏi bản nộp 14/11/2026, code còn giữ):** chạy hằng ngày cho mọi thửa (đọc Firestore, cập nhật ảnh vệ tinh quanh từng thửa, tính, ghi `pipeline/out` cho Hosting): `.venv/bin/python run_daily.py --from-firestore --key <khóa tài khoản dịch vụ> --fields data/fields --out out --satellite` (`--satellite` cần `~/.netrc` Earthdata; mỗi thửa lấy HLS, radar OPERA, ECOSTRESS, SMAP qua AppEEARS và NASADEM vào `data/sat/<field_id>/`, lần đầu lùi 5 năm, không commit). Chỉ cập nhật ảnh một thửa: `.venv/bin/python -m ingest.field_sat --field ../contracts/field.example.json --out data/sat`. Sau khi đẩy Hosting thì gửi tin: `.venv/bin/python -m export.fcm --key <khóa> --out out --date <YYYY-MM-DD>`. Workflow chạy hằng ngày đã gỡ; app không còn gửi thửa lên Firestore.
 
 File xuất ra ở `pipeline/out/fields/<field_id>/`; gói demo ở `pipeline/out/demo/` (`manifest.json` và `fields/<field_id>/<ngày>.json`). Cả hai không commit. Gói demo của năm demo được lưu ở `pipeline/demo/goi/tra-cu-2019-2020/` (dựng lại: thêm `--out demo/goi/tra-cu-2019-2020`); app và bản web đọc gói từ đây. Trên Windows dùng `.venv/Scripts/python` và đặt `PYTHONUTF8=1` trước lệnh, không thì dòng báo bằng tiếng Việt lỗi mã chữ.

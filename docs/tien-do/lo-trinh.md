@@ -46,7 +46,7 @@ flowchart LR
  A8[Phát lại demo + thanh tua]
  end
 
- W[web-fallback/]
+ W[app/web · Flutter Web]
  S[submission/ · video, bài nộp]
 
  C1 --> P1
@@ -136,7 +136,7 @@ Luồng này cần có mốc vụ từ ảnh quang học và radar. Vì vậy n�
 chốt năm demo ──▶ gói demo 365 ngày ──▶ app phát lại + thanh tua ──▶ quay video ──▶ nộp
  │ ▲
  ├──▶ kết quả AI lưu sẵn ┘
- └──▶ bản web dự phòng
+ └──▶ bản web Flutter (Firebase Hosting)
 ```
 
 ---
