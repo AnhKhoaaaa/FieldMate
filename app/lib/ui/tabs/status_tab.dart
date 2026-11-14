@@ -154,9 +154,13 @@ class StatusTab extends ConsumerWidget {
             ),
           ],
         ),
+        // Which satellite data the numbers come from, with its real resolution (SMAP is a 9 km cell for the whole area).
+        if (sourcesLine(l, data, const ['progress_lag_days', 'gdd', 'heat_days_35c']) case final src?) _SourceNote(src),
         ...charts,
         _PeerCard(data: data, catalog: catalog),
         StatRow(columns: extra),
+        if (sourcesLine(l, data, const ['water_deficit_7d', 'soil_moisture_anomaly', 'salinity_forecast_max']) case final src?)
+          _SourceNote(src),
         _DiseaseCard(data: data, catalog: catalog),
         GlassCard(
           child: Column(
@@ -410,4 +414,17 @@ class _DiseaseCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Small line naming the satellite data under a group of numbers.
+class _SourceNote extends StatelessWidget {
+  const _SourceNote(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 8),
+    child: Text(text, style: AppText.caption.copyWith(color: AppColors.textSecondary)),
+  );
 }

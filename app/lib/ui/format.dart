@@ -33,7 +33,18 @@ String? sourceLabel(AppLocalizations l, List<String> sources) {
     if (s.contains('SMAP')) l.srcSmap,
     if (s.contains('ECOSTRESS')) l.srcEcostress,
     if (s.contains('NASADEM')) l.srcDem,
+    if (s.contains('IMERG')) l.srcImerg,
     if (s.contains('POWER')) l.srcPower,
   ];
   return labels.isEmpty ? null : labels.join(' + ');
+}
+
+/// "Nguồn: NASA POWER · ô ~50 km + …" for the indices [keys] that have a value, or null when none names NASA data.
+String? sourcesLine(AppLocalizations l, DailyIndices data, List<String> keys) {
+  final labels = <String>{
+    for (final k in keys)
+      if (data[k] case final i? when i.value != null)
+        if (sourceLabel(l, i.sources) case final s?) ...s.split(' + '),
+  };
+  return labels.isEmpty ? null : l.scoreSources(labels.join(' + '));
 }

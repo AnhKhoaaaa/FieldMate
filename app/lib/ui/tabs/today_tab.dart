@@ -466,7 +466,9 @@ class _QuickStats extends ConsumerWidget {
     // Confidence dot only when there is a value; "Chưa có số" cells get no dot.
     Confidence? conf(String key) => data[key]?.number == null ? null : data[key]!.confidence;
 
-    return StatRow(
+    // Which satellite data the 3 numbers come from, with its real resolution.
+    final sources = sourcesLine(l, data, const ['rain_10d', 'water_deficit_7d', 'heat_days_35c']);
+    final row = StatRow(
       onTap: () => ref.read(shellTabProvider.notifier).go(ShellTab.status),
       columns: [
         StatColumn(
@@ -488,6 +490,17 @@ class _QuickStats extends ConsumerWidget {
           value: value('heat_days_35c', l.daysN),
           sub: normal('heat_days_35c', l.daysN),
           confidence: conf('heat_days_35c'),
+        ),
+      ],
+    );
+    if (sources == null) return row;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        row,
+        Padding(
+          padding: const EdgeInsets.only(top: 6, left: 8, right: 8),
+          child: Text(sources, style: AppText.caption.copyWith(color: AppColors.textSecondary)),
         ),
       ],
     );

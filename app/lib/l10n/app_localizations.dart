@@ -2308,6 +2308,12 @@ abstract class AppLocalizations {
   /// **'NASA POWER · ô ~50 km'**
   String get srcPower;
 
+  /// No description provided for @srcImerg.
+  ///
+  /// In vi, this message translates to:
+  /// **'NASA GPM IMERG · ô ~10 km'**
+  String get srcImerg;
+
   /// No description provided for @srcHls.
   ///
   /// In vi, this message translates to:

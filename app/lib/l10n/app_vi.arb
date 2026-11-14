@@ -1138,6 +1138,7 @@
     }
   },
   "srcPower": "NASA POWER · ô ~50 km",
+  "srcImerg": "NASA GPM IMERG · ô ~10 km",
   "srcHls": "NASA HLS · 30 m, theo cụm ruộng",
   "srcOpera": "NASA OPERA radar · 30 m",
   "srcSmap": "NASA SMAP · ô 9 km, cả vùng",

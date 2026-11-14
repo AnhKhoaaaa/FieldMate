@@ -1350,6 +1350,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get srcPower => 'NASA POWER · ô ~50 km';
 
   @override
+  String get srcImerg => 'NASA GPM IMERG · ô ~10 km';
+
+  @override
   String get srcHls => 'NASA HLS · 30 m, theo cụm ruộng';
 
   @override

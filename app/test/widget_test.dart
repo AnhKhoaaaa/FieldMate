@@ -441,6 +441,14 @@ void main() {
     expect(find.text('Xếp theo ưu tiên của bạn: Lời nhiều là chính.'), findsNothing);
   });
 
+  testWidgets('hàng 3 số ở tab Hôm nay ghi nguồn NASA và độ phân giải thật', (tester) async {
+    _phone(tester);
+    await tester.pumpWidget(_app(sampleData: false));
+    await tester.pumpAndSettle();
+    await _scrollTo(tester, find.textContaining('Nguồn: NASA POWER · ô ~50 km'));
+    expect(find.textContaining('Nguồn: NASA POWER · ô ~50 km'), findsOneWidget);
+  });
+
   testWidgets('màn hình laptop: 3 cách làm xếp 3 cột, 4 tab nằm trong cột giữa, không tràn chữ', (tester) async {
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
