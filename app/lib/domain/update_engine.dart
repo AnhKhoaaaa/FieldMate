@@ -67,7 +67,7 @@ class DayResult {
 /// Only self-check picks within this window; older ones were concluded earlier.
 const _checkLookbackDays = 30;
 
-/// Shared update function (§11.1): WorkManager, the demo scrubber and FCM
+/// Shared update function (§11.1): WorkManager, app open and the demo scrubber
 /// all call [runDay]. No separate code path for the demo (hard rule 6).
 class UpdateEngine {
   UpdateEngine({

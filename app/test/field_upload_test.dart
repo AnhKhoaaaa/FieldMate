@@ -1,6 +1,5 @@
 import 'package:app/app/providers.dart';
 import 'package:app/data/field_profile.dart';
-import 'package:app/platform/field_upload.dart';
 import 'package:app/platform/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -49,14 +48,6 @@ void main() {
     expect(uploads.uploads, hasLength(2));
     await save(_field.copyWith(setupDone: true, priority: 'loi_nhieu', corners: const [(1.0, 2.0), (1.0, 2.1), (1.1, 2.1)]));
     expect(uploads.uploads, hasLength(3));
-  });
-
-  test('tài liệu trên Firestore là file thửa theo hợp đồng, thêm mã máy chủ', () {
-    final d = fieldDocument(_field, fieldId: 'thua-mau', guessedCrop: 'lua', ownerUid: 'may-1');
-    expect(d['owner_uid'], 'may-1');
-    expect(d['field_id'], 'thua-mau');
-    expect(d['schema_version'], '0.1.1');
-    expect((d['farmer_reported'] as Map)['crop_confirmed'], 'lua');
   });
 
   group('mã thửa riêng của máy (13/11)', () {

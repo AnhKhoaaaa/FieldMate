@@ -47,7 +47,7 @@ class FieldProfile {
   /// Large text (N2): scales text across the app by 1.25.
   final bool bigText;
 
-  /// Server field id: the device id (anonymous sign-in uid) obtained after the first field upload to Firestore.
+  /// Server field id: the device id (anonymous sign-in uid) obtained after the first field upload.
   /// The pipeline writes the field's indices files to `fields/<id>/` on Hosting. Null until uploaded.
   final String? fieldId;
 

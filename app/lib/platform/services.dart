@@ -23,12 +23,7 @@ abstract interface class BackgroundScheduler {
   Future<void> scheduleDaily({required int briefMinutes, required String timezone, int? previousBriefMinutes});
 }
 
-/// Receives FCM pushes: "new data" calls the shared update function, urgent shows immediately.
-abstract interface class PushService {
-  Future<void> subscribe(String fieldId);
-}
-
-/// Uploads the field file (boundary, farmer-reported part) where the pipeline can read it (Firestore on Android).
+/// Uploads the field file (boundary, farmer-reported part) where the pipeline can read it. No upload target for now.
 abstract interface class FieldUploader {
   /// Uploads the field, returns the server field id (folder name the pipeline writes on Hosting). Null when nothing was really sent.
   Future<String?> upload(FieldProfile profile);
@@ -72,11 +67,4 @@ class NoopBackgroundScheduler implements BackgroundScheduler {
 
   @override
   Future<void> scheduleDaily({required int briefMinutes, required String timezone, int? previousBriefMinutes}) async {}
-}
-
-class NoopPushService implements PushService {
-  const NoopPushService();
-
-  @override
-  Future<void> subscribe(String fieldId) async {}
 }

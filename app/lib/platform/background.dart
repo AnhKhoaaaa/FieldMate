@@ -13,7 +13,7 @@ import 'services.dart';
 const dailyTaskName = 'cap-nhat-hang-ngay';
 const _periodicId = 'tro-ly-mua-vu.dinh-ky';
 
-/// Run background work this long before the bulletin, to fetch new numbers in time if FCM does not arrive.
+/// Run background work this long before the bulletin, to fetch new numbers in time.
 /// Android may postpone background work, so leave an hour of slack.
 const runBeforeBrief = Duration(hours: 1);
 

@@ -1,7 +1,7 @@
 import 'package:sqflite/sqflite.dart';
 
 /// Which immediate notifications were already sent, so the shared update function running several times a day
-/// (app open, background work, FCM) does not resend the same one (anti-fatigue rule, §7.2).
+/// (app open, background work) does not resend the same one (anti-fatigue rule, §7.2).
 /// Each notification type keeps one key: the last send.
 abstract interface class NotifLog {
   Future<String?> lastSent(int kind);

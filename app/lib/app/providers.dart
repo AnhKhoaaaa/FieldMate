@@ -18,13 +18,11 @@ import '../data/task_log.dart';
 import '../demo/demo_source.dart';
 import '../demo/event_days.dart';
 import '../demo/scrubber.dart';
-import '../domain/crop_guess.dart';
 import '../domain/season_history.dart';
 import '../domain/update_engine.dart';
 import '../knowledge/catalog.dart';
 import '../platform/latest_only_notifications.dart';
 import '../platform/background.dart';
-import '../platform/field_upload.dart';
 import 'open_request.dart';
 import '../platform/home_widget_bridge.dart';
 import '../platform/local_notifications.dart';
@@ -67,7 +65,7 @@ const demoFieldId = 'thua-mau';
 const fieldIdOverride = String.fromEnvironment('FIELD_ID');
 
 /// Field id: the demo uses the pack's sample field; the real app uses the device id (uid) obtained after the first
-/// field upload to Firestore (one field per device), which is the folder name the pipeline writes on Hosting. Empty
+/// field upload (one field per device), which is the folder name the pipeline writes on Hosting. Empty
 /// until then: nothing is downloaded and screens show "waiting for data".
 final fieldIdProvider = Provider<String>((ref) {
   if (ref.watch(demoModeProvider)) return demoFieldId;
@@ -135,8 +133,8 @@ final scrubberProvider = FutureProvider<Scrubber>((ref) async {
 
 final catalogProvider = FutureProvider<KnowledgeCatalog>((ref) => KnowledgeCatalog.load(rootBundle));
 
-/// Notifications, widget, background work and FCM are implemented for Android only (submission is Android-only, CLAUDE.md).
-/// Other platforms (iPhone) get no-op versions so the UI and data still work.
+/// Notifications, widget and background work are implemented for Android only.
+/// Other platforms (web, iPhone) get no-op versions so the UI and data still work.
 final platformServicesProvider = Provider<bool>((ref) => defaultTargetPlatform == TargetPlatform.android);
 
 final notificationServiceProvider = Provider<NotificationService>((ref) => !ref.watch(platformServicesProvider)
@@ -207,7 +205,7 @@ final todayResultProvider = FutureProvider<DayResult>((ref) async {
 /// Download a new version while the app is open, then let screens recompute. Needed because background work runs
 /// in a separate process: when it finishes, the open screen does not know (bug seen on the emulator).
 /// Offline or no Hosting: screens keep the current version, unless [always]: used when the app
-/// returns from background, since a new day may have started or an FCM message was handled in the background process.
+/// returns from background, since a new day may have started or background work ran in its own process.
 Future<SyncResult?> syncAndRefresh(ProviderContainer container, {bool always = false}) async {
   final result = await container.read(hostingSyncerProvider)?.sync();
   if (always || result?.status == SyncStatus.updated) container.read(dataVersionProvider.notifier).bump();
@@ -263,13 +261,9 @@ final planComposerProvider =
 final fieldProfileStoreProvider = Provider<FieldProfileStore>(
     (ref) => ref.watch(demoModeProvider) ? MemoryFieldProfileStore() : SqfliteFieldProfileStore());
 
-/// Uploads the field file to Firestore for the pipeline. Non-Android platforms only record it.
-/// The demo uploads nothing to Firebase: its field is the Trà Cú sample field, not this device's field.
-final fieldUploaderProvider = Provider<FieldUploader>((ref) => ref.watch(platformServicesProvider) && !ref.watch(demoModeProvider)
-    ? FirestoreFieldUploader(
-        guessedCrop: () async => cropGuessOf((await ref.read(todayResultProvider.future)).indices).crop,
-      )
-    : RecordingFieldUploader());
+/// Records the field file instead of uploading it: the app has no backend (team decision: client-only build),
+/// so the field stays on the device. The interface is kept so an upload target can be added back later.
+final fieldUploaderProvider = Provider<FieldUploader>((ref) => RecordingFieldUploader());
 
 /// Field the farmer picked during setup. Until setup is done, the app opens the setup screen.
 class FieldProfileNotifier extends AsyncNotifier<FieldProfile> {

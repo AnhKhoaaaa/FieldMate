@@ -8,7 +8,6 @@ import 'app/open_request.dart';
 import 'app/providers.dart';
 import 'l10n/app_localizations.dart';
 import 'platform/local_notifications.dart';
-import 'platform/push.dart';
 import 'platform/widget_actions.dart';
 import 'ui/app_shell.dart';
 import 'ui/setup/setup_screen.dart';
@@ -27,27 +26,12 @@ Future<void> main() async {
   }
   // Notification permission and widget pinning: requested in step 4 of the first-run setup screen (§7.3).
   runApp(UncontrolledProviderScope(container: container, child: const TroLyMuaVuApp()));
-  // Subscribe to the field's push messages. Not awaited, and errors (offline, no Google Play) must not
-  // block the app: without push, background work still downloads data every day.
-  // Firebase is only configured for Android; iPhone skips push. The demo does not use Firebase:
-  // numbers come from the bundled pack, and pushes for the real field must not change the demo day.
-  final demo = container.read(demoModeProvider);
-  if (container.read(platformServicesProvider) && !demo) {
-    // The field id is known after reading the field profile, or after the first field upload: when a new id appears,
-    // subscribe to that field's topic and download right away.
-    final push = FcmPushService(onDataUpdated: () => syncAndRefresh(container));
-    container.listen<String>(fieldIdProvider, (before, id) {
-      if (id.isEmpty || id == before) return;
-      unawaited(push.subscribe(id).catchError((Object e) => debugPrint('[fcm] không đăng ký được: $e')));
-      unawaited(_refresh(container, always: true));
-    }, fireImmediately: true);
-  }
   if (container.read(platformServicesProvider)) unawaited(_listenOpenRequests(container));
   // Daily background schedule (§7, §14), timed before the bulletin. Not awaited; errors do not block the app.
   unawaited(scheduleBackground(container));
   // Not awaited: screens show the on-device version first and recompute when the download finishes.
   unawaited(_refresh(container));
-  // App returns from background: a new day may have started, or FCM downloaded a new version in the background process.
+  // App returns from background: a new day may have started, or background work downloaded a new version.
   AppLifecycleListener(onResume: () => unawaited(_refresh(container, always: true)));
 }
 
