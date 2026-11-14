@@ -1,0 +1,16 @@
+{
+  "mo_ta": "Luật 6: lý do dùng chữ NDVI không gạch chân.",
+  "goc": "contracts/plan-options.example.json",
+  "sua": [
+    {
+      "path": "options/1/evidence/0",
+      "value": {
+        "index": "ndvi",
+        "text": "NDVI của ruộng thấp hơn mọi năm."
+      }
+    }
+  ],
+  "phai_bat": [
+    "evidenceGrounded"
+  ]
+}

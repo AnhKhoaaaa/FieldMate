@@ -1,0 +1,13 @@
+{
+  "mo_ta": "Cấu trúc: chỉ có 2 cách.",
+  "goc": "contracts/plan-options.example.json",
+  "sua": [
+    {
+      "path": "options/2",
+      "delete": true
+    }
+  ],
+  "phai_bat": [
+    "structure"
+  ]
+}

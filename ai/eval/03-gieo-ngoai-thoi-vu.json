@@ -1,0 +1,17 @@
+{
+  "mo_ta": "Luật 3: lúa gieo ngày 10/2, ngoài cửa sổ Đông Xuân.",
+  "goc": "contracts/plan-options.example.json",
+  "sua": [
+    {
+      "path": "options/0/calendar",
+      "value": {
+        "sow": "2027-02-10",
+        "harvest": "2027-05-16",
+        "fallow_days": 72
+      }
+    }
+  ],
+  "phai_bat": [
+    "seasonWindow"
+  ]
+}
