@@ -1404,5 +1404,37 @@
       }
     ],
     "source": "Ngưỡng theo bản demo [chưa xác minh] (mục 3.1). Mã `code` trùng giá trị chỉ số soil_rest_status của pipeline (pipeline/indices/soil_log.py, xét cả số vụ lúa liền nhau và số ngày nghỉ); có chỉ số đó thì app hiện theo chỉ số, không có thì xếp theo số vụ lúa liền nhau."
+  },
+  "rotation_scoring": {
+    "_note": "Chấm điểm đa tiêu chí (MCDA) cho 3 cách làm, code ở app/lib/domain/rotation_engine.dart. Điểm 0–100 do công thức tính, không phải số đo. Thông số từng phương án do Luồng A (Nông học) điền, mỗi số có nguồn hoặc nhãn [chưa xác minh], đặt ở `profile` của cây trong `crops` hoặc của phương án trong `fallback_plan.variants`, dạng {\"value\": số, \"source\": \"...\", \"status\": \"nguon\" | \"chua_xac_minh\"}: water_m3_ha (nước cả vụ, m³/ha), nitrogen_kg_ha (đạm để lại cho đất, kg N/ha, âm khi cây lấy bớt), salt_tolerance_ppt (mặn ở cống cây chịu được, ‰), profit_million_vnd_ha (lời, triệu đồng/ha). Thiếu số nào thì trục đó không tính, trọng số các trục còn lại được chia lại, và cách làm ghi rõ thiếu gì.",
+    "weights": {
+      "an_toan": {
+        "water": 0.25,
+        "salinity": 0.35,
+        "soil": 0.25,
+        "profit": 0.15
+      },
+      "loi_nhieu": {
+        "water": 0.15,
+        "salinity": 0.25,
+        "soil": 0.15,
+        "profit": 0.45
+      }
+    },
+    "salinity_index": "salinity_canal",
+    "caution_penalty": 10,
+    "nitrogen_points_per_kg": 0.5,
+    "nitrogen_max_points": 30,
+    "rotation_points": 20,
+    "axis_names": {
+      "water": "nhu cầu nước",
+      "salinity": "sức chịu mặn",
+      "soil": "lợi cho đất",
+      "profit": "tiền lời"
+    },
+    "missing_gap": "Chưa có số {axis} để so cách này với các cách khác; nên hỏi cán bộ khuyến nông xã.",
+    "salinity_risk": "Độ mặn đo ở cống đã tới mức cây này khó chịu được.",
+    "generic_title": "Đổi sang trồng {crop}",
+    "source": "Trọng số và điểm cộng là [tham số nhóm] [chưa xác minh], chờ Nông học duyệt."
   }
 }

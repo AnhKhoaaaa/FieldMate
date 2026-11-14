@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 
 import '../data/models.dart';
 import 'action_rules.dart';
+import 'rotation_scoring.dart';
 
 /// Knowledge base bundled in the app: crops, indices, diseases, tasks and options.
 /// Thresholds and wording live in JSON, never hard-coded (hard rule 2).
@@ -22,6 +23,7 @@ class KnowledgeCatalog {
     this.notifications = const NotificationSettings(),
     this.glossary = const {},
     this.soilRules = const [],
+    this.rotationScoring,
   });
 
   final Map<String, CropInfo> crops;
@@ -54,6 +56,9 @@ class KnowledgeCatalog {
 
   /// Rules for the 3-level soil status of the soil ledger (§3.1), ordered from highest threshold to lowest.
   final List<SoilStateRule> soilRules;
+
+  /// Settings of the multi-criteria rotation score (domain/rotation_engine.dart).
+  final RotationScoring? rotationScoring;
 
   /// Knowledge base plus the action rule table ([rulesPath], knowledge/action_rules.dart).
   static Future<KnowledgeCatalog> load(AssetBundle bundle,
@@ -100,6 +105,7 @@ class KnowledgeCatalog {
         for (final r in ((json['soil'] as Map?)?['state_rules'] as List? ?? const []))
           if (r is Map) SoilStateRule.fromJson(r),
       ]..sort((a, b) => b.minConsecutiveRice.compareTo(a.minConsecutiveRice)),
+      rotationScoring: RotationScoring.fromJson(json['rotation_scoring']),
     );
   }
 
@@ -166,7 +172,8 @@ class SoilStateRule {
 }
 
 class CropInfo {
-  const CropInfo(this.id, this.name, this.stages, {this.sowWindows = const [], this.minLengthDays, this.maxLengthDays});
+  const CropInfo(this.id, this.name, this.stages,
+      {this.sowWindows = const [], this.minLengthDays, this.maxLengthDays, this.profile});
 
   final String id;
   final String name;
@@ -176,6 +183,9 @@ class CropInfo {
   final List<SowWindow> sowWindows;
   final int? minLengthDays;
   final int? maxLengthDays;
+
+  /// Agronomic numbers of the crop for the rotation score; a strategy's own profile takes precedence.
+  final StrategyProfile? profile;
 
   factory CropInfo.fromJson(String id, Map m) {
     final len = m['length_days'] is List ? m['length_days'] as List : const [];
@@ -194,6 +204,7 @@ class CropInfo {
       ],
       minLengthDays: len.length == 2 ? (len[0] as num).toInt() : null,
       maxLengthDays: len.length == 2 ? (len[1] as num).toInt() : null,
+      profile: StrategyProfile.fromJson(m['profile']),
     );
   }
 
@@ -608,6 +619,7 @@ class FallbackVariant {
     required this.infoGaps,
     required this.prep,
     this.isCurrent = false,
+    this.profile,
   });
 
   final String id;
@@ -625,6 +637,9 @@ class FallbackVariant {
   final List<String> prep;
   final bool isCurrent;
 
+  /// Agronomic numbers of this strategy (e.g. a salt-tolerant rice variety), over the crop's profile.
+  final StrategyProfile? profile;
+
   factory FallbackVariant.fromJson(Map m) {
     List<String> strings(String k) => [for (final x in (m[k] as List? ?? const [])) x.toString()];
     return FallbackVariant(
@@ -640,6 +655,7 @@ class FallbackVariant {
       infoGaps: strings('info_gaps'),
       prep: strings('prep'),
       isCurrent: m['current'] == true,
+      profile: StrategyProfile.fromJson(m['profile']),
     );
   }
 }

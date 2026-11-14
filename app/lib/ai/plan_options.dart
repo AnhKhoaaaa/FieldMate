@@ -29,6 +29,53 @@ class PlanCalendar {
   }
 }
 
+/// Criteria of the rotation score (MCDA): water need, salinity risk, soil benefit, profit.
+enum ScoreAxisId { water, salinity, soil, profit }
+
+/// One criterion of a plan's score. [score] is 0–100 (higher is better for the farmer), null when the data behind it
+/// is missing: the axis is then left out of the total and the remaining weights are rescaled.
+class ScoreAxis {
+  const ScoreAxis({
+    required this.id,
+    required this.weight,
+    this.score,
+    this.value,
+    this.unit,
+    this.source,
+  });
+
+  final ScoreAxisId id;
+
+  /// Weight of this axis for the farmer's priority, from the knowledge base ([tham số nhóm] until sourced).
+  final double weight;
+  final double? score;
+
+  /// The measured or sourced number behind the score (e.g. water need in m³/ha), for the comparison table.
+  final num? value;
+  final String? unit;
+
+  /// Where [value] comes from (knowledge base source, or the index's NASA/local source).
+  final String? source;
+
+  bool get missing => score == null;
+}
+
+/// Multi-criteria score of one plan, computed by code (domain/rotation_engine.dart), not measured. Every input number
+/// has a source or an [unverified] label in the knowledge base; [total] is null when no axis has data.
+class RotationScore {
+  const RotationScore({required this.total, required this.axes, required this.priority});
+
+  /// 0–100: weighted mean of the axes that have data.
+  final double? total;
+  final List<ScoreAxis> axes;
+
+  /// Priority whose weights produced [total]: "an_toan" or "loi_nhieu".
+  final String priority;
+
+  ScoreAxis? axis(ScoreAxisId id) => axes.where((a) => a.id == id).firstOrNull;
+  List<ScoreAxisId> get missingAxes => [for (final a in axes) if (a.missing) a.id];
+}
+
 class PlanOption {
   const PlanOption({
     required this.key,
@@ -43,9 +90,17 @@ class PlanOption {
     required this.infoGaps,
     required this.prep,
     required this.confidence,
+    this.strategyId,
+    this.score,
   });
 
   final String key;
+
+  /// Id of the candidate strategy in the knowledge base (e.g. "lua_nhu_cu", "dau_xanh").
+  final String? strategyId;
+
+  /// Multi-criteria score; null for plans read from JSON.
+  final RotationScore? score;
   final bool isCurrentPractice;
   final String crop;
   final String title;
@@ -98,9 +153,14 @@ class PlanOptions {
     required this.fromCrop,
     required this.options,
     this.nextSeasonName,
+    this.isSimulationPreview = false,
   });
 
   final String fieldId;
+
+  /// True before the decision milestone opens: the 3 plans are a preview computed from the data up to today,
+  /// to be computed again at the milestone (§6.1).
+  final bool isSimulationPreview;
   final DateTime? decisionDate;
   final String fromCrop;
   final String? nextSeasonName;
