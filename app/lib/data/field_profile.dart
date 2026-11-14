@@ -13,7 +13,7 @@ class FieldProfile {
     this.reportedCrop,
     this.reportedSowDate,
     this.briefMinutes,
-    this.priority = 'an_toan',
+    this.balance = 0.5,
     this.setupDone = false,
     this.bigText = false,
     this.fieldId,
@@ -40,8 +40,13 @@ class FieldProfile {
   /// Null uses the default time from the knowledge base (§7.2).
   final int? briefMinutes;
 
-  /// "an_toan" or "loi_nhieu" (§2.2), used to rank the 3 plans.
-  final String priority;
+  /// The farmer's slider between "Lời nhiều" (0) and "Tốt cho đất" (1), used to rank the 3 plans
+  /// (team decision 14/11/2026, replacing the "an_toan" / "loi_nhieu" choice of §2.2).
+  final double balance;
+
+  /// Older two-way priority, derived from [balance] for screens and the field contract that still use it:
+  /// "loi_nhieu" toward profit, "an_toan" otherwise.
+  String get priority => balance < 0.5 ? 'loi_nhieu' : 'an_toan';
   final bool setupDone;
 
   /// Large text (N2): scales text across the app by 1.25.
@@ -59,6 +64,7 @@ class FieldProfile {
     String? reportedCrop,
     DateTime? reportedSowDate,
     int? briefMinutes,
+    double? balance,
     String? priority,
     bool? setupDone,
     bool? bigText,
@@ -72,7 +78,7 @@ class FieldProfile {
         reportedCrop: reportedCrop ?? this.reportedCrop,
         reportedSowDate: reportedSowDate ?? this.reportedSowDate,
         briefMinutes: briefMinutes ?? this.briefMinutes,
-        priority: priority ?? this.priority,
+        balance: balance ?? (priority == null ? this.balance : balanceFromPriority(priority)),
         setupDone: setupDone ?? this.setupDone,
         bigText: bigText ?? this.bigText,
         fieldId: fieldId ?? this.fieldId,
@@ -86,7 +92,7 @@ class FieldProfile {
         'reported_crop': reportedCrop,
         'reported_sow_date': reportedSowDate?.toIso8601String().substring(0, 10),
         'brief_minutes': briefMinutes,
-        'priority': priority,
+        'balance': balance,
         'setup_done': setupDone,
         'big_text': bigText,
         'field_id': fieldId,
@@ -103,12 +109,15 @@ class FieldProfile {
         reportedCrop: j['reported_crop'] as String?,
         reportedSowDate: j['reported_sow_date'] is String ? DateTime.tryParse(j['reported_sow_date'] as String) : null,
         briefMinutes: (j['brief_minutes'] as num?)?.toInt(),
-        priority: (j['priority'] ?? 'an_toan').toString(),
+        balance: j['balance'] is num ? (j['balance'] as num).toDouble() : balanceFromPriority(j['priority']?.toString()),
         setupDone: j['setup_done'] == true,
         bigText: j['big_text'] == true,
         fieldId: j['field_id'] as String?,
       );
 }
+
+/// Slider position for the older two-way priority: "loi_nhieu" is the profit end, anything else the middle.
+double balanceFromPriority(String? priority) => priority == 'loi_nhieu' ? 0 : 0.5;
 
 /// Field file per `contracts/field.example.json` (0.1.1) built from the on-device profile: boundary and
 /// the "farmer reported" part for the pipeline. The demo uses a hand-written sample field.

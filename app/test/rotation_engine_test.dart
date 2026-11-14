@@ -5,6 +5,7 @@ import 'dart:io';
 
 import 'package:app/ai/plan_options.dart';
 import 'package:app/ai/plan_validator.dart';
+import 'package:app/data/field_profile.dart';
 import 'package:app/data/models.dart';
 import 'package:app/domain/rotation_engine.dart';
 import 'package:app/knowledge/catalog.dart';
@@ -49,14 +50,14 @@ void _profiles(Map<String, dynamic> j) {
   crops['bap']['profile'] = {'water_m3_ha': v(4500), 'profit_million_vnd_ha': v(40), 'salt_tolerance_ppt': v(3)};
 }
 
-PlanOptions _plan(KnowledgeCatalog c, DailyIndices d, {String priority = 'an_toan', DateTime? today, bool preview = false}) =>
+PlanOptions _plan(KnowledgeCatalog c, DailyIndices d, {double balance = 0.5, DateTime? today, bool preview = false}) =>
     composeRotationPlan(
       catalog: c,
       data: d,
       currentCrop: 'lua',
       today: today ?? DateTime(2026, 11, 10),
       harvestOn: DateTime(2026, 11, 30),
-      priority: priority,
+      balance: balance,
       preview: preview,
     )!;
 
@@ -84,13 +85,13 @@ void main() {
     }
   });
 
-  test('đổi ưu tiên thì đổi thứ tự: an toàn chọn đậu xanh trước, lời nhiều chọn bắp trước', () {
+  test('kéo thanh trượt thì đổi thứ tự: phía đất chọn đậu xanh trước, phía lời chọn bắp trước', () {
     final c = _catalog(_profiles), d = _data();
-    final safe = _plan(c, d), profit = _plan(c, d, priority: 'loi_nhieu');
+    final safe = _plan(c, d, balance: 1), profit = _plan(c, d, balance: 0);
     expect(safe.options[1].crop, 'dau_xanh');
     expect(profit.options[1].crop, 'bap');
     expect(safe.options[1].score!.total, greaterThan(safe.options[2].score!.total!));
-    expect(profit.options[1].score!.priority, 'loi_nhieu');
+    expect(profit.options[1].score!.balance, 0);
     // The comparison table gets the sourced number behind each axis.
     final water = safe.options[1].score!.axis(ScoreAxisId.water)!;
     expect((water.value, water.unit, water.source), (3000, 'm³/ha', 'test'));
@@ -114,5 +115,12 @@ void main() {
       expect(o.calendar!.fallowDays, greaterThanOrEqualTo(t.minFallowDays));
       expect(o.calendar!.sow.isAfter(DateTime(2026, 11, 30)), isTrue);
     }
+  });
+
+  test('hồ sơ cũ chỉ có ưu tiên chữ vẫn đọc ra vị trí thanh trượt', () {
+    expect(FieldProfile.fromJson({'priority': 'loi_nhieu'}).balance, 0);
+    expect(FieldProfile.fromJson({'priority': 'an_toan'}).balance, 0.5);
+    expect(FieldProfile.fromJson({'balance': 0.75}).priority, 'an_toan');
+    expect(const FieldProfile().copyWith(priority: 'loi_nhieu').balance, 0);
   });
 }

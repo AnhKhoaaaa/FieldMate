@@ -8,7 +8,7 @@ import 'decision.dart';
 import 'rules.dart';
 
 // Builds the 3 plans by code (team decision 14/11/2026: no LLM). The transition table decides which branches are open
-// (decision.dart); a multi-criteria score (MCDA) ranks the open ones for the farmer's priority; the wording comes from
+// (decision.dart); a multi-criteria score (MCDA) ranks the open ones for the farmer's profit-versus-soil slider; the wording comes from
 // the knowledge base and every number from the indices file or a sourced knowledge-base value (hard rule 1).
 
 /// One strategy the engine can propose: a written strategy of the catalog, or the crop of an open branch without one.
@@ -27,7 +27,7 @@ class _Candidate {
 }
 
 /// The 3 plans for a field growing [currentCrop] whose season ends on [harvestOn]: plan A is the current practice,
-/// B and C the two best-scored open branches for [priority]. [preview] marks plans computed before the decision
+/// B and C the two best-scored open branches for the slider position [balance] (0 = profit, 1 = soil). [preview] marks plans computed before the decision
 /// milestone opens. Returns null when the knowledge base has no current-practice strategy for the crop.
 PlanOptions? composeRotationPlan({
   required KnowledgeCatalog catalog,
@@ -35,11 +35,11 @@ PlanOptions? composeRotationPlan({
   required String currentCrop,
   required DateTime today,
   required DateTime harvestOn,
-  String priority = 'an_toan',
+  double balance = 0.5,
   bool preview = false,
 }) {
   final spec = catalog.fallbackPlan;
-  final scoring = catalog.rotationScoring ?? const RotationScoring(weights: {});
+  final scoring = catalog.rotationScoring ?? const RotationScoring();
   final branches = {for (final b in checkBranches(catalog, data, currentCrop)) b.transition.to: b};
   final variants = spec?.variants[currentCrop] ?? const <FallbackVariant>[];
 
@@ -70,7 +70,7 @@ PlanOptions? composeRotationPlan({
   ].where((c) => _setCalendar(c, harvestOn: harvestOn, today: today)).toList();
   if (!pool.contains(current) || pool.length < 3) return null;
 
-  _score(pool, data, scoring, priority, currentCrop);
+  _score(pool, data, scoring, balance, currentCrop);
   final others = pool.where((c) => c != current).toList();
   // Highest score first; without any score (no data yet) keep the knowledge-base order.
   final order = {for (final (i, c) in others.indexed) c: i};
@@ -127,9 +127,9 @@ DateTime? _nextInWindow(CropInfo crop, DateTime from) {
   return null;
 }
 
-/// Scores every candidate on the 4 axes, then the weighted total for [priority] over the axes that have data.
-void _score(List<_Candidate> pool, DailyIndices data, RotationScoring s, String priority, String currentCrop) {
-  final weights = s.weightsFor(priority);
+/// Scores every candidate on the 4 axes, then the weighted total for [balance] over the axes that have data.
+void _score(List<_Candidate> pool, DailyIndices data, RotationScoring s, double balance, String currentCrop) {
+  final weights = s.weightsFor(balance);
   final salinity = data[s.salinityIndex]?.number;
   // Switching is advised when the rotation table's "switch when" holds for the current crop (e.g. rice 3 seasons
   // in a row); known only when the index behind the condition has a value.
@@ -201,7 +201,7 @@ void _score(List<_Candidate> pool, DailyIndices data, RotationScoring s, String 
     final w = scored.fold<double>(0, (t, a) => t + a.weight);
     double? total = w == 0 ? null : scored.fold<double>(0, (t, a) => t + a.weight * a.score!) / w;
     if (total != null && c.branch.status == BranchStatus.caution) total = math.max(0, total - s.cautionPenalty);
-    c.score = RotationScore(total: total, axes: axes, priority: priority);
+    c.score = RotationScore(total: total, axes: axes, balance: balance);
   }
 }
 

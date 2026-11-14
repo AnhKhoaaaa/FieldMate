@@ -59,7 +59,8 @@ class StrategyProfile {
 /// agronomy lane sources them; the catalog keeps the [unverified] label in [source].
 class RotationScoring {
   const RotationScoring({
-    required this.weights,
+    this.fixedWeights = const {},
+    this.balanceShare = 0,
     this.salinityIndex = 'salinity_canal',
     this.cautionPenalty = 10,
     this.nitrogenPointsPerKg = 0.5,
@@ -72,8 +73,11 @@ class RotationScoring {
     this.source,
   });
 
-  /// Priority ("an_toan", "loi_nhieu") → axis → weight.
-  final Map<String, Map<ScoreAxisId, double>> weights;
+  /// Weights that do not move with the slider: water and salinity are about safety, not taste.
+  final Map<ScoreAxisId, double> fixedWeights;
+
+  /// Weight shared between profit and soil by the farmer's slider ([weightsFor]).
+  final double balanceShare;
 
   /// Index of the measured canal salinity (‰) compared with each crop's tolerance.
   final String salinityIndex;
@@ -101,21 +105,26 @@ class RotationScoring {
   final String? genericTitle;
   final String? source;
 
-  Map<ScoreAxisId, double> weightsFor(String priority) => weights[priority] ?? weights['an_toan'] ?? const {};
+  /// Weights for a slider position [balance]: 0 = "Lời nhiều" (profit takes the whole share), 1 = "Tốt cho đất" (soil does).
+  Map<ScoreAxisId, double> weightsFor(double balance) {
+    final b = balance.clamp(0.0, 1.0);
+    return {
+      ...fixedWeights,
+      ScoreAxisId.profit: (fixedWeights[ScoreAxisId.profit] ?? 0) + balanceShare * (1 - b),
+      ScoreAxisId.soil: (fixedWeights[ScoreAxisId.soil] ?? 0) + balanceShare * b,
+    };
+  }
 
   static RotationScoring? fromJson(Object? json) {
     if (json is! Map) return null;
     ScoreAxisId? axis(Object? k) => ScoreAxisId.values.where((a) => a.name == k).firstOrNull;
     num? n(String k) => json[k] is num ? json[k] as num : null;
     return RotationScoring(
-      weights: {
-        for (final e in (json['weights'] as Map? ?? const {}).entries)
-          if (e.value is Map)
-            e.key.toString(): {
-              for (final w in (e.value as Map).entries)
-                if (axis(w.key) case final a? when w.value is num) a: (w.value as num).toDouble(),
-            },
+      fixedWeights: {
+        for (final w in (json['fixed_weights'] as Map? ?? const {}).entries)
+          if (axis(w.key) case final a? when w.value is num) a: (w.value as num).toDouble(),
       },
+      balanceShare: n('balance_share')?.toDouble() ?? 0,
       salinityIndex: (json['salinity_index'] ?? 'salinity_canal').toString(),
       cautionPenalty: n('caution_penalty')?.toDouble() ?? 10,
       nitrogenPointsPerKg: n('nitrogen_points_per_kg')?.toDouble() ?? 0.5,

@@ -97,7 +97,7 @@ void main() {
         corners: [(10.0, 105.0), (10.0, 105.001), (9.999, 105.001), (9.999, 105.0)],
         areaM2: 1200,
         cropConfirmed: true,
-        priority: 'loi_nhieu',
+        balance: 0.25,
         setupDone: true,
       ));
       final p = await store.load();
@@ -105,6 +105,7 @@ void main() {
       expect(p.corners[1], (10.0, 105.001));
       expect(p.areaM2, 1200);
       expect(p.cropConfirmed, isTrue);
+      expect(p.balance, 0.25);
       expect(p.priority, 'loi_nhieu');
       expect(p.setupDone, isTrue);
       if (store is SqfliteFieldProfileStore) await store.close();
