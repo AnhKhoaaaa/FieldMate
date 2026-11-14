@@ -51,7 +51,7 @@ jobs:
           "
 
   pipeline-syntax-check:
-    name: Pipeline Syntax & Lint
+    name: Pipeline Syntax, Lint & Unit Tests
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
@@ -62,18 +62,23 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install Dev Tools
+      - name: Install Dependencies & Test Tools
         run: |
           python -m pip install --upgrade pip
-          pip install flake8 pytest
+          pip install flake8 pytest jsonschema requests numpy
 
       - name: Check Python Code Syntax
         run: |
           # Stop the build if there are Python syntax errors or undefined names
-          flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics || true
+          flake8 pipeline/ --count --select=E9,F63,F7,F82 --show-source --statistics
+
+      - name: Run Pipeline Pytest Suite
+        run: |
+          cd pipeline
+          pytest tests/
 
   app-lint-check:
-    name: Flutter App Validation
+    name: Flutter App Validation & Tests
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
@@ -82,16 +87,16 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.44.0'
           channel: 'stable'
-        continue-on-error: true
+          cache: true
 
-      - name: Check App Directory
+      - name: Run Flutter Tests
         run: |
           if [ -d "app" ] && [ -f "app/pubspec.yaml" ]; then
             cd app
             flutter pub get
-            flutter analyze || true
+            flutter test
           else
-            echo "App source code not yet initialized. Skipping Flutter check."
+            echo "App source code not found."
+            exit 1
           fi

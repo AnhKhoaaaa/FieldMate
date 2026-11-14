@@ -255,7 +255,7 @@ class _PickFieldStepState extends ConsumerState<_PickFieldStep> {
                 _ready = true;
                 if (_me != null) _map.move(_me!, 18);
               },
-              onPositionChanged: (_, _) => setState(() {}),
+              onPositionChanged: (pos, hasGesture) => setState(() {}),
               onTap: (_, at) {
                 if (_rect != null || _polygon != null) return;
                 // When the map is zoomed far out (after searching a whole commune), a 1-công box is too small to see the banks:

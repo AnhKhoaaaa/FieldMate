@@ -1,16 +1,18 @@
-# Web Fallback Presentation Simulator (`web-fallback/`)
+# Cloud Web Deployment & Fallback Simulator (`web-fallback/`)
 
-* **Lead Role:** **Dev4** (UI / Frontend)
-* **Technology:** Lightweight static HTML5, CSS3, Vanilla JavaScript (Zero build step, offline-capable)
+* **Lead Role:** **Dev3** (Web Build & Firebase Hosting) & **Dev4** (Responsive UI & Widget Simulation)
+* **Deployment Platform:** **Firebase Hosting** (`https://field-mate.web.app`)
+* **Core Technology:** 100% Responsive Flutter Web (`flutter build web`) with optional zero-dependency HTML5 fallback mirror.
 
 ---
 
 ## 💻 Module Overview & Purpose
 
-1. **Zero-Failure Presentation Mirror:**
-   * Designed as an immediate fallback during hackathon demo pitches in case of mobile screen-mirroring lags or connectivity failures.
-2. **Data Parity with Mobile Core:**
-   * Reads serialized snapshot frames from `web-fallback/data/snapshots.json` generated directly by the Flutter test engine (`web_export_test.dart`).
-   * Adheres strictly to `contracts/web-snapshot.schema.json`.
-3. **Simulated Mobile Shell:**
-   * Accurately reproduces the Android lock-screen, Glance widget updates, and morning notification banners for any simulated calendar day.
+1. **Live Cloud Access for Judges:**
+   * Provides an instant, publicly accessible web demonstration deployed on Firebase Hosting. Judges can interact with the complete user journey directly in desktop or mobile browsers with zero installation required.
+2. **Unified Codebase with Mobile Core:**
+   * Powered by the shared Flutter Dart codebase, ensuring 100% visual and logical parity with the Android APK.
+3. **Simulated Android Widget & Lock-Screen Frame:**
+   * On desktop viewports, displays an integrated device preview frame showing how native Android Glance widgets and lock-screen notification cards update dynamically as the simulation timeline advances.
+4. **Offline Resilience:**
+   * All assets and 365-day Trà Cú NASA observations are packaged into static client bundles, eliminating server backend dependencies and ensuring sub-second response times.

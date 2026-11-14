@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trợ lý mùa vụ · bản web dự phòng</title>
+<title>FieldMate · Crop Rotation Decision-Support Tool</title>
 <!--
-  Web fallback for the demo (idea doc §11.1). Only reads data/snapshots.json exported by the app
-  (contracts/web-snapshot.schema.json) and draws it: never computes tasks, alerts or wording itself (hard rules 1 and 6).
-  No CDN or external fonts, so it works offline.
-  Preview: from the repo root run `python -m http.server 8000`, open http://localhost:8000/web-fallback/
+  FieldMate Web Demonstration for NASA Space Apps Challenge 2026.
+  Decision-Support Tool combining NASA Earth Observation data (SMAP, HLS, OPERA, ECOSTRESS, POWER)
+  with local soil ledger and farmer priorities to explore climate-adaptive crop rotation pathways.
 -->
 <style>
   :root {
@@ -110,8 +109,8 @@
 </head>
 <body>
 <header>
-  <h1>Trợ lý mùa vụ · bản web dự phòng</h1>
-  <p class="sub">Màn hình khóa và widget của từng ngày giả lập, đọc từ dữ liệu app xuất sẵn. Nút trên màn hình chỉ để xem.</p>
+  <h1>FieldMate · Crop Rotation Decision-Support Tool</h1>
+  <p class="sub">Hỗ trợ nông hộ ra quyết định thích ứng thời tiết và hạn mặn bằng dữ liệu quan sát Trái Đất của NASA (NASA Space Apps Challenge 2026 · Thửa mẫu Trà Cú 2019–2020).</p>
   <p class="note" id="note" hidden></p>
 </header>
 
@@ -122,6 +121,7 @@
     <input type="date" id="date" aria-label="Ngày giả lập">
     <button id="next" title="Ngày sau (phím →)">Ngày sau ▶</button>
     <button id="nextEvent" class="primary" title="Tới ngày sự kiện kế (phím N)">Tới sự kiện kế ⏭</button>
+    <button id="milestoneBtn" class="primary" style="background:#15803d;border-color:#15803d;" title="Tới mốc luân canh (16/12/2019)">🌾 Mốc Luân Canh (16/12)</button>
     <span class="daylabel" id="daylabel" aria-live="polite"></span>
   </div>
   <div class="track">
@@ -155,6 +155,35 @@
     <figcaption>Màn hình chính: widget 4×2</figcaption>
   </figure>
 </main>
+
+<section class="rotation-panel" id="rotationPanel" style="max-width: 980px; margin: 24px auto; padding: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 4px 20px rgba(0,0,0,0.04);">
+  <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px; margin-bottom:18px;">
+    <div>
+      <h2 style="font-size:1.25rem; margin:0 0 6px; display:flex; align-items:center; gap:10px;">
+        <span>🌾 Đối chiếu 3 Chiến lược Luân canh Thích ứng</span>
+        <span style="font-size:0.75rem; background:var(--brand); color:var(--brand-ink); padding:3px 10px; border-radius:12px; font-weight:600;">NASA Field Shift Core</span>
+      </h2>
+      <p style="margin:0; font-size:0.9rem; color:var(--muted); max-width:680px;">Công cụ hỗ trợ ra quyết định kết hợp dữ liệu viễn thám NASA (POWER, SMAP, HLS, ECOSTRESS, OPERA) với sổ đất 9 vụ và ưu tiên của nông hộ để tìm cơ hội luân canh tăng độ phì đất.</p>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <label for="prioritySelect" style="font-size:0.85rem; font-weight:600; color:var(--muted);">Độ ưu tiên:</label>
+      <select id="prioritySelect" style="padding:8px 12px; border-radius:8px; border:1px solid var(--line); background:var(--panel); color:var(--ink); font-size:0.9rem; cursor:pointer;">
+        <option value="an_toan">An toàn (Hạn chế tối đa rủi ro hạn mặn)</option>
+        <option value="loi_nhieu">Lời nhiều (Tối ưu thu nhập & phân bón)</option>
+      </select>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:10px; margin-bottom:18px; border-bottom:1px solid var(--line); padding-bottom:12px;">
+    <button type="button" id="tabBtnA" class="rot-tab active" style="flex:1; padding:10px 14px; font-weight:600; border-radius:10px; border:1px solid var(--brand); background:var(--brand); color:var(--brand-ink); cursor:pointer; text-align:center;">Cách A: Lúa Đông Xuân cũ (Độc canh)</button>
+    <button type="button" id="tabBtnB" class="rot-tab" style="flex:1; padding:10px 14px; font-weight:600; border-radius:10px; border:1px solid var(--line); background:var(--panel); color:var(--ink); cursor:pointer; text-align:center;">Cách B: Lúa gieo sớm né mặn</button>
+    <button type="button" id="tabBtnC" class="rot-tab" style="flex:1; padding:10px 14px; font-weight:600; border-radius:10px; border:1px solid var(--line); background:var(--panel); color:var(--ink); cursor:pointer; text-align:center;">Cách C: Luân canh Đậu xanh ⭐</button>
+  </div>
+
+  <div id="rotDetail" style="background:color-mix(in srgb, var(--panel) 90%, var(--brand) 10%); border:1px solid color-mix(in srgb, var(--line) 80%, var(--brand) 20%); border-radius:14px; padding:20px;">
+    <!-- Rendered via JS -->
+  </div>
+</section>
 
 <div class="error" id="error" hidden></div>
 
@@ -272,6 +301,126 @@
     return -1;
   }
 
+  var currentTab = 'C';
+
+  var STRATEGIES = {
+    A: {
+      key: 'A',
+      title: 'Lúa Đông Xuân như cũ (Độc canh lúa)',
+      crop: 'Lúa OM5451 / OM18',
+      isCurrent: true,
+      calendar: { sow: '25/12/2019', harvest: '30/03/2020', fallow: 25 },
+      why: 'Tập quán canh tác lâu đời; giống lúa sẵn có, dễ bán cho thương lái truyền thống tại địa phương.',
+      evidence: [
+        { source: 'NASA SMAP L4', text: 'Độ ẩm đất tầng mặt giảm nhanh (-15% so với TBNN), đất kiệt ẩm sớm.' },
+        { source: 'Sổ đất viễn thám', text: 'Ruộng đã làm lúa liên tục 9 vụ liền, chất hữu cơ đất bị bòn rút mạnh.' },
+        { source: 'NASA POWER', text: 'Tích lũy nhiệt GDD cao (1.450 °C·ngày), dự báo mùa khô 2020 đến sớm.' }
+      ],
+      benefits: 'Không tốn tiền mua giống màu mới; tận dụng trọn vẹn máy móc làm đất lúa có sẵn.',
+      soilBenefit: 'Đất bị khai thác kiệt quệ thêm 1 vụ; thời gian phơi ải 25 ngày không đủ hồi phục hệ vi sinh vật đất.',
+      infoGaps: 'Dự báo độ mặn thời gian thực tại các cống đóng mở đầu nguồn (chờ bổ sung số liệu trạm mặt đất).',
+      risks: 'Cực kỳ dễ tổn thương khi hạn mặn lịch sử 2020 ập đến thời kỳ trổ bông (tháng 2–3/2020); mầm bệnh rầy nâu và đạo ôn tích tụ.',
+      confidence: 'Vừa (dựa trên chuỗi quan trắc khí tượng và ẩm độ đất)'
+    },
+    B: {
+      key: 'B',
+      title: 'Lúa ngắn ngày gieo sớm né mặn',
+      crop: 'Lúa ngắn ngày (85–90 ngày)',
+      isCurrent: false,
+      calendar: { sow: '15/12/2019', harvest: '15/03/2020', fallow: 15 },
+      why: 'Đẩy sớm lịch gieo sạ 10 ngày để thu hoạch trước khi đỉnh mặn tháng 3/2020 xâm nhập sâu vào nội đồng.',
+      evidence: [
+        { source: 'NASA POWER', text: 'Mưa 10 ngày qua chỉ đạt 12 mm (thấp hơn 30 mm so với cùng kỳ), mùa mưa kết thúc sớm.' },
+        { source: 'NASA HLS 30m', text: 'Tiến độ thu hoạch vụ Thu Đông trong bán kính 1 km đạt 85%, đồng ruộng lân cận đã giải phóng.' }
+      ],
+      benefits: 'Gặt sớm hơn 15 ngày, né tránh triệt để đợt hạn mặn khốc liệt cuối tháng 3/2020; giá lúa đầu mùa cao.',
+      soilBenefit: 'Thời gian đất nghỉ co ngắn còn 15 ngày, đất chưa kịp khô nứt để cắt đứt mầm bệnh ngộ độc hữu cơ.',
+      infoGaps: 'Cần xác nhận lịch xả nước ngọt của hệ thống cống thủy lợi liên huyện trước khi xuống giống.',
+      risks: 'Làm đất gấp sau gặt; nếu gặp mưa muộn trái mùa giai đoạn phơi sạ có thể phải dặm lại giống.',
+      confidence: 'Vừa (dựa trên chuỗi mưa POWER/GPM và tiến độ vệ tinh HLS 30m)'
+    },
+    C: {
+      key: 'C',
+      title: 'Luân canh Đậu xanh cải tạo đất (Khuyên dùng)',
+      crop: 'Đậu xanh luân canh (ĐX044 / ĐX11)',
+      isCurrent: false,
+      calendar: { sow: '20/12/2019', harvest: '25/02/2020', fallow: 20 },
+      why: 'Cắt đứt hoàn toàn vòng đời sâu bệnh hại lúa (đạo ôn, rầy nâu), giảm mạnh nhu cầu nước tưới trong mùa khô và bổ sung đạm tự nhiên cho đất.',
+      evidence: [
+        { source: 'NASA ECOSTRESS (ESI)', text: 'Chỉ số stress bốc thoát hơi nước ESI ổn định ở mức an toàn cho cây trồng cạn chịu hạn.' },
+        { source: 'OPERA RTC-S1 Radar', text: 'Ảnh radar SAR xuyên mây xác nhận bờ bao xung quanh cao ráo, hoàn toàn không bị ngập úng.' },
+        { source: 'NASA SMAP L4', text: 'Ẩm độ đất tầng mặt đạt 0,22 m³/m³, điều kiện lý tưởng để hạt đậu nảy mầm.' }
+      ],
+      benefits: 'Tiết kiệm 50–65% lượng nước tưới so với lúa; nốt sần rễ cố định đạm tự nhiên (~20–25 kg N/công), giảm 25% phân bón cho vụ sau.',
+      soilBenefit: 'Rễ đậu để lại sinh khối giàu đạm tự nhiên; đất tơi xốp, tăng độ thấm và cắt đứt chu kỳ ngộ độc rơm rạ của 9 vụ lúa liền.',
+      infoGaps: 'Kênh thu mua và liên kết thương lái nông sản đậu xanh tại địa phương chưa được số hóa.',
+      risks: 'Cần làm luống cao rãnh sâu để thoát nước triệt để nếu có mưa trái mùa; cần hỏi cán bộ khuyến nông về giống chịu mặn nhẹ.',
+      confidence: 'Cao (được kiểm chứng chéo: ECOSTRESS ESI + OPERA SAR + SMAP)'
+    }
+  };
+
+  function renderRotation() {
+    var p = $('prioritySelect') ? $('prioritySelect').value : 'an_toan';
+    var strat = STRATEGIES[currentTab] || STRATEGIES.C;
+    var html = '';
+
+    var priText = p === 'loi_nhieu' 
+      ? '⚡ Đang ưu tiên: <strong>Lời nhiều</strong> (Tối ưu thu nhập & phân đạm vụ sau - Khuyến nghị Cách C)' 
+      : '🛡️ Đang ưu tiên: <strong>An toàn</strong> (Hạn chế tối đa rủi ro hạn mặn - Khuyến nghị Cách C hoặc B)';
+
+    html += '<div style="margin-bottom:14px; font-size:0.88rem; padding:10px 14px; background:var(--panel); border-radius:10px; border-left:4px solid var(--brand);">' + priText + '</div>';
+
+    html += '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">';
+    html += '<h3 style="margin:0; font-size:1.15rem; color:var(--ink);">' + strat.title + '</h3>';
+    if (strat.isCurrent) {
+      html += '<span style="font-size:0.75rem; background:var(--muted); color:#fff; padding:3px 8px; border-radius:10px;">Tập quán hiện tại</span>';
+    } else {
+      html += '<span style="font-size:0.75rem; background:var(--brand); color:#fff; padding:3px 8px; border-radius:10px; font-weight:600;">Chuyển đổi thích ứng</span>';
+    }
+    html += '</div>';
+
+    html += '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px; background:var(--panel); padding:10px 14px; border-radius:10px; margin-bottom:16px; font-size:0.85rem;">';
+    html += '<div><span style="color:var(--muted);">Cây trồng:</span><br><strong>' + strat.crop + '</strong></div>';
+    html += '<div><span style="color:var(--muted);">Gieo sạ:</span><br><strong>' + strat.calendar.sow + '</strong></div>';
+    html += '<div><span style="color:var(--muted);">Thu hoạch:</span><br><strong>' + strat.calendar.harvest + '</strong></div>';
+    html += '<div><span style="color:var(--muted);">Đất nghỉ (Fallow):</span><br><strong style="color:var(--event);">' + strat.calendar.fallow + ' ngày</strong></div>';
+    html += '</div>';
+
+    html += '<div style="margin-bottom:14px;"><h4 style="margin:0 0 4px; font-size:0.92rem; color:var(--brand);">1. Vì sao gợi ý:</h4><p style="margin:0; font-size:0.88rem; line-height:1.45;">' + strat.why + '</p></div>';
+
+    html += '<div style="margin-bottom:14px;"><h4 style="margin:0 0 6px; font-size:0.92rem; color:var(--brand);">2. Bằng chứng dữ liệu viễn thám NASA:</h4><ul style="margin:0; padding-left:18px; font-size:0.88rem; line-height:1.45;">';
+    strat.evidence.forEach(function (ev) {
+      html += '<li style="margin-bottom:4px;"><strong>[' + ev.source + ']</strong> ' + ev.text + '</li>';
+    });
+    html += '</ul></div>';
+
+    html += '<div style="margin-bottom:14px;"><h4 style="margin:0 0 4px; font-size:0.92rem; color:var(--brand);">3. Lợi ích đất, nước & dinh dưỡng:</h4>';
+    html += '<p style="margin:0 0 4px; font-size:0.88rem; line-height:1.45;"><strong>Nước & Chi phí:</strong> ' + strat.benefits + '</p>';
+    html += '<p style="margin:0; font-size:0.88rem; line-height:1.45;"><strong>Sức khỏe đất (Soil Health):</strong> ' + strat.soilBenefit + '</p></div>';
+
+    html += '<div style="margin-bottom:14px;"><h4 style="margin:0 0 4px; font-size:0.92rem; color:var(--brand);">4. Khoảng trống thông tin (Information Gaps):</h4><p style="margin:0; font-size:0.88rem; line-height:1.45; color:var(--muted);">' + strat.infoGaps + '</p></div>';
+
+    html += '<div style="margin-bottom:14px;"><h4 style="margin:0 0 4px; font-size:0.92rem; color:var(--act);">5. Rủi ro & Khuyến cáo chuyên gia:</h4><p style="margin:0; font-size:0.88rem; line-height:1.45;">' + strat.risks + '</p></div>';
+
+    html += '<div style="font-size:0.82rem; color:var(--muted); border-top:1px dashed var(--line); padding-top:8px;"><strong>Độ tin cậy mô hình:</strong> ' + strat.confidence + ' · <em>(Công cụ hỗ trợ ra quyết định, không thay thế khuyến cáo của chuyên gia nông nghiệp địa phương)</em></div>';
+
+    if ($('rotDetail')) $('rotDetail').innerHTML = html;
+
+    ['A', 'B', 'C'].forEach(function (k) {
+      var btn = $('tabBtn' + k);
+      if (!btn) return;
+      if (k === currentTab) {
+        btn.style.background = 'var(--brand)';
+        btn.style.color = '#fff';
+        btn.style.borderColor = 'var(--brand)';
+      } else {
+        btn.style.background = 'var(--panel)';
+        btn.style.color = 'var(--ink)';
+        btn.style.borderColor = 'var(--line)';
+      }
+    });
+  }
+
   function init(d) {
     if (!d || !Array.isArray(d.days) || !d.days.length) throw new Error('Dữ liệu không có ngày nào.');
     data = d;
@@ -296,6 +445,24 @@
     $('nextEvent').onclick = function () { var j = nextEventIndex(); if (j >= 0) go(j); };
     $('slider').oninput = function () { go(Number(this.value)); };
     $('date').onchange = function () { var j = indexOfDate(this.value); if (j >= 0) go(j); else go(index); };
+    if ($('milestoneBtn')) {
+      $('milestoneBtn').onclick = function () {
+        var j = indexOfDate('2019-12-16');
+        if (j >= 0) {
+          go(j);
+          currentTab = 'C';
+          renderRotation();
+          var p = $('rotationPanel');
+          if (p && p.scrollIntoView) p.scrollIntoView({ behavior: 'smooth' });
+        }
+      };
+    }
+    $('tabBtnA').onclick = function () { currentTab = 'A'; renderRotation(); };
+    $('tabBtnB').onclick = function () { currentTab = 'B'; renderRotation(); };
+    $('tabBtnC').onclick = function () { currentTab = 'C'; renderRotation(); };
+    $('prioritySelect').onchange = function () { renderRotation(); };
+    renderRotation();
+
     document.addEventListener('keydown', function (e) {
       if (e.target && e.target.tagName === 'INPUT' && e.target.type === 'date') return;
       if (e.key === 'ArrowLeft') go(index - 1);

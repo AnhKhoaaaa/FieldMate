@@ -144,7 +144,7 @@ List<NotifPlan> planNotifications(
   // Task first: it is what the farmer most needs to know at a glance on the lock screen.
   final lines = <String>[
     taskLine,
-    if (main != null) ?chosenLine(main),
+    if (main != null) if (chosenLine(main) case final cl?) cl,
     if (inSeason)
       l.notifStatusLine(
         (crop?.name ?? season.crop).toLowerCase(),
@@ -156,7 +156,7 @@ List<NotifPlan> planNotifications(
       l.notifFallowLine,
     if (result.diseaseAlerts.isNotEmpty)
       l.notifDiseaseLine(result.diseaseAlerts.map((a) => catalog.diseaseName(a.disease).toLowerCase()).join(', ')),
-    ?weatherLine(l, data, result.day),
+    if (weatherLine(l, data, result.day) case final wl?) wl,
     // Bulletin prepared from the latest update: states the data date so the farmer knows when numbers are old.
     dataAsOfLine(l, data),
   ];
@@ -191,7 +191,7 @@ List<NotifPlan> planNotifications(
     plans.add(NotifPlan(
       kind: NotifKind.urgent,
       title: l.notifUrgentTaskTitle(urgentTask.template.title.toLowerCase()),
-      body: [plainTerms(urgentTask.reason), ?chosenLine(urgentTask)].join('\n'),
+      body: [plainTerms(urgentTask.reason), if (chosenLine(urgentTask) case final cl?) cl].join('\n'),
       subText: subText,
       picture: NotifPicture.task(urgentTask.template.icon ?? ''),
       status: FieldStatus.act,

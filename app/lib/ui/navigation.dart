@@ -20,8 +20,8 @@ class ShellTabNotifier extends Notifier<ShellTab> {
 final shellTabProvider = NotifierProvider<ShellTabNotifier, ShellTab>(ShellTabNotifier.new);
 
 Route<void> _route(Widget page) => PageRouteBuilder<void>(
-  pageBuilder: (_, _, _) => page,
-  transitionsBuilder: (_, a, _, child) => FadeTransition(
+  pageBuilder: (context, animation, secondaryAnimation) => page,
+  transitionsBuilder: (context, a, secondaryAnimation, child) => FadeTransition(
     opacity: CurvedAnimation(parent: a, curve: Curves.easeOut),
     child: SlideTransition(
       position: Tween(begin: const Offset(0, 0.04), end: Offset.zero).animate(CurvedAnimation(parent: a, curve: Curves.easeOut)),

@@ -57,7 +57,7 @@ void main() {
           'disease': 'dao_on',
           'level': 'chuan_bi',
           'days_in_condition': days,
-          'forecast_days_in_condition': ?ahead,
+          if (ahead != null) 'forecast_days_in_condition': ahead,
           if (issued != null) 'bulletin': {'issued': issued, 'url': 'https://www.ppd.gov.vn/x.doc'},
           'confidence': {'level': 'vua', 'reason': 'x'},
         };

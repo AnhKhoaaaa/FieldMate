@@ -1,0 +1,39 @@
+{
+  "_note": "Kho tri thức cây bắp / ngô luân canh ĐBSCL (Cơ cấu 2 lúa - 1 màu né hạn mặn). Pipeline (indices/knowledge.py) đọc các trường base_temp_c, kc_by_day, heat_threshold_c, stages, stages_gdd.",
+  "_sources": {
+    "fao56": "Allen, Pereira, Raes & Smith (1998). FAO Irrigation and Drainage Paper 56, Ch.6, Bảng 12 (Maize / Sweet corn).",
+    "dbscl_maize": "Viện Nghiên cứu Ngô & Chi cục Trồng trọt BVTV An Giang / Đồng Tháp (2021). Hướng dẫn kỹ thuật trồng ngô trên đất lúa."
+  },
+
+  "base_temp_c": 10.0,
+  "base_temp_status": "nguon",
+  "base_temp_source": "fao56: nhiệt độ nền sinh trưởng bắp 10 °C.",
+
+  "kc_by_day": [
+    {"from_day": 0, "kc": 0.30},
+    {"from_day": 30, "kc": 1.20},
+    {"from_day": 65, "kc": 0.60}
+  ],
+  "kc_by_day_status": "nguon",
+  "kc_by_day_source": "fao56 Bảng 12: Bắp Kc_ini 0,30; Kc_mid 1,20; Kc_end 0,60 (hoặc 0,35 khi thu bắp ngọt).",
+
+  "heat_threshold_c": 35.0,
+  "heat_threshold_status": "nguon",
+  "heat_threshold_source": "qd18 & FAO-56: nhiệt độ không khí trên 35 °C thời kỳ trổ cờ làm khô hạt phấn, giảm tỷ lệ đậu bắp.",
+
+  "stages": [
+    {"id": "cay_con", "from_day": 0},
+    {"id": "tro_co", "from_day": 30},
+    {"id": "chin", "from_day": 55}
+  ],
+  "stages_status": "nguon",
+  "stages_source": "Khớp app/assets/knowledge/catalog.json cho giống bắp lai ngắn ngày 80–95 ngày.",
+
+  "stages_gdd": [
+    {"id": "cay_con", "from_gdd": 0.0},
+    {"id": "tro_co", "from_gdd": 510.0},
+    {"id": "chin", "from_gdd": 935.0}
+  ],
+  "stages_gdd_status": "nhom",
+  "stages_gdd_source": "Lịch ngày nhân với mức tích lũy nhiệt độ bình quân ĐBSCL 17 °C·ngày (27 °C trừ nền 10 °C)."
+}

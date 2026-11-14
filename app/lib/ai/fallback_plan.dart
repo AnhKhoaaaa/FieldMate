@@ -46,9 +46,9 @@ PlanOptions? buildFallbackPlan({
       evidence: lines,
       // Rotation table: when "Switch when" holds, the plan switching to this crop leads with "What you gain";
       // the plan keeping the current crop puts the switch hint into its risks.
-      benefits: [if (branch.suggested && !v.isCurrent) ?t.rotationGain, ...v.benefits],
+      benefits: [if (branch.suggested && !v.isCurrent && t.rotationGain != null) t.rotationGain!, ...v.benefits],
       soilBenefit: v.soilBenefit,
-      risks: [...v.risks, if (branch.suggested && v.isCurrent) ?t.rotationHintText],
+      risks: [...v.risks, if (branch.suggested && v.isCurrent && t.rotationHintText != null) t.rotationHintText!],
       infoGaps: v.infoGaps,
       prep: [...v.prep, ...branch.prepNotes],
       confidence: Confidence(branch.lowerConfidence ? ConfidenceLevel.thap : ConfidenceLevel.vua, spec.confidenceReason),
