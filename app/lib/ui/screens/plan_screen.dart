@@ -27,10 +27,12 @@ class PlanScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    // The plans are computed by code in a few milliseconds; loading only covers reading the day's data.
+    // The plans are computed by code in a few milliseconds; loading only covers reading the day's data. Moving a slider
+    // recomputes them: keep showing the current plans meanwhile instead of flashing the loading cards.
     return ref
         .watch(planProvider)
         .when(
+          skipLoadingOnReload: true,
           loading: () => ScreenFrame(title: l.planTitle, children: const [ShimmerCard(height: 220), ShimmerCard(height: 320)]),
           error: (e, _) => ScreenFrame(
             title: l.planTitle,
@@ -662,7 +664,13 @@ class _PriorityPanelState extends ConsumerState<_PriorityPanel> {
     await ref
         .read(fieldProfileProvider.notifier)
         .save(profile.copyWith(weights: levels?.map((a, v) => MapEntry(a.name, v)), autoWeights: levels == null));
-    if (mounted) setState(() => _dragging = null);
+  }
+
+  @override
+  void didUpdateWidget(_PriorityPanel old) {
+    super.didUpdateWidget(old);
+    // The dragged levels stay on screen until the plans ranked with them arrive, so the thumb does not jump back.
+    if (_dragging != null && widget.priority != old.priority) _dragging = null;
   }
 
   @override
