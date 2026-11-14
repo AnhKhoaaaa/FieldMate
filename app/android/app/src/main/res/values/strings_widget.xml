@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_label">FieldMate</string>
+    <string name="widget_description">Cây đang ở đâu, việc tới, có rủi ro gì không</string>
+    <string name="widget_loading">FieldMate đang tải…</string>
+    <string name="widget_open_app">Mở app để xem việc hôm nay</string>
+    <string name="widget_next_task">Việc tới: %1$s</string>
+</resources>
