@@ -1,0 +1,270 @@
+{
+  "_note": "Ảnh: image là ảnh chính hiện trên thẻ bệnh, images là mọi ảnh của bệnh (ảnh chính đứng đầu), đặt trong app/assets/knowledge/, nguồn ghi ở NGUON-ANH-BENH.md. Bảng bệnh cây lúa (knowledge/README.md). Chuyển từ 'TỔNG HỢP BỆNH Ở CÂY LÚA' của Nông học (12/11), chọn 9 bệnh đủ tiêu chí tính nguy cơ từ thời tiết: có điều kiện thời tiết, giai đoạn dễ nhiễm, dấu hiệu, cách xử lý. Bốn trường what, look, now, if_seen là lời hiện cho nông hộ: viết lại cho mộc mạc, không tên thuốc, không liều thuốc (mục 9.5). risk_rule dành cho pipeline (mục 9.4). Mọi số trong 'unverified' là số tạm, Nông học phải xác nhận hoặc sửa. Biến thời tiết theo NASA POWER: T2M nhiệt độ trung bình ngày (°C), RH2M ẩm độ (%), PRECTOTCORR mưa ngày (mm), WS2M gió (m/s). Giai đoạn: nay_mam (gồm mạ), de_nhanh, lam_dong, tro_bong, chin. Vụ ĐBSCL: dong_xuan, he_thu, thu_dong; null là chưa có nguồn tin cậy về vụ hay gặp. seasons là vụ bệnh HAY GẶP NẶNG theo nguồn (season_source): dùng để báo đầu vụ (mức theo dõi) và tăng độ tin cậy; KHÔNG chặn cảnh báo theo thời tiết ở vụ khác, vì nguồn ghi bệnh vẫn có thể nặng khi thời tiết thuận (mục 9.4).",
+  "schema_version": "0.1.0",
+  "diseases": [
+    {
+      "id": "dao_on",
+      "name": "Đạo ôn",
+      "aliases": ["đạo ôn lá", "đạo ôn cổ bông", "cháy lá"],
+      "agent": "Nấm Pyricularia oryzae (bản tin Việt Nam 2018 ghi 'Pyricularia oryzea', IRRI 2003 ghi Pyricularia grisea)",
+      "what": "Bệnh nấm hại lá và cổ bông lúa, lây nhanh khi trời âm u, ẩm, có sương nhiều ngày liền.",
+      "look": "Trên lá có vết hình thoi, giữa xám trắng, viền nâu đỏ; nặng thì các vết dính lại thành mảng cháy. Ở cổ bông có vết xám hay nâu đen, bông dễ khô, gãy, hạt lép lửng.",
+      "now": ["Thăm đồng sáng sớm, xem kỹ lá và cổ bông.", "Không bón thêm phân đạm.", "Giữ nước ruộng thường xuyên.", "Dọn cỏ và tàn dư cây bệnh quanh bờ."],
+      "if_seen": "Báo cán bộ BVTV xã để được hướng dẫn. Chỉ dùng biện pháp, sản phẩm được khuyến cáo cho bệnh này trên lúa.",
+      "image": "assets/knowledge/benh-dao-on-1.webp",
+      "images": ["assets/knowledge/benh-dao-on-1.webp", "assets/knowledge/benh-dao-on-2.webp", "assets/knowledge/benh-dao-on-3.webp"],
+      "image_credit": null,
+      "risk_rule": {
+        "seasons": ["dong_xuan"],
+        "season_source": "Cục Bảo vệ thực vật, 'Lưu ý bệnh đạo ôn' (ppd.gov.vn, 2021): bệnh thường gây hại nặng nhất vụ Đông Xuân; Hè Thu và Thu Đông vẫn có thể nặng khi mưa bão kéo dài. Cục BVTV, công văn phòng chống sinh vật gây hại 28/2/2025: vụ Đông Xuân 2024–2025 các tỉnh ĐBSCL cần chú ý đạo ôn lá.",
+        "stages": ["de_nhanh", "tro_bong"],
+        "daily_conditions": [
+          { "variable": "RH2M", "op": ">=", "value": 90 },
+          { "variable": "T2M", "between": [23, 28] }
+        ],
+        "days_for_chuan_bi": 3,
+        "days_for_khan": 5,
+        "bulletin_raises_to": "khan",
+        "max_level_without_bulletin": "khan"
+      },
+      "unverified": ["image_credit: chưa rõ nguồn và giấy phép ảnh (xem app/assets/knowledge/NGUON-ANH-BENH.md)", "risk_rule.daily_conditions.RH2M (nguồn ghi 'ẩm độ cao', số 90 lấy từ mục 9.4 tài liệu ý tưởng)", "risk_rule.days_for_chuan_bi, days_for_khan (mục 9.4)", "agent: kiểm lại cách viết 'oryzea'"],
+      "source": "Bản tin Khuyến nông Việt Nam / Viện Bảo vệ thực vật (2018); tài liệu chẩn đoán IRRI (2003); theo bảng tổng hợp của Nông học 12/11. Cần ghi tên bài và đường dẫn."
+    },
+    {
+      "id": "bac_la",
+      "name": "Bạc lá vi khuẩn",
+      "aliases": ["bạc lá", "cháy bìa lá"],
+      "agent": "Vi khuẩn Xanthomonas oryzae pv. oryzae (theo tài liệu chẩn đoán IRRI)",
+      "what": "Bệnh do vi khuẩn, phát mạnh khi trời nóng, ẩm, có mưa gió làm rách lá.",
+      "look": "Vết bệnh bắt đầu ở mép lá, từ phía trên lan vào trong, dài, màu trắng xám, rìa gợn sóng. Sáng sớm có thể thấy giọt nhựa trắng đục; khi khô thì vàng hay nâu. Nặng thì cả lá cháy khô.",
+      "now": ["Thăm đồng sau mỗi đợt mưa gió.", "Giữ mực nước ruộng khoảng 3–5 cm.", "Tạm ngưng bón phân đạm ở ruộng có bệnh."],
+      "if_seen": "Báo cán bộ BVTV xã. Bệnh khó trị, nên làm theo hướng dẫn của họ, đừng tự ý xử lý.",
+      "image": "assets/knowledge/benh-bac-la-1.webp",
+      "images": ["assets/knowledge/benh-bac-la-1.webp", "assets/knowledge/benh-bac-la-2.webp"],
+      "image_credit": null,
+      "risk_rule": {
+        "seasons": ["he_thu", "thu_dong"],
+        "season_source": "Tạp chí Khoa học Trường Đại học Bạc Liêu (2024, vjol.info.vn): ở ĐBSCL bệnh cháy bìa lá do vi khuẩn từng hại trung bình đến nặng khoảng 90% diện tích vụ Hè Thu ở một số huyện (1978–1979). Báo Nông nghiệp và Môi trường (12/2025): vụ Thu Đông ĐBSCL, cháy bìa lá và bạc lá do vi khuẩn bùng phát mạnh khi ruộng ngập nước hoặc bón thừa đạm. Văn phòng Điều phối nông nghiệp nông thôn vùng ĐBSCL (2025): bạc lá là một trong 4 đối tượng chính tính đến tháng 9/2025.",
+        "stages": ["lam_dong", "tro_bong"],
+        "daily_conditions": [
+          { "variable": "T2M", "op": ">=", "value": 27 },
+          { "variable": "RH2M", "op": ">=", "value": 85 },
+          { "variable": "PRECTOTCORR", "op": ">=", "value": 10 }
+        ],
+        "days_for_chuan_bi": 2,
+        "days_for_khan": 4,
+        "bulletin_raises_to": "khan",
+        "max_level_without_bulletin": "khan"
+      },
+      "unverified": ["image_credit: chưa rõ nguồn và giấy phép ảnh (xem app/assets/knowledge/NGUON-ANH-BENH.md)", "risk_rule.daily_conditions: nguồn chỉ ghi 'nhiệt độ và ẩm độ cao, có mưa gió'; 27 °C, 85%, 10 mm là số tạm", "risk_rule.days_for_chuan_bi, days_for_khan"],
+      "source": "Khuyến nông Việt Nam (thông báo địa phương); tài liệu chẩn đoán IRRI; theo bảng tổng hợp của Nông học 12/11. Cần ghi tên bài và đường dẫn."
+    },
+    {
+      "id": "dom_soc_vi_khuan",
+      "name": "Đốm sọc vi khuẩn",
+      "aliases": ["sọc trong", "sọc lá"],
+      "agent": "Vi khuẩn Xanthomonas oryzae pv. oryzicola (theo tài liệu chẩn đoán IRRI)",
+      "what": "Bệnh do vi khuẩn, hay phát sau các đợt mưa giông khi trời nóng ẩm.",
+      "look": "Trên lá có những vệt ngắn, trông như thấm nước, nằm giữa các gân lá. Dễ nhầm với bạc lá.",
+      "now": ["Thăm đồng sau mưa giông.", "Bón phân cân đối, không bón dư đạm."],
+      "if_seen": "Báo cán bộ BVTV xã để xem có đúng bệnh không, vì dễ nhầm với bạc lá. Làm theo hướng dẫn của họ.",
+      "image": "assets/knowledge/benh-dom-soc-vi-khuan-1.webp",
+      "images": ["assets/knowledge/benh-dom-soc-vi-khuan-1.webp", "assets/knowledge/benh-dom-soc-vi-khuan-2.webp", "assets/knowledge/benh-dom-soc-vi-khuan-3.webp"],
+      "image_credit": null,
+      "risk_rule": {
+        "seasons": null,
+        "season_source": "Chưa tìm được nguồn chính thức (Cục BVTV, Viện Lúa ĐBSCL, Chi cục BVTV tỉnh) ghi vụ hay gặp ở ĐBSCL (tra 12/11). Chờ Nông học.",
+        "stages": ["lam_dong", "tro_bong"],
+        "daily_conditions": [
+          { "variable": "T2M", "op": ">=", "value": 27 },
+          { "variable": "RH2M", "op": ">=", "value": 85 },
+          { "variable": "PRECTOTCORR", "op": ">=", "value": 10 }
+        ],
+        "days_for_chuan_bi": 2,
+        "days_for_khan": 4,
+        "bulletin_raises_to": "khan",
+        "max_level_without_bulletin": "khan"
+      },
+      "unverified": ["image_credit: chưa rõ nguồn và giấy phép ảnh (xem app/assets/knowledge/NGUON-ANH-BENH.md)", "risk_rule.daily_conditions: nguồn chỉ ghi 'nóng ẩm, sau mưa giông'; 27 °C, 85%, 10 mm là số tạm", "risk_rule.days_for_chuan_bi, days_for_khan"],
+      "source": "Khuyến nông Việt Nam; tài liệu chẩn đoán IRRI; theo bảng tổng hợp của Nông học 12/11. Cần ghi tên bài và đường dẫn."
+    },
+    {
+      "id": "thoi_be",
+      "name": "Thối bẹ",
+      "aliases": [],
+      "agent": "Nấm Sarocladium oryzae",
+      "what": "Bệnh nấm hại bẹ lá ôm bông non, phát mạnh khi trời nóng, mưa bão nhiều, ẩm cao, nhất là ruộng sạ dày.",
+      "look": "Trên bẹ ôm bông non có vết thối hình bầu dục hay không đều, giữa xám đến nâu nhạt, viền nâu đỏ sẫm. Vết lan rộng làm bông và hạt phát triển không bình thường.",
+      "now": ["Thăm đồng từ lúc làm đòng tới trổ, xem kỹ bẹ lá.", "Lần sau sạ thưa hơn."],
+      "if_seen": "Báo cán bộ BVTV xã để kiểm tra ruộng trước khi làm gì thêm.",
+      "image": "assets/knowledge/benh-thoi-be-1.webp",
+      "images": ["assets/knowledge/benh-thoi-be-1.webp", "assets/knowledge/benh-thoi-be-2.webp"],
+      "image_credit": null,
+      "risk_rule": {
+        "seasons": null,
+        "season_source": "Chưa tìm được nguồn chính thức ghi vụ hay gặp ở ĐBSCL (tra 12/11). Chờ Nông học.",
+        "stages": ["lam_dong", "tro_bong"],
+        "daily_conditions": [
+          { "variable": "T2M", "between": [28, 32] },
+          { "variable": "RH2M", "op": ">=", "value": 85 }
+        ],
+        "days_for_chuan_bi": 3,
+        "days_for_khan": 5,
+        "bulletin_raises_to": "khan",
+        "max_level_without_bulletin": "khan"
+      },
+      "unverified": ["image_credit: chưa rõ nguồn và giấy phép ảnh (xem app/assets/knowledge/NGUON-ANH-BENH.md)", "risk_rule.daily_conditions.RH2M (nguồn ghi 'ẩm độ không khí cao'; 85% là số tạm)", "risk_rule.days_for_chuan_bi, days_for_khan"],
+      "source": "Theo bảng tổng hợp của Nông học 12/11 (nhiệt độ 28–32 °C, giai đoạn làm đòng tới trổ). Cần ghi tên tài liệu và đường dẫn."
+    },
+    {
+      "id": "vang_la_chin_som",
+      "name": "Vàng lá chín sớm",
+      "aliases": [],
+      "agent": "Nấm Gonatophragmium sp. (một số phân loại cũ ghi Cercospora sp.)",
+      "what": "Bệnh nấm làm lá vàng và cháy sớm từ chóp, phát mạnh khi mưa nhiều, có sương mù, ẩm cao.",
+      "look": "Có vệt vàng cam đến vàng chanh chạy dọc theo gân lá, từ chóp lá kéo xuống. Lá cháy khô sớm từ chóp, lúa trổ không thoát, hạt lép lửng.",
+      "now": ["Bón phân cân đối, không bón dư đạm giai đoạn cuối vụ.", "Giữ mực nước ruộng ổn định."],
+      "if_seen": "Báo cán bộ BVTV xã khi bệnh mới chớm, trước và sau trổ, để được hướng dẫn xử lý.",
+      "image": "assets/knowledge/benh-vang-la-chin-som-1.webp",
+      "images": ["assets/knowledge/benh-vang-la-chin-som-1.webp", "assets/knowledge/benh-vang-la-chin-som-2.webp", "assets/knowledge/benh-vang-la-chin-som-3.webp"],
+      "image_credit": null,
+      "risk_rule": {
+        "seasons": null,
+        "season_source": "Chỉ tìm được trang của công ty vật tư nông nghiệp, nói khác nhau (có trang nói nặng nhất Đông Xuân, có trang dự báo xuất hiện vụ Hè Thu 2023); chưa đủ tin cậy (tra 12/11). Chờ Nông học.",
+        "stages": ["lam_dong", "tro_bong", "chin"],
+        "daily_conditions": [
+          { "variable": "RH2M", "op": ">=", "value": 90 },
+          { "variable": "PRECTOTCORR", "op": ">=", "value": 5 }
+        ],
+        "days_for_chuan_bi": 3,
+        "days_for_khan": 5,
+        "bulletin_raises_to": "khan",
+        "max_level_without_bulletin": "khan"
+      },
+      "unverified": ["image_credit: chưa rõ nguồn và giấy phép ảnh (xem app/assets/knowledge/NGUON-ANH-BENH.md)", "risk_rule.daily_conditions: nguồn ghi 'mưa nhiều, sương mù, ẩm độ cao'; 90% và 5 mm là số tạm", "risk_rule.days_for_chuan_bi, days_for_khan", "if_seen: nguồn có ghi 'phun thuốc đặc trị nấm', đã đổi thành báo BVTV theo mục 9.5"],
+      "source": "Theo bảng tổng hợp của Nông học 12/11. Cần ghi tên tài liệu và đường dẫn."
+    },
+    {
+      "id": "kho_van",
+      "name": "Khô vằn",
+      "aliases": ["bệnh khô vằn lúa"],
+      "agent": "Nấm Rhizoctonia (bảng ghi Rhizoctonia oryzae; cần kiểm lại, nhiều tài liệu ghi khô vằn do Rhizoctonia solani)",
+      "what": "Bệnh nấm hại bẹ và lá lúa, phát triển khi trời mưa ướt, ấm đến nóng, ẩm cao.",
+      "look": "Trên cây có vết bệnh màu vàng và những vùng đổi màu loang lổ xen kẽ.",
+      "now": ["Thăm đồng, xem kỹ phần bẹ lá sát gốc.", "Dọn sạch tàn dư cây bệnh sau gặt.", "Bón phân cân đối."],
+      "if_seen": "Báo cán bộ BVTV xã để xác định đúng bệnh rồi mới xử lý.",
+      "image": "assets/knowledge/benh-kho-van-1.webp",
+      "images": ["assets/knowledge/benh-kho-van-1.webp", "assets/knowledge/benh-kho-van-2.webp", "assets/knowledge/benh-kho-van-3.webp"],
+      "image_credit": null,
+      "risk_rule": {
+        "seasons": null,
+        "season_source": "Văn phòng Điều phối nông nghiệp nông thôn vùng ĐBSCL (2025) nêu khô vằn là một trong 4 đối tượng chính tính đến tháng 9/2025 và có thể phát sinh sớm khi trời ấm ẩm kéo dài; chưa đủ để chốt vụ hay gặp (tra 12/11). Chờ Nông học.",
+        "stages": ["de_nhanh", "lam_dong", "tro_bong"],
+        "daily_conditions": [
+          { "variable": "T2M", "op": ">=", "value": 25 },
+          { "variable": "RH2M", "op": ">=", "value": 90 },
+          { "variable": "PRECTOTCORR", "op": ">=", "value": 5 }
+        ],
+        "days_for_chuan_bi": 3,
+        "days_for_khan": 5,
+        "bulletin_raises_to": "khan",
+        "max_level_without_bulletin": "khan"
+      },
+      "unverified": ["image_credit: chưa rõ nguồn và giấy phép ảnh (xem app/assets/knowledge/NGUON-ANH-BENH.md)", "risk_rule.daily_conditions: nguồn ghi 'mưa ướt, ấm đến nóng, ẩm độ cao'; 25 °C, 90%, 5 mm là số tạm", "risk_rule.stages: nguồn không ghi giai đoạn", "risk_rule.days_for_chuan_bi, days_for_khan", "agent và look: kiểm lại (vết khô vằn thường tả là loang lổ như da hổ trên bẹ lá)"],
+      "source": "Theo bảng tổng hợp của Nông học 12/11 (tài liệu có Hình 10.4). Cần ghi tên tài liệu và đường dẫn."
+    },
+    {
+      "id": "dom_nau",
+      "name": "Đốm nâu",
+      "aliases": [],
+      "agent": "Nấm Bipolaris oryzae (theo tài liệu IRRI)",
+      "what": "Bệnh nấm hại lá và hạt, phát mạnh khi trời nóng ẩm, nặng nhất ở ruộng đất nghèo, đất phèn, thiếu phân hay khô hạn giữ nước kém.",
+      "look": "Cây con có đốm nâu tròn nhỏ, lá non có thể biến dạng. Cây lớn có đốm tròn đến bầu dục, giữa nâu nhạt hay xám, viền nâu đỏ; nặng thì các đốm dính lại, vỏ hạt có đốm nâu đen.",
+      "now": ["Bón phân cân đối, chú ý đủ lân và kali.", "Giữ nước ruộng, tránh để ruộng khô hạn."],
+      "if_seen": "Báo cán bộ BVTV xã để xem giống và tình trạng ruộng rồi mới chọn cách xử lý.",
+      "image": "assets/knowledge/benh-dom-nau-1.webp",
+      "images": ["assets/knowledge/benh-dom-nau-1.webp", "assets/knowledge/benh-dom-nau-2.webp", "assets/knowledge/benh-dom-nau-3.webp"],
+      "image_credit": null,
+      "risk_rule": {
+        "seasons": null,
+        "season_source": "Chưa tìm được nguồn chính thức ghi vụ hay gặp ở ĐBSCL (tra 12/11). Chờ Nông học.",
+        "stages": ["nay_mam", "de_nhanh", "lam_dong", "tro_bong", "chin"],
+        "daily_conditions": [
+          { "variable": "T2M", "op": ">=", "value": 25 },
+          { "variable": "RH2M", "op": ">=", "value": 85 }
+        ],
+        "days_for_chuan_bi": 4,
+        "days_for_khan": 7,
+        "bulletin_raises_to": "khan",
+        "max_level_without_bulletin": "chuan_bi"
+      },
+      "unverified": ["image_credit: chưa rõ nguồn và giấy phép ảnh (xem app/assets/knowledge/NGUON-ANH-BENH.md)", "risk_rule.daily_conditions: nguồn ghi 'nóng ẩm'; 25 °C và 85% là số tạm", "risk_rule.stages: nguồn không ghi giai đoạn, tạm để mọi giai đoạn", "risk_rule.days_for_chuan_bi, days_for_khan", "Đất nghèo, đất phèn, thiếu lân kali làm bệnh nặng hơn: chưa có chỉ số trong app"],
+      "source": "Tài liệu IRRI; theo bảng tổng hợp của Nông học 12/11. Cần ghi tên tài liệu và đường dẫn."
+    },
+    {
+      "id": "vang_lun",
+      "name": "Vàng lùn",
+      "aliases": [],
+      "agent": "Hai vi-rút lùn lúa cỏ (RGSV) và lùn xoắn lá (RRSV); rầy nâu (Nilaparvata lugens) truyền bệnh",
+      "what": "Bệnh do vi-rút, rầy nâu truyền từ cây này sang cây khác. Rầy bùng phát khi trời nắng nóng xen mưa to, ẩm cao.",
+      "look": "Lá chuyển từ xanh nhạt, vàng nhạt, vàng cam tới vàng khô, vàng từ chóp và mép lá lan vào, lá xòe ngang. Cây lùn, ít chồi, cao thấp không đều trong ruộng.",
+      "now": ["Thăm đồng, xem có rầy nâu dưới gốc lúa không.", "Nhổ bỏ cây bệnh sớm.", "Vụ sau sạ tập trung để né rầy, dọn gốc rạ và để ruộng nghỉ giữa hai vụ."],
+      "if_seen": "Báo cán bộ BVTV xã. Cây đã nhiễm vi-rút thì không chữa được; trừ rầy phải theo hướng dẫn của họ.",
+      "image": "assets/knowledge/benh-vang-lun-1.webp",
+      "images": ["assets/knowledge/benh-vang-lun-1.webp", "assets/knowledge/benh-vang-lun-2.webp"],
+      "image_credit": null,
+      "risk_rule": {
+        "seasons": null,
+        "season_source": "Để cả năm có nguồn: dịch lớn vụ Hè Thu 2006 và Đông Xuân 2006–2007 ở Nam Bộ (tổng kết của Cục BVTV, trích trong báo cáo khoa học Vĩnh Long); Cục BVTV cảnh báo lúa Hè Thu 2020 nhiễm vàng lùn, lùn xoắn lá là nguồn lây cho vụ Thu Đông và Đông Xuân sau (báo Sài Gòn Giải Phóng).",
+        "stages": ["nay_mam", "de_nhanh"],
+        "daily_conditions": [
+          { "variable": "T2M", "between": [25, 30] },
+          { "variable": "RH2M", "op": ">=", "value": 85 }
+        ],
+        "days_for_chuan_bi": 5,
+        "days_for_khan": 10,
+        "bulletin_raises_to": "khan",
+        "max_level_without_bulletin": "theo_doi"
+      },
+      "unverified": ["image_credit: chưa rõ nguồn và giấy phép ảnh (xem app/assets/knowledge/NGUON-ANH-BENH.md)", "risk_rule.daily_conditions.RH2M (nguồn ghi 'ẩm độ cao'; 85% là số tạm)", "risk_rule.days_for_chuan_bi, days_for_khan", "Bệnh phụ thuộc mật số rầy nâu mang vi-rút, thời tiết không đủ để báo: chỉ lên mức theo dõi, trừ khi bản tin BVTV báo"],
+      "source": "Theo bảng tổng hợp của Nông học 12/11 (nhiệt độ 25–30 °C, giai đoạn mạ tới đẻ nhánh). Cần ghi tên tài liệu và đường dẫn."
+    },
+    {
+      "id": "lem_than",
+      "name": "Lem than",
+      "aliases": ["bệnh hoa cúc", "false smut"],
+      "agent": "Nấm Ustilaginoidea virens",
+      "what": "Bệnh nấm biến một số hạt trên bông thành cục bào tử, hay thấy khi trời ẩm, ấm lúc lúa trổ.",
+      "look": "Một số hạt trên bông thành khối tròn, mặt như nhung, lúc đầu nhỏ rồi to dần, màu cam rồi vàng xanh hay xanh đen.",
+      "now": ["Thăm đồng lúc lúa trổ tới chín, xem bông."],
+      "if_seen": "Báo cán bộ BVTV xã để được hướng dẫn, chỉ dùng biện pháp được khuyến cáo hiện hành.",
+      "image": "assets/knowledge/benh-lem-than-1.webp",
+      "images": ["assets/knowledge/benh-lem-than-1.webp", "assets/knowledge/benh-lem-than-2.webp"],
+      "image_credit": null,
+      "risk_rule": {
+        "seasons": null,
+        "season_source": "Chưa tìm được nguồn chính thức ghi vụ hay gặp ở ĐBSCL (tra 12/11). Chờ Nông học.",
+        "stages": ["tro_bong"],
+        "daily_conditions": [
+          { "variable": "T2M", "between": [25, 30] },
+          { "variable": "RH2M", "op": ">=", "value": 90 }
+        ],
+        "days_for_chuan_bi": 3,
+        "days_for_khan": 5,
+        "bulletin_raises_to": "khan",
+        "max_level_without_bulletin": "theo_doi"
+      },
+      "unverified": ["image_credit: chưa rõ nguồn và giấy phép ảnh (xem app/assets/knowledge/NGUON-ANH-BENH.md)", "risk_rule.daily_conditions.RH2M (nguồn ghi 'ẩm độ cao'; 90% là số tạm)", "risk_rule.days_for_chuan_bi, days_for_khan", "Nguồn IRRI về sức khỏe hạt giống, nguồn ghi không nên xem là dự báo thời vụ cho Việt Nam: chỉ lên mức theo dõi, trừ khi bản tin BVTV báo"],
+      "source": "Tài liệu IRRI; theo bảng tổng hợp của Nông học 12/11. Cần ghi tên tài liệu và đường dẫn."
+    }
+  ],
+  "not_included": [
+    { "name": "Lùn xoắn lá", "why": "Không có ngưỡng thời tiết; phụ thuộc hoàn toàn vào rầy nâu mang vi-rút" },
+    { "name": "Lùn sọc đen phương Nam", "why": "Không có tháng hay ngưỡng thời tiết; phụ thuộc rầy lưng trắng mang vi-rút" },
+    { "name": "Bệnh lúa von", "why": "Lây chủ yếu qua hạt giống; thời tiết không phải yếu tố chính để báo" },
+    { "name": "Lem lép hạt / biến màu hạt", "why": "Nhóm nhiều tác nhân; nguồn ghi không có điều kiện bùng phát chung" },
+    { "name": "Ngộ độc hữu cơ", "why": "Không phải bệnh do thời tiết; hợp với bảng việc (đầu vụ Hè Thu, rơm rạ chưa phân hủy)" },
+    { "name": "Ngộ độc phèn", "why": "Không phải bệnh do thời tiết; hợp với bảng việc (đất phèn, nắng hạn đầu vụ)" },
+    { "name": "Tuyến trùng rễ", "why": "Không phải bệnh do thời tiết; hợp với bảng việc (khô hạn đầu vụ, ruộng thiếu nước)" }
+  ]
+}

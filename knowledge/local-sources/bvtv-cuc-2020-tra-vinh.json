@@ -1,0 +1,364 @@
+{
+  "_note": "Bản tin sâu bệnh hằng tuần của Cục Bảo vệ thực vật (ppd.gov.vn), mục 'Cây lúa'. Mỗi bản tin: các bệnh lúa có ghi Trà Vinh trong danh sách tỉnh bị nhiễm (diseases rỗng: bản tin có nhưng không ghi Trà Vinh cho bệnh lúa nào). quotes là câu gốc trong bản tin. Đã lấy về và lọc. Chỉ có cấp tỉnh, không có cấp huyện. Bản tin 2019 (9–12/2019) đã bị gỡ khỏi trang (link báo 404), nên vụ Thu Đông 2019 không có bản tin. issued là ngày ký ghi ở đầu bản tin; bản không ghi ngày ký thì lấy ngày sau ngày cuối kỳ. Pipeline coi bản tin còn hiệu lực max_age_days ngày kể từ issued.",
+  "schema_version": "0.1.0",
+  "publisher": "Cục Bảo vệ thực vật, Bộ Nông nghiệp và Phát triển nông thôn",
+  "area": {
+    "province": "Trà Vinh",
+    "bbox": [
+      9.5,
+      105.95,
+      10.1,
+      106.65
+    ],
+    "bbox_note": "Khung bao gần đúng của tỉnh Trà Vinh cũ (vĩ độ nam, kinh độ tây, vĩ độ bắc, kinh độ đông) để biết thửa thuộc tỉnh nào [chưa xác minh]"
+  },
+  "max_age_days": 10,
+  "missing_numbers": [
+    2,
+    3,
+    4,
+    29,
+    34
+  ],
+  "bulletins": [
+    {
+      "no": 1,
+      "issued": "2020-01-03",
+      "period_end": "2020-01-03",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/01.TBSB Cuc.docx",
+      "diseases": [
+        "bac_la"
+      ],
+      "quotes": [
+        "- Bệnh bạc lá: Diện tích nhiễm 6.868 ha (giảm 920  ha so với kỳ trước, tăng 3.329 ha so với CKNT). Phân bố ở các tỉnh An Giang, Kiên Giang, Vĩnh Long, Trà Vinh.."
+      ]
+    },
+    {
+      "no": 5,
+      "issued": "2020-01-31",
+      "period_end": "2020-01-31",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/05.TBSB Cuc.docx",
+      "diseases": [
+        "bac_la"
+      ],
+      "quotes": [
+        "- Bệnh bạc lá: Diện tích nhiễm 4.216 ha (giảm 1.068 ha so với kỳ trước, giảm 6.218 ha so với CKNT). Phân bố ở các tỉnh Kiên Giang, Trà Vinh,…"
+      ]
+    },
+    {
+      "no": 6,
+      "issued": "2020-02-07",
+      "period_end": "2020-02-06",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/06.TBSB Cuc.docx",
+      "diseases": [
+        "bac_la"
+      ],
+      "quotes": [
+        "- Bệnh bạc lá: Diện tích nhiễm 7.036 ha (tăng 2.820 ha so với kỳ trước, giảm 463 ha so với CKNT). Phân bố ở các tỉnh Kiên Giang, Trà Vinh,…"
+      ]
+    },
+    {
+      "no": 7,
+      "issued": "2020-02-14",
+      "period_end": "2020-02-13",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/07.TBSB Cuc.docx",
+      "diseases": [
+        "bac_la"
+      ],
+      "quotes": [
+        "- Bệnh bạc lá: Diện tích nhiễm 11.452 ha (tăng 4.416 ha so với kỳ trước, tăng 6.277 ha so với CKNT). Phân bố ở các tỉnh Kiên Giang, Trà Vinh,…"
+      ]
+    },
+    {
+      "no": 8,
+      "issued": "2020-02-21",
+      "period_end": "2020-02-20",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/08.TBSB Cuc.docx",
+      "diseases": [
+        "bac_la"
+      ],
+      "quotes": [
+        "- Bệnh bạc lá: Diện tích nhiễm 8.049 ha ( giảm 3.403 ha so với kỳ trước, tăng 1.639 ha so với CKNT). Phân bố ở các tỉnh Kiên Giang, Trà Vinh,…"
+      ]
+    },
+    {
+      "no": 9,
+      "issued": "2020-02-28",
+      "period_end": "2020-02-27",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/09.TBSB Cuc.docx",
+      "diseases": [
+        "bac_la"
+      ],
+      "quotes": [
+        "- Bệnh bạc lá: Diện tích nhiễm 18.196 ha ( tăng 10.147 ha so với kỳ trước, tăng 12.081 ha so với CKNT). Phân bố ở các tỉnh Kiên Giang, Trà Vinh,…"
+      ]
+    },
+    {
+      "no": 10,
+      "issued": "2020-03-06",
+      "period_end": "2020-03-05",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/10.TBSB Cuc.docx",
+      "diseases": [
+        "bac_la"
+      ],
+      "quotes": [
+        "- Bệnh bạc lá: Diện tích nhiễm 13.303 ha ( giảm 4.893 ha so với kỳ trước, tăng 6.761 ha so với CKNT). Phân bố ở các tỉnh Kiên Giang, Trà Vinh,…"
+      ]
+    },
+    {
+      "no": 11,
+      "issued": "2020-03-13",
+      "period_end": "2020-03-12",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/11.TBSB Cuc.docx",
+      "diseases": [
+        "bac_la"
+      ],
+      "quotes": [
+        "- Bệnh bạc lá: Diện tích nhiễm 6.794 ha ( giảm 6.509 ha so với kỳ trước, tăng 1.263 ha so với CKNT). Phân bố ở các tỉnh Kiên Giang, Trà Vinh,…"
+      ]
+    },
+    {
+      "no": 12,
+      "issued": "2020-03-20",
+      "period_end": "2020-03-19",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/12.TBSB cuc.docx",
+      "diseases": [
+        "bac_la"
+      ],
+      "quotes": [
+        "- Bệnh bạc lá: Diện tích nhiễm 5.348 ha ( giảm 1.446 ha so với kỳ trước, tăng 509 ha so với CKNT). Phân bố ở các tỉnh Kiên Giang, Trà Vinh,…"
+      ]
+    },
+    {
+      "no": 13,
+      "issued": "2020-03-27",
+      "period_end": "2020-03-26",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/13.TBSB Cuc.docx",
+      "diseases": [
+        "bac_la"
+      ],
+      "quotes": [
+        "- Bệnh bạc lá: Diện tích nhiễm 4.996 ha ( giảm 352 ha so với kỳ trước, tăng 1.365 ha so với CKNT). Phân bố ở các tỉnh Kiên Giang, Trà Vinh,…"
+      ]
+    },
+    {
+      "no": 14,
+      "issued": "2020-04-04",
+      "period_end": "2020-03-04",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/14.TBSB Cuc.doc",
+      "diseases": [
+        "bac_la"
+      ],
+      "quotes": [
+        "- Bệnh bạc lá: Diện tích nhiễm 2.800 ha ( giảm 2.195 ha so với kỳ trước, giảm 1.953 ha so với CKNT). Phân bố ở các tỉnh Kiên Giang, Trà Vinh,…"
+      ]
+    },
+    {
+      "no": 15,
+      "issued": "2020-04-10",
+      "period_end": "2020-04-09",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/15.TBSB Cuc (2).doc",
+      "diseases": [
+        "bac_la"
+      ],
+      "quotes": [
+        "- Bệnh bạc lá: Diện tích nhiễm 1.626 ha (giảm 1.174 ha so với kỳ trước, giảm 1.753 ha so với CKNT) mất trắng 0,6 ha tại Nghệ An. Phân bố ở các tỉnh Sóc Trăng, Đồng Tháp, Trà Vinh, …"
+      ]
+    },
+    {
+      "no": 16,
+      "issued": "2020-04-17",
+      "period_end": "2020-04-16",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/16.TBSB Cuc.doc",
+      "diseases": [
+        "bac_la"
+      ],
+      "quotes": [
+        "- Bệnh bạc lá: Diện tích nhiễm 2.114 ha (tăng 488 ha so với kỳ trước, tăng 149 ha so với CKNT) mất trắng 02 ha tại Nghệ An. Phân bố ở các tỉnh Sóc Trăng, Đồng Tháp, Trà Vinh, …"
+      ]
+    },
+    {
+      "no": 17,
+      "issued": "2020-04-24",
+      "period_end": "2020-04-23",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/17.TBSB Cuc.doc",
+      "diseases": [
+        "bac_la"
+      ],
+      "quotes": [
+        "- Bệnh bạc lá: Diện tích nhiễm 3.827 ha (tăng 1.713 ha so với kỳ trước, tăng 1.522 ha so với CKNT) mất trắng 04 ha tại Nghệ An, phòng trừ 1.616 ha. Phân bố ở các tỉnh Sóc Trăng, Đồng Tháp, Trà Vinh, …"
+      ]
+    },
+    {
+      "no": 18,
+      "issued": "2020-05-01",
+      "period_end": "2020-04-30",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/18.TBSB Cuc.doc",
+      "diseases": [],
+      "quotes": []
+    },
+    {
+      "no": 19,
+      "issued": "2020-05-08",
+      "period_end": "2020-05-07",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/19.TBSB Cuc.doc",
+      "diseases": [],
+      "quotes": []
+    },
+    {
+      "no": 20,
+      "issued": "2020-05-15",
+      "period_end": "2020-05-14",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/20.TBSB Cuc.doc",
+      "diseases": [],
+      "quotes": []
+    },
+    {
+      "no": 21,
+      "issued": "2020-05-22",
+      "period_end": "2020-05-21",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/21.TBSB Cuc.doc",
+      "diseases": [],
+      "quotes": []
+    },
+    {
+      "no": 22,
+      "issued": "2020-05-29",
+      "period_end": "2020-05-28",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/22.TBSB Cuc.doc",
+      "diseases": [],
+      "quotes": []
+    },
+    {
+      "no": 23,
+      "issued": "2020-06-05",
+      "period_end": "2020-06-05",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/23.TBSB Cuc.doc",
+      "diseases": [],
+      "quotes": []
+    },
+    {
+      "no": 24,
+      "issued": "2020-06-12",
+      "period_end": "2020-06-11",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/24.TBSB CUC (1).doc",
+      "diseases": [],
+      "quotes": []
+    },
+    {
+      "no": 25,
+      "issued": "2020-06-19",
+      "period_end": "2020-06-18",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/25.TBSB CUC.doc",
+      "diseases": [],
+      "quotes": []
+    },
+    {
+      "no": 26,
+      "issued": "2020-06-26",
+      "period_end": "2020-06-25",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/26.TBSB CUC.doc",
+      "diseases": [
+        "dao_on"
+      ],
+      "quotes": [
+        "+ Bệnh đạo ôn lá: Diện tích nhiễm 14.523 ha (tăng 2.007 ha so với kỳ trước, giảm 13.924 ha so với CKNT), nhiễm nặng 111 ha. Phân bố chủ yếu tại các tỉnh Long An, Kiên Giang, Bạc Liêu, Sóc Trăng, Trà Vinh, Đồng Tháp, Lai Châu, Lào Cai,..."
+      ]
+    },
+    {
+      "no": 27,
+      "issued": "2020-07-03",
+      "period_end": "2020-07-02",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/27.TBSB CUC.doc",
+      "diseases": [
+        "dao_on"
+      ],
+      "quotes": [
+        "+ Bệnh đạo ôn lá: Diện tích nhiễm 21.177 ha (tăng 6.544 ha so với kỳ trước, giảm 5.865 ha so với CKNT), nhiễm nặng 231 ha. Phân bố chủ yếu tại các tỉnh Bạc Liêu, Đồng Tháp, Long An, Kiên Giang, Sóc Trăng, Trà Vinh, Lai Châu, Lào Cai,..."
+      ]
+    },
+    {
+      "no": 28,
+      "issued": "2020-07-10",
+      "period_end": "2020-07-09",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/28.TBSB CUC.doc",
+      "diseases": [
+        "dao_on"
+      ],
+      "quotes": [
+        "+ Bệnh đạo ôn lá: Diện tích nhiễm 34.975 ha (tăng 13.797,5 ha so với kỳ trước, tăng 4.703 ha so với CKNT), nhiễm nặng 786 ha, phòng trừ 18.474 ha. Phân bố chủ yếu tại các tỉnh Long An, Bạc Liêu, Đồng Tháp, Kiên Giang, Sóc Trăng, Trà Vinh, Ninh Thuận, Bình Thuận, Lâm Đồng,..."
+      ]
+    },
+    {
+      "no": 30,
+      "issued": "2020-07-23",
+      "period_end": "2020-07-22",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/30.TBSB CUC.doc",
+      "diseases": [
+        "dao_on"
+      ],
+      "quotes": [
+        "+ Bệnh đạo ôn lá: Diện tích nhiễm 42.054 ha (giảm 7.806 ha so với kỳ trước, tăng 19.835 ha so với CKNT), nhiễm nặng 6,9 ha, mất trắng 12 ha, phòng trừ 21.346,5 ha. Phân bố chủ yếu tại các tỉnh Long An, Kiên Giang, Sóc Trăng, Bạc Liêu, Trà Vinh, Đồng Tháp,  Thuận, Ninh Thuận, Quảng Nam, Quảng Ngãi, Khánh Hòa, Cao Bằng, Điện Biên, Lai Châu, Sơn La,...",
+        "+ Bệnh đạo ôn cổ bông: Diện tích nhiễm 6.945,5 ha (tăng 1.262 ha so với kỳ trước, tăng 1.788 ha so với CKNT), nhiễm nặng 48 ha, đã phòng trừ 4.118 ha. Phân bố chủ yếu tại các tỉnh Bạc Liêu, Sóc Trăng, Kiên Giang, Hậu Giang, Trà Vinh, Long An, Lâm Đồng, Quảng Ngãi,…"
+      ]
+    },
+    {
+      "no": 31,
+      "issued": "2020-07-31",
+      "period_end": "2020-07-30",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/31.TBSB CUC (1).doc",
+      "diseases": [
+        "dao_on"
+      ],
+      "quotes": [
+        "+ Bệnh đạo ôn lá: Diện tích nhiễm 40.709 ha (giảm 1.341 ha so với kỳ trước, giảm 27.180 ha so với CKNT), nhiễm nặng 2.580 ha, phòng trừ 26.013 ha. Phân bố chủ yếu tại các tỉnh Long An, Kiên Giang, Sóc Trăng, Bạc Liêu, Trà Vinh, Đồng Tháp,  Thuận, Ninh Thuận, Bình Thuận, Đăk Lak, Lâm Đồng, Kon Tum Ninh Thuận, Gia Lai Quảng Nam, Cao Bằng, Điện Biên, Sơn La.",
+        "+ Bệnh đạo ôn cổ bông: Diện tích nhiễm 6.945,5 ha (tăng 1.262 ha so với kỳ trước, tăng 1.788 ha so với CKNT), nhiễm nặng 48 ha, đã phòng trừ 4.118 ha. Phân bố chủ yếu tại các tỉnh Bạc Liêu, Sóc Trăng, Kiên Giang, Hậu Giang, Trà Vinh, Long An, Lâm Đồng, Quảng Ngãi, Lào Cai."
+      ]
+    },
+    {
+      "no": 32,
+      "issued": "2020-08-07",
+      "period_end": "2020-08-06",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/32.TBSB CUC_Reveised.doc",
+      "diseases": [
+        "dao_on"
+      ],
+      "quotes": [
+        "+ Bệnh đạo ôn lá: Diện tích nhiễm 27.910 ha (giảm 12.799 ha so với kỳ trước, giảm 20.351 ha so với CKNT), nhiễm nặng 1.675 ha, mất trắng 505 ha (Kiên Giang) phòng trừ 26.013 ha. Phân bố chủ yếu tại các tỉnh Long An, Kiên Giang, Sóc Trăng, Bạc Liêu, Trà Vinh, Đồng Tháp,  Ninh Thuận, Bình Thuận, Đăk Lak, Lâm Đồng, Kon Tum Gia Lai, Cao Bằng, Điện Biên, Sơn La.",
+        "+ Bệnh đạo ôn cổ bông: Diện tích nhiễm 6.917 ha (giảm 677 ha so với kỳ trước, tăng 1.382 ha so với CKNT), nhiễm nặng 2 ha, đã phòng trừ 9.104 ha. Phân bố chủ yếu tại các tỉnh Bạc Liêu, Sóc Trăng, Kiên Giang, Trà Vinh, Vĩnh Long, Long An, An Giang, Lâm Đồng, Bình Thuận, Quảng Nam, Quảng Ngãi, Lào Cai, Quảng Ninh."
+      ]
+    },
+    {
+      "no": 33,
+      "issued": "2020-08-14",
+      "period_end": "2020-08-13",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/33.TBSB CUC_Revised.doc",
+      "diseases": [
+        "dao_on"
+      ],
+      "quotes": [
+        "+ Bệnh đạo ôn cổ bông: Diện tích nhiễm 7.298 ha (tăng 81 ha so với kỳ trước, giảm 2.815 ha so với CKNT), đã phòng trừ 9.440 ha. Phân bố chủ yếu tại các tỉnh Bạc Liêu, Sóc Trăng, Kiên Giang, Trà Vinh, Long An, Lâm Đồng, Quảng Nam, Quảng Ngãi, Lào Cai, Lai Châu."
+      ]
+    },
+    {
+      "no": 35,
+      "issued": "2020-08-29",
+      "period_end": "2020-08-28",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/35.TBSB CUC.doc",
+      "diseases": [
+        "dao_on"
+      ],
+      "quotes": [
+        "+ Bệnh đạo ôn cổ bông: Diện tích nhiễm 10.392,5 ha (giảm 1.603 ha so với kỳ trước, tăng 4.791 ha so với CKNT), nhiễm nặng 5 ha, đã phòng trừ 10.468 ha. Phân bố chủ yếu tại các tỉnh Bạc Liêu, Sóc Trăng, Hậu Giang, Kiên Giang, Trà Vinh, Long An, Lâm Đồng, Bình Thuận, Quảng Nam, Quảng Ngãi, Điện Biên, Lào Cai, Lai Châu,…"
+      ]
+    },
+    {
+      "no": 36,
+      "issued": "2020-09-05",
+      "period_end": "2020-09-04",
+      "url": "https://www.ppd.gov.vn/FileUpload/Documents/BVTV/TBSB/2020/36.TBSB CUC.doc",
+      "diseases": [],
+      "quotes": []
+    }
+  ]
+}

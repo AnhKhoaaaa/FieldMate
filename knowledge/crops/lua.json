@@ -1,0 +1,133 @@
+{
+  "_note": "Kho tri thức cây lúa ngắn ngày ĐBSCL (thửa mẫu xã Tập Sơn, Vĩnh Long; trước 7/2025 là Tân Sơn, Trà Cú, Trà Vinh). Lập từ 2 báo cáo kiểm chứng của nhóm. Mỗi trường số có <trường>_source và <trường>_status. status: 'nguon' = có nguồn đã mở toàn văn hoặc tóm tắt; 'nhom' = tham số nhóm tự đặt, kèm <trường>_calibrate. Pipeline (indices/knowledge.py) chỉ đọc 5 trường base_temp_c, kc_by_day, heat_threshold_c, stages, stages_gdd; khối tham_khao để app và Nông học dùng.",
+  "_sources": {
+    "q4043": "Cục Trồng trọt và BVTV (10/11/2025). QĐ 4043/QĐ-TTTV-TTBVTV, Quy trình sản xuất lúa chất lượng cao và phát thải thấp vùng ĐBSCL. https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/quy-trinh-4043-qt-san-xuat-lua-clc-va-ptt-vung-dbscl-1.pdf [toàn văn]",
+    "st145": "Trung tâm Khuyến nông Quốc gia (27/3/2024). Sổ tay hướng dẫn quy trình kỹ thuật sản xuất lúa (Đề án 1 triệu ha, theo QĐ 145). https://khuyennongvn.gov.vn/data/documents/0/2024/03/29/hangweb/so-tay-huong-dan-quy-trinh-1-trieu-ha-dbscl-ngay-27-3-2024.pdf [toàn văn]",
+    "cv2504": "Cục Trồng trọt và BVTV (19/6/2026). CV 2504/TTTV-TTBVTV chỉ đạo sản xuất trồng trọt ứng phó El Niño 2026, mục 2. https://storage-vnportal.vnpt.vn/cmu-khdn/5342/Vanban/2026.6.19-cv-chi-dao-sx-trong-trot-ung-pho-elnino-2026_-_nqmanh_19062026180253__19062026180725_signed.pdf [toàn văn]",
+    "vltd26": "Báo Nông nghiệp và Môi trường (13/7/2026). Vĩnh Long chia 4 đợt gieo sạ lúa Thu Đông để né rầy. https://nongnghiepmoitruong.vn/vinh-long-chia-4-dot-gieo-sa-lua-thu-dong-de-ne-ray-d821174.html [toàn văn bài báo]",
+    "qd18": "Thủ tướng Chính phủ (22/4/2021). QĐ 18/2021/QĐ-TTg về dự báo, cảnh báo, truyền tin thiên tai và cấp độ rủi ro thiên tai, Điều 5, 47, 49. https://caselaw.vn/van-ban-phap-luat/364101-quyet-dinh-so-18-2021-qd-ttg-ngay-22-04-2021-cua-thu-tuong-chinh-phu-quy-dinh-ve-du-bao-canh-bao-truyen-tin-thien-tai-va-cap-do-rui-ro-thien-tai [toàn văn, đã đọc 100.000/139.550 ký tự]",
+    "fao56": "Allen, Pereira, Raes & Smith (1998). FAO Irrigation and Drainage Paper 56, Ch.6, Bảng 11, 12, 14. https://www.fao.org/4/x0490e/x0490e0b.htm [toàn văn]",
+    "fao29": "Ayers & Westcot (1985). FAO Irrigation and Drainage Paper 29 Rev.1, Bảng 4 (lúa nước). https://www.fao.org/4/t0234e/T0234E03.htm [toàn văn]",
+    "fao_conv": "FAO T0667E, quy đổi TDS ↔ EC. https://www.fao.org/4/t0667e/t0667e02.htm [toàn văn]",
+    "mote15": "Mote và cs. (2015). Plant Archives 15(2): 987–990, GDD lúa nền 10 °C. https://www.plantarchives.org/pdf%2015-2/987-990%20(3056).pdf [toàn văn]",
+    "oryza": "IRRI. ORYZA2000, tham số giống IR72 (TBD 8 °C, TOD 30 °C, TMD 42 °C). https://sites.google.com/a/irri.org/oryza2000/tutorials/model-setup/appendix-5---ir72-d92 [toàn văn]",
+    "jag07": "Jagadish, Craufurd & Wheeler (2007). J. Exp. Bot. 58: 1627–1635, DOI 10.1093/jxb/erm003 [tóm tắt]",
+    "wee08": "Weerakoon và cs. (2008). J. Agron. Crop Sci., DOI 10.1111/j.1439-037x.2008.00293.x [tóm tắt]",
+    "cantho26": "Chi cục Trồng trọt và BVTV Cần Thơ, qua Báo NN&MT (2/2026). Khuyến cáo chủ động bảo vệ sản xuất mùa hạn mặn. https://nongnghiepmoitruong.vn/khuyen-cao-nong-dan-chu-dong-bao-ve-san-xuat-trong-cao-diem-han-man-d798416.html [toàn văn]",
+    "vov26": "VOV (23/7/2026), dẫn Viện Lúa ĐBSCL. Giống lúa chất lượng cao. https://vov.vn/kinh-te/giong-lua-chat-luong-cao-nen-tang-nang-tam-gao-viet-post1317221.vov [toàn văn]",
+    "rkb_harv": "IRRI Rice Knowledge Bank, Harvesting. http://www.knowledgebank.irri.org/step-by-step-production/postharvest/harvesting [toàn văn, mở qua http]",
+    "brkb": "Viện Lúa Bangladesh, Knowledge Bank, AWD. https://www.knowledgebank-brri.org/awd.php [toàn văn]",
+    "ht196": "Sở NN&MT Hà Tĩnh (20/6/2025). TB 196, bảng chỉ tiêu hạt giống theo QCVN 01-54:2011. https://sonnmt.hatinh.gov.vn/sotnmt/plugin_upload/preview/news/3688/8102/tb.pdf [toàn văn; hiệu lực QCVN 01-54 chưa kiểm]"
+  },
+
+  "base_temp_c": 10,
+  "base_temp_status": "nguon",
+  "base_temp_source": "mote15: nền 10 °C trong nghiên cứu GDD lúa. Lưu ý: ORYZA2000 (oryza) dùng 8 °C, tối ưu 30 °C, tối đa 42 °C; trên khoảng 30 °C lúa không phát triển nhanh thêm.",
+
+  "kc_by_day": [
+    {"from_day": 0, "kc": 1.05},
+    {"from_day": 40, "kc": 1.2},
+    {"from_day": 75, "kc": 0.9}
+  ],
+  "kc_by_day_status": "nguon",
+  "kc_by_day_source": "fao56 Bảng 12: lúa Kc_ini 1,05, Kc_mid 1,20, Kc_end 0,90–0,60 (giả định ruộng ngập; Kc_ini chỉnh theo Bảng 14: vùng ẩm gió vừa 1,10). Giá trị Kc có nguồn; mốc ngày 40 và 75 là của nhóm, vì FAO-56 Bảng 11 cho lúa 150 ngày (30/30/60/30) phải co lại cho giống 90–105 ngày.",
+  "kc_by_day_calibrate": "Mốc 40 khớp đón đòng 38–42 NSS (q4043). Mốc 75 hiệu chỉnh theo ngày trổ thật của giống trên thửa Tập Sơn.",
+
+  "heat_threshold_c": 35,
+  "heat_threshold_status": "nguon",
+  "heat_threshold_source": "qd18 Điều 5 khoản 21: nắng nóng là nhiệt cao nhất ngày > 35 °C; Điều 47: cấp 1 = 35–37 °C kéo dài ≥ 3 ngày. jag07: ≤ 1 giờ ở ≥ 33,7 °C (nhiệt bông lúa) lúc phơi màu đã gây lép. T2M_MAX của POWER là nhiệt không khí trên ô lưới ~50 km, nên chỉ báo ở mức nguy cơ.",
+
+  "stages": [
+    {"id": "nay_mam", "from_day": 0},
+    {"id": "de_nhanh", "from_day": 10},
+    {"id": "lam_dong", "from_day": 40},
+    {"id": "tro_bong", "from_day": 60},
+    {"id": "chin", "from_day": 75}
+  ],
+  "stages_status": "nhom",
+  "stages_source": "Giống app/assets/knowledge/catalog.json. Mốc 40 (làm đòng) khớp gián tiếp q4043 (bón đón đòng 38–42 NSS). Mốc 10, 60, 75 chưa có bảng chính thức cho lúa sạ ĐBSCL.",
+  "stages_calibrate": "Đối chiếu ngày đẻ nhánh, trổ, chín thật của giống OM5451 / Đài Thơm 8 / OM18 ở Vĩnh Long; khung chung theo Yoshida 1981 (3 pha sinh dưỡng–sinh sản–chín).",
+
+  "stages_gdd": [
+    {"id": "nay_mam", "from_gdd": 0},
+    {"id": "de_nhanh", "from_gdd": 170},
+    {"id": "lam_dong", "from_gdd": 680},
+    {"id": "tro_bong", "from_gdd": 1020},
+    {"id": "chin", "from_gdd": 1275}
+  ],
+  "stages_gdd_status": "nhom",
+  "stages_gdd_source": "Lịch ngày ở trên × khoảng 17 °C·ngày mỗi ngày (nhiệt TB ĐBSCL 27 °C trừ nền 10 °C). Chưa có nguồn GDD theo giống ĐBSCL; không ghi 'theo IRRI'.",
+  "stages_gdd_calibrate": "Tính GDD từ T2M của POWER giữa ngày sạ và ngày trổ thật của vài vụ trên thửa Tập Sơn, rồi thay các mốc.",
+
+  "tham_khao": {
+    "salinity_fao29": {
+      "status": "nguon",
+      "source": "fao29 Bảng 4 (lúa nước); fao_conv",
+      "yield_pct_ece_ecw_dsm": [
+        {"yield_pct": 100, "ece": 3.0, "ecw": 2.0},
+        {"yield_pct": 90, "ece": 3.8, "ecw": 2.6},
+        {"yield_pct": 75, "ece": 5.1, "ecw": 3.4},
+        {"yield_pct": 50, "ece": 7.2, "ecw": 4.8},
+        {"yield_pct": 0, "ece": 11.0, "ecw": 7.6}
+      ],
+      "ece_over_ecw": 1.5,
+      "tds_mg_l_per_dsm": {"ec_0_1_to_5": 640, "ec_over_5": 800},
+      "note": "1‰ ≈ 1 g/L ≈ 1,25–1,56 dS/m. Lúa bắt đầu giảm năng suất từ khoảng 1,3 g/L (ECw 2,0); 4‰ là mức hại nặng, không phải mức bắt đầu hại."
+    },
+    "salinity_max_flowering_ppt": {"value": 1, "status": "nguon", "source": "cantho26: lúc trổ chỉ dùng nước < 1‰"},
+    "salinity_official_lines_ppt": {"value": [1, 4], "status": "nguon", "source": "qd18 Điều 5 khoản 23, Điều 49"},
+    "fertilizer_timing_das": {
+      "status": "nguon",
+      "source": "q4043 mục 1.5b–c",
+      "lan_bon": [
+        {"das": [7, 10], "n_pct": 40},
+        {"das": [18, 22], "n_pct": 40, "k2o_pct": 40},
+        {"das": [38, 42], "n_pct": 20, "k2o_pct": 60}
+      ],
+      "note": "Hè Thu, Thu Đông giảm đạm 15–20% so với Đông Xuân; dùng bảng so màu lá."
+    },
+    "lime_rule_ph_kcl": {
+      "status": "nguon",
+      "source": "q4043 mục 1.5b; st145 mục II.5b",
+      "rules": [
+        {"ph_kcl_max": 4.0, "cao_kg_ha": [400, 500]},
+        {"ph_kcl_min": 4.0, "ph_kcl_max": 5.0, "cao_kg_ha": [200, 300]},
+        {"ph_kcl_min": 5.0, "cao_kg_ha": 0}
+      ],
+      "note": "Ngưỡng là pH_KCl, không phải pH nước. Bỏ qua bón vôi khi pH_KCl > 5,0."
+    },
+    "seed_rate_kg_ha": {"value": [70, 80], "from_2028_max": 70, "status": "nguon", "source": "q4043 mục 1.2"},
+    "seed_quality": {"germination_min_pct": 80, "moisture_max_pct": 13.5, "status": "nguon", "source": "ht196 (QCVN 01-54:2011, hiệu lực chưa kiểm)"},
+    "soak_incubate": {"soak_h": [24, 48], "change_water_after_h": 12, "incubate_h": [12, 24], "sprout_mm": [0.5, 1.0], "status": "nguon", "source": "st145 mục II.2d"},
+    "water": {
+      "status": "nguon",
+      "source": "q4043 mục 1.4a–c; st145",
+      "max_depth_cm": 5,
+      "awd": {"min_drain_times": 2, "drain_days_after_topdress": [5, 7], "dry_min_days": 3, "water_table_below_cm": [10, 15], "refill_max_cm": 5, "low_or_rainy_window_das": [28, 50]},
+      "drain_before_harvest_days": [7, 15],
+      "drain_before_sowing_h": [6, 12],
+      "note": "Mức 5–7 cm để trữ ngọt né mặn là giả định của nhóm, lệch q4043."
+    },
+    "awd_water_saving_pct": {"value": [15, 30], "status": "nguon", "source": "brkb (số của Bangladesh, chưa có số ĐBSCL)"},
+    "harvest": {"ripe_pct_default": [85, 90], "ripe_pct_storm": [80, 85], "grain_moisture_pct": [20, 25], "status": "nguon", "source": "q4043 mục 2a; rkb_harv"},
+    "drying": {"within_h": 24, "moisture_max_pct_commercial": 14, "moisture_max_pct_seed": 13.5, "status": "nguon", "source": "q4043 mục 2b–c; st145 mục III.2"},
+    "straw": {"dry_after_dx_min_days": 14, "status": "nguon", "source": "q4043 mục 3 (st145 ghi 21 ngày, mức thận trọng)", "note": "Không vùi rơm trong ruộng ngập; sau Hè Thu, Thu Đông xới ngay kết hợp chế phẩm sinh học."},
+    "inter_season_gap_days_vinh_long": {"value": [14, 21], "status": "nguon", "source": "vltd26", "note": "Không ghi '21–30 ngày theo Cục BVTV': không tìm thấy văn bản đó."},
+    "calendar": {
+      "status": "nguon",
+      "dong_xuan_2026_2027_ven_bien_vinh_long": {"sa_som": ["2026-10-10", "2026-10-30"], "dot_1": ["2026-11-01", "2026-11-30"], "dot_2": ["2026-12-01", "2026-12-31"], "han_chot": "2027-01-10", "source": "cv2504 mục 2"},
+      "thu_dong_2026_vinh_long": {"dot": [["2026-07-05", "2026-07-25"], ["2026-08-05", "2026-08-25"], ["2026-09-05", "2026-09-25"], ["2026-10-01", "2026-10-15"]], "source": "vltd26"},
+      "max_duration_days_dry_end": 90,
+      "max_duration_source": "cv2504 (vùng thiếu nước cuối vụ)",
+      "note": "Lịch Hè Thu Vĩnh Long chưa có nguồn. App đọc lại lịch của Sở NN&MT mỗi vụ."
+    },
+    "heat_humidity_boost_rh2m_min_pct": {"value": 85, "status": "nguon", "source": "wee08: lép do nóng nặng hơn khi RH > 85%. Thay luật cũ RH2M < 55–60% (sai chiều)."},
+    "varieties": {
+      "status": "nguon",
+      "main_thu_dong_2026_vinh_long": ["OM5451", "Đài Thơm 8", "OM18", "ST25"],
+      "main_source": "vltd26 (85–90% diện tích). Không gắn cờ chịu mặn cho các giống này.",
+      "salt_tolerant_2_4_ppt": ["OM2517", "OM8959", "OM11735", "OM9582", "OM9577", "OM429", "OM380"],
+      "salt_tolerant_source": "vov26 (Viện Lúa ĐBSCL)"
+    }
+  }
+}
