@@ -8,10 +8,12 @@ import '../../ai/plan_options.dart';
 import '../../app/providers.dart';
 import '../../core/clock.dart';
 import '../../data/decision_store.dart';
+import '../../knowledge/catalog.dart';
 import '../../l10n/app_localizations.dart';
 import '../format.dart';
 import '../theme/tokens.dart';
 import '../widgets/glass.dart';
+import '../widgets/responsive.dart';
 import '../widgets/term_text.dart';
 import 'screen_frame.dart';
 
@@ -73,92 +75,115 @@ class _PlanViewState extends ConsumerState<_PlanView> {
     final key = _viewing ?? decided ?? 'A';
     final option = plan.options.where((o) => o.key == key).firstOrNull ?? plan.options.first;
     final harvestOn = day?.decision?.harvestOn;
+    final wide = MediaQuery.sizeOf(context).width >= AppWidth.planColumns;
     return ScreenFrame(
       title: [l.planTitle, ?plan.nextSeasonName].join(' · '),
+      maxWidth: wide ? AppWidth.plans : AppWidth.content,
       children: [
         Text(l.planRankedBy(priority == 'loi_nhieu' ? l.priorityProfit : l.prioritySafe), style: AppText.label),
         if (widget.result.source != PlanSource.ai) DotChip(color: AppColors.info, label: l.planFromTemplate),
-        Row(
-          children: [
-            for (final (i, o) in plan.options.indexed) ...[
-              if (i > 0) const SizedBox(width: 8),
-              Expanded(
-                child: _OptionTab(
-                  option: o,
-                  cropName: catalog?.crops[o.crop]?.name ?? o.crop,
-                  selected: o.key == option.key,
-                  chosen: o.key == decided,
-                  onTap: () => setState(() => _viewing = o.key),
-                ),
-              ),
-            ],
-          ],
-        ),
-        GlassCard(
-          child: Column(
+        if (wide)
+          Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(l.optionTitle(option.key, option.title), style: AppText.title.copyWith(fontSize: 22)),
-              if (option.calendar != null && harvestOn != null) ...[
-                const SizedBox(height: 14),
-                _CalendarBar(harvestOn: harvestOn, calendar: option.calendar!),
+              for (final (i, o) in plan.options.indexed) ...[
+                if (i > 0) const SizedBox(width: AppSpace.gap),
+                Expanded(child: _detail(l, o, catalog, decided, harvestOn)),
               ],
-              FieldLabel(l.whyThis),
-              for (final e in option.evidence)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      TermText(e.text),
-                      const SizedBox(height: 4),
-                      IndexTag(catalog?.indicatorName(e.index) ?? e.index),
-                    ],
+            ],
+          )
+        else ...[
+          Row(
+            children: [
+              for (final (i, o) in plan.options.indexed) ...[
+                if (i > 0) const SizedBox(width: 8),
+                Expanded(
+                  child: _OptionTab(
+                    option: o,
+                    cropName: catalog?.crops[o.crop]?.name ?? o.crop,
+                    selected: o.key == option.key,
+                    chosen: o.key == decided,
+                    onTap: () => setState(() => _viewing = o.key),
                   ),
                 ),
-              if (option.benefits.isNotEmpty) ...[FieldLabel(l.gains), _TermBullets(option.benefits)],
-              if (option.soilBenefit.isNotEmpty) ...[
-                FieldLabel(l.soilGain),
-                TermText(option.soilBenefit),
-                const SizedBox(height: 4),
-                IndexTag(l.tabSoil),
               ],
-              if (option.risks.isNotEmpty) ...[FieldLabel(l.risks), _TermBullets(option.risks)],
-              if (option.prep.isNotEmpty) ...[FieldLabel(l.prep), _TermBullets(option.prep)],
-              if (option.infoGaps.isNotEmpty) ...[FieldLabel(l.infoGaps), _TermBullets(option.infoGaps)],
-              if (option.calendar != null) ...[
-                FieldLabel(l.fallowTitle),
-                Text(
-                  harvestOn == null
-                      ? l.fallowDaysOnly(option.calendar!.fallowDays)
-                      : l.fallowDays(option.calendar!.fallowDays, dm(harvestOn), dm(option.calendar!.sow)),
-                  style: AppText.body,
-                ),
-              ],
-              FieldLabel(l.howSure),
-              Text(
-                l.confidenceLine(confidenceWord(l, option.confidence.level), option.confidence.reason),
-                style: AppText.body,
-              ),
-              const SizedBox(height: 18),
-              if (option.key == decided)
-                DotChip(color: AppColors.lime, label: l.optionChosen)
-              else
-                LimeButton(
-                  expand: true,
-                  icon: Icons.check_rounded,
-                  label: l.chooseOption(option.key),
-                  onTap: harvestOn == null ? null : () => _choose(option, harvestOn),
-                ),
             ],
           ),
-        ),
+          _detail(l, option, catalog, decided, harvestOn),
+        ],
         // Tapping the "Code đã kiểm" card expands how it was checked and the 6 rules.
         const _RulesCard(),
         FootNote(l.rollingPlanNote),
       ],
     );
   }
+
+  /// Detail card of one plan. Phones show one card with tabs above; wide screens show all 3 side by side.
+  Widget _detail(
+    AppLocalizations l,
+    PlanOption option,
+    KnowledgeCatalog? catalog,
+    String? decided,
+    DateTime? harvestOn,
+  ) => GlassCard(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(l.optionTitle(option.key, option.title), style: AppText.title.copyWith(fontSize: 22)),
+        if (option.calendar != null && harvestOn != null) ...[
+          const SizedBox(height: 14),
+          _CalendarBar(harvestOn: harvestOn, calendar: option.calendar!),
+        ],
+        FieldLabel(l.whyThis),
+        for (final e in option.evidence)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                TermText(e.text),
+                const SizedBox(height: 4),
+                IndexTag(catalog?.indicatorName(e.index) ?? e.index),
+              ],
+            ),
+          ),
+        if (option.benefits.isNotEmpty) ...[FieldLabel(l.gains), _TermBullets(option.benefits)],
+        if (option.soilBenefit.isNotEmpty) ...[
+          FieldLabel(l.soilGain),
+          TermText(option.soilBenefit),
+          const SizedBox(height: 4),
+          IndexTag(l.tabSoil),
+        ],
+        if (option.risks.isNotEmpty) ...[FieldLabel(l.risks), _TermBullets(option.risks)],
+        if (option.prep.isNotEmpty) ...[FieldLabel(l.prep), _TermBullets(option.prep)],
+        if (option.infoGaps.isNotEmpty) ...[FieldLabel(l.infoGaps), _TermBullets(option.infoGaps)],
+        if (option.calendar != null) ...[
+          FieldLabel(l.fallowTitle),
+          Text(
+            harvestOn == null
+                ? l.fallowDaysOnly(option.calendar!.fallowDays)
+                : l.fallowDays(option.calendar!.fallowDays, dm(harvestOn), dm(option.calendar!.sow)),
+            style: AppText.body,
+          ),
+        ],
+        FieldLabel(l.howSure),
+        Text(
+          l.confidenceLine(confidenceWord(l, option.confidence.level), option.confidence.reason),
+          style: AppText.body,
+        ),
+        const SizedBox(height: 18),
+        if (option.key == decided)
+          DotChip(color: AppColors.lime, label: l.optionChosen)
+        else
+          LimeButton(
+            expand: true,
+            icon: Icons.check_rounded,
+            label: l.chooseOption(option.key),
+            onTap: harvestOn == null ? null : () => _choose(option, harvestOn),
+          ),
+      ],
+    ),
+  );
 
   Future<void> _choose(PlanOption option, DateTime harvestOn) async {
     final record = option.toDecisionRecord(
