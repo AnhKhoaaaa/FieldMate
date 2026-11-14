@@ -116,7 +116,7 @@ class KnowledgeCatalog {
   String diseaseName(String id) => diseases[id]?.name ?? id;
 
   /// Codes of concepts with an explanation card (§10): only these codes may be used in `[[code|text]]`.
-  Set<String> get glossaryTerms => {for (final i in indicators.values) ?i.term, ...glossary.keys};
+  Set<String> get glossaryTerms => {for (final i in indicators.values) if (i.term != null) i.term!, ...glossary.keys};
 }
 
 /// An explanation card (§10.2): common name first, technical name second, 1–2 sentences,
@@ -181,7 +181,9 @@ class CropInfo {
       ],
       sowWindows: [
         for (final w in (m['sow_windows'] as List? ?? const []))
-          if (w is Map) ?SowWindow.tryParse((w['name'] ?? '').toString(), w['from']?.toString(), w['to']?.toString()),
+          if (w is Map)
+            if (SowWindow.tryParse((w['name'] ?? '').toString(), w['from']?.toString(), w['to']?.toString()) case final win?)
+              win,
       ],
       minLengthDays: len.length == 2 ? (len[0] as num).toInt() : null,
       maxLengthDays: len.length == 2 ? (len[1] as num).toInt() : null,

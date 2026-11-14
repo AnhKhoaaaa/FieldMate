@@ -44,7 +44,7 @@ class RuleNode {
       ];
       return branches.isEmpty ? null : RuleNode.group('BRANCHES', branches);
     }
-    final kids = [for (final c in (j['clauses'] as List? ?? const [])) ?RuleNode.fromJson(c)];
+    final kids = [for (final c in (j['clauses'] as List? ?? const [])) if (RuleNode.fromJson(c) case final n?) n];
     if (kids.isEmpty) return null;
     return RuleNode.group(logic, kids);
   }
@@ -254,7 +254,8 @@ List<TaskTemplate> tasksFromActionTable(Map<String, dynamic> table, {required Se
         escalateLevel: esc?['level'] != null ? riskLevelFromCode(esc!['level']) : null,
         block: RuleNode.fromJson(r['block_when']),
         skip: [
-          for (final s in (r['skip_when'] is List ? r['skip_when'] as List : [r['skip_when']])) ?RuleNode.fromJson(s),
+          for (final s in (r['skip_when'] is List ? r['skip_when'] as List : [r['skip_when']]))
+            if (RuleNode.fromJson(s) case final n?) n,
         ],
         optionShowWhen: showWhen,
       ),

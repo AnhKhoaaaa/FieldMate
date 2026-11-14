@@ -66,7 +66,7 @@ CheckResult checkChoice({
   final end = DateTime(start.year, start.month, start.day + (within > 0 ? within : _defaultWindowDays));
   final until = _day(today).isBefore(end) ? _day(today) : end;
 
-  final taskEvents = {for (final o in task.options) ?o.checkEvent};
+  final taskEvents = {for (final o in task.options) if (o.checkEvent != null) o.checkEvent!};
   final signs = data.seasonEvents
       .where((e) => !_day(e.date).isBefore(start) && !_day(e.date).isAfter(until) && taskEvents.contains(e.type))
       .toList();

@@ -172,7 +172,7 @@ class CardHeader extends StatelessWidget {
       Expanded(
         child: DefaultTextStyle(style: AppText.title, child: title),
       ),
-      ?trailing,
+      if (trailing != null) trailing!,
     ],
   );
 }
@@ -649,7 +649,7 @@ class SectionTitle extends StatelessWidget {
     child: Row(
       children: [
         Expanded(child: Text(text, style: AppText.title)),
-        ?trailing,
+        if (trailing != null) trailing!,
       ],
     ),
   );

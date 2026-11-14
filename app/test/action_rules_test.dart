@@ -162,7 +162,7 @@ void main() {
       for (final s in evaluateTasks(_catalog, data)) {
         if (s.template.rules == null) continue;
         days[s.template.id] = (days[s.template.id] ?? 0) + 1;
-        for (final text in [s.template.title, s.reason, ?s.template.action]) {
+        for (final text in [s.template.title, s.reason, if (s.template.action != null) s.template.action!]) {
           for (final term in _catalog.bannedTerms) {
             expect(RegExp('\\b${RegExp.escape(term)}\\b').hasMatch(text), isFalse, reason: '${s.template.id}: $term');
           }

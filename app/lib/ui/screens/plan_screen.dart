@@ -104,7 +104,7 @@ class _PlanViewState extends ConsumerState<_PlanView> {
     final option = plan.options.where((o) => o.key == key).firstOrNull ?? plan.options.first;
     final harvestOn = day?.decision?.harvestOn;
     return ScreenFrame(
-      title: [l.planTitle, ?plan.nextSeasonName].join(' · '),
+      title: [l.planTitle, if (plan.nextSeasonName != null) plan.nextSeasonName!].join(' · '),
       children: [
         Text(l.planRankedBy(priority == 'loi_nhieu' ? l.priorityProfit : l.prioritySafe), style: AppText.label),
         if (widget.result.source != PlanSource.ai) DotChip(color: AppColors.info, label: l.planFromTemplate),
