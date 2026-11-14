@@ -472,11 +472,11 @@
   "checkUnclear": "Unclear",
   "checkPending": "Pending: satellite pass not yet arrived",
   "checkUncheckable": "This task cannot be directly checked by satellite",
-  "eventFlooded": "Satellite: field flooded · {date}",
-  "eventGreenUp": "Satellite: field greening up · {date}",
-  "eventWaterUp": "Satellite: water level up · {date}",
-  "eventWaterDown": "Satellite: water level down · {date}",
-  "eventHarvested": "Satellite: field harvested · {date}",
+  "eventFlooded": "Satellite: field flooded",
+  "eventGreenUp": "Satellite: field greening up",
+  "eventWaterUp": "Satellite: water level up",
+  "eventWaterDown": "Satellite: water level down",
+  "eventHarvested": "Satellite: field harvested",
   "signWaterUp": "water level up",
   "signWaterDown": "water level down",
   "signOther": "image pattern",
@@ -736,7 +736,7 @@
       }
     }
   },
-  "optionSaved": "Plan {key} saved. Sowing on {date}.",
+  "optionSaved": "Plan {key} saved. Satellites will check sowing date.",
   "@optionSaved": {
     "placeholders": {
       "key": {

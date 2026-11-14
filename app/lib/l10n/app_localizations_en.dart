@@ -436,19 +436,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkUncheckable => 'This task cannot be directly checked by satellite';
 
   @override
-  String get eventFlooded => 'Satellite: field flooded · {date}';
+  String get eventFlooded => 'Satellite: field flooded';
 
   @override
-  String get eventGreenUp => 'Satellite: field greening up · {date}';
+  String get eventGreenUp => 'Satellite: field greening up';
 
   @override
-  String get eventWaterUp => 'Satellite: water level up · {date}';
+  String get eventWaterUp => 'Satellite: water level up';
 
   @override
-  String get eventWaterDown => 'Satellite: water level down · {date}';
+  String get eventWaterDown => 'Satellite: water level down';
 
   @override
-  String get eventHarvested => 'Satellite: field harvested · {date}';
+  String get eventHarvested => 'Satellite: field harvested';
 
   @override
   String get signWaterUp => 'water level up';
@@ -785,7 +785,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String optionSaved(String key) {
-    return 'Plan $key saved. Sowing on {date}.';
+    return 'Plan $key saved. Satellites will check sowing date.';
   }
 
   @override
