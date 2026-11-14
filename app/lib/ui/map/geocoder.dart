@@ -138,7 +138,8 @@ class PhotonGeocoder implements Geocoder {
     final features = json is Map && json['features'] is List ? json['features'] as List : const [];
     final places = <Place>[
       for (final f in features)
-        if (f is Map && f['geometry'] is Map && (f['geometry'] as Map)['coordinates'] is List) ?_place(f),
+        if (f is Map && f['geometry'] is Map && (f['geometry'] as Map)['coordinates'] is List)
+          if (_place(f) case final p?) p,
     ];
     _cache[key] = places;
     return places;

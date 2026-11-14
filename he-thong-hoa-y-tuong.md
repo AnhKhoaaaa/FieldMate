@@ -11,7 +11,7 @@
 
 ## 1. Ý tưởng gốc và những gì đã chốt
 
-Ý tưởng gốc (từ [y-tuong-goc.md](y-tuong-goc.md)):
+Ý tưởng gốc (từ [y-tuong-goc.md](docs/01-y-tuong/y-tuong-goc.md)):
 
 1. Main: ứng dụng thông báo hành vi tiếp theo của người dùng.
 2. Dùng các model AI có sẵn, xử lý dữ liệu NASA rồi nạp làm context cho AI.
@@ -24,7 +24,7 @@
 |---|---|---|
 | Người dùng | **Đã chốt** | Chỉ nông hộ. App cá nhân trên điện thoại, một người có thể quản lý một hoặc vài thửa. |
 | Nền tảng | **Đã chốt** | **Chỉ Android.** App cài đặt, mức đầy đủ: thông báo và widget thật, dữ liệu cập nhật hằng ngày (mục 14). **Viết bằng Flutter (Dart)** vì nhóm đã quen Flutter. Bản nộp chỉ build Android; bản iOS để sau thi. |
-| Vùng | **Đã chốt** | **Đồng bằng sông Cửu Long.** Thửa mẫu: **Trà Cú, Trà Vinh cũ** (nay thuộc Vĩnh Long), tâm 9.7245, 106.2250, câu chuyện ven biển bị mặn. Giữ 3 thửa dự phòng ở Long Phú, Thoại Sơn, Tháp Mười (mục 12; chi tiết: `docs/tien-do/viec/docs-chot-4-chi-tiet-demo.md`). |
+| Vùng | **Đã chốt** | **Đồng bằng sông Cửu Long.** Thửa mẫu: **Trà Cú, Trà Vinh cũ** (nay thuộc Vĩnh Long), tâm 9.7245, 106.2250, câu chuyện ven biển bị mặn. Giữ 3 thửa dự phòng ở Long Phú, Thoại Sơn, Tháp Mười (mục 12; cấu hình và kịch bản demo xem tại docs/chuc-nang.md mục 9 và contracts/demo-manifest.schema.json). |
 | Kho cây đề xuất | **Đã chốt số lượng** | **7 cây** cho demo: lúa, đậu xanh, bắp theo dõi được trọn vụ; thêm **dưa leo, khổ qua, đậu phộng, mè** làm lựa chọn cho vụ tới (lịch gieo, độ dài vụ có nguồn [chưa xác minh cho ĐBSCL], nhánh luân canh theo bảng của Nông học). Chưa thêm khoai, cà, tôm, cá, sen: cần chỉ số mặn. |
 | Nguồn dữ liệu | **Đã chốt** | Ưu tiên dữ liệu NASA, rồi tới dữ liệu địa phương. Nông hộ nhập càng ít càng tốt (mục 2.2). |
 | Chọn ruộng | **Đã chốt** | Lúc cài app, nông hộ bấm "Ruộng tôi ở đây", app mở bản đồ vệ tinh ngay vị trí GPS của máy. Chưa đúng chỗ thì lia bản đồ hoặc tìm xã. Chạm vào ruộng nhà mình thì hiện khung chữ nhật có nút tròn ở góc và cạnh; kéo, xoay khung cho khớp bờ ruộng (thay cho cách tô ô lưới). Ruộng không vuông thì bấm "Sửa từng góc" để kéo riêng từng góc, thêm hay bỏ góc. Có ô tìm địa chỉ (xã, ấp, huyện). Ngoài bước này, cài đặt chỉ còn hai chạm: xác nhận cây, chọn ưu tiên (mục 2.2). |
@@ -96,7 +96,7 @@ Thông tin nông hộ tự khai dễ sai (nhớ nhầm ngày, ước chừng nă
 
 | Thông tin | App tự lấy thế nào | Nông hộ phải làm |
 |---|---|---|
-| Vị trí và ranh giới thửa | Bấm "Ruộng tôi ở đây": app mở bản đồ vệ tinh, bay tới vị trí GPS của máy. Nông hộ lia bản đồ hoặc tìm xã nếu chưa đúng chỗ, chạm vào ruộng nhà mình thì hiện một khung chữ nhật. Kéo các nút tròn ở góc và cạnh, xoay khung, như kéo hình trong Word, cho khung khớp bờ ruộng (thay cho cách tô ô lưới). Ruộng méo hay nhiều góc thì bấm "Sửa từng góc": kéo riêng từng góc, kéo dấu + giữa cạnh để thêm góc, giữ lâu để bỏ góc. Muốn tìm xã, ấp thì gõ vào ô tìm địa chỉ. App tự suy ra các pixel 30 m của HLS nằm trong khung, để biết đúng pixel nào thuộc thửa **[chưa xác minh: ô 30 m có quá thô cho thửa 2–3 công không]**. Cách dùng chi tiết: mục 8.10 của `docs/03-thiet-ke/phong-cach-giao-dien.md` | Một lần, lúc cài app |
+| Vị trí và ranh giới thửa | Bấm "Ruộng tôi ở đây": app mở bản đồ vệ tinh, bay tới vị trí GPS của máy. Nông hộ lia bản đồ hoặc tìm xã nếu chưa đúng chỗ, chạm vào ruộng nhà mình thì hiện một khung chữ nhật. Kéo các nút tròn ở góc và cạnh, xoay khung, như kéo hình trong Word, cho khung khớp bờ ruộng (thay cho cách tô ô lưới). Ruộng méo hay nhiều góc thì bấm "Sửa từng góc": kéo riêng từng góc, kéo dấu + giữa cạnh để thêm góc, giữ lâu để bỏ góc. Muốn tìm xã, ấp thì gõ vào ô tìm địa chỉ. App tự suy ra các pixel 30 m của HLS nằm trong khung, để biết đúng pixel nào thuộc thửa **[chưa xác minh: ô 30 m có quá thô cho thửa 2–3 công không]**. Cách dùng chi tiết: xem docs/chuc-nang.md (mục 10) và docs/so-do-luong.md (mục 2.1) | Một lần, lúc cài app |
 | Cây đang trồng | Vệ tinh đoán lúa hay cây màu từ đường NDVI và việc ruộng có ngập nước hay không | Một chạm để xác nhận. Bấm "Không phải" thì chọn cây khác (đậu xanh, bắp, cây khác); app ghi "nông hộ báo", bản nộp vẫn chỉ tính cho lúa |
 | Ngày gieo | Vệ tinh phát hiện ruộng ngập rồi bắt đầu xanh lên; mùa mưa dùng radar xuyên mây (mục 8.2). Nếu vẫn không rõ thì hỏi "Gieo khoảng tuần nào?", chọn 1 trong 4 nút. | Thường không phải làm gì |
 | Các vụ trước | Chuỗi NDVI từ 2015 tới nay: mỗi năm mấy vụ, bao nhiêu vụ lúa liền nhau | Không |
@@ -207,7 +207,7 @@ Code tự biết mỗi thửa và mỗi điểm ảnh quanh thửa đang trồng
 | 5–8 tuần | Chắc | Có thể tách cây thấp với cây cao (radar VV), độ tin cậy thấp |
 | Hết vụ | Chắc, có độ dài vụ | Chắc ở mức nhóm |
 
-**Chỉ số và cách phối:** NDVI, EVI, LSWI và cờ ngập (LSWI + 0,05 ≥ EVI, Xiao 2005), NDWI cho mặt nước (lớp có sẵn của HLS VI, 30 m); radar Sentinel-1 VH, VV (OPERA `RTC-S1`); độ cao tương đối từ NASADEM (SRTM xử lý lại), chỉ làm bằng chứng phụ để chỉnh độ tin cậy, không đo mức nước . Hai tầng: tầng 1 là luật theo chu kỳ sinh trưởng (đã làm, `pipeline/indices/crop_type.py`), tầng 2 là Random Forest cho phần khó tách (chưa làm). Nguồn, luật từng nhóm và kế hoạch chấm điểm: `docs/02-nghien-cuu/nhan-dien-nhom-cay.md`. Từ chuỗi theo thời gian tính đặc trưng của từng vụ (độ dài vụ, đỉnh xanh, tốc độ lên xanh, ngập đầu vụ, tỉ lệ lượt thấy nước) và của cả năm (độ xanh thấp nhất, biên độ, số vụ). Mọi ngưỡng **[chưa xác minh]**. Phải đối chiếu với bản đồ cây trồng có sẵn trước khi tin (ví dụ ESA WorldCereal, bản đồ hiện trạng sử dụng đất của tỉnh) và ghi tỉ lệ đúng vào bài nộp.
+**Chỉ số và cách phối:** NDVI, EVI, LSWI và cờ ngập (LSWI + 0,05 ≥ EVI, Xiao 2005), NDWI cho mặt nước (lớp có sẵn của HLS VI, 30 m); radar Sentinel-1 VH, VV (OPERA `RTC-S1`); độ cao tương đối từ NASADEM (SRTM xử lý lại), chỉ làm bằng chứng phụ để chỉnh độ tin cậy, không đo mức nước . Hai tầng: tầng 1 là thuật toán luật theo chu kỳ sinh trưởng (thuộc module `pipeline/`), tầng 2 là Random Forest cho phần khó tách (định hướng mở rộng sau thi). Nguồn dữ liệu viễn thám NASA và phương pháp trích xuất: xem `docs/02-nghien-cuu/du-lieu-nasa-field-shift.md`. Từ chuỗi theo thời gian tính đặc trưng của từng vụ (độ dài vụ, đỉnh xanh, tốc độ lên xanh, ngập đầu vụ, tỉ lệ lượt thấy nước) và của cả năm (độ xanh thấp nhất, biên độ, số vụ). Mọi ngưỡng **[chưa xác minh]**. Phải đối chiếu với bản đồ cây trồng có sẵn trước khi tin (ví dụ ESA WorldCereal, bản đồ hiện trạng sử dụng đất của tỉnh) và ghi tỉ lệ đúng vào bài nộp.
 
 ---
 
@@ -362,7 +362,7 @@ Kho 7 cây đa dạng hóa lựa chọn ở màn hình 3 cách làm, gồm 4 câ
 | Đậu phộng | 90–100 ngày | 12–2 | Giống L14 (gap.org.vn, Khuyến nông Đắk Lắk, VAAS); tháng gieo chưa có nguồn cho ĐBSCL |
 | Mè | 70–80 ngày | 2–4/15, ngay sau lúa Đông Xuân | ĐH Cần Thơ (VDM2, VDM10: 73–75 ngày) |
 
-Mọi số **[chưa xác minh cho ĐBSCL]**, nguồn ghi ở `source` của từng cây trong `app/assets/knowledge/catalog.json`. Bốn cây này **chỉ là lựa chọn cho vụ tới**: app chưa theo dõi được trọn vụ của chúng (pipeline chưa có thông số nhiệt, giai đoạn; kho bệnh chỉ có lúa). Nhận diện nhóm cây từ vệ tinh vẫn chỉ ra "cây màu", không tách được từng cây. Chưa thêm khoai, cà, bắp cải, tôm, cá, sen: bảng luân canh khóa các cây này theo mặn, app chưa có chỉ số mặn nên sẽ không khóa được.
+Mọi số **[chưa xác minh cho ĐBSCL]**, nguồn ghi ở trường `source` của từng cây trong kho tri thức `knowledge/` (được đồng bộ vào `contracts/plan-options.schema.json`). Bốn cây này **chỉ là lựa chọn cho vụ tới**: app chưa theo dõi được trọn vụ của chúng (pipeline chưa có thông số nhiệt, giai đoạn; kho bệnh chỉ có lúa). Nhận diện nhóm cây từ vệ tinh vẫn chỉ ra "cây màu", không tách được từng cây. Chưa thêm khoai, cà, bắp cải, tôm, cá, sen: bảng luân canh khóa các cây này theo mặn, app chưa có chỉ số mặn nên sẽ không khóa được.
 
 ## 6. Mốc quyết định và kế hoạch cuốn chiếu
 
@@ -822,7 +822,7 @@ Các ngày trên là minh họa **[chưa xác minh]**. Phải căn lại theo l�
 
 Tiêu chí chọn tỉnh: có cú sốc lịch sử đo được; ruộng không quá nhỏ so với pixel 30 m; có dữ liệu địa phương (dự báo mặn, bản tin sâu bệnh, lịch thời vụ); có chuyện luân canh để nói.
 
-Phân tích chi tiết có trong [Field Shift: ba hướng đi](../02-nghien-cuu/field-shift-ba-huong-di.md).
+Phân tích chi tiết có trong [Field Shift: ba hướng đi](docs/02-nghien-cuu/field-shift-ba-huong-di.md).
 
 ---
 
@@ -949,7 +949,7 @@ Các đề xuất bám theo người dùng chính là nông hộ ít rành công
 | D3 | **Tự hiệu chỉnh theo từng thửa.** Học từ các việc đã được vệ tinh kiểm (mục 8.3) và kết quả vụ đo bằng vệ tinh (mục 8.4). | Lời khuyên sát với ruộng nhà mình qua từng vụ, không cần nông hộ nhập gì thêm | Vừa | Sau thi |
 | D4 | **Nhận diện bệnh qua ảnh.** Nông hộ chụp lá, AI đoán bệnh, dùng để bổ sung cho cảnh báo trước ở mục 9. Đã bỏ khỏi bản nộp. | Xác nhận bệnh tại ruộng, thứ vệ tinh không thấy | Vừa | Chưa chốt |
 | D5 | **Mô hình dự báo bệnh có công bố** thay cho luật đơn giản ở mục 9.4 | Cảnh báo bệnh chính xác hơn | Vừa | Sau thi |
-| D6 | **Nhận diện nhóm cây tầng 2 (máy học, Random Forest)** . Bản nộp dùng tầng 1: luật theo chu kỳ sinh trưởng có nguồn (Xiao 2005, Nguyen 2016), giải thích được bằng lời thường (mục 3.4). Tầng 2 chỉ chạy cho phần tầng 1 ghi "chưa rõ", và tách cây màu thân thấp (đậu) với thân cao (bắp), vườn, ao. Đặc trưng theo vụ từ HLS (NDVI, EVI, red-edge) và radar (VH, VV); nhãn từ bản đồ lúa 30 m ESSD và vài trăm điểm Nông học xác nhận trên ảnh rõ; xác suất thấp thì vẫn ghi "chưa rõ" để app hỏi nông hộ. Chi tiết: `docs/02-nghien-cuu/nhan-dien-nhom-cay.md` mục 3, 5 | Tách được cây màu, vườn, ao; có số độ đúng đo trên nhãn thật | Vừa: khoảng 2–3 ngày, phần lớn là làm nhãn | Sau thi |
+| D6 | **Nhận diện nhóm cây tầng 2 (máy học, Random Forest)** . Bản nộp dùng tầng 1: luật theo chu kỳ sinh trưởng có nguồn (Xiao 2005, Nguyen 2016), giải thích được bằng lời thường (mục 3.4). Tầng 2 chỉ chạy cho phần tầng 1 ghi "chưa rõ", và tách cây màu thân thấp (đậu) với thân cao (bắp), vườn, ao. Đặc trưng theo vụ từ HLS (NDVI, EVI, red-edge) và radar (VH, VV); nhãn từ bản đồ lúa 30 m ESSD và vài trăm điểm Nông học xác nhận trên ảnh rõ; xác suất thấp thì vẫn ghi "chưa rõ" để app hỏi nông hộ. Chi tiết phương pháp: xem `docs/02-nghien-cuu/du-lieu-nasa-field-shift.md` và mục 3.4 tài liệu này | Tách được cây màu, vườn, ao; có số độ đúng đo trên nhãn thật | Vừa: khoảng 2–3 ngày, phần lớn là làm nhãn | Sau thi |
 
 ### 15.3. Mở rộng phạm vi
 

@@ -8,12 +8,12 @@ Cách chia: 2 người code phần dữ liệu (pipeline Python), 2 người cod
 
 | Mã | Vai trò | Người | Thư mục phụ trách | Việc chính |
 |---|---|---|---|---|
-| **Dev1** | Dữ liệu NASA | | `pipeline/ingest/`, `pipeline/demo/` | Đăng ký Earthdata Login, AppEEARS. Lấy dữ liệu cho thửa mẫu: POWER, IMERG, SMAP L4, HLS, `MOD13Q1`. Chạy theo lịch mỗi ngày. Ghi độ trễ của từng nguồn. Dựng gói dữ liệu lịch sử cho năm demo theo luật không nhìn trước (mục 11.1). Thu thập dự báo mặn và thời tiết địa phương cùng Nông học. |
-| **Dev2** | Chỉ số | | `pipeline/indices/`, `pipeline/export/`, `contracts/` (cùng Dev3) | Tính 6–8 chỉ số của bản nộp (mục 3 và 14): giai đoạn sinh trưởng, thiếu hụt nước, dị thường NDVI, nước trên ruộng, rủi ro mặn hoặc nhiệt, ký ức thiệt hại, xác suất theo khí hậu nền, nguy cơ từng bệnh lúa. Phát hiện mốc vụ từ vệ tinh (gieo, gặt) để app tự kiểm việc đã làm (mục 8.2). Xuất file chỉ số hằng ngày theo `contracts/`. |
-| **Dev3** | App lõi và AI | | `app/` (phần dữ liệu, luật, chạy nền), `ai/`, `contracts/` (cùng Dev2) | Dựng project Flutter (build Android). SQLite, WorkManager tải bản mới mỗi ngày. 3–5 luật sinh việc và cảnh báo. Mốc quyết định, bảng chuyển đổi. Gọi AI soạn 3 cách làm, code kiểm lại, kết quả dự phòng (mục 4). Phương án của từng việc, nông hộ chọn trong bản tin sáng, và bước khớp với vệ tinh (mục 8). Bộ phát lại 365 ngày (mục 11). |
-| **Dev4** | Giao diện, thông báo, widget | | `app/` (phần giao diện, thông báo, widget), `web-fallback/` | Các màn hình Flutter: cài đặt, 4 tab (Hôm nay, Sơ đồ vụ, Tình trạng cây, Sổ đất), 3 cách làm, thẻ việc, thẻ bệnh, thẻ giải thích khái niệm. 4 loại thông báo (mục 7.2). Widget 2 cỡ viết bằng Kotlin Glance, nhận dữ liệu từ Flutter (mục 7.3). N2 biểu tượng và chữ to, N3 thông báo ghim (mục 15.1). Thanh tua demo. Bản web dự phòng. |
-| **Nông học** | Nông học và nội dung | | `knowledge/` | Hoàn thiện kho 2–3 cây (mục 5), bảng chuyển đổi (5.3), kho bệnh lúa 4–6 bệnh có ảnh (9.2–9.3), danh sách khái niệm (10.3). Tìm nguồn địa phương: dự báo mặn SIWRR, bản tin sâu bệnh của Chi cục Trồng trọt và BVTV, lịch thời vụ tỉnh. Thay số **[chưa xác minh]** bằng số có nguồn. Duyệt câu chữ của thông báo và của AI cho mộc mạc. |
-| **Bài nộp** | Thuyết trình, bài nộp, kiểm thử | | `submission/` | Sửa kịch bản cho khớp tài liệu ý tưởng (kịch bản bám sát tài liệu ý tưởng). Quay và dựng video. Viết trang mô tả dự án theo mẫu của Space Apps. Thử demo trên thiết bị Android, ghi lỗi thành issue. Theo dõi tiến độ trên GitHub Issues. Đối chiếu tab Resources của đề, cập nhật các bộ dữ liệu mới nếu có. |
+| **Dev1** | Dữ liệu NASA & Pre-processing | | `pipeline/ingest/`, `pipeline/demo/` | Đăng ký Earthdata Login. Tiền xử lý dữ liệu viễn thám NASA cho thửa mẫu Trà Cú (2019–2020): POWER, SMAP L4, HLS, OPERA RTC-S1. Đóng gói chuỗi 365 ngày theo luật không nhìn trước vào file JSON assets. Không cần dựng server chạy ngầm. |
+| **Dev2** | Chỉ số & Contracts | | `pipeline/indices/`, `pipeline/export/`, `contracts/` | Tính các chỉ số nông học: GDD, thiếu hụt nước, dị thường NDVI, nước trên ruộng, rủi ro nhiệt/mặn, nguy cơ 9 bệnh lúa. Đảm bảo toàn vẹn dữ liệu xuất ra theo chuẩn `contracts/`. |
+| **Dev3** | App Core, State & Web Build | | `app/lib/` (core/state), `ai/`, `contracts/` | Dựng project Flutter. Quản lý trạng thái bằng Riverpod, bộ điều khiển thời gian mô phỏng `SimulationClock` nạp dữ liệu offline từ assets. Tích hợp Gemini API gọi 3 phương án luân canh (kèm bộ kiểm 6 luật). Biên dịch Flutter Web và deploy lên Firebase Hosting. |
+| **Dev4** | UI Responsive & Widgets | | `app/lib/ui/`, `app/android/` | Thiết kế giao diện 4 tab co giãn Responsive (Desktop Web cho BGK, Mobile cho nông dân). Màn hình chọn ranh thửa vệ tinh. Android Glance Widget cho bản APK quay video. Đảm bảo giao diện mộc mạc, minh bạch, loại bỏ mọi chiêu trò AI slop / live badge giả tạo. |
+| **Nông học** | Nông học và nội dung | | `knowledge/` | Hoàn thiện kho 7 cây, bảng chuyển đổi 12 quy tắc, kho 9 bệnh lúa có ảnh và trích dẫn khoa học. Soát câu từ hiển thị đảm bảo dễ hiểu cho nông dân. |
+| **Bài nộp** | Thuyết trình, bài nộp, kiểm thử | | `submission/` | Soạn kịch bản video 30 giây (3 khoảnh khắc vàng). Quay và dựng video. Viết trang mô tả dự án theo chuẩn NASA Space Apps Challenge. Kiểm thử link Web trên Firebase Hosting và APK trên máy thật. |
 
 Mỗi thư mục có README ghi rõ việc cần làm và đầu vào, đầu ra.
 
@@ -22,18 +22,17 @@ Bảng việc chia theo nhóm FE, BE, Data, Demo, có ô đánh dấu khi xong: 
 ## 2. Ai đưa gì cho ai
 
 ```
-Nông học ──(kho cây, kho bệnh, khái niệm)──▶ Dev2, Dev3, Dev4
-Dev1 ──(dữ liệu đã cắt theo thửa)──▶ Dev2 ──(file chỉ số hằng ngày)──▶ Dev3 ──(trạng thái màn hình)──▶ Dev4
-Dev1 ──(gói dữ liệu 365 ngày)──▶ Dev3 (bộ phát lại), Dev4 (bản web dự phòng)
-Dev3 + Nông học ──(prompt, câu chữ AI)──▶ duyệt chung
-Cả nhóm ──(ảnh chụp màn hình, số liệu demo)──▶ Bài nộp
+Nông học ──(kho 7 cây, 9 bệnh, ma trận luân canh)──▶ Dev2, Dev3, Dev4
+Dev1 ──(dữ liệu NASA 365 ngày Trà Cú)──▶ Dev2 ──(gói JSON hợp đồng)──▶ Dev3 (State/SimulationClock)
+Dev3 + Dev4 ──(100% Responsive Flutter)──▶ Flutter Web (Firebase Hosting) & Android APK (Video 30s)
+Dev3 + Nông học ──(prompt Gemini + 6 luật guardrail)──▶ duyệt chung
+Cả nhóm ──(ảnh chụp màn hình, số liệu demo)──▶ Bài nộp (Submission)
 ```
 
-**Để không ai phải chờ ai:**
-
-- Ngày đầu, Dev2 và Dev3 viết tay file mẫu `contracts/*.example.json`. Dev3 dựng khung app trên file hợp đồng mẫu contracts/ trong lúc Dev1, Dev2 chuẩn bị pipeline dữ liệu vệ tinh.
-- Dev3 làm sẵn một nguồn dữ liệu giả cho giao diện, để Dev4 dựng màn hình mà không chờ phần lõi.
-- Nông học điền kho tri thức theo mẫu trong `knowledge/README.md`; Dev2 lo chuyển sang định dạng máy đọc.
+**Nguyên tắc phối hợp tinh gọn:**
+- Dev1 & Dev2 chuẩn bị gói dữ liệu Trà Cú đúng chuẩn schema trong `contracts/`.
+- Dev3 & Dev4 dùng chung một codebase Flutter: Dev3 quản lý logic nạp dữ liệu và đồng hồ mô phỏng, Dev4 thiết kế giao diện co giãn hiển thị đẹp trên cả Desktop Web (cho BGK) lẫn điện thoại Android (quay video).
+- Không duy trì hai bộ code riêng cho Web và App. Bản web deploy lên Firebase Hosting chính là bản Flutter Web.
 
 ## 3. Bốn chi tiết tài liệu ý tưởng còn để mở
 

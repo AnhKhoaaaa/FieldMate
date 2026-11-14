@@ -48,7 +48,7 @@ class SqfliteIndicesCache implements IndicesCache {
         version: 2,
         onCreate: (db, _) => _createTable(db),
         // Version 1 was keyed by date, not field. It is only a copy of Hosting, so drop it and download again.
-        onUpgrade: (db, _, _) async {
+        onUpgrade: (db, oldVersion, newVersion) async {
           await db.execute('DROP TABLE IF EXISTS daily_indices');
           await _createTable(db);
         },

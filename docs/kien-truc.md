@@ -5,22 +5,20 @@ File này nói hệ thống gồm những phần nào, phần nào nằm ở th�
 ## 1. Sơ đồ
 
 ```
-knowledge/ (Nông học): kho cây, bảng chuyển đổi, kho bệnh, khái niệm
- │ đọc ngưỡng, luật bệnh │ đóng gói vào app
- ▼ ▼
-pipeline/ (Python, chạy mỗi ngày) app/ (Flutter)
- ingest/ lấy dữ liệu NASA (Dev1) WorkManager tải bản mới, SQLite (Dev3)
- ▼ ▼
- indices/ tính chỉ số (Dev2) luật sinh việc, cảnh báo, (Dev3)
- ▼ mốc quyết định, khớp vệ tinh
- export/ xuất JSON (Dev2) ▲ ▼
- │ AI soạn 3 cách làm + code kiểm lại (Dev3, ai/)
- │── file chỉ số hằng ngày ──────────▶ ▼
- demo/ gói 365 ngày (Dev1) giao diện, thông báo, widget (Dev4)
- │── gói demo, cùng định dạng ───────▶ │
- └── app xuất bản chụp từng ngày demo
- ▼
- web-fallback/: mô phỏng màn hình khóa và widget (Dev4)
+knowledge/ (Nông học): kho 7 cây, bảng chuyển đổi, kho 9 bệnh lúa, khái niệm
+ │ đọc ngưỡng, luật bệnh               │ đóng gói vào assets app
+ ▼                                     ▼
+pipeline/ (Python, tiền xử lý)        app/ (100% Responsive Flutter)
+ ingest/ lấy dữ liệu NASA Trà Cú        Riverpod quản lý trạng thái, nạp assets offline
+ ▼                                     ▼
+ indices/ tính chỉ số 365 ngày          luật sinh việc, cảnh báo, mốc quyết định
+ ▼                                     ▲ ▼
+ export/ xuất gói JSON hợp đồng         AI Gemini soạn 3 cách làm + bộ kiểm 6 luật
+ │                                     ▼
+ └──── gói demo 365 ngày Trà Cú ─────▶ Giao diện 4 tab co giãn (Mobile & Web)
+       (assets/demo/tra-cu-2019-2020)   ├── Android APK: Glance widget màn hình khóa
+                                        └── Flutter Web: Deploy lên Firebase Hosting
+                                            (https://field-mate.web.app) cho BGK xem trực tiếp
 ```
 
 ## 2. Bảy lớp của tài liệu ý tưởng nằm ở đâu
@@ -37,52 +35,40 @@ pipeline/ (Python, chạy mỗi ngày) app/ (Flutter)
 
 ## 3. Chỗ nối giữa các phần
 
-Mọi dữ liệu đi qua ranh giới giữa hai người đều có định dạng ghi trong [contracts/](../contracts/). Năm chỗ nối chính:
+Mọi dữ liệu đi qua ranh giới giữa các module đều tuân thủ các schema chuẩn trong [contracts/](../contracts/):
 
-1. **pipeline → app:** file chỉ số hằng ngày của thửa.
-2. **pipeline → app:** gói demo 365 ngày, mỗi ngày giả lập cùng định dạng với file hằng ngày.
- **app → web:** bản chụp từng ngày demo (dữ liệu widget, danh sách thông báo) do app tính sẵn, để web không có bộ máy thứ hai (`contracts/web-snapshot.schema.json`).
-3. **knowledge → pipeline, app:** kho cây, bảng chuyển đổi, kho bệnh, khái niệm.
-4. **AI → app:** 3 cách làm ở dạng JSON, để code kiểm được và giao diện hiện được.
-5. **app → pipeline:** file thửa (ranh thửa, phần nông hộ báo) theo `contracts/field.example.json`, app ghi lên Cloud Firestore khi xong cài đặt hay sửa thửa (mục 6).
+1. **pipeline → app:** Gói dữ liệu 365 ngày tiền xử lý của thửa Trà Cú (`contracts/demo-manifest.schema.json` và `contracts/daily-indices.schema.json`), đóng gói trực tiếp vào `assets/demo/` của app.
+2. **knowledge → pipeline, app:** Kho tri thức 7 cây trồng, ma trận luân canh và kho 9 bệnh lúa (`knowledge/`).
+3. **AI → app:** 3 phương án luân canh ở định dạng JSON chuẩn theo `contracts/plan-options.schema.json`, được code Flutter kiểm tra qua 6 luật guardrail trước khi hiển thị.
+4. **app → web:** Sử dụng chính mã nguồn Flutter đa nền tảng, biên dịch ra Flutter Web (`flutter build web`) deploy lên Firebase Hosting và Android APK (`flutter build apk`) cài trên thiết bị thật.
 
-Trong app, chỗ nối giữa Dev3 và Dev4 là các lớp trạng thái màn hình (ViewModel). Dev3 định nghĩa, Dev4 dùng. Hai người thống nhất trước tên và trường.
+## 4. Cơ chế Mô phỏng Chuỗi thời gian (Simulation Engine)
 
-## 4. Hai chế độ chạy, một bộ máy
-
-| | Vận hành thật | Demo 365 ngày |
-|---|---|---|
-| Dữ liệu vào | File chỉ số mới nhất, tải mỗi ngày | Gói lịch sử của năm demo, phát lại từng ngày |
-| Phần còn lại | Giống hệt: cùng luật, cùng AI, cùng giao diện, cùng thông báo và widget | |
-
-Chế độ demo chỉ thay **nguồn** dữ liệu (một lớp nguồn dữ liệu có hai cách cài). Không viết luật hay màn hình riêng cho demo. Luật không nhìn trước (mục 11.1) do `pipeline/demo/` bảo đảm khi dựng gói.
+Bộ máy Flutter vận hành đồng nhất dựa trên bộ điều khiển thời gian giả lập (`SimulationClock`):
+* Nạp toàn bộ dữ liệu 365 ngày từ file JSON tĩnh trong assets (không phụ thuộc vào kết nối máy chủ backend lúc demo).
+* Tuân thủ tuyệt đối **Luật không nhìn trước (No-Lookahead Rule)**: Tại ngày giả lập $D$, app chỉ thấy dữ liệu và bản tin dự báo tính đến đúng ngày $D$.
+* Khi chuyển ngày trên thanh tua, hệ thống tính toán lại việc trong ngày, cập nhật thẻ bệnh, làm mới tiến trình vụ và kích hoạt cập nhật widget.
 
 ## 5. Công nghệ
 
 | Phần | Công nghệ | Ghi chú |
 |---|---|---|
-| App | Flutter (Dart), mã app `vn.fieldmate.app`; project có Android và iOS, bản nộp chỉ Android | minSdk 26 (Android 8). Đổi từ Kotlin theo thiết kế |
-| Widget | Jetpack Glance (Kotlin), nối với Flutter qua `home_widget` **[đề xuất]** | 2 cỡ, mục 7.3 |
-| Thông báo trong máy | `flutter_local_notifications` **[đề xuất]** | Nút trong thông báo, thông báo ghim, bản tin hẹn giờ |
-| Gửi file thửa lên | Cloud Firestore (`cloud_firestore`) và Đăng nhập ẩn danh (`firebase_auth`), gói Spark | Đã thống nhất. Mỗi máy ghi một tài liệu `fields/<mã máy>`; luật ở `firestore.rules` |
-| Thông báo đẩy | FCM tối thiểu (`firebase_messaging`), gói Spark | Pipeline gửi tin sau mỗi lần chạy: đánh thức app tải dữ liệu, báo khẩn ngay. Đã cấu hình |
-| Quản lý trạng thái | Riverpod | Đã thống nhất. Đổi nguồn dữ liệu bằng override, dễ test |
-| Chạy nền | WorkManager qua gói `workmanager` **[đề xuất]** | Tải dữ liệu, sinh việc, làm mới widget, đặt giờ bản tin sáng |
-| Lưu trong máy | SQLite qua `sqflite` | Mất sóng vẫn xem được bản gần nhất |
-| Pipeline | Python | Gọi API NASA, tính NDVI, chỉ số nước, nguy cơ bệnh |
-| AI | Chưa chốt model | Gọi từ app, có kết quả lưu sẵn làm dự phòng |
+| **App & Web** | **100% Responsive Flutter (Dart)** | Một mã nguồn duy nhất. Co giãn giao diện linh hoạt giữa Desktop Web (cho BGK) và Mobile (cho nông dân). |
+| **Cloud Hosting** | **Firebase Hosting** | Host bản Flutter Web tĩnh tại `https://field-mate.web.app`, truy cập tức thì, không cần cài đặt. |
+| **Android Widget** | Jetpack Glance (Kotlin) | 3 kích cỡ (2×2, 4×2, 4×3) cho màn hình chính Android, kết nối qua `home_widget`. |
+| **Thông báo** | `flutter_local_notifications` | Thông báo nội bộ theo ngày giả lập, không phụ thuộc kết nối FCM máy chủ. |
+| **Quản lý trạng thái** | Riverpod | Nạp dữ liệu offline từ assets, cập nhật trạng thái mượt mà. |
+| **Pipeline viễn thám** | Python | Tiền xử lý dữ liệu NASA (POWER, HLS, OPERA RTC-S1, SMAP) cho thửa mẫu Trà Cú. |
+| **AI Recommender** | Gemini API (`gemini-2.5-flash`) | Soạn 3 cách làm, có sẵn kết quả lưu trữ dự phòng phòng khi mất mạng. |
 
-## 6. Việc kỹ thuật chưa chốt
+## 6. Các quyết định kỹ thuật đã thống nhất
 
-| Việc | Lựa chọn đang có | Ai quyết |
+| Việc | Quyết định đã chốt | Lý do |
 |---|---|---|
-| ~~Chỗ đặt file chỉ số hằng ngày để app tải về~~ | **Đã chốt: Firebase Hosting, gói miễn phí Spark.** Dự án `field-mate`, địa chỉ https://field-mate.web.app. Pipeline đẩy file lên sau mỗi lần chạy, app tải qua link công khai, không cần token. Không dùng Cloud Storage for Firebase vì từ 10/2024 phải nâng lên gói Blaze. Hạn mức Spark: lưu 10 GB, tải 360 MB/ngày; vượt hạn mức thì Hosting tắt tới hết tháng | Dev2 + Dev3 |
-| ~~Cách app gửi file thửa lên cho pipeline~~ | **Đã chốt: Cloud Firestore, gói Spark.** App đăng nhập ẩn danh (Firebase Authentication), ghi file thửa vào `fields/<mã máy>`; luật `firestore.rules` chỉ cho máy đó ghi tài liệu của mình, không cho app nào đọc. Pipeline đọc cả bộ `fields` bằng khóa tài khoản dịch vụ (bí mật, không vào repo). Mất sóng thì Firestore giữ bản ghi trong máy và tự gửi khi có mạng. Hạn mức gói Spark (Firebase): Firestore lưu 1 GiB, 20.000 lượt ghi và 50.000 lượt đọc mỗi ngày; Đăng nhập ẩn danh 3.000 người dùng mỗi ngày; vượt hạn mức thì dịch vụ đó tắt tới hết tháng. Bản demo vẫn dùng thửa mẫu viết tay | Dev2 + Dev3 |
-| Chỗ chạy pipeline hằng ngày | Ví dụ GitHub Actions theo lịch, hoặc máy của một thành viên. **Đã có sẵn cho cả hai :** script `pipeline/run_daily.py` chạy được ở bất cứ đâu; file `.github/workflows/pipeline-hang-ngay.yml` chạy nó lúc 3 giờ sáng giờ Việt Nam, đẩy Hosting rồi gửi FCM, khóa lấy từ bí mật `FIREBASE_SERVICE_ACCOUNT` của repo. Chưa chạy thử | Dev1 |
-| Định dạng kho tri thức Nông học điền | Bảng tính (CSV) rồi script chuyển sang JSON, hoặc điền thẳng JSON theo mẫu | Nông học + Dev2 |
-| Giữ khóa API của AI | Lúc demo đọc từ `local.properties`. Khóa nằm trong APK thì lấy ra được, nên bản phát hành thật phải gọi qua máy chủ trung gian. | Dev3 |
-| Gói Flutter cụ thể (bảng trên ghi [đề xuất]) | Kiểm tra từng gói làm được việc cần trên Android 8 trở lên, rồi ghi vào `app/README.md` | Dev3 + Dev4 |
-| Nơi đặt thanh tua 365 ngày | Cách (a), (b), (c) ở mục 11.1 | Cả nhóm |
+| **Kênh triển khai cho BTC** | **Firebase Hosting** (`https://field-mate.web.app`) | Tốc độ tải dưới 1 giây, hoạt động trên mọi trình duyệt của BGK, miễn phí và ổn định 100%. |
+| **Kiến trúc dữ liệu demo** | **Tiền xử lý & đóng gói vào `assets/`** | Không dùng Cloud Firestore hay server cronjob để tránh rủi ro nghẽn mạng và độ trễ 25 phút của vệ tinh. |
+| **Mã nguồn hiển thị** | **Hợp nhất vào Flutter Web** | Bỏ kế hoạch làm web riêng bằng HTML/JS; Flutter Web đảm bảo tính đồng nhất 100% với bản Android. |
+| **Trải nghiệm giao diện** | **Minh bạch, không "AI slop"** | Không dùng các hiệu ứng giả tạo (live data nhảy, live AI ticker). Mọi con số đều trích dẫn rõ nguồn NASA và độ tin cậy. |
 
 ## 7. Mở rộng khi quy mô người dùng tăng
 

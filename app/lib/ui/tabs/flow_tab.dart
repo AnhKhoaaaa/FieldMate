@@ -336,7 +336,7 @@ class _FlowRow extends ConsumerWidget {
           const SizedBox(height: 8),
           LimeButton(icon: Icons.call_split_rounded, label: l.seeThreeWays, onTap: () => openPlan(context)),
         ],
-        ?n.branches,
+        if (n.branches != null) n.branches!,
       ],
     );
     return IntrinsicHeight(

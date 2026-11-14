@@ -116,7 +116,7 @@ class TabHeader extends ConsumerWidget {
           if (result.indices == null)
             Padding(
               padding: const EdgeInsets.only(left: 6, top: 6),
-              child: Text([?title, l.dayLabel(dm(result.day))].join(' · '), style: AppText.caption),
+              child: Text([if (title != null) title, l.dayLabel(dm(result.day))].join(' · '), style: AppText.caption),
             )
           else
             TapToExpand(
@@ -127,7 +127,7 @@ class TabHeader extends ConsumerWidget {
                   children: [
                     Row(
                       children: [
-                        Flexible(child: Text([?title, l.dayLabel(dm(result.day))].join(' · '), style: AppText.caption)),
+                        Flexible(child: Text([if (title != null) title, l.dayLabel(dm(result.day))].join(' · '), style: AppText.caption)),
                         const SizedBox(width: 2),
                         ExpandHint(open),
                       ],

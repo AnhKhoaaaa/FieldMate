@@ -21,22 +21,22 @@
 
 ---
 
-## 🌟 Key Capabilities
+## 🌟 Key Capabilities & Architecture
 
 ```
-  ┌─────────────────┐       ┌─────────────────┐       ┌─────────────────┐
-  │  NASA Earthdata │ ────▶ │ Pipeline Engine │ ────▶ │  Contracts JSON │
-  │ (POWER/HLS/etc) │       │ (Indices/Rules) │       │ (Version 0.1.1) │
-  └─────────────────┘       └─────────────────┘       └─────────────────┘
-                                                               │
-                                                               ▼
-  ┌─────────────────┐       ┌─────────────────┐       ┌─────────────────┐
-  │ Farmer Screen   │ ◀──── │ Mobile App Core │ ◀──── │  AI Recommender │
-  │ Widget & Alerts │       │ (Flutter/SQLite)│       │  (Gemini API)   │
-  └─────────────────┘       └─────────────────┘       └─────────────────┘
+  ┌─────────────────────────┐       ┌─────────────────────────┐       ┌─────────────────────────┐
+  │   NASA Earthdata Hub    │ ────▶ │  Pipeline Pre-process   │ ────▶ │  Contracts JSON Schema  │
+  │ (POWER/HLS/OPERA/SMAP)  │       │ (Historical 2019–2020)  │       │ (Version 0.1.1 Assets)  │
+  └─────────────────────────┘       └─────────────────────────┘       └─────────────────────────┘
+                                                                                   │
+                                                                                   ▼
+  ┌─────────────────────────┐       ┌─────────────────────────┐       ┌─────────────────────────┐
+  │ 100% Responsive Flutter │ ◀──── │ Simulation Core Engine  │ ◀──── │  AI Crop Recommendation │
+  │ (Firebase Web + Android)│       │ (Strict No-Lookahead)   │       │  (Gemini API + 6 Rules) │
+  └─────────────────────────┘       └─────────────────────────┘       └─────────────────────────┘
 ```
 
-1. **Adaptive Crop Rotation (3 AI-Synthesized Pathways):**
+1. **Adaptive Crop Rotation (3 Algorithmic AI Pathways):**
    * 3–4 weeks prior to harvest, FieldMate evaluates soil moisture, temperature accumulation, and historical risk to propose **3 clear pathways** (e.g., maintaining rice vs. shifting to green beans or sweet corn).
    * Recommendations are grounded in strict agronomic transition rules and validated by 6 algorithmic safety guardrails.
 2. **Satellite-Derived "Soil Ledger" (*Sổ Đất*):**
@@ -44,10 +44,18 @@
    * Tracks annual fallow days, cropping intensity, crop group classifications, and historical flood/dry frequencies.
 3. **Pre-Emptive Disease & Extreme Weather Forecasts:**
    * Predicts fungal and bacterial risks (e.g., Rice Blast, Bacterial Leaf Blight, Sheath Blight) before symptoms emerge, combining NASA POWER microclimate trends, 5-day humidity forecasts, and local plant protection bulletins.
-4. **Zero-Burden User Experience:**
-   * One-touch plot selection with satellite polygon snapping (`flutter_map` + Esri World Imagery).
+4. **Transparent, Zero-Slop Farmer Experience:**
+   * Grounded, scientifically sound user interface without gimmicky "live AI badges" or animated fake numbers; all values cite exact NASA product provenance and confidence tiers.
+   * Responsive Flutter interface co-existing seamlessly across desktop web browsers (for judges) and Android mobile screens (for farmers).
    * Android Glance home/lock-screen widgets (2×2, 4×2, and 4×3 formats) for glanceable status without opening the app.
    * Big-font mode (1.25x scaling) and simplified folk-language explanations for elderly farmers.
+
+---
+
+## 🌐 Live Cloud Demo & Deployment
+
+* **Live Web Demonstration:** [`https://field-mate.web.app`](https://field-mate.web.app) (Hosted on Firebase Hosting)
+* **Access Model:** Instant, browser-based evaluation for NASA Space Apps Challenge judges with zero installation or account requirements. Powered directly by Flutter Web compiled from the unified codebase.
 
 ---
 
@@ -82,12 +90,12 @@ The codebase is partitioned into decoupled modules adhering to standard data con
 
 | Module | Primary Directory | Lead Role | Core Responsibilities |
 |---|---|---|---|
-| **NASA Pipeline** | `pipeline/` | **Dev1** | Earthdata Login/AppEEARS integration, NASA POWER/HLS/OPERA ingestion, daily execution runner. |
-| **Indices & Contracts**| `pipeline/indices/`, `contracts/` | **Dev2** | Phenology, disease risk, soil ledger computation, JSON schema maintenance. |
-| **App Core & AI** | `app/lib/`, `ai/` | **Dev3** | Flutter project setup, SQLite caching, WorkManager background sync, Gemini 3-option AI generation. |
-| **UI & Widgets** | `app/lib/ui/`, `app/android/` | **Dev4** | 4-tab UI, polygon farm selection, Jetpack Glance widgets, static web backup mirror. |
-| **Agronomy Lead** | `knowledge/` | **Agronomy** | Crop database, crop rotation matrix, disease thresholds, local Mekong Delta bulletins. |
-| **Submission Lead** | `submission/` | **Submission** | Space Apps project page, 7-scene presentation script, video recording, demo testing. |
+| **NASA Pipeline** | `pipeline/` | **Dev1** | Earthdata Login/AppEEARS integration, NASA POWER/HLS/OPERA/SMAP pre-processing for Trà Cú plot. |
+| **Indices & Contracts**| `pipeline/indices/`, `contracts/` | **Dev2** | Phenology, disease risk, soil ledger computation, JSON schema maintenance (v0.1.1). |
+| **App Core & Web** | `app/lib/`, `ai/` | **Dev3** | Responsive Flutter architecture, SimulationClock engine, Firebase Hosting deploy, Gemini API integration. |
+| **UI & Widgets** | `app/lib/ui/`, `app/android/` | **Dev4** | 4-tab responsive UI (Desktop Web + Mobile), farm polygon selector, Android Glance widgets for APK. |
+| **Agronomy Lead** | `knowledge/` | **Agronomy** | Crop catalog (7 crops), rotation matrix (12 rules), disease library (9 diseases), local Mekong Delta bulletins. |
+| **Submission Lead** | `submission/` | **Submission** | Space Apps project page, 30s video script & production, live cloud demo testing, QA verification. |
 
 ---
 

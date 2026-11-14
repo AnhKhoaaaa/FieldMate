@@ -91,7 +91,7 @@ BranchCheck checkTransition(Transition t, DailyIndices data) {
   return BranchCheck(
     transition: t,
     status: hit.isEmpty ? BranchStatus.open : BranchStatus.caution,
-    prepNotes: [for (final g in hit) ?g.prep],
+    prepNotes: [for (final g in hit) if (g.prep != null) g.prep!],
     lowerConfidence: missing.isNotEmpty || hit.any((g) => g.lowerConfidence),
     missingIndices: missing,
     suggested: suggested,

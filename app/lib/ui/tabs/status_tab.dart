@@ -138,7 +138,7 @@ class StatusTab extends ConsumerWidget {
                   style: AppText.label.copyWith(color: AppColors.text),
                 ),
                 // Narrow cell: unit goes on the subline next to the normal-year value (hard rule 4: numbers always carry units).
-                sub: [l.unitGdd, ?normal('gdd', (v) => v)].join(' · '),
+                sub: [l.unitGdd, if (normal('gdd', (v) => v) case final n?) n].join(' · '),
                 value: value('gdd', (v) => v),
                 confidence: conf('gdd'),
               ),
