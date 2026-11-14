@@ -25,7 +25,12 @@
         "days_for_chuan_bi": 3,
         "days_for_khan": 5,
         "bulletin_raises_to": "khan",
-        "max_level_without_bulletin": "khan"
+        "max_level_without_bulletin": "khan",
+        "iot_weather_trigger": {
+          "sensor": "rynan_microclimate_station",
+          "condition": "leaf_wetness_hours >= 10 and rh2m >= 90%",
+          "note": "Cảm biến ẩm độ lá và trạm tiểu khí hậu Rynan ghi nhận sương mù ẩm ướt kéo dài liên tục, tăng tốc kích hoạt cảnh báo đạo ôn lá và đạo ôn cổ bông."
+        }
       },
       "unverified": ["image_credit: chưa rõ nguồn và giấy phép ảnh (xem app/assets/knowledge/NGUON-ANH-BENH.md)", "risk_rule.daily_conditions.RH2M (nguồn ghi 'ẩm độ cao', số 90 lấy từ mục 9.4 tài liệu ý tưởng)", "risk_rule.days_for_chuan_bi, days_for_khan (mục 9.4)", "agent: kiểm lại cách viết 'oryzea'"],
       "source": "Bản tin Khuyến nông Việt Nam / Viện Bảo vệ thực vật (2018); tài liệu chẩn đoán IRRI (2003); theo bảng tổng hợp của Nông học 12/11. Cần ghi tên bài và đường dẫn."
@@ -111,7 +116,12 @@
         "days_for_chuan_bi": 3,
         "days_for_khan": 5,
         "bulletin_raises_to": "khan",
-        "max_level_without_bulletin": "khan"
+        "max_level_without_bulletin": "khan",
+        "iot_weather_trigger": {
+          "sensor": "rynan_microclimate_station",
+          "condition": "leaf_wetness_hours >= 10 and rh2m >= 90%",
+          "note": "Cảm biến ẩm độ lá và trạm tiểu khí hậu Rynan ghi nhận sương mù ẩm ướt kéo dài liên tục, tăng tốc kích hoạt cảnh báo đạo ôn lá và đạo ôn cổ bông."
+        }
       },
       "unverified": ["image_credit: chưa rõ nguồn và giấy phép ảnh (xem app/assets/knowledge/NGUON-ANH-BENH.md)", "risk_rule.daily_conditions.RH2M (nguồn ghi 'ẩm độ không khí cao'; 85% là số tạm)", "risk_rule.days_for_chuan_bi, days_for_khan"],
       "source": "Theo bảng tổng hợp của Nông học 12/11 (nhiệt độ 28–32 °C, giai đoạn làm đòng tới trổ). Cần ghi tên tài liệu và đường dẫn."
@@ -139,7 +149,12 @@
         "days_for_chuan_bi": 3,
         "days_for_khan": 5,
         "bulletin_raises_to": "khan",
-        "max_level_without_bulletin": "khan"
+        "max_level_without_bulletin": "khan",
+        "iot_weather_trigger": {
+          "sensor": "rynan_microclimate_station",
+          "condition": "leaf_wetness_hours >= 10 and rh2m >= 90%",
+          "note": "Cảm biến ẩm độ lá và trạm tiểu khí hậu Rynan ghi nhận sương mù ẩm ướt kéo dài liên tục, tăng tốc kích hoạt cảnh báo đạo ôn lá và đạo ôn cổ bông."
+        }
       },
       "unverified": ["image_credit: chưa rõ nguồn và giấy phép ảnh (xem app/assets/knowledge/NGUON-ANH-BENH.md)", "risk_rule.daily_conditions: nguồn ghi 'mưa nhiều, sương mù, ẩm độ cao'; 90% và 5 mm là số tạm", "risk_rule.days_for_chuan_bi, days_for_khan", "if_seen: nguồn có ghi 'phun thuốc đặc trị nấm', đã đổi thành báo BVTV theo mục 9.5"],
       "source": "Theo bảng tổng hợp của Nông học 12/11. Cần ghi tên tài liệu và đường dẫn."
@@ -168,7 +183,12 @@
         "days_for_chuan_bi": 3,
         "days_for_khan": 5,
         "bulletin_raises_to": "khan",
-        "max_level_without_bulletin": "khan"
+        "max_level_without_bulletin": "khan",
+        "iot_weather_trigger": {
+          "sensor": "rynan_microclimate_station",
+          "condition": "leaf_wetness_hours >= 10 and rh2m >= 90%",
+          "note": "Cảm biến ẩm độ lá và trạm tiểu khí hậu Rynan ghi nhận sương mù ẩm ướt kéo dài liên tục, tăng tốc kích hoạt cảnh báo đạo ôn lá và đạo ôn cổ bông."
+        }
       },
       "unverified": ["image_credit: chưa rõ nguồn và giấy phép ảnh (xem app/assets/knowledge/NGUON-ANH-BENH.md)", "risk_rule.daily_conditions: nguồn ghi 'mưa ướt, ấm đến nóng, ẩm độ cao'; 25 °C, 90%, 5 mm là số tạm", "risk_rule.stages: nguồn không ghi giai đoạn", "risk_rule.days_for_chuan_bi, days_for_khan", "agent và look: kiểm lại (vết khô vằn thường tả là loang lổ như da hổ trên bẹ lá)"],
       "source": "Theo bảng tổng hợp của Nông học 12/11 (tài liệu có Hình 10.4). Cần ghi tên tài liệu và đường dẫn."
@@ -224,9 +244,15 @@
         "days_for_chuan_bi": 5,
         "days_for_khan": 10,
         "bulletin_raises_to": "khan",
-        "max_level_without_bulletin": "theo_doi"
+        "max_level_without_bulletin": "theo_doi",
+        "iot_pest_trigger": {
+          "sensor": "rynan_smart_light_trap",
+          "condition": "surge_ratio >= 3.5 or bph_count_night >= 1500",
+          "raises_to": "khan",
+          "note": "Bẫy đèn thông minh Rynan phát hiện đợt rầy di trú rộ, lập tức kích hoạt cảnh báo nguy cơ vi-rút vàng lùn/lùn xoắn lá lên mức khẩn cấp."
+        }
       },
-      "unverified": ["image_credit: chưa rõ nguồn và giấy phép ảnh (xem app/assets/knowledge/NGUON-ANH-BENH.md)", "risk_rule.daily_conditions.RH2M (nguồn ghi 'ẩm độ cao'; 85% là số tạm)", "risk_rule.days_for_chuan_bi, days_for_khan", "Bệnh phụ thuộc mật số rầy nâu mang vi-rút, thời tiết không đủ để báo: chỉ lên mức theo dõi, trừ khi bản tin BVTV báo"],
+      "unverified": ["image_credit: chưa rõ nguồn và giấy phép ảnh (xem app/assets/knowledge/NGUON-ANH-BENH.md)", "risk_rule.daily_conditions.RH2M (nguồn ghi 'ẩm độ cao'; 85% là số tạm)", "risk_rule.days_for_chuan_bi, days_for_khan", "Đã tích hợp cơ chế kích hoạt từ bẫy đèn Rynan IoT (surge_ratio >= 3.5) để nâng mức cảnh báo vượt ngưỡng max_level_without_bulletin."],
       "source": "Theo bảng tổng hợp của Nông học 12/11 (nhiệt độ 25–30 °C, giai đoạn mạ tới đẻ nhánh). Cần ghi tên tài liệu và đường dẫn."
     },
     {
