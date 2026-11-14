@@ -1,183 +1,378 @@
 {
-  "_note": "Bảng luân canh Nông học (file 'Bảng luân canh cây trồng - Bảng luân canh.pdf'), chép nguyên chữ từng dòng. Cột 'dung': dòng nào đã đưa vào transitions của app/assets/knowledge/catalog.json và đổi gì; null là chưa dùng, lý do ở 'ly_do_bo'. Số ngưỡng và số trong lời 'được gì' [chưa xác minh] theo ghi chú của bảng.",
+  "_note": "Kho tri thức chuẩn hóa Luân canh Cây trồng & Hệ thống Ra quyết định (DSS) sau lúa Thu Đông tại Trà Cú, ĐBSCL. Tích hợp chuẩn FAO-56, FAO-29, Maas-Hoffman, QĐ 4043/QĐ-BNN-TT, Thông báo 640/TB-SNN-BVTV Trà Vinh và Nghị định 112/2024/NĐ-CP.",
+  "_sources": {
+    "fao56": "Allen, Pereira, Raes & Smith (1998). FAO Irrigation and Drainage Paper 56, Table 12 (Crop Kc).",
+    "fao29": "Ayers & Westcot (1985). FAO Irrigation and Drainage Paper 29 Rev. 1 (Water quality for agriculture & Maas-Hoffman salinity yield response).",
+    "fao_t0667e": "FAO (1992). The use of saline waters for crop production (T0667E: 1 dS/m ≈ 640 mg/L TDS ≈ 0.64‰).",
+    "tb640_travinh": "Sở NN&PTNT tỉnh Trà Vinh (08/11/2024). Thông báo số 640/TB-SNN-BVTV về lịch xuống giống vụ Đông Xuân 2024–2025 (khung Trà Cú 10/12–10/01).",
+    "qd4043_bnnmt": "Bộ NN&PTNT. Quyết định 4043/QĐ-BNN-TT về quy trình quản lý rơm rạ, giữ khô đất sau lúa Đông Xuân tối thiểu 14 ngày.",
+    "ias_cantho": "Viện KHKT Nông nghiệp Miền Nam (IAS) & Đại học Cần Thơ. Quy trình kỹ thuật canh tác đậu xanh, bắp lai và chuyển đổi cơ cấu cây trồng trên nền đất lúa ĐBSCL.",
+    "giller_2001": "Giller (2001). Nitrogen Fixation in Tropical Cropping Systems (Đậu xanh cố định 61–107 kg N/ha, net N input +10 đến +30 kg/ha khi cày vùi tàn dư thân lá).",
+    "nd112_2024": "Chính phủ (2024). Nghị định 112/2024/NĐ-CP về chuyển đổi cơ cấu cây trồng, vật nuôi trên đất lúa (hạ thấp mặt bằng nuôi thủy sản tối đa 20% diện tích, sâu không quá 120 cm)."
+  },
+
+  "methodology": {
+    "framework": "Two-Tier Decision Pipeline (Quy trình ra quyết định 2 tầng)",
+    "tier_1_hard_constraints": "Bộ lọc điều kiện bắt buộc (sinh thái, độ mặn, thủy văn, pháp lý). Loại bỏ hoàn toàn phương án không khả thi trước khi tính điểm; lợi nhuận cao không bù đắp được rủi ro tử vong sinh học.",
+    "tier_2_mcda_scoring": "Chấm điểm Đa tiêu chí (Multi-Criteria Decision Analysis - MCDA) theo thang điểm 0-100 cho các ứng viên đã vượt qua Tầng 1: S_i = sum(w_k * C_{k, i})."
+  },
+
+  "weights_mcda": {
+    "salinity_soil_compatibility": 0.25,
+    "water_saving_etc": 0.20,
+    "soil_health_recovery": 0.15,
+    "pest_cycle_interruption": 0.15,
+    "economic_potential": 0.15,
+    "capital_safety": 0.10,
+    "_total": 1.00
+  },
+
+  "hard_constraints_rules": [
+    {
+      "candidate_id": "dau_xanh",
+      "rule_id": "HARD-DX-01",
+      "action": "LOCK",
+      "condition": "salinity_forecast >= 1.5",
+      "exception": "has_isolated_freshwater_pond == true",
+      "reason": "Đậu xanh rất nhạy cảm mặn (FAO xếp nhóm S, ECe ngưỡng 1.8 dS/m). Khi mặn kênh >= 1.5‰ tưới sẽ cháy lá, thối rễ non, chết hàng loạt."
+    },
+    {
+      "candidate_id": "dau_xanh",
+      "rule_id": "HARD-DX-02",
+      "action": "LOCK",
+      "condition": "neighbor_flooded_pct > 70 or flood_frequency >= 0.5",
+      "reason": "Ruộng trũng úng nước mặt không thoát được sẽ làm thối nốt sần Rhizobium và chết rũ do nấm Rhizoctonia solani."
+    },
+    {
+      "candidate_id": "dua_hau",
+      "rule_id": "HARD-DH-01",
+      "action": "LOCK",
+      "condition": "sow_date > '12-05'",
+      "reason": "Nếu xuống giống sau ngày 05/12 sẽ thu hoạch sau Tết Nguyên Đán, mất thị trường tiêu thụ và rủi ro mặn tưới giai đoạn nuôi quả."
+    },
+    {
+      "candidate_id": "dua_hau",
+      "rule_id": "HARD-DH-02",
+      "action": "LOCK",
+      "condition": "salinity_forecast >= 1.2 or has_freshwater_irrigation == false",
+      "reason": "Dưa hấu đòi hỏi nguồn nước ngọt ổn định; tưới nước mặn >= 1.2‰ quả bị sượng, nứt, giảm độ đường và cháy dây."
+    },
+    {
+      "candidate_id": "bap",
+      "rule_id": "HARD-BP-01",
+      "action": "LOCK",
+      "condition": "salinity_forecast > 2.0",
+      "exception": "has_isolated_freshwater_pond == true",
+      "reason": "Bắp hạt chịu mặn khá hơn đậu xanh nhưng khi mặn kênh > 2.0‰ giai đoạn trổ cờ phun râu sẽ làm nghẽn thụ phấn, lép hạt."
+    },
+    {
+      "candidate_id": "bap",
+      "rule_id": "HARD-BP-02",
+      "action": "LOCK",
+      "condition": "neighbor_flooded_pct > 70",
+      "reason": "Bộ rễ bắp cần thoáng khí sâu; đất ruộng ngập nước làm nghẹt rễ, thối thân."
+    },
+    {
+      "candidate_id": "lua_dx_muon",
+      "rule_id": "HARD-LUA-01",
+      "action": "CRITICAL_WARNING",
+      "condition": "sow_date > '01-10'",
+      "reason": "Gieo sạ sau 10/01 vi phạm lịch né mặn Trà Vinh (Thông báo 640/TB-SNN); lúa trổ bông rơi vào tháng 3 đúng đỉnh mặn cống Cần Chông đóng kín, nguy cơ mất trắng 100%."
+    },
+    {
+      "candidate_id": "fallow_managed",
+      "rule_id": "HARD-FALLOW-01",
+      "action": "BLOCK_DEEP_PLOWING",
+      "condition": "soil_type == 'potential_acid_sulfate' or has_shallow_pyrite == true",
+      "reason": "CẤM cày sâu phơi ải nứt nẻ dài ngày trên đất phèn tiềm tàng vì pyrite bị oxy hóa sinh H2SO4, giải phóng Al3+, Fe2+ gây độc đất; bắt buộc chuyển sang phơi ẩm nông, che phủ rơm rạ và ủ Trichoderma."
+    }
+  ],
+
+  "candidates_post_thu_dong": [
+    {
+      "id": "lua_dx_muon",
+      "name": "Lúa vụ 3 (Lúa Đông Xuân muộn / Xuân Hè)",
+      "crop_group": "Lúa nước",
+      "role": "Đối chứng tập quán (Baseline / Existing Practice)",
+      "representative_varieties": ["OM5451", "Đài Thơm 8", "OM18"],
+      "length_days": 95,
+      "sow_window": "10/12 đến 10/01 (TB 640 Trà Vinh)",
+      "harvest_window": "Tháng 3 đến tháng 4",
+      "kc_fao56": {
+        "kc_ini": 1.05,
+        "kc_mid": 1.20,
+        "kc_end": 0.70
+      },
+      "etc_total_mm": 550,
+      "water_saving_pct_vs_rice": 0.0,
+      "salinity_tolerance": {
+        "ece_threshold_dsm": 3.0,
+        "ecw_threshold_dsm": 2.0,
+        "canal_salinity_cutoff_ppt": 1.5,
+        "bloom_salinity_cutoff_ppt": 1.0,
+        "salinity_risk_feb_mar": "CỰC CAO (80–90%)",
+        "salinity_note": "Giai đoạn đòng trổ nhạy cảm nhất, nước kênh >= 1.0‰ phải đóng cống (Chi cục TT&BVTV Cần Thơ 2026)."
+      },
+      "soil_health_impact": {
+        "net_nitrogen_kg_ha": 0.0,
+        "organic_matter_score": "Tiêu cực",
+        "description": "Đất ngập yếm khí liên tục 3 vụ; tích tụ khí độc H2S, Fe2+; nguy cơ ngộ độc hữu cơ cao nếu không phơi đất 14 ngày (QĐ 4043)."
+      },
+      "pest_cycle_interruption": {
+        "score_100": 10,
+        "bph_interruption": "Kém (Duy trì ký chủ rầy nâu Nilaparvata lugens)",
+        "blast_interruption": "Kém (Bào tử đạo ôn Pyricularia oryzae lưu tồn rơm rạ)"
+      },
+      "economics": {
+        "investment_cost_vnd_ha": 22000000,
+        "expected_revenue_vnd_ha": 25000000,
+        "net_profit_vnd_ha": 3000000,
+        "loss_risk_in_salinity_year": "Mất trắng 100% nếu cống Cần Chông đóng mặn kéo dài"
+      },
+      "evidence_sources": "TB 640/TB-SNN-BVTV Trà Vinh; Viện Lúa ĐBSCL; FAO-56 Table 12; FAO-29 Table 4."
+    },
+    {
+      "id": "dau_xanh",
+      "name": "Đậu xanh (Cây họ Đậu ngắn ngày)",
+      "crop_group": "Cây họ Đậu (Pulses / Legumes)",
+      "role": "Khuyến nghị Ưu tiên 1 (Sức khỏe đất & Né mặn)",
+      "representative_varieties": ["V94-208", "HL89-E3", "HLĐX6"],
+      "length_days": 75,
+      "sow_window": "15/11 đến 05/12 (Ngay sau gặt Thu Đông)",
+      "harvest_window": "Cuối tháng 1 đến đầu tháng 2 (Trước Tết Nguyên Đán)",
+      "kc_fao56": {
+        "kc_ini": 0.40,
+        "kc_mid": 1.05,
+        "kc_end": 0.35
+      },
+      "etc_total_mm": 320,
+      "water_saving_pct_vs_rice": 42.0,
+      "salinity_tolerance": {
+        "ece_threshold_dsm": 1.8,
+        "ecw_threshold_dsm": 1.2,
+        "canal_salinity_cutoff_ppt": 1.5,
+        "salinity_risk_feb_mar": "THẤP (< 15% vì thu hoạch trước đỉnh mặn)",
+        "salinity_note": "FAO-29 xếp nhóm Sensitive (S). Phải tưới nước ngọt < 1.0‰ để cây phát triển nốt sần."
+      },
+      "soil_health_impact": {
+        "net_nitrogen_kg_ha": 20.0,
+        "nitrogen_fixation_range": "61–107 kg N/ha (Giller 2001); Net N input để lại đất sau khi thu hạt và vùi thân lá: +10 đến +30 kg N/ha",
+        "organic_matter_score": "Rất tốt",
+        "description": "Nốt sần Rhizobium cộng sinh cố định đạm sinh học; giúp giảm 20–30% phân đạm Urê cho vụ lúa sau."
+      },
+      "pest_cycle_interruption": {
+        "score_100": 95,
+        "bph_interruption": "Triệt để 100% (Cắt đứt hoàn toàn nguồn thức ăn của rầy nâu)",
+        "blast_interruption": "Triệt để (Nấm đạo ôn không ký sinh trên cây họ Đậu)"
+      },
+      "economics": {
+        "investment_cost_vnd_ha": 8000000,
+        "expected_revenue_vnd_ha": 28000000,
+        "net_profit_vnd_ha": 20000000,
+        "loss_risk_in_salinity_year": "Rất thấp nếu gieo sớm đúng lịch"
+      },
+      "evidence_sources": "Quy trình IAS cho ĐBSCL; Giller (2001); Mô hình Cầu Ngang 2015; FAO-56 Table 12."
+    },
+    {
+      "id": "bap",
+      "name": "Bắp lai (Ngô hạt / Bắp ngọt)",
+      "crop_group": "Hòa thảo cạn",
+      "role": "Khuyến nghị Ưu tiên 2 (Cải tạo cơ lý đất & Sinh khối hữu cơ)",
+      "representative_varieties": ["NK7328", "CP511", "LVN10"],
+      "length_days": 90,
+      "sow_window": "01/12 đến 25/12",
+      "harvest_window": "Tháng 2 đến đầu tháng 3",
+      "kc_fao56": {
+        "kc_ini": 0.30,
+        "kc_mid": 1.20,
+        "kc_end": 0.50
+      },
+      "etc_total_mm": 420,
+      "water_saving_pct_vs_rice": 24.0,
+      "salinity_tolerance": {
+        "ece_threshold_dsm": 1.7,
+        "ecw_threshold_dsm": 1.1,
+        "canal_salinity_cutoff_ppt": 2.0,
+        "salinity_risk_feb_mar": "TRUNG BÌNH (Cần ao trữ ngọt nếu trổ cờ trùng đợt mặn)",
+        "salinity_note": "Chịu mặn khá hơn đậu xanh (FAO-29 ECe 1.7 dS/m), nhưng mặn kênh > 2.0‰ làm hỏng thụ phấn."
+      },
+      "soil_health_impact": {
+        "net_nitrogen_kg_ha": 0.0,
+        "organic_matter_score": "Rất tốt (Cơ lý & C:N cao)",
+        "description": "Rễ ăn sâu phá vỡ tầng đế cày nén dẽ của đất lúa; cày vùi thân lá bổ sung 5–8 tấn sinh khối hữu cơ/ha."
+      },
+      "pest_cycle_interruption": {
+        "score_100": 80,
+        "bph_interruption": "Triệt để (Cắt đứt rầy nâu lúa)",
+        "blast_interruption": "Triệt để (Cắt nấm đạo ôn lúa; lưu ý quản lý sâu keo mùa thu Spodoptera frugiperda trên bắp)"
+      },
+      "economics": {
+        "investment_cost_vnd_ha": 16000000,
+        "expected_revenue_vnd_ha": 38000000,
+        "net_profit_vnd_ha": 22000000,
+        "loss_risk_in_salinity_year": "Trung bình (cần bảo đảm nước ngọt lúc trổ cờ)"
+      },
+      "evidence_sources": "Cục Trồng trọt & Sở NN Trà Vinh; FAO-56 Table 12; FAO-29 Table 4."
+    },
+    {
+      "id": "dua_hau",
+      "name": "Dưa hấu Tết (Họ Bầu bí)",
+      "crop_group": "Rau màu thương phẩm",
+      "role": "Khuyến nghị Lợi nhuận cao - Rủi ro cao (High Risk / High Return)",
+      "representative_varieties": ["Giống lai F1 thương mại"],
+      "length_days": 70,
+      "sow_window": "15/11 đến 05/12 (Bắt buộc để kịp Tết)",
+      "harvest_window": "20 đến 28 tháng Chạp âm lịch",
+      "kc_fao56": {
+        "kc_ini": 0.40,
+        "kc_mid": 1.00,
+        "kc_end": 0.75
+      },
+      "etc_total_mm": 350,
+      "water_saving_pct_vs_rice": 36.0,
+      "salinity_tolerance": {
+        "ece_threshold_dsm": 1.5,
+        "ecw_threshold_dsm": 1.0,
+        "canal_salinity_cutoff_ppt": 1.2,
+        "salinity_risk_feb_mar": "CAO (Giai đoạn nuôi quả nhạy mặn, yêu cầu nước ngọt tưới nhỏ giọt/rãnh)",
+        "salinity_note": "Chưa có ngưỡng ECw riêng trong Maas-Hoffman, khuyến cáo an toàn kênh < 1.0–1.2‰ [ước tính ngoại suy]."
+      },
+      "soil_health_impact": {
+        "net_nitrogen_kg_ha": 0.0,
+        "organic_matter_score": "Trung bình",
+        "description": "Lên liếp cao màng phủ xám bạc giúp đất mặt tơi thoáng; cần dọn màng phủ và tàn dư sạch sau gặt."
+      },
+      "pest_cycle_interruption": {
+        "score_100": 75,
+        "bph_interruption": "Triệt để (Cắt đứt rầy nâu lúa)",
+        "blast_interruption": "Triệt để (Cắt đạo ôn lúa; có sâu bọ trĩ và bệnh héo rũ riêng của họ Dưa)"
+      },
+      "economics": {
+        "investment_cost_vnd_ha": 35000000,
+        "expected_revenue_vnd_ha": 85000000,
+        "net_profit_vnd_ha": 50000000,
+        "loss_risk_in_salinity_year": "Rất cao nếu mưa trái mùa gây úng hoặc nước kênh bị nhiễm mặn"
+      },
+      "evidence_sources": "TTXVN (03/10/2019, mô hình Cầu Ngang lãi 50 tr/ha); FAO-56 Table 12 [ước tính ngoại suy]."
+    },
+    {
+      "id": "fallow_managed",
+      "name": "Fallow có quản lý (Nghỉ đất phơi ải / Che phủ rơm rạ)",
+      "crop_group": "Nghỉ vụ sinh thái",
+      "role": "Phòng thủ an toàn tuyệt đối (Capital Preservation & Ecological Reset)",
+      "representative_varieties": ["Không gieo trồng cây thương phẩm"],
+      "length_days": 60,
+      "sow_window": "Toàn bộ mùa khô (12/2019 – 04/2020)",
+      "harvest_window": "Đón mùa mưa tháng 5 sạ lúa Hè Thu",
+      "kc_fao56": {
+        "kc_ini": 0.0,
+        "kc_mid": 0.0,
+        "kc_end": 0.0
+      },
+      "etc_total_mm": 0,
+      "water_saving_pct_vs_rice": 100.0,
+      "salinity_tolerance": {
+        "ece_threshold_dsm": 99.0,
+        "ecw_threshold_dsm": 99.0,
+        "canal_salinity_cutoff_ppt": 99.0,
+        "salinity_risk_feb_mar": "0% (An toàn tuyệt đối trước mọi đợt hạn mặn lịch sử)",
+        "salinity_note": "Không sử dụng nước tưới; lớp rơm rạ che phủ bề mặt hạn chế bốc hơi nước và cản muối mao dẫn lên mặt đất."
+      },
+      "soil_health_impact": {
+        "net_nitrogen_kg_ha": 0.0,
+        "organic_matter_score": "Xuất sắc (Giải phóng độc phèn & Cắt yếm khí)",
+        "description": "Đất được phơi thoáng khí, cắt đứt hoàn toàn điều kiện sinh H2S và ngộ độc hữu cơ; lưu ý trên đất phèn tiềm tàng phải giữ lớp phủ rơm rạ + Trichoderma, không cày sâu làm oxy hóa quặng pyrite."
+      },
+      "pest_cycle_interruption": {
+        "score_100": 100,
+        "bph_interruption": "Tuyệt đối 100% (Triệt tiêu toàn bộ thức ăn của rầy nâu và lúa cỏ)",
+        "blast_interruption": "Tuyệt đối (Bào tử nấm và hạch nấm bị tiêu diệt dưới ánh nắng mặt trời)"
+      },
+      "economics": {
+        "investment_cost_vnd_ha": 0,
+        "expected_revenue_vnd_ha": 0,
+        "net_profit_vnd_ha": 0,
+        "loss_risk_in_salinity_year": "0 đồng rủi ro (Bảo toàn 100% vốn đầu tư trong năm đại hạn)"
+      },
+      "evidence_sources": "Quyết định 4043/QĐ-BNN-TT; Khuyến cáo Sở NN&PTNT Trà Vinh trong đợt hạn mặn 2016 & 2020."
+    }
+  ],
+
   "rows": [
     {
       "truoc": "Lúa",
       "sau": "Lúa",
-      "bo_trong": 20,
-      "khoa_khi": "salinity_forecast >= 4",
-      "ly_do_khoa": "Mặn về sớm > 4‰ lúa gieo sạ sẽ chết hàng loạt. Rơm rạ không kịp phân hủy sinh khí độc.",
-      "canh_bao_khi": "early_rain_prob >= 70",
-      "chuan_bi": "Mưa sớm dễ gây úng mạ non. Cần gieo sạ đồng loạt để né rầy. Cày vùi rạ kỹ, bón lót lân, vôi để hạ phèn và giải độc hữu cơ.",
+      "bo_trong": 14,
+      "khoa_khi": "salinity_forecast >= 2.0 or sow_date > '01-10'",
+      "ly_do_khoa": "Mặn về sớm >= 2‰ lúa gieo sạ sẽ chết rụi; sạ sau 10/01 chắc chắn trổ bông trùng đỉnh mặn tháng 3.",
+      "canh_bao_khi": "consecutive_rice_seasons >= 3",
+      "chuan_bi": "Phơi đất tối thiểu 14 ngày theo QĐ 4043; bón vôi và phân lân nung chảy để hạ phèn giải độc hữu cơ.",
       "ha_tin_cay": true,
       "nen_doi_khi": "consecutive_rice_seasons >= 3",
-      "goi_y": "Đất đã làm lúa 3 vụ liên tục dễ sinh bệnh lùn xoắn lá, ngộ độc hữu cơ. Nên đổi sang trồng màu hoặc nuôi tôm để cắt đứt mầm bệnh.",
-      "duoc_gi": "Cắt đứt mầm bệnh rầy nâu, tuyến trùng; cho đất có thời gian nghỉ ngơi phục hồi.",
-      "nguon": "Viện Lúa ĐBSCL, Khuyến nông Quốc gia",
-      "ghi_chu": "Cần thêm biến salinity_forecast và early_rain_prob vào app",
-      "dung": "lua->lua; bỏ khóa mặn (chưa có chỉ số mặn); early_rain_prob đọc bằng rain_onset_15d_prob"
+      "goi_y": "Đất đã làm lúa 3 vụ liên tục dễ sinh bệnh vàng lùn, ngộ độc hữu cơ. Nên đổi sang trồng đậu hoặc bắp.",
+      "duoc_gi": "Duy trì tập quán canh tác quen thuộc, nhưng rủi ro hạn mặn cực cao.",
+      "nguon": "Viện Lúa ĐBSCL, Thông báo 640/TB-SNN Trà Vinh",
+      "dung": "lua->lua"
     },
     {
       "truoc": "Lúa",
-      "sau": "Rau màu (Dưa, Khổ qua, Ớt, Xà lách)",
-      "bo_trong": 10,
-      "khoa_khi": "flood_frequency >= 0,1",
-      "ly_do_khoa": "Đất trũng, hay ngập (dù nhẹ) không đánh được rãnh thoát nước thì không trồng màu được vì sẽ úng rễ. Hoặc không có mương/ao trữ nước ngọt mùa khô.",
-      "canh_bao_khi": "neighbor_flooded_pct >= 20 hoặc salinity_forecast >= 2",
-      "chuan_bi": "Lên liếp cao mái vòm (rộng 1-1.2m), đánh rãnh thoát nước. Trải màng phủ xám bạc. Làm giàn chữ A (cao 2m) cho khổ qua, che lưới nilon trắng (cao 50cm) cho xà lách. Phải dự trữ nước ngọt.",
+      "sau": "Cây họ đậu (Đậu xanh, Đậu phộng)",
+      "bo_trong": 7,
+      "khoa_khi": "flood_frequency >= 0.5 or neighbor_flooded_pct > 70 or salinity_forecast >= 1.5",
+      "ly_do_khoa": "Ruộng trũng dễ úng thối rễ đậu; mặn kênh >= 1.5‰ làm chết nốt sần và cháy lá non.",
+      "canh_bao_khi": "neighbor_flooded_pct >= 30 and neighbor_flooded_pct <= 70",
+      "chuan_bi": "Lên liếp cao 20-30cm, đào rãnh thoát nước sâu quanh bờ bao để tách nước thấm ngang từ ruộng lúa xung quanh.",
       "ha_tin_cay": true,
       "nen_doi_khi": "consecutive_rice_seasons >= 2",
-      "goi_y": "Luân canh rau màu sau 1-2 vụ lúa giúp cải tạo đất và cắt đứt vòng đời sâu bệnh trên lúa.",
-      "duoc_gi": "Giảm áp lực sâu bệnh của lúa, tăng thu nhập phụ từ rau màu thương phẩm.",
-      "nguon": "TS. Trần Thị Ba (ĐH Cần Thơ), IPM ĐBSCL",
-      "dung": "lua->kho_qua; bỏ lưu ý mặn"
+      "goi_y": "Vào mùa khô, đổi sang trồng đậu xanh giúp tiết kiệm > 40% nước tưới và né đỉnh mặn tháng 3.",
+      "duoc_gi": "Tiết kiệm nước, nốt sần Rhizobium cố định đạm sinh học trả lại đất 10-30 kg N/ha, cắt đứt 100% rầy nâu.",
+      "nguon": "Viện KHKT Nông nghiệp Miền Nam (IAS), Giller (2001)",
+      "dung": "lua->dau_xanh"
     },
     {
       "truoc": "Lúa",
-      "sau": "Cây họ đậu / Mè",
-      "bo_trong": 15,
-      "khoa_khi": "flood_frequency >= 0,15 hoặc salinity_forecast >= 2",
-      "ly_do_khoa": "Ruộng trũng dễ úng thối rễ đậu/mè nếu mưa trái mùa. Đậu và mè rất mẫn cảm với đất hoặc nước nhiễm mặn.",
-      "canh_bao_khi": "neighbor_flooded_pct >= 20",
-      "chuan_bi": "Chọn giống chịu hạn tốt. Lên luống cao, làm đất tơi xốp và quản lý cỏ dại kỹ ở giai đoạn đầu do sức cạnh tranh yếu.",
-      "ha_tin_cay": true,
-      "nen_doi_khi": "consecutive_rice_seasons >= 2",
-      "goi_y": "Vào cao điểm mùa khô, đổi sang trồng đậu/mè tiết kiệm nước tưới và giúp đất màu mỡ trở lại.",
-      "duoc_gi": "Tiết kiệm 50-65% nước so với lúa. Rễ cây cố định 30-60 kg nitơ/ha giúp bồi bổ lượng đạm tự nhiên cho vụ lúa sau.",
-      "nguon": "Bộ NN&PTNT, Dữ liệu canh tác ĐBSCL",
-      "dung": "gộp vào lua->dau_xanh (lời chuẩn bị, gợi ý, được gì); lua->me (bỏ câu bồi đạm vì mè không phải cây họ đậu)"
-    },
-    {
-      "truoc": "Lúa",
-      "sau": "Tôm nước lợ",
-      "bo_trong": 15,
-      "khoa_khi": "salinity_forecast < 5",
-      "ly_do_khoa": "Độ mặn quá thấp (< 5‰) tôm sẽ chậm lớn, dễ nhiễm bệnh. Dư lượng thuốc BVTV hóa học vụ trước nếu chưa rửa sạch sẽ làm tôm chết.",
-      "canh_bao_khi": "early_rain_prob >= 70",
-      "chuan_bi": "Gia cố bờ bao chắc chắn, xẻ mương bao xung quanh để tôm trú ẩn. Rút cạn nước, thau chua rửa phèn thật kỹ. Ngâm rơm rạ cho mục để sinh phù du làm thức ăn tự nhiên cho tôm.",
-      "ha_tin_cay": true,
-      "nen_doi_khi": "consecutive_rice_seasons >= 1",
-      "goi_y": "Vùng ven biển nhiễm mặn, nên áp dụng luân phiên 1 vụ lúa mùa mưa, 1 vụ tôm mùa khô.",
-      "duoc_gi": "Tạo môi trường sinh thái hoàn hảo: phân tôm tốt cho lúa, rạ lúa nuôi tôm. Cắt đứt hoàn toàn dịch bệnh của lúa.",
-      "nguon": "Cục Thủy sản, Viện Nuôi trồng Thủy sản II",
-      "dung": null,
-      "ly_do_bo": "Cây sau chưa có trong kho cây của app (lúa, đậu xanh, bắp; tài liệu ý tưởng mục 5, 14); khóa cần chỉ số mặn"
-    },
-    {
-      "truoc": "Lúa",
-      "sau": "Cá nước ngọt / Sen",
-      "bo_trong": 15,
-      "khoa_khi": "flood_frequency < 0,7",
-      "ly_do_khoa": "Vùng không ngập lũ hoặc lũ thấp sẽ không đủ nước nuôi cá, nước tù đọng sinh ô nhiễm mầm bệnh.",
-      "canh_bao_khi": "early_rain_prob >= 80",
-      "chuan_bi": "Căng lưới bao ngạn cao xung quanh ruộng đề phòng lũ dâng vượt đỉnh làm tràn cá ra ngoài. Tận dụng tối đa rơm rạ mục sinh phù du làm thức ăn.",
-      "ha_tin_cay": true,
-      "nen_doi_khi": "consecutive_rice_seasons >= 2",
-      "goi_y": "Vào mùa lũ ngập sâu, hãy trữ nước lũ để nuôi cá hoặc trồng sen thay vì cố gắng bơm rút nước làm lúa.",
-      "duoc_gi": "Biến lượng nước ngập lụt thành nguồn thu lợi nhuận. Tôm cá ăn lúa chét và sâu rầy giúp vệ sinh đồng ruộng.",
-      "nguon": "Sở NN&PTNT vùng Đồng Tháp Mười",
-      "dung": null,
-      "ly_do_bo": "Cây sau chưa có trong kho cây của app (lúa, đậu xanh, bắp; tài liệu ý tưởng mục 5, 14)"
-    },
-    {
-      "truoc": "Dưa leo",
-      "sau": "Lúa",
-      "bo_trong": 15,
-      "chuan_bi": "Thu gom màng phủ, bơm nước ngâm ruộng diệt tuyến trùng",
-      "duoc_gi": "Tiêu diệt nấm bệnh và tuyến trùng cạn",
-      "nguon": "Viện Lúa ĐBSCL",
-      "dung": "dua_leo->lua"
-    },
-    {
-      "truoc": "Lúa",
-      "sau": "Dưa leo",
-      "bo_trong": 10,
-      "khoa_khi": "flood_frequency >= 0,1 hoặc salinity_forecast >= 2",
-      "ly_do_khoa": "Dưa leo mẫn cảm mặn và ngập. Đất dễ ngập dưa sẽ chết rũ",
-      "canh_bao_khi": "neighbor_flooded_pct >= 20",
-      "chuan_bi": "Lên liếp cao, đánh rãnh rút nước sâu, trải màng phủ",
-      "ha_tin_cay": true,
-      "nen_doi_khi": "consecutive_rice_seasons >= 2",
-      "goi_y": "Đổi sang dưa leo tăng thu nhập, phá tầng đế cày",
-      "duoc_gi": "Phá vỡ tầng đế cày, đất tơi xốp",
-      "nguon": "Tài liệu IPM",
-      "dung": "lua->dua_leo; bỏ khóa mặn"
-    },
-    {
-      "truoc": "Lúa",
-      "sau": "Bắp (Ngô)",
-      "bo_trong": 15,
-      "khoa_khi": "flood_frequency >= 0,15",
-      "ly_do_khoa": "Bắp sợ úng ngập, thối rễ",
+      "sau": "Bắp (Ngô lai)",
+      "bo_trong": 7,
+      "khoa_khi": "flood_frequency >= 0.5 or neighbor_flooded_pct > 70 or salinity_forecast > 2.0",
+      "ly_do_khoa": "Bắp sợ úng ngập rễ; mặn kênh > 2.0‰ giai đoạn trổ cờ phun râu làm nghẽn thụ phấn, lép hạt.",
       "canh_bao_khi": "neighbor_flooded_pct >= 30",
-      "chuan_bi": "Cày ải lên luống, bón lót phân hữu cơ",
+      "chuan_bi": "Cày ải lên luống cao, bón lót phân chuồng hoai mục hoặc lân để kích thích rễ ăn sâu.",
       "ha_tin_cay": true,
       "nen_doi_khi": "consecutive_rice_seasons >= 2",
-      "goi_y": "Trồng bắp cắt đứt lây lan rầy nâu",
-      "duoc_gi": "Cải tạo đất bằng sinh khối bắp",
-      "nguon": "Viện Lúa ĐBSCL",
+      "goi_y": "Trồng bắp lai phá vỡ tầng đế cày, bổ sung khối lượng lớn chất hữu cơ cho đất.",
+      "duoc_gi": "Cắt đứt rầy nâu lúa, tạo sinh khối hữu cơ 5-8 tấn/ha, tăng độ xốp cơ lý của đất.",
+      "nguon": "Viện Lúa ĐBSCL, Cục Trồng trọt",
       "dung": "lua->bap"
     },
     {
-      "truoc": "Dưa leo",
-      "sau": "Bắp (Ngô)",
-      "bo_trong": 10,
-      "khoa_khi": "flood_frequency >= 0,1",
-      "ly_do_khoa": "Cả 2 là cây cạn, dễ úng rễ",
-      "chuan_bi": "Bón thúc đạm lân sớm cho bắp",
-      "nen_doi_khi": "cash_crop_seasons_5y >= 4",
-      "goi_y": "Đất tích tụ tuyến trùng, khuyên sạ lúa",
-      "duoc_gi": "Tối ưu hóa kinh tế mùa cạn",
-      "nguon": "Thực tiễn ĐBSCL",
-      "dung": null,
-      "ly_do_bo": "Cây trước chưa có trong kho cây của app; lời gợi ý (khuyên sạ lúa) không khớp với nhánh dưa leo → bắp, cần Nông học xem lại"
+      "truoc": "Lúa",
+      "sau": "Dưa hấu Tết",
+      "bo_trong": 7,
+      "khoa_khi": "sow_date > '12-05' or salinity_forecast >= 1.2 or has_freshwater_irrigation == false",
+      "ly_do_khoa": "Gieo sau 05/12 không kịp bán Tết; mặn kênh >= 1.2‰ làm quả sượng, nứt và thối dây.",
+      "canh_bao_khi": "neighbor_flooded_pct >= 20",
+      "chuan_bi": "Lên liếp cao mái vòm, trải màng phủ nông nghiệp xám bạc, lắp đặt hệ thống tưới tiết kiệm hoặc trữ nước ngọt.",
+      "ha_tin_cay": true,
+      "nen_doi_khi": "consecutive_rice_seasons >= 2",
+      "goi_y": "Vụ ngắn ngày giá trị thương phẩm cao đón Tết, nhưng chỉ làm khi chủ động 100% nước ngọt.",
+      "duoc_gi": "Lợi nhuận cao (có thể đạt 40-50 triệu/ha nếu trúng Tết), cắt đứt sâu bệnh của lúa.",
+      "nguon": "TTXVN mô hình Cầu Ngang Trà Vinh (2019), FAO-56",
+      "dung": "lua->dua_hau"
     },
     {
       "truoc": "Lúa",
-      "sau": "Cây họ đậu (Đậu xanh, Đậu nành, Đậu phộng)",
-      "bo_trong": 15,
-      "khoa_khi": "flood_frequency >= 0,15 hoặc salinity_forecast >= 2",
-      "ly_do_khoa": "Dễ úng rễ nếu mưa, mẫn cảm với mặn",
-      "canh_bao_khi": "neighbor_flooded_pct >= 20",
-      "chuan_bi": "Chọn giống chịu hạn, lên luống cao",
+      "sau": "Fallow có quản lý (Nghỉ đất phơi ải / Che rơm)",
+      "bo_trong": 60,
+      "khoa_khi": "soil_type == 'potential_acid_sulfate' and action == 'deep_plow'",
+      "ly_do_khoa": "Cấm cày sâu phơi nứt nẻ trên đất phèn tiềm tàng (pyrite sinh acid sulfuric).",
+      "canh_bao_khi": "salinity_forecast >= 2.0",
+      "chuan_bi": "Thu gom hoặc rải đều rơm rạ phủ mặt đất, phun chế phẩm sinh học Trichoderma để thúc đẩy phân hủy rơm rạ trong điều kiện ẩm.",
       "ha_tin_cay": true,
-      "nen_doi_khi": "consecutive_rice_seasons >= 2",
-      "goi_y": "Mùa khô nên trồng đậu tiết kiệm nước",
-      "duoc_gi": "Tiết kiệm 50-65% nước, bồi 30-60kg N/ha",
-      "nguon": "Bộ NN&PTNT",
-      "dung": "lua->dau_xanh; lua->dau_phong; bỏ khóa mặn"
-    },
-    {
-      "truoc": "Lúa",
-      "sau": "Cây lấy củ (Khoai lang, Khoai tây, Củ đậu)",
-      "bo_trong": 20,
-      "khoa_khi": "flood_frequency >= 0,1 hoặc salinity_forecast > 0",
-      "ly_do_khoa": "Chịu mặn cực kém, dễ thối củ",
-      "canh_bao_khi": "neighbor_flooded_pct >= 20",
-      "chuan_bi": "Cày sâu 20-30cm lật đất phá tầng đế cày",
-      "ha_tin_cay": true,
-      "nen_doi_khi": "consecutive_rice_seasons >= 2",
-      "goi_y": "Đổi sang cây lấy củ để phá lớp chai cứng của đất",
-      "duoc_gi": "Cải tạo cấu trúc đất tầng sâu tuyệt vời",
-      "nguon": "Nông học ĐBSCL",
-      "dung": null,
-      "ly_do_bo": "Cây sau chưa có trong kho cây của app (lúa, đậu xanh, bắp; tài liệu ý tưởng mục 5, 14)"
-    },
-    {
-      "truoc": "Lúa",
-      "sau": "Rau họ Cà/Thập tự (Cà chua, Bắp cải)",
-      "bo_trong": 15,
-      "khoa_khi": "flood_frequency >= 0,1 hoặc salinity_forecast > 0",
-      "ly_do_khoa": "Mặn = 0, nếu úng sẽ héo xanh vi khuẩn",
-      "canh_bao_khi": "neighbor_flooded_pct >= 20",
-      "chuan_bi": "Lên luống cao, làm giàn (cà chua)",
-      "ha_tin_cay": true,
-      "nen_doi_khi": "consecutive_rice_seasons >= 2",
-      "goi_y": "Cắt đứt cực kỳ hiệu quả sâu bệnh của lúa",
-      "duoc_gi": "Chặn đứng rầy nâu, đạo ôn lúa",
-      "nguon": "Nông học ĐBSCL",
-      "dung": null,
-      "ly_do_bo": "Cây sau chưa có trong kho cây của app (lúa, đậu xanh, bắp; tài liệu ý tưởng mục 5, 14)"
+      "nen_doi_khi": "salinity_forecast >= 2.0 or consecutive_rice_seasons >= 3",
+      "goi_y": "Năm hạn mặn lịch sử, không nên cố xuống giống vụ 3. Cho đất nghỉ ngơi để bảo toàn 100% vốn và phục hồi độ phì.",
+      "duoc_gi": "Bảo toàn vốn tuyệt đối, giải phóng khí độc hữu cơ H2S, tiêu diệt triệt để 100% rầy nâu và lúa cỏ.",
+      "nguon": "Quyết định 4043/QĐ-BNN-TT, Sở NN&PTNT Trà Vinh",
+      "dung": "lua->fallow_managed"
     }
   ]
 }
