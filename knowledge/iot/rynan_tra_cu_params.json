@@ -1,0 +1,76 @@
+{
+  "_note": "Bảng tham số chuẩn hóa trạm quan trắc IoT Rynan & Cống Cần Chông (Trà Cú, Trà Vinh) phục vụ Luồng B (Demo Replay 365 ngày) và Luồng C (Quy tắc sinh nhiệm vụ đồng hành).",
+  "_sources": {
+    "qd829": "Bộ NN&PTNT (04/03/2021). Quyết định 829/QĐ-BNN-TCTL ban hành Quy trình vận hành hệ thống thủy lợi Nam Măng Thít.",
+    "fao29": "Ayers & Westcot (1985). FAO Irrigation and Drainage Paper 29 Rev. 1 (Water quality for agriculture).",
+    "qcvn39": "Bộ TN&MT. QCVN 39:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dùng cho tưới tiêu.",
+    "nsw_dpi": "NSW Department of Primary Industries. Water quality for irrigation (Alkalinity criteria).",
+    "lao_dong_2020": "Báo Lao Động (20/02/2020). Trà Vinh: Hơn 6.000 nông hộ có lúa bị thiệt hại do hạn mặn (độ mặn đỉnh triều các vàm sông 6.6–12.9‰).",
+    "rynan_tech": "Rynan Technologies (2022). Giám sát sâu rầy thông minh & trạm quan trắc nước mặt IoT."
+  },
+
+  "can_chong_sluice_gate": {
+    "gate_name": "Cống Cần Chông (Tiểu vùng ngọt hóa Trà Cú)",
+    "waterway": "Sông Hậu - Kênh 3/2",
+    "legal_regulation": "QĐ 829/QĐ-BNN-TCTL Điều 8, 9",
+    "operational_rules": {
+      "open_freshwater_intake_threshold_ppt": 1.0,
+      "close_salinity_block_threshold_ppt": 1.0,
+      "navigation_sluice_timing": "Giao thoa giữa nước lớn và nước ròng ban ngày"
+    },
+    "historical_salinity_peaks_2020": {
+      "peak_date": "2020-02-20",
+      "observed_points": [
+        { "station": "Vàm Trà Vinh", "salinity_ppt": 12.9 },
+        { "station": "Vàm Láng Thé", "salinity_ppt": 11.7 },
+        { "station": "Vàm Đức Mỹ", "salinity_ppt": 7.0 },
+        { "station": "Vàm Bông Bót", "salinity_ppt": 6.93 },
+        { "station": "Vàm Tân Dinh", "salinity_ppt": 6.62 }
+      ],
+      "data_tier": "historical_observation"
+    }
+  },
+
+  "water_quality_thresholds": {
+    "ph": {
+      "optimal_min": 6.5,
+      "optimal_max": 8.4,
+      "qcvn_min": 5.5,
+      "qcvn_max": 9.0,
+      "alert_acidic_risk": 5.5,
+      "unit": "pH",
+      "source": "FAO-29; QCVN 39:2011/BTNMT"
+    },
+    "alkalinity": {
+      "low_risk_max": 90.0,
+      "moderate_risk_max": 335.0,
+      "high_risk_min": 335.0,
+      "unit": "mg/L CaCO3",
+      "source": "NSW DPI"
+    },
+    "ec_w": {
+      "safe_max_dsm": 0.7,
+      "moderate_restriction_max_dsm": 3.0,
+      "severe_restriction_min_dsm": 3.0,
+      "unit": "dS/m",
+      "source": "FAO-29 Table 1"
+    }
+  },
+
+  "bph_pest_monitoring": {
+    "detection_method": "AI Smart Light Trap (Camera đếm tự động ban đêm)",
+    "algorithm": "Relative Surge Detection (So sánh với trung bình 7 đêm liền trước)",
+    "thresholds": {
+      "normal_surge_ratio": 2.0,
+      "warning_surge_ratio": 3.5,
+      "critical_outbreak_ratio": 3.5
+    },
+    "actions": {
+      "normal": "Theo dõi mật độ nền định kỳ",
+      "warning": "Xuất hiện lứa bướm rầy mới; kiểm tra gốc lúa, giữ thiên địch, không phun thuốc bừa bãi",
+      "critical": "BÁO ĐỘNG RẦY DI TRÚ RỘ; điều chỉnh lịch gieo sạ né rầy đồng loạt 'né rầy gieo sạ tập trung'"
+    },
+    "note": "Cục BVTV cảnh báo: Không lấy mật độ ruộng con/m2 quy đổi trực tiếp sang con/bẫy/đêm."
+  }
+}
+
