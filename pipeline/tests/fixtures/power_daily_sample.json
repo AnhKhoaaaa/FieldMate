@@ -1,0 +1,16 @@
+{
+  "_note": "Phản hồi mẫu viết tay theo cấu trúc API NASA POWER daily point [chưa xác minh đủ mọi khóa trên phản hồi thật].",
+  "type": "Feature",
+  "geometry": { "type": "Point", "coordinates": [105.7685, 10.0311, 2.0] },
+  "properties": {
+    "parameter": {
+      "T2M": { "20260929": 27.4, "20260930": 28.1, "20261001": -999.0 },
+      "PRECTOTCORR": { "20260929": 12.5, "20260930": 0.0, "20261001": 3.2 }
+    }
+  },
+  "header": { "title": "NASA/POWER", "fill_value": -999.0, "start": "20260929", "end": "20261001" },
+  "parameters": {
+    "T2M": { "units": "C", "longname": "Temperature at 2 Meters" },
+    "PRECTOTCORR": { "units": "mm/day", "longname": "Precipitation Corrected" }
+  }
+}
