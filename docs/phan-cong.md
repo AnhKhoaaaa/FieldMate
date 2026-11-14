@@ -1,57 +1,51 @@
-# Phân công: 6 người, 4 người code
+# Phân công theo 5 Luồng Độc Lập (Zero-Conflict Workstreams)
 
-Đây là **đề xuất**. Nhóm điền tên vào cột "Người", đổi việc qua lại cho hợp sức từng người, rồi sửa file này.
+> **Cập nhật 14/11/2026:** Chuyển từ mô hình chia cứng 6 người (4 dev cố định) sang **5 Luồng Độc Lập hoàn toàn về thư mục và file (0% Merge Conflict)**. Dù team có 2, 3, 4 người hay làm việc song song với Coding Agent đều có thể ghép luồng linh hoạt mà không giẫm chân lên nhau.
 
-Cách chia: 2 người code phần dữ liệu (pipeline Python), 2 người code app Android. Mỗi người sở hữu thư mục riêng để ít đụng nhau. Hai người không code giữ phần nội dung nông học và bài nộp; đây là hai phần mà đề Field Shift chấm kỹ (bằng chứng, độ bất định, chỗ cần chuyên gia địa phương).
+Chi tiết checklist từng giờ và phiếu giao việc cụ thể cho giai đoạn nước rút 10 tiếng nằm trong tài liệu nội bộ `TEAM_10H_SPRINT_ASSIGNMENT.md`.
 
-## 1. Vai trò
+---
 
-| Mã | Vai trò | Người | Thư mục phụ trách | Việc chính |
+## 1. Bảng Ranh giới Sở hữu File (File Ownership Matrix)
+
+| Luồng | Vai trò chính | Thư mục / File sở hữu độc quyền | Không được phép sửa | Việc cốt lõi (Định hướng mới) |
 |---|---|---|---|---|
-| **Dev1** | Dữ liệu NASA | | `pipeline/ingest/`, `pipeline/demo/` | Đăng ký Earthdata Login, AppEEARS. Lấy dữ liệu cho thửa mẫu: POWER, IMERG, SMAP L4, HLS, `MOD13Q1`. Chạy theo lịch mỗi ngày. Ghi độ trễ của từng nguồn. Dựng gói dữ liệu lịch sử cho năm demo theo luật không nhìn trước (mục 11.1). Thu thập dự báo mặn và thời tiết địa phương cùng Nông học. |
-| **Dev2** | Chỉ số | | `pipeline/indices/`, `pipeline/export/`, `contracts/` (cùng Dev3) | Tính 6–8 chỉ số của bản nộp (mục 3 và 14): giai đoạn sinh trưởng, thiếu hụt nước, dị thường NDVI, nước trên ruộng, rủi ro mặn hoặc nhiệt, ký ức thiệt hại, xác suất theo khí hậu nền, nguy cơ từng bệnh lúa. Phát hiện mốc vụ từ vệ tinh (gieo, gặt) để app tự kiểm việc đã làm (mục 8.2). Xuất file chỉ số hằng ngày theo `contracts/`. |
-| **Dev3** | App lõi và AI | | `app/` (phần dữ liệu, luật, chạy nền), `ai/`, `contracts/` (cùng Dev2), `firebase.json` | Dựng project Flutter (build web và Android). Cấu hình Flutter Web và deploy Firebase Hosting (đổi 14/11/2026). SQLite, WorkManager tải bản mới mỗi ngày. 3–5 luật sinh việc và cảnh báo. Mốc quyết định, bảng chuyển đổi. Gọi AI soạn 3 cách làm, code kiểm lại, kết quả dự phòng (mục 4). Phương án của từng việc, nông hộ chọn trong bản tin sáng, và bước khớp với vệ tinh (mục 8). Bộ phát lại 365 ngày (mục 11). |
-| **Dev4** | Giao diện, thông báo, widget | | `app/` (phần giao diện, thông báo, widget), `app/web/` | Các màn hình Flutter: cài đặt, 4 tab (Hôm nay, Sơ đồ vụ, Tình trạng cây, Sổ đất), 3 cách làm, thẻ việc, thẻ bệnh, thẻ giải thích khái niệm. 4 loại thông báo (mục 7.2). Widget 2 cỡ viết bằng Kotlin Glance, nhận dữ liệu từ Flutter (mục 7.3). N2 biểu tượng và chữ to, N3 thông báo ghim (mục 15.1). Thanh tua demo. Giao diện co giãn cho máy tính của Ban giám khảo (đổi 14/11/2026). |
-| **Nông học** | Nông học và nội dung | | `knowledge/` | Hoàn thiện kho 2–3 cây (mục 5), bảng chuyển đổi (5.3), kho bệnh lúa 4–6 bệnh có ảnh (9.2–9.3), danh sách khái niệm (10.3). Tìm nguồn địa phương: dự báo mặn SIWRR, bản tin sâu bệnh của Chi cục Trồng trọt và BVTV, lịch thời vụ tỉnh. Thay số **[chưa xác minh]** bằng số có nguồn. Duyệt câu chữ của thông báo và của AI cho mộc mạc. |
-| **Bài nộp** | Thuyết trình, bài nộp, kiểm thử | | `submission/` | Sửa kịch bản cho khớp tài liệu ý tưởng (kịch bản bám sát tài liệu ý tưởng). Quay và dựng video. Viết trang mô tả dự án theo mẫu của Space Apps. Thử demo trên thiết bị Android, ghi lỗi thành issue. Theo dõi tiến độ trên GitHub Issues. Đối chiếu tab Resources của đề, cập nhật các bộ dữ liệu mới nếu có. |
+| **Luồng A** | **Nông học, Dữ liệu Mekong Rynan & Công thức MCDA** | `knowledge/`, `docs/02-nghien-cuu/` | `pipeline/`, `app/`, `contracts/`, `submission/` | Chốt thông số định lượng có nguồn cho **cây Lúa** và **3–4 phương án luân canh Trà Cú** (nước $m^3/\text{ha}$, đạm $\pm\text{kg N/ha}$, ngưỡng chịu mặn $\text{‰}$, lợi nhuận). Chuẩn hóa dữ liệu trạm **Mekong Rynan IoT** (độ mặn cống, thủy triều, pH/EC, bẫy đèn rầy nâu) đồng bộ mùa khô 2019–2020. Chốt **Công thức MCDA** và chuỗi 6–8 nhiệm vụ đồng hành suốt vụ lúa. |
+| **Luồng B** | **Python Pipeline, Độ phân giải NASA & Gói Demo 366 ngày** | `pipeline/`, `contracts/daily-indices.schema.json`, `contracts/daily-indices.example.json`, `app/assets/demo/` *(chỉ file export)* | `app/lib/`, `knowledge/`, `submission/` | Kiểm toán và sửa các lỗi độ phân giải NASA: bỏ NASADEM/SRTM sai số mét khỏi phép đo thửa (dùng `flood_frequency`), sửa `peers.py` từ đếm "ruộng" sang độ đồng pha cánh đồng $500\text{ m}$ và bỏ dùng `peer_ndvi_gap` kích hoạt bệnh cho thửa $< 0.5\text{ ha}$, làm rõ giới hạn SMAP ($9\text{ km}$), POWER ($50\text{ km}$), HLS ($30\text{ m}$ cụm ruộng) và OPERA Radar khi giao tán. Nạp dữ liệu Mekong Rynan (`ingest/rynan.py`) và chạy `demo/build_year.py` xuất gói 366 ngày. |
+| **Luồng C** | **App Logic: MCDA Engine, Mở khóa 365 ngày & Nhiệm vụ Lúa** | `app/lib/domain/`, `app/lib/ai/`, `app/lib/data/`, `app/lib/knowledge/`, `app/lib/app/providers.dart`, `app/assets/knowledge/catalog.json`, `app/test/` | `app/lib/ui/`, `app/lib/l10n/`, `pipeline/`, `contracts/` | **Loại bỏ hoàn toàn LLM (Gemini)**; chuyển `PlanComposer` sang **Công thức Chấm điểm Đa tiêu chí (MCDA) + Sinh văn bản Kiểm soát (Deterministic NLG)**. Gỡ cơ chế cấm thuật ngữ cực đoan. Mở khóa màn hình Luân canh cho mọi ngày trong năm (bỏ chặn 21 ngày). Bổ sung kho nhiệm vụ đồng hành vụ Lúa (canh mặn, GDD, rút nước AWD, chuẩn bị đất cho cây luân canh đã chọn). |
+| **Luồng D** | **Flutter UI/UX: Ma trận Luân canh, Thẻ Khoa học & Đồng hành** | `app/lib/ui/`, `app/lib/l10n/` | `app/lib/domain/`, `app/lib/ai/`, `app/lib/data/`, `pipeline/` | Mở khóa giao diện `PlanScreen` và `FlowTab`, thêm nút chuyển nhanh ưu tiên (*An toàn* $\leftrightarrow$ *Lời nhiều*). Dựng **Bảng So sánh Định lượng (Trade-off Matrix)** 3 phương án A, B, C. Dựng **Thẻ Minh bạch Độ phân giải & Thuật ngữ NASA/Rynan** (không cấm chữ `NDVI`, `ET0`, `SMAP`, `EC` mà giải thích trực tiếp). Hiển thị thông số cống Mekong Rynan trên `TodayTab`. Đảm bảo Responsive cho Flutter Web & Android. |
+| **Luồng E** | **Bài nộp, Kịch bản 30s, Slide & Kiểm thử E2E** | `submission/`, `README.md` | `pipeline/`, `app/lib/`, `contracts/` | Đồng bộ `kich-ban-thuyet-trinh.*` và `presentation.html` theo đúng sự thật kỹ thuật: không quảng cáo GenAI/LLM, nhấn mạnh **Data Fusion 3 tầng** (NASA EO + Mekong Rynan + Nông học) và sự trung thực về độ phân giải ($30\text{ m}$ cụm ruộng, $9\text{ km}$ SMAP, giới hạn radar khi giao tán). Kiểm thử toàn diện bản web trên Firebase Hosting (`https://field-mate.web.app`) và quay video demo 30 giây. |
 
-Mỗi thư mục có README ghi rõ việc cần làm và đầu vào, đầu ra.
+---
 
-Bảng việc chia theo nhóm FE, BE, Data, Demo, có ô đánh dấu khi xong: [tien-do/bang-viec.md](tien-do/bang-viec.md).
-
-## 2. Ai đưa gì cho ai
+## 2. Sơ đồ Phối hợp & Điểm Đồng bộ (Sync Points)
 
 ```
-Nông học ──(kho cây, kho bệnh, khái niệm)──▶ Dev2, Dev3, Dev4
-Dev1 ──(dữ liệu đã cắt theo thửa)──▶ Dev2 ──(file chỉ số hằng ngày)──▶ Dev3 ──(trạng thái màn hình)──▶ Dev4
-Dev1 ──(gói dữ liệu 365 ngày)──▶ Dev3 (bộ phát lại, bản web), Dev4 (giao diện)
-Dev3 + Nông học ──(prompt, câu chữ AI)──▶ duyệt chung
-Cả nhóm ──(ảnh chụp màn hình, số liệu demo)──▶ Bài nộp
+Luồng A (Tri thức Lúa, MCDA, Rynan specs) ──┬──▶ Luồng B (Nạp pipeline & build 366 ngày)
+                                             └──▶ Luồng C (Cài đặt MCDA & Kho nhiệm vụ)
+
+Luồng B (contracts/daily-indices.schema.json) ──▶ Luồng C (Đọc chỉ số mặn/rầy từ Rynan)
+
+Luồng C (PlanOption + ScoreBreakdown + Mở 365d) ─▶ Luồng D (Vẽ Ma trận 3 phương án & UI)
+
+Luồng B + C + D (Bản Web live trên Firebase) ────▶ Luồng E (Test E2E, Quay video 30s, Slide)
 ```
 
-**Để không ai phải chờ ai:**
+### Quy tắc để Không Ai Phải Chờ Ai
+1. **Giờ 0 – Giờ 2 (Điểm đồng bộ 1):** Luồng B chốt danh sách key JSON mới trong `contracts/daily-indices.schema.json` ngay từ đầu để Luồng C đọc sẵn bằng parser trước khi gói 366 ngày build xong.
+2. **Giờ 0 – Giờ 2 (Điểm đồng bộ 2):** Luồng C giữ nguyên hoặc bổ sung trường tùy chọn trên `PlanOption` để Luồng D dựng trước Widget Ma trận So sánh song song trên dữ liệu mẫu.
+3. **Mỗi Luồng tạo 1 nhánh Git riêng** từ `main` và mở Pull Request tách biệt. Không chỉnh sửa chéo file ngoài phạm vi Luồng của mình.
 
-- Ngày đầu, Dev2 và Dev3 viết tay file mẫu `contracts/*.example.json`. Dev3 dựng khung app trên file hợp đồng mẫu contracts/ trong lúc Dev1, Dev2 chuẩn bị pipeline dữ liệu vệ tinh.
-- Dev3 làm sẵn một nguồn dữ liệu giả cho giao diện, để Dev4 dựng màn hình mà không chờ phần lõi.
-- Nông học điền kho tri thức theo mẫu trong `knowledge/README.md`; Dev2 lo chuyển sang định dạng máy đọc.
+---
 
-## 3. Bốn chi tiết tài liệu ý tưởng còn để mở
+## 3. Gợi ý Ghép người Linh hoạt (Không ép cứng 4–6 người)
 
-Ý tưởng đã chốt trong [tài liệu hệ thống hóa ý tưởng](01-y-tuong/he-thong-hoa-y-tuong.md). Tài liệu chỉ còn để mở 4 chi tiết của bản demo (mục 1 và 14):
-
-| Chi tiết | Ảnh hưởng tới | Các lựa chọn ở |
-|---|---|---|
-| Tỉnh đặt thửa mẫu | Dev1 (lấy dữ liệu chỗ nào), Nông học (lịch thời vụ, bản tin tỉnh nào) | Mục 12 của tài liệu ý tưởng |
-| Năm demo | Dev1 (gói lịch sử), Bài nộp (câu chuyện video) | Mục 11.2 |
-| Nơi đặt thanh tua 365 ngày | Dev3, Dev4 | Mục 11.1, cách (a), (b), (c) |
-| ~~Model AI~~ | Đã chốt: Gemini, tạm dùng `gemini-2.5-flash` | Mục 1, 4 |
-
-Chốt xong chi tiết nào thì ghi vào bảng ở mục 1 của tài liệu ý tưởng, kèm ngày. Các việc kỹ thuật chưa quyết (chỗ chạy pipeline) nằm ở mục 6 của [kien-truc.md](kien-truc.md).
-
-## 4. Kế hoạch phối hợp theo giai đoạn
-
-| Giai đoạn | Nhiệm vụ chính |
-|---|---|
-| **Khởi động & Thiết lập** | Phân vai trò trong nhóm (Dev1..Dev4, Nông học, Bài nộp). Thiết lập môi trường và tài khoản: Earthdata Login, Firebase gói Spark, Gemini API key. Chốt các thông số demo (thửa mẫu Trà Cú, năm demo 2019–2020). Thống nhất định dạng hợp đồng dữ liệu trong `contracts/`. |
-| **Phát triển cốt lõi** | Dev1 & Dev2: Kéo dữ liệu NASA (POWER, HLS, OPERA RTC-S1, SMAP L4), tính toán các chỉ số và xuất file JSON. Dev3 & Dev4: Triển khai app Flutter Android, tích hợp AI đề xuất 3 cách làm, giao diện 4 tab, thông báo đẩy và Android widget (Glance). Nông học: Hoàn thiện tri thức cây trồng, bảng chuyển đổi và kho bệnh lúa. |
-| **Tích hợp & Bài nộp** | Ghép nối dữ liệu chuỗi 365 ngày vào app. Kiểm thử toàn diện kịch bản demo trên thiết bị thật. Quay video thuyết trình, dựng clip demo, chụp ảnh màn hình và hoàn thiện trang mô tả dự án theo chuẩn NASA Space Apps Challenge. |
+* **Team 2 người (1 Dev + 1 Nông học/Pitch) + Coding Agents:**
+  - *Nông học/Pitch:* Chạy **Luồng A** (nửa đầu) $\rightarrow$ **Luồng E** (nửa sau).
+  - *Dev + Agent 1:* Chạy **Luồng B**.
+  - *Dev + Agent 2:* Chạy **Luồng C** $\rightarrow$ **Luồng D**.
+* **Team 3 người (2 Dev + 1 Nông học/Pitch) + Coding Agents:**
+  - *Nông học/Pitch:* **Luồng A** $\rightarrow$ **Luồng E**.
+  - *Dev 1 (Python/Data):* **Luồng B**.
+  - *Dev 2 (Flutter/App):* **Luồng C** $\rightarrow$ **Luồng D**.
+* **Team 4–5 người trở lên:** Chia đều mỗi người phụ trách 1 Luồng độc lập (A, B, C, D, E), kiểm thử và merge tuần tự từ Luồng A $\rightarrow$ B $\rightarrow$ C $\rightarrow$ D $\rightarrow$ E trước khi deploy `flutter build web --release` lên Firebase Hosting.
