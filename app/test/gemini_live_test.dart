@@ -12,7 +12,7 @@ import 'package:app/knowledge/catalog.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _key = String.fromEnvironment('AI_API_KEY');
-const _model = String.fromEnvironment('AI_MODEL', defaultValue: 'gemini-2.5-flash');
+const _model = String.fromEnvironment('AI_MODEL', defaultValue: 'gemini-2.0-flash');
 
 Map<String, dynamic> _json(String path) => jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
 

@@ -245,7 +245,7 @@ final choicesProvider = AsyncNotifierProvider<ChoicesNotifier, Map<String, Choic
 /// Gemini key and model id, passed at build time: --dart-define-from-file=.env (see app/.env.example).
 /// A key inside the APK can be extracted: demo use only (app/README.md).
 const aiApiKey = String.fromEnvironment('AI_API_KEY');
-const aiModel = String.fromEnvironment('AI_MODEL', defaultValue: 'gemini-2.5-flash');
+const aiModel = String.fromEnvironment('AI_MODEL', defaultValue: 'gemini-2.0-flash');
 
 final aiSystemPromptProvider = FutureProvider<String>((ref) => rootBundle.loadString('assets/ai/soan-3-cach-lam.txt'));
 

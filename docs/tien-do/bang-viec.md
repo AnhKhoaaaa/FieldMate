@@ -23,7 +23,7 @@ Bảng việc khởi động theo dõi tiến độ dự án. Các việc cần 
 - [ ] Năm demo: 9/2019 – 8/2020 
 - [ ] Nơi đặt thanh tua 365 ngày
 - [ ] Demo mở bằng bước cài đặt (cảnh mở đầu): bản đồ mở sẵn ở thửa mẫu Trà Cú (không hỏi vị trí máy), người trình bày tự chạm vẽ khung, vệ tinh đoán cây bằng gói demo ngày đầu, ưu tiên, quyền thông báo, widget, rồi mới chạy năm demo; lời hướng dẫn ghi số liệu demo luôn là của thửa mẫu; nút "Bỏ qua cài đặt (demo)" để tập dượt; thửa demo lưu trong bộ nhớ; chuẩn bị kịch bản kiểm thử; sửa lỗi bước đoán cây ghi mốc xanh lên của vụ trước; test 
-- [ ] Model AI: Gemini, tạm dùng `gemini-2.5-flash` 
+- [ ] Model AI: Gemini, mặc định `gemini-2.0-flash` (hoặc `gemini-1.5-flash`) 
 - [ ] Bản đồ nền: `flutter_map` + ảnh vệ tinh Esri World Imagery, ghi nguồn trên bản đồ; đọc lại điều khoản Esri trước khi phát hành thật 
 - [ ] Công nghệ app: Flutter, Riverpod, sqflite, FCM tối thiểu, Firebase Hosting
 - [ ] Đọc quy định Space Apps về việc làm trước hackathon (`submission-kiem-tra-quy-dinh`)

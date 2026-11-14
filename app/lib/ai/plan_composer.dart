@@ -81,7 +81,7 @@ class PlanComposer {
           error = e;
           break;
         }
-        final plan = _parse(tidyAiText(raw, catalog.glossaryTerms));
+        final plan = _parse(raw, catalog.glossaryTerms);
         final violations = plan == null
             ? const [Violation(PlanRule.structure, 'Không đọc được JSON theo contracts/plan-options.schema.json')]
             : check(plan);
@@ -105,7 +105,7 @@ class PlanComposer {
 }
 
 /// Fix common AI formatting slips before validating instead of forcing a redraft (seen in
-/// Gemini 2.5 test runs). Only the writing changes, never numbers or wording; numbers still go through the validator:
+/// Gemini test runs). Only the writing changes, never numbers or wording; numbers still go through the validator:
 /// - drop backticks wrapped around underlined spans;
 /// - misplaced underlines (underlining a number, using an index code): drop the markup, keep the text;
 /// - English-style decimals "0.6" become "0,6" (a dot followed by exactly 3 digits is a thousands separator and is kept).
@@ -114,10 +114,34 @@ String tidyAiText(String raw, Set<String> glossary) => raw
     .replaceAllMapped(RegExp(r'\[\[([a-z0-9_]+)\|([^\]]*)\]\]'), (m) => glossary.contains(m.group(1)) ? m.group(0)! : m.group(2)!)
     .replaceAllMapped(RegExp(r'(?<![\d.])(\d+)\.(\d{1,2})(?![\d.])'), (m) => '${m.group(1)},${m.group(2)}');
 
-PlanOptions? _parse(String raw) {
+String _stripCodeFences(String raw) {
+  var s = raw.trim();
+  if (s.startsWith('```')) {
+    final firstNewline = s.indexOf('\n');
+    if (firstNewline != -1) s = s.substring(firstNewline + 1);
+    if (s.endsWith('```')) s = s.substring(0, s.length - 3);
+  }
+  return s.trim();
+}
+
+Object? _tidyJsonValues(Object? value, Set<String> glossary) {
+  if (value is String) {
+    return tidyAiText(value, glossary);
+  } else if (value is Map) {
+    return {for (final e in value.entries) e.key: _tidyJsonValues(e.value, glossary)};
+  } else if (value is List) {
+    return [for (final item in value) _tidyJsonValues(item, glossary)];
+  }
+  return value;
+}
+
+PlanOptions? _parse(String raw, Set<String> glossary) {
   try {
-    final json = jsonDecode(raw);
-    return json is Map<String, dynamic> ? PlanOptions.fromJson(json) : null;
+    final clean = _stripCodeFences(raw);
+    final decoded = jsonDecode(clean);
+    if (decoded is! Map<String, dynamic>) return null;
+    final tidied = _tidyJsonValues(decoded, glossary) as Map<String, dynamic>;
+    return PlanOptions.fromJson(tidied);
   } on FormatException {
     return null;
   }
