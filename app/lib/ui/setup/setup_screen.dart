@@ -15,6 +15,7 @@ import '../map/geocoder.dart';
 import '../map/map_config.dart';
 import '../theme/tokens.dart';
 import '../widgets/glass.dart';
+import '../widgets/responsive.dart';
 import 'field_rect.dart';
 import 'field_polygon.dart';
 import 'field_polygon_editor.dart';
@@ -228,6 +229,8 @@ class _PickFieldStepState extends ConsumerState<_PickFieldStep> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final pad = MediaQuery.paddingOf(context);
+    // Wide screens: the map stays full width, the panels over it keep the readable column width.
+    final side = sideInset(context);
     final rect = _rect, polygon = _polygon;
     final area = _area;
     final odd = area != null && (area < _smallM2 || area > _largeM2);
@@ -296,8 +299,8 @@ class _PickFieldStepState extends ConsumerState<_PickFieldStep> {
           ),
         // Text and address search box on top, over glass.
         Positioned(
-          left: AppSpace.gutter,
-          right: AppSpace.gutter,
+          left: side,
+          right: side,
           top: pad.top + 8,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -358,13 +361,13 @@ class _PickFieldStepState extends ConsumerState<_PickFieldStep> {
           ),
         ),
         Positioned(
-          right: AppSpace.gutter,
+          right: side,
           bottom: pad.bottom + 200,
           child: CircleIconButton(icon: Icons.my_location_rounded, tooltip: l.myLocation, onTap: _locate),
         ),
         Positioned(
-          left: AppSpace.gutter,
-          right: AppSpace.gutter,
+          left: side,
+          right: side,
           bottom: pad.bottom + 12,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -500,8 +503,9 @@ class _StepPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final pad = MediaQuery.paddingOf(context);
+    final side = sideInset(context);
     return ListView(
-      padding: EdgeInsets.fromLTRB(AppSpace.gutter, pad.top + 24, AppSpace.gutter, pad.bottom + 24),
+      padding: EdgeInsets.fromLTRB(side, pad.top + 24, side, pad.bottom + 24),
       children: [
         header,
         const SizedBox(height: 20),
