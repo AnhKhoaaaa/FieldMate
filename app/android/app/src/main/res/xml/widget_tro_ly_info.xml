@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Three sizes (§7.3, field photo style): default 4×2, shrinks to 2×2, stretches to 4×3. updatePeriodMillis = 0: the widget only redraws when
+     the app, background work or an FCM message tells it to. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="110dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="0"
+    android:initialLayout="@layout/widget_tro_ly"
+    android:previewLayout="@layout/widget_tro_ly"
+    android:description="@string/widget_description"
+    android:widgetCategory="home_screen" />

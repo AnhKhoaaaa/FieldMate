@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trợ lý mùa vụ · bản web dự phòng</title>
+<!--
+  Web fallback for the demo (idea doc §11.1). Only reads data/snapshots.json exported by the app
+  (contracts/web-snapshot.schema.json) and draws it: never computes tasks, alerts or wording itself (hard rules 1 and 6).
+  No CDN or external fonts, so it works offline.
+  Preview: from the repo root run `python -m http.server 8000`, open http://localhost:8000/web-fallback/
+-->
+<style>
+  :root {
+    --bg: #f3f5f1; --panel: #ffffff; --ink: #1d261f; --muted: #5b675e; --line: #d5dcd4;
+    --brand: #2c6a3d; --brand-ink: #ffffff; --event: #b45309;
+    --ok: #2c6a3d; --watch: #a16207; --act: #b91c1c; --nodata: #6b7280;
+    --lock-bg: linear-gradient(160deg, #1f3b2a, #0f1f16 70%);
+    --home-bg: linear-gradient(170deg, #cfe3d3, #e9efe2 60%, #f4efe0);
+    --card: rgba(255, 255, 255, 0.92); --card-ink: #1d261f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111612; --panel: #1a211c; --ink: #e6ece6; --muted: #a3b0a6; --line: #2e3a31;
+      --brand: #7cc58f; --brand-ink: #0d1a11; --event: #f59e0b;
+      --home-bg: linear-gradient(170deg, #20352a, #1a241d 60%, #2a261b);
+      --card: rgba(28, 36, 30, 0.94); --card-ink: #e6ece6;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+  header { max-width: 980px; margin: 0 auto; padding: 16px 16px 8px; }
+  h1 { font-size: 1.2rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: .9rem; margin: 0; }
+  .note {
+    margin: 10px 0 0; padding: 8px 12px; border-radius: 8px; font-size: .9rem;
+    background: color-mix(in srgb, var(--watch) 14%, transparent); border: 1px solid color-mix(in srgb, var(--watch) 40%, transparent);
+  }
+  .controls {
+    max-width: 980px; margin: 0 auto; padding: 8px 16px 12px;
+    display: grid; gap: 10px;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button, input[type="date"] {
+    font: inherit; font-size: .95rem; padding: 8px 12px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer;
+  }
+  button.primary { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+  button:disabled { opacity: .45; cursor: default; }
+  .daylabel { font-weight: 600; margin-left: auto; }
+  .event-tag { color: var(--event); font-weight: 600; }
+  .track { position: relative; padding-bottom: 10px; }
+  input[type="range"] { width: 100%; accent-color: var(--brand); margin: 0; }
+  .marks { position: absolute; left: 8px; right: 8px; bottom: 0; height: 8px; pointer-events: none; }
+  .mark { position: absolute; width: 3px; height: 8px; margin-left: -1px; background: var(--event); border-radius: 2px; }
+
+  main {
+    max-width: 980px; margin: 0 auto; padding: 8px 16px 32px;
+    display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); justify-items: center;
+  }
+  figure { margin: 0; width: 100%; max-width: 360px; }
+  figcaption { color: var(--muted); font-size: .85rem; text-align: center; margin-top: 8px; }
+  .phone {
+    position: relative; width: 100%; aspect-ratio: 9 / 18.5; border-radius: 34px; overflow: hidden;
+    border: 10px solid #111; box-shadow: 0 10px 30px rgba(0,0,0,.18);
+  }
+  .statusbar { display: flex; justify-content: space-between; padding: 8px 18px 0; font-size: .75rem; }
+
+  .lock { background: var(--lock-bg); color: #f2f6f2; display: flex; flex-direction: column; }
+  .clock { text-align: center; margin-top: 18px; }
+  .clock .time { font-size: 3.4rem; font-weight: 300; line-height: 1; }
+  .clock .date { font-size: .95rem; opacity: .85; margin-top: 4px; }
+  .notifs { flex: 1; overflow-y: auto; padding: 16px 10px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .notif { background: var(--card); color: var(--card-ink); border-radius: 16px; padding: 10px 12px; }
+  .notif .meta { display: flex; justify-content: space-between; font-size: .72rem; color: var(--muted); margin-bottom: 2px; }
+  .notif .kind { font-weight: 600; }
+  .notif.urgent .kind { color: var(--act); }
+  .notif.decision .kind, .notif.remind .kind { color: var(--watch); }
+  .notif .title { font-weight: 650; font-size: .92rem; }
+  .notif .body { white-space: pre-line; font-size: .86rem; margin-top: 2px; }
+  .notif .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .notif .actions button { font-size: .78rem; padding: 5px 9px; border-radius: 14px; cursor: default; }
+  .empty { text-align: center; opacity: .75; font-size: .9rem; margin-top: 24px; }
+
+  .home { background: var(--home-bg); color: var(--ink); }
+  .widget {
+    margin: 26px 12px 0; padding: 14px; border-radius: 22px; background: var(--card); color: var(--card-ink);
+    box-shadow: 0 4px 14px rgba(0,0,0,.08); display: grid; gap: 6px;
+  }
+  .widget .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .widget .wtitle { font-weight: 650; font-size: .95rem; }
+  .pill { font-size: .75rem; font-weight: 650; padding: 3px 9px; border-radius: 999px; color: #fff; white-space: nowrap; }
+  .bar { height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 22%, transparent); overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: var(--brand); }
+  .ptext { font-size: .78rem; color: var(--muted); }
+  .task { font-weight: 650; font-size: 1.02rem; margin-top: 4px; }
+  .hint { font-size: .84rem; color: var(--muted); }
+  .wactions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; }
+  .wactions button { font-size: .82rem; padding: 6px 10px; border-radius: 14px; cursor: default; }
+  .updated { font-size: .72rem; color: var(--muted); }
+  .apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 28px 22px; }
+  .apps span { aspect-ratio: 1; border-radius: 14px; background: rgba(255,255,255,.45); }
+  .error { max-width: 980px; margin: 24px auto; padding: 16px; border-radius: 10px; background: var(--panel); border: 1px solid var(--act); }
+  code { font-size: .9em; }
+  @media (max-width: 420px) { .daylabel { margin-left: 0; width: 100%; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Trợ lý mùa vụ · bản web dự phòng</h1>
+  <p class="sub">Màn hình khóa và widget của từng ngày giả lập, đọc từ dữ liệu app xuất sẵn. Nút trên màn hình chỉ để xem.</p>
+  <p class="note" id="note" hidden></p>
+</header>
+
+<section class="controls" aria-label="Chọn ngày giả lập" id="controls" hidden>
+  <div class="row">
+    <button id="first" title="Ngày đầu của gói">⏮ Ngày đầu</button>
+    <button id="prev" title="Ngày trước (phím ←)">◀ Ngày trước</button>
+    <input type="date" id="date" aria-label="Ngày giả lập">
+    <button id="next" title="Ngày sau (phím →)">Ngày sau ▶</button>
+    <button id="nextEvent" class="primary" title="Tới ngày sự kiện kế (phím N)">Tới sự kiện kế ⏭</button>
+    <span class="daylabel" id="daylabel" aria-live="polite"></span>
+  </div>
+  <div class="track">
+    <input type="range" id="slider" min="0" value="0" aria-label="Thanh ngày">
+    <div class="marks" id="marks" aria-hidden="true"></div>
+  </div>
+</section>
+
+<main id="screens" hidden>
+  <figure>
+    <div class="phone lock">
+      <div class="statusbar"><span id="lockBarTime"></span><span>4G ▮▮▮</span></div>
+      <div class="clock"><div class="time" id="lockTime"></div><div class="date" id="lockDate"></div></div>
+      <div class="notifs" id="notifs"></div>
+    </div>
+    <figcaption>Màn hình khóa: thông báo của ngày đang chọn</figcaption>
+  </figure>
+  <figure>
+    <div class="phone home">
+      <div class="statusbar"><span id="homeBarTime"></span><span>4G ▮▮▮</span></div>
+      <div class="widget" id="widget">
+        <div class="top"><span class="wtitle" id="wTitle"></span><span class="pill" id="wStatus"></span></div>
+        <div class="bar"><span id="wBar"></span></div>
+        <div class="ptext" id="wProgress"></div>
+        <div class="task" id="wTask"></div>
+        <div class="hint" id="wHint"></div>
+        <div class="wactions"><button id="wAction" disabled></button><span class="updated" id="wUpdated"></span></div>
+      </div>
+      <div class="apps" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <figcaption>Màn hình chính: widget 4×2</figcaption>
+  </figure>
+</main>
+
+<div class="error" id="error" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var KIND = { brief: 'Bản tin sáng', urgent: 'Khẩn', decision: 'Mốc quyết định', remind: 'Nhắc lại', pinned: 'Ghim' };
+  var ORDER = { pinned: 0, urgent: 1, decision: 2, remind: 3, brief: 4 };
+  var STATUS_COLOR = { ok: 'var(--ok)', watch: 'var(--watch)', act: 'var(--act)', noData: 'var(--nodata)' };
+  var WEEKDAY = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
+  var data = null, index = 0, events = [];
+
+  function parseDate(iso) { var p = iso.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+  function hm(at) { return at ? String(Number(at.slice(11, 13))) + ':' + at.slice(14, 16) : null; }
+
+  function showError(msg) {
+    var box = $('error');
+    box.hidden = false;
+    box.textContent = '';
+    var p1 = document.createElement('p'); p1.textContent = msg; box.appendChild(p1);
+    var p2 = document.createElement('p');
+    p2.textContent = 'Mở trang qua máy chủ, không mở thẳng file: ở gốc repo chạy "python -m http.server 8000" rồi vào http://localhost:8000/web-fallback/. Chưa có data/snapshots.json thì xuất từ app: trong app/ chạy "flutter test test/web_export_test.dart --dart-define=XUAT_WEB=../web-fallback/data".';
+    box.appendChild(p2);
+  }
+
+  function renderNotifs(day) {
+    var list = $('notifs');
+    list.textContent = '';
+    var items = day.notifications.slice().sort(function (a, b) { return ORDER[a.kind] - ORDER[b.kind]; });
+    if (!items.length) {
+      var e = document.createElement('p'); e.className = 'empty'; e.textContent = 'Không có thông báo';
+      list.appendChild(e);
+      return;
+    }
+    items.forEach(function (n) {
+      var card = document.createElement('article');
+      card.className = 'notif ' + n.kind;
+      var meta = document.createElement('div'); meta.className = 'meta';
+      var k = document.createElement('span'); k.className = 'kind'; k.textContent = 'Trợ lý mùa vụ · ' + (KIND[n.kind] || n.kind);
+      var t = document.createElement('span'); t.textContent = hm(n.at) || 'bây giờ';
+      meta.appendChild(k); meta.appendChild(t);
+      var title = document.createElement('div'); title.className = 'title'; title.textContent = n.title;
+      var body = document.createElement('div'); body.className = 'body'; body.textContent = n.body;
+      card.appendChild(meta); card.appendChild(title); card.appendChild(body);
+      if (n.actions.length) {
+        var acts = document.createElement('div'); acts.className = 'actions';
+        n.actions.forEach(function (a) {
+          var b = document.createElement('button'); b.type = 'button'; b.textContent = a.label;
+          b.title = 'Chỉ để xem: bản web không ghi lựa chọn';
+          acts.appendChild(b);
+        });
+        card.appendChild(acts);
+      }
+      list.appendChild(card);
+    });
+  }
+
+  function renderWidget(day) {
+    var w = day.widget;
+    $('wTitle').textContent = w.title;
+    $('wStatus').textContent = w.status_text;
+    $('wStatus').style.background = STATUS_COLOR[w.status] || 'var(--nodata)';
+    $('wBar').style.width = Math.max(0, Math.min(100, w.progress)) + '%';
+    $('wProgress').textContent = w.progress_text;
+    $('wTask').textContent = w.task;
+    $('wHint').textContent = w.task_hint;
+    $('wHint').hidden = !w.task_hint;
+    $('wAction').textContent = w.action_label;
+    $('wAction').hidden = !w.action_label;
+    $('wUpdated').textContent = w.updated;
+  }
+
+  function go(i) {
+    index = Math.max(0, Math.min(data.days.length - 1, i));
+    var day = data.days[index];
+    var d = parseDate(day.date);
+    var brief = day.notifications.filter(function (n) { return n.kind === 'brief'; })[0];
+    var clock = (brief && hm(brief.at)) || '5:30';
+    $('lockTime').textContent = clock;
+    $('lockBarTime').textContent = clock;
+    $('homeBarTime').textContent = clock;
+    $('lockDate').textContent = WEEKDAY[d.getDay()] + ', ' + d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear();
+    renderNotifs(day);
+    renderWidget(day);
+
+    $('slider').value = String(index);
+    $('date').value = day.date;
+    var isEvent = events.indexOf(day.date) >= 0;
+    $('daylabel').textContent = '';
+    $('daylabel').appendChild(document.createTextNode('Ngày ' + (index + 1) + '/' + data.days.length));
+    if (isEvent) {
+      var tag = document.createElement('span'); tag.className = 'event-tag'; tag.textContent = ' · ngày sự kiện';
+      $('daylabel').appendChild(tag);
+    }
+    $('first').disabled = $('prev').disabled = index === 0;
+    $('next').disabled = index === data.days.length - 1;
+    $('nextEvent').disabled = nextEventIndex() < 0;
+    if (history.replaceState) history.replaceState(null, '', '#' + day.date);
+  }
+
+  function nextEventIndex() {
+    var cur = data.days[index].date;
+    for (var i = 0; i < events.length; i++) {
+      if (events[i] > cur) {
+        var j = indexOfDate(events[i]);
+        if (j >= 0) return j;
+      }
+    }
+    return -1;
+  }
+
+  function indexOfDate(iso) {
+    for (var i = 0; i < data.days.length; i++) if (data.days[i].date === iso) return i;
+    return -1;
+  }
+
+  function init(d) {
+    if (!d || !Array.isArray(d.days) || !d.days.length) throw new Error('Dữ liệu không có ngày nào.');
+    data = d;
+    events = (d.event_days || []).slice().sort();
+    if (d._note) { $('note').hidden = false; $('note').textContent = d._note; }
+    $('slider').max = String(d.days.length - 1);
+    $('date').min = d.start; $('date').max = d.end;
+    var marks = $('marks');
+    var span = Math.max(1, d.days.length - 1);
+    events.forEach(function (iso) {
+      var j = indexOfDate(iso);
+      if (j < 0) return;
+      var m = document.createElement('span'); m.className = 'mark'; m.style.left = (j / span * 100) + '%';
+      m.title = iso; marks.appendChild(m);
+    });
+    $('controls').hidden = false;
+    $('screens').hidden = false;
+
+    $('first').onclick = function () { go(0); };
+    $('prev').onclick = function () { go(index - 1); };
+    $('next').onclick = function () { go(index + 1); };
+    $('nextEvent').onclick = function () { var j = nextEventIndex(); if (j >= 0) go(j); };
+    $('slider').oninput = function () { go(Number(this.value)); };
+    $('date').onchange = function () { var j = indexOfDate(this.value); if (j >= 0) go(j); else go(index); };
+    document.addEventListener('keydown', function (e) {
+      if (e.target && e.target.tagName === 'INPUT' && e.target.type === 'date') return;
+      if (e.key === 'ArrowLeft') go(index - 1);
+      else if (e.key === 'ArrowRight') go(index + 1);
+      else if (e.key === 'n' || e.key === 'N') $('nextEvent').click();
+    });
+    var start = indexOfDate(decodeURIComponent(location.hash.slice(1)));
+    go(start >= 0 ? start : 0);
+  }
+
+  fetch('data/snapshots.json', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('Không đọc được data/snapshots.json (HTTP ' + r.status + ').'); return r.json(); })
+    .then(init)
+    .catch(function (e) { showError(e && e.message ? e.message : String(e)); });
+})();
+</script>
+</body>
+</html>
