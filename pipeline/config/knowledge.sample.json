@@ -1,0 +1,72 @@
+{
+  "_note": "Ngưỡng mẫu để pipeline chạy được trước khi có kho tri thức thật. Mọi số [chưa xác minh]. Khi knowledge/crops/<cây>.json có số có nguồn, pipeline đọc ở đó thay cho file này.",
+  "crops": {
+    "lua": {
+      "base_temp_c": 10,
+      "base_temp_source": "[chưa xác minh]",
+      "kc_by_day": [
+        {
+          "from_day": 0,
+          "kc": 1.05
+        },
+        {
+          "from_day": 40,
+          "kc": 1.2
+        },
+        {
+          "from_day": 75,
+          "kc": 0.9
+        }
+      ],
+      "kc_source": "FAO-56 bảng 12, lúa [chưa xác minh giá trị và mốc ngày cho ĐBSCL]",
+      "heat_threshold_c": 35,
+      "heat_threshold_source": "[chưa xác minh]",
+      "stages": [
+        {
+          "id": "nay_mam",
+          "from_day": 0
+        },
+        {
+          "id": "de_nhanh",
+          "from_day": 10
+        },
+        {
+          "id": "lam_dong",
+          "from_day": 40
+        },
+        {
+          "id": "tro_bong",
+          "from_day": 60
+        },
+        {
+          "id": "chin",
+          "from_day": 75
+        }
+      ],
+      "stages_source": "Giống bản trong app/assets/knowledge/catalog.json [chưa xác minh]",
+      "stages_gdd": [
+        {
+          "id": "nay_mam",
+          "from_gdd": 0
+        },
+        {
+          "id": "de_nhanh",
+          "from_gdd": 170
+        },
+        {
+          "id": "lam_dong",
+          "from_gdd": 680
+        },
+        {
+          "id": "tro_bong",
+          "from_gdd": 1020
+        },
+        {
+          "id": "chin",
+          "from_gdd": 1275
+        }
+      ],
+      "stages_gdd_source": "Ước theo lịch ngày mẫu ở trên nhân với khoảng 17 °C·ngày mỗi ngày (nhiệt trung bình ĐBSCL 27 °C trừ nền 10 °C) [chưa xác minh; cần số của giống lúa thật]"
+    }
+  }
+}
