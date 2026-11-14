@@ -1,0 +1,636 @@
+{
+  "schema_version": "0.1.1",
+  "field_id": "thua-mau",
+  "date": "2019-11-18",
+  "_note": "Ngưỡng nông học: stages, stages_gdd là tham số nhóm, chưa có nguồn (knowledge/crops/lua.json). Ngưỡng vệ tinh, sổ đất, thửa nhỏ lấy từ pipeline/config/rules.sample.json [chưa xác minh].",
+  "data_as_of": {
+    "nasa_power": "2019-11-18",
+    "nasa_smap": "2019-11-18",
+    "nasa_hls": "2019-11-12",
+    "nasa_opera_rtc": "2019-11-15",
+    "nasa_ecostress": "2019-01-13"
+  },
+  "season": {
+    "crop": "lua",
+    "season_name": "Lúa Thu Đông",
+    "sow_date": "2019-10-03",
+    "expected_length_days": 95,
+    "day_in_season": 46,
+    "sow_date_source": "satellite",
+    "stage": "lam_dong"
+  },
+  "indices": {
+    "sow_date_estimate": {
+      "value": "2019-10-03",
+      "unit": "ngày",
+      "confidence": {
+        "level": "vua",
+        "reason": "đoán từ ngày vệ tinh thấy ruộng có nước đầu vụ"
+      },
+      "sources": [
+        "NASA HLS",
+        "NASA OPERA RTC-S1"
+      ]
+    },
+    "rain_10d": {
+      "value": 18,
+      "unit": "mm",
+      "confidence": {
+        "level": "cao",
+        "reason": "so với 10 năm trước"
+      },
+      "sources": [
+        "NASA POWER PRECTOTCORR"
+      ],
+      "normal": 43
+    },
+    "rain_onset": {
+      "value": "2019-05-02",
+      "unit": "ngày",
+      "confidence": {
+        "level": "vua",
+        "reason": "mưa trên 5 mm và 10 ngày sau tổng trên 50 mm; mọi năm (10 năm) thường vào mùa mưa khoảng ngày 13/5"
+      },
+      "sources": [
+        "NASA POWER PRECTOTCORR"
+      ]
+    },
+    "rain_onset_lag_days": {
+      "value": -11,
+      "unit": "ngày",
+      "confidence": {
+        "level": "vua",
+        "reason": "mọi năm (10 năm) thường vào mùa mưa khoảng ngày 13/5; số dương là mưa đến muộn"
+      },
+      "sources": [
+        "NASA POWER PRECTOTCORR"
+      ]
+    },
+    "rain_onset_15d_prob": {
+      "value": null,
+      "unit": "%",
+      "confidence": {
+        "level": "vua",
+        "reason": "năm nay đã vào mùa mưa"
+      },
+      "sources": [
+        "NASA POWER PRECTOTCORR"
+      ]
+    },
+    "rh2m": {
+      "value": 84,
+      "unit": "%",
+      "confidence": {
+        "level": "vua",
+        "reason": "số đo chung cho cả vùng, không riêng ruộng nhà mình"
+      },
+      "sources": [
+        "NASA POWER RH2M"
+      ]
+    },
+    "soil_moisture_anomaly": {
+      "value": -8,
+      "unit": "%",
+      "confidence": {
+        "level": "thap",
+        "reason": "so với 4 năm trước; vệ tinh đo ẩm đất theo ô rộng 9 km, là độ ẩm đất của cả vùng, không đo riêng ruộng nhà mình"
+      },
+      "sources": [
+        "NASA SMAP SPL4SMGP"
+      ]
+    },
+    "gdd": {
+      "value": 821,
+      "unit": "°C·ngày",
+      "confidence": {
+        "level": "vua",
+        "reason": "số đo chung cho cả vùng, không riêng ruộng nhà mình"
+      },
+      "sources": [
+        "NASA POWER T2M"
+      ]
+    },
+    "water_deficit_7d": {
+      "value": 8,
+      "unit": "mm",
+      "confidence": {
+        "level": "vua",
+        "reason": "ước tính từ nắng, nhiệt và mưa của cả vùng; chưa có ảnh nhiệt trời quang"
+      },
+      "sources": [
+        "NASA POWER T2M",
+        "NASA POWER PRECTOTCORR"
+      ]
+    },
+    "heat_days_35c": {
+      "value": 0,
+      "unit": "ngày",
+      "confidence": {
+        "level": "vua",
+        "reason": "số đo chung cho cả vùng, không riêng ruộng nhà mình"
+      },
+      "sources": [
+        "NASA POWER T2M_MAX"
+      ],
+      "normal": 0
+    },
+    "stage_by_heat": {
+      "value": "lam_dong",
+      "unit": "giai đoạn",
+      "confidence": {
+        "level": "vua",
+        "reason": "đoán theo nhiệt độ của cả vùng, chưa đối chiếu ảnh vệ tinh"
+      },
+      "sources": [
+        "NASA POWER T2M"
+      ]
+    },
+    "progress_lag_days": {
+      "value": 1,
+      "unit": "ngày",
+      "confidence": {
+        "level": "vua",
+        "reason": "so với nhiệt độ 10 năm trước của cả vùng"
+      },
+      "sources": [
+        "NASA POWER T2M"
+      ]
+    },
+    "upland_water_stress": {
+      "value": null,
+      "unit": "chỉ số 0–1",
+      "confidence": {
+        "level": "vua",
+        "reason": "ruộng đang trồng lúa nước; ảnh nhiệt chủ yếu đo mặt nước nên không dùng cho lúa"
+      },
+      "sources": [
+        "NASA ECOSTRESS ESI"
+      ]
+    },
+    "consecutive_rice_seasons": {
+      "value": 8,
+      "unit": "vụ",
+      "confidence": {
+        "level": "vua",
+        "reason": "đếm từ ảnh vệ tinh các năm trước; từ 7/2016"
+      },
+      "sources": [
+        "NASA HLSS30_VI.020 NDVI + NASA HLSL30_VI.020 NDVI",
+        "NASA OPERA RTC-S1 VH",
+        "NASA HLSS30_VI.020 EVI + NASA HLSL30_VI.020 EVI + NASA HLSS30_VI.020 NDMI + NASA HLSL30_VI.020 NDMI"
+      ]
+    },
+    "fallow_days_per_year": {
+      "value": 87,
+      "unit": "ngày",
+      "confidence": {
+        "level": "vua",
+        "reason": "trung bình 3 năm gần nhất; đếm từ ảnh vệ tinh các năm trước"
+      },
+      "sources": [
+        "NASA HLSS30_VI.020 NDVI + NASA HLSL30_VI.020 NDVI",
+        "NASA OPERA RTC-S1 VH",
+        "NASA HLSS30_VI.020 EVI + NASA HLSL30_VI.020 EVI + NASA HLSS30_VI.020 NDMI + NASA HLSL30_VI.020 NDMI"
+      ]
+    },
+    "cash_crop_seasons_5y": {
+      "value": 0,
+      "unit": "vụ",
+      "confidence": {
+        "level": "vua",
+        "reason": "đếm từ ảnh vệ tinh các năm trước; từ 7/2016"
+      },
+      "sources": [
+        "NASA HLSS30_VI.020 NDVI + NASA HLSL30_VI.020 NDVI",
+        "NASA OPERA RTC-S1 VH",
+        "NASA HLSS30_VI.020 EVI + NASA HLSL30_VI.020 EVI + NASA HLSS30_VI.020 NDMI + NASA HLSL30_VI.020 NDMI"
+      ]
+    },
+    "soil_rest_status": {
+      "value": "nghi_du",
+      "unit": "mức",
+      "confidence": {
+        "level": "vua",
+        "reason": "xếp theo số vụ lúa liền nhau và số ngày ruộng nghỉ; đếm từ ảnh vệ tinh các năm trước"
+      },
+      "sources": [
+        "NASA HLSS30_VI.020 NDVI + NASA HLSL30_VI.020 NDVI",
+        "NASA OPERA RTC-S1 VH",
+        "NASA HLSS30_VI.020 EVI + NASA HLSL30_VI.020 EVI + NASA HLSS30_VI.020 NDMI + NASA HLSL30_VI.020 NDMI"
+      ]
+    },
+    "measure_scope": {
+      "value": "cum_ruong",
+      "unit": "phạm vi",
+      "confidence": {
+        "level": "vua",
+        "reason": "thửa 0,27 ha, nhỏ hơn 0,5 ha nên lấy số của cả cụm ruộng xung quanh"
+      },
+      "sources": []
+    },
+    "field_water": {
+      "value": null,
+      "unit": "",
+      "confidence": {
+        "level": "thap",
+        "reason": "ảnh vệ tinh trời quang ngày 12/11/2019 thấy lúa đã giao tán, không nhìn được nước dưới lá"
+      },
+      "sources": [
+        "NASA HLS"
+      ]
+    },
+    "flood_frequency": {
+      "value": 0.0,
+      "unit": "",
+      "confidence": {
+        "level": "thap",
+        "reason": "0 trong 3 mùa lũ (2016–2018) ruộng ngập lúc không có vụ lúa, đếm từ ảnh vệ tinh; cách đếm ngập ngoài vụ chưa được kiểm"
+      },
+      "sources": [
+        "NASA HLS",
+        "NASA OPERA RTC-S1"
+      ]
+    },
+    "ndvi": {
+      "value": 0.9,
+      "unit": "",
+      "confidence": {
+        "level": "vua",
+        "reason": "ảnh vệ tinh trời quang ngày 12/11/2019"
+      },
+      "sources": [
+        "NASA HLSS30_VI.020 NDVI + NASA HLSL30_VI.020 NDVI"
+      ],
+      "normal": 0.89
+    },
+    "neighbor_flooded_pct": {
+      "value": 0,
+      "unit": "%",
+      "confidence": {
+        "level": "vua",
+        "reason": "ảnh trời quang ngày 12/11/2019, trong vòng 400 m quanh ruộng"
+      },
+      "sources": [
+        "NASA HLS EVI + NDMI"
+      ]
+    },
+    "crop_group": {
+      "value": "lua",
+      "unit": "nhóm cây",
+      "confidence": {
+        "level": "cao",
+        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên, cả ảnh thường và ảnh xuyên mây cùng thấy; đất trũng hơn ruộng xung quanh, hợp với lúa"
+      },
+      "sources": [
+        "NASA HLS",
+        "NASA OPERA RTC-S1"
+      ]
+    },
+    "peer_same_crop_pct": {
+      "value": 80,
+      "unit": "%",
+      "confidence": {
+        "level": "vua",
+        "reason": "355 trên 444 ruộng có vụ gần đây trong vòng 500 m đang trồng lúa; 307 ruộng nữa chưa rõ trồng gì"
+      },
+      "sources": [
+        "NASA HLS NDVI + NDMI"
+      ]
+    },
+    "peer_ndvi_gap": {
+      "value": -0.02,
+      "unit": "độ xanh",
+      "confidence": {
+        "level": "vua",
+        "reason": "so với 19 ruộng lúa gieo cùng đợt trong vòng 500 m, ảnh trời quang ngày 17/11/2019"
+      },
+      "sources": [
+        "NASA HLS NDVI + NDMI"
+      ]
+    }
+  },
+  "disease_risk": [
+    {
+      "disease": "bac_la",
+      "level": "theo_doi",
+      "days_in_condition": 0,
+      "forecast_days_in_condition": 0,
+      "confidence": {
+        "level": "thap",
+        "reason": "mới dựa vào mùa hay gặp bệnh này, trời chưa thuận cho bệnh"
+      }
+    }
+  ],
+  "season_events": [
+    {
+      "type": "water_down",
+      "date": "2018-11-08",
+      "confidence": {
+        "level": "thap",
+        "reason": "vệ tinh thấy rút nước khỏi ruộng trong khoảng 8/10/2018 – 8/11/2018; hai lượt chụp cách xa nên ngày có thể lệch"
+      },
+      "sources": [
+        "NASA HLS",
+        "NASA OPERA RTC-S1"
+      ]
+    },
+    {
+      "type": "flooded",
+      "date": "2019-01-25",
+      "confidence": {
+        "level": "vua",
+        "reason": "radar vệ tinh thấy mặt ruộng có nước"
+      },
+      "sources": [
+        "NASA OPERA RTC-S1"
+      ]
+    },
+    {
+      "type": "harvest",
+      "date": "2019-01-25",
+      "confidence": {
+        "level": "vua",
+        "reason": "ảnh vệ tinh thấy ruộng trống lại sau vụ"
+      },
+      "sources": [
+        "NASA HLS",
+        "NASA OPERA RTC-S1"
+      ]
+    },
+    {
+      "type": "green_up",
+      "date": "2019-02-15",
+      "confidence": {
+        "level": "vua",
+        "reason": "ảnh vệ tinh thấy cây xanh lên"
+      },
+      "sources": [
+        "NASA HLS",
+        "NASA OPERA RTC-S1"
+      ]
+    },
+    {
+      "type": "flooded",
+      "date": "2019-05-11",
+      "confidence": {
+        "level": "vua",
+        "reason": "ảnh vệ tinh trời quang thấy ruộng có nước"
+      },
+      "sources": [
+        "NASA HLS"
+      ]
+    },
+    {
+      "type": "harvest",
+      "date": "2019-05-11",
+      "confidence": {
+        "level": "vua",
+        "reason": "ảnh vệ tinh thấy ruộng trống lại sau vụ"
+      },
+      "sources": [
+        "NASA HLS",
+        "NASA OPERA RTC-S1"
+      ]
+    },
+    {
+      "type": "water_down",
+      "date": "2019-05-25",
+      "confidence": {
+        "level": "vua",
+        "reason": "vệ tinh thấy rút nước khỏi ruộng trong khoảng 11/5/2019 – 25/5/2019"
+      },
+      "sources": [
+        "NASA HLS",
+        "NASA OPERA RTC-S1"
+      ]
+    },
+    {
+      "type": "green_up",
+      "date": "2019-06-15",
+      "confidence": {
+        "level": "vua",
+        "reason": "ảnh vệ tinh thấy cây xanh lên"
+      },
+      "sources": [
+        "NASA HLS",
+        "NASA OPERA RTC-S1"
+      ]
+    },
+    {
+      "type": "harvest",
+      "date": "2019-09-16",
+      "confidence": {
+        "level": "vua",
+        "reason": "ảnh vệ tinh thấy ruộng trống lại sau vụ"
+      },
+      "sources": [
+        "NASA HLS",
+        "NASA OPERA RTC-S1"
+      ]
+    },
+    {
+      "type": "flooded",
+      "date": "2019-10-03",
+      "confidence": {
+        "level": "vua",
+        "reason": "ảnh vệ tinh trời quang thấy ruộng có nước"
+      },
+      "sources": [
+        "NASA HLS"
+      ]
+    },
+    {
+      "type": "water_down",
+      "date": "2019-10-22",
+      "confidence": {
+        "level": "vua",
+        "reason": "vệ tinh thấy rút nước khỏi ruộng trong khoảng 16/10/2019 – 22/10/2019"
+      },
+      "sources": [
+        "NASA OPERA RTC-S1"
+      ]
+    },
+    {
+      "type": "green_up",
+      "date": "2019-11-12",
+      "confidence": {
+        "level": "vua",
+        "reason": "ảnh vệ tinh thấy cây xanh lên"
+      },
+      "sources": [
+        "NASA HLS",
+        "NASA OPERA RTC-S1"
+      ]
+    }
+  ],
+  "weekly_series": [
+    {
+      "week": 1,
+      "rain_mm": 68,
+      "rain_normal_mm": 52,
+      "gdd": 124,
+      "gdd_normal": 120,
+      "ndvi": 0.52,
+      "ndvi_normal": 0.69
+    },
+    {
+      "week": 2,
+      "rain_mm": 27,
+      "rain_normal_mm": 60,
+      "gdd": 249,
+      "gdd_normal": 242,
+      "ndvi": null,
+      "ndvi_normal": 0.75
+    },
+    {
+      "week": 3,
+      "rain_mm": 40,
+      "rain_normal_mm": 61,
+      "gdd": 375,
+      "gdd_normal": 363,
+      "ndvi": null,
+      "ndvi_normal": 0.82
+    },
+    {
+      "week": 4,
+      "rain_mm": 36,
+      "rain_normal_mm": 44,
+      "gdd": 500,
+      "gdd_normal": 484,
+      "ndvi": null,
+      "ndvi_normal": null
+    },
+    {
+      "week": 5,
+      "rain_mm": 74,
+      "rain_normal_mm": 47,
+      "gdd": 621,
+      "gdd_normal": 604,
+      "ndvi": null,
+      "ndvi_normal": null
+    },
+    {
+      "week": 6,
+      "rain_mm": 32,
+      "rain_normal_mm": 44,
+      "gdd": 736,
+      "gdd_normal": 725,
+      "ndvi": 0.9,
+      "ndvi_normal": null
+    },
+    {
+      "week": 7,
+      "rain_mm": 9,
+      "rain_normal_mm": 16,
+      "gdd": 821,
+      "gdd_normal": 811,
+      "ndvi": null,
+      "ndvi_normal": null
+    }
+  ],
+  "season_history": [
+    {
+      "label": "TĐ 2016",
+      "crop": "lua",
+      "confidence": {
+        "level": "vua",
+        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên, nhưng mây che quãng giữa nên không rõ cây xanh lên lúc nào; đất trũng hơn ruộng xung quanh, hợp với lúa"
+      }
+    },
+    {
+      "label": "ĐX 2017",
+      "crop": "lua",
+      "confidence": {
+        "level": "vua",
+        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên, nhưng mây che quãng giữa nên không rõ cây xanh lên lúc nào; vụ dài bất thường, có thể là hai vụ liền nhau bị mây che; đất trũng hơn ruộng xung quanh, hợp với lúa"
+      }
+    },
+    {
+      "label": "HT 2017",
+      "crop": "lua",
+      "confidence": {
+        "level": "vua",
+        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên; đất trũng hơn ruộng xung quanh, hợp với lúa"
+      }
+    },
+    {
+      "label": "TĐ 2017",
+      "crop": "lua",
+      "confidence": {
+        "level": "vua",
+        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên; vụ dài bất thường, có thể là hai vụ liền nhau bị mây che; đất trũng hơn ruộng xung quanh, hợp với lúa"
+      }
+    },
+    {
+      "label": "HT 2018",
+      "crop": "lua",
+      "confidence": {
+        "level": "vua",
+        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên; vụ dài bất thường, có thể là hai vụ liền nhau bị mây che; đất trũng hơn ruộng xung quanh, hợp với lúa"
+      }
+    },
+    {
+      "label": "ĐX 2019",
+      "crop": "lua",
+      "confidence": {
+        "level": "vua",
+        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên; đất trũng hơn ruộng xung quanh, hợp với lúa"
+      }
+    },
+    {
+      "label": "HT 2019",
+      "crop": "lua",
+      "confidence": {
+        "level": "cao",
+        "reason": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên, cả ảnh thường và ảnh xuyên mây cùng thấy; đất trũng hơn ruộng xung quanh, hợp với lúa"
+      }
+    }
+  ],
+  "forecast": {
+    "issued": "2019-11-18",
+    "simulated_from_observations": true,
+    "source": "NASA POWER cộng sai số (mô phỏng dự báo, mục 11.1)",
+    "days": [
+      {
+        "date": "2019-11-19",
+        "rain_mm": 1.2,
+        "t_min": 25.9,
+        "t_max": 28.8,
+        "t_mean": 27.0,
+        "rh_mean": 83.4
+      },
+      {
+        "date": "2019-11-20",
+        "rain_mm": 2.7,
+        "t_min": 24.2,
+        "t_max": 27.1,
+        "t_mean": 25.4,
+        "rh_mean": 80.0
+      },
+      {
+        "date": "2019-11-21",
+        "rain_mm": 1.6,
+        "t_min": 26.4,
+        "t_max": 29.9,
+        "t_mean": 28.0,
+        "rh_mean": 82.4
+      },
+      {
+        "date": "2019-11-22",
+        "rain_mm": 2.9,
+        "t_min": 27.1,
+        "t_max": 30.7,
+        "t_mean": 28.6,
+        "rh_mean": 75.3
+      },
+      {
+        "date": "2019-11-23",
+        "rain_mm": 1.4,
+        "t_min": 26.0,
+        "t_max": 30.0,
+        "t_mean": 27.7,
+        "rh_mean": 67.1
+      }
+    ]
+  }
+}

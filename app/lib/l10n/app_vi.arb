@@ -1,0 +1,1095 @@
+{
+  "@@locale": "vi",
+  "appTitle": "FieldMate",
+  "fieldName": "Ruộng nhà mình",
+  "statusOk": "Ổn",
+  "statusWatch": "Cần để ý",
+  "statusAct": "Làm ngay",
+  "statusNoData": "Chưa có số liệu",
+  "dayInSeason": "ngày {day}/{length}",
+  "@dayInSeason": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "todayTasks": "Việc hôm nay",
+  "noTasks": "Hôm nay chưa có việc gấp.",
+  "chooseBeforeStart": "Chọn cách làm trước khi bắt đầu. Vệ tinh sẽ tự kiểm.",
+  "chosen": "đã chọn",
+  "diseaseTitle": "Bệnh cây",
+  "noDiseaseRisk": "Hôm nay không có nguy cơ bệnh đáng lo.",
+  "diseaseDays": "{days} ngày liền thời tiết thuận cho bệnh",
+  "@diseaseDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "riskPrepare": "Chuẩn bị",
+  "riskUrgent": "Khẩn",
+  "normalValue": "mọi năm {value}",
+  "@normalValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "confidenceUnknown": "chưa rõ",
+  "confidenceLine": "Chắc cỡ nào: {level} ({reason})",
+  "@confidenceLine": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "dataAsOf": "Số liệu tính đến ngày {date}",
+  "@dataAsOf": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "whatToDo": "Cần làm",
+  "fieldCheckLabel": "Ra đồng xem",
+  "noDataYet": "Chưa tải được số liệu. Mở lại app khi có sóng.",
+  "firstDataPending": "Đang đọc ảnh vệ tinh ruộng của bạn. Lần đầu mất khoảng 1–2 giờ vì phải xem lại ảnh 5 năm. Có số liệu, app sẽ báo.",
+  "loadError": "Không đọc được số liệu: {error}",
+  "@loadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "sampleDataNote": "Đang dùng số liệu mẫu, chưa phải số đo thật.",
+  "notifBriefTitle": "Bản tin sáng {date}",
+  "@notifBriefTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifStatusLine": "Ruộng: {crop} {stage}, ngày {day}/{length}.",
+  "@notifStatusLine": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "stage": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      },
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetSowOn": "Gieo {date}",
+  "@widgetSowOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetHarvestAbout": "Gặt ~{date}",
+  "@widgetHarvestAbout": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetWeatherCell": "{date} {tmin}–{tmax}°",
+  "@widgetWeatherCell": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "tmin": {
+        "type": "String"
+      },
+      "tmax": {
+        "type": "String"
+      }
+    }
+  },
+  "notifWithLevel": "{title} · {level}",
+  "@notifWithLevel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSubText": "{season} · ngày {day}/{length}",
+  "@notifSubText": {
+    "placeholders": {
+      "season": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      },
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "notifWeatherLine": "Trời: {days} ngày tới mưa khoảng {rain} mm, {tmin}–{tmax} °C.",
+  "@notifWeatherLine": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "rain": {
+        "type": "String"
+      },
+      "tmin": {
+        "type": "String"
+      },
+      "tmax": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMore": "{line} · thêm {count} mục",
+  "@notifMore": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifFallowLine": "Ruộng đang nghỉ giữa hai vụ.",
+  "notifTaskLine": "Hôm nay: {task}.",
+  "@notifTaskLine": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "notifNoTask": "Hôm nay chưa có việc gấp.",
+  "notifDiseaseLine": "Bệnh: dễ bị {names} tuần này.",
+  "@notifDiseaseLine": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "notifChosenLine": "Đã chọn: {option}. Vệ tinh sẽ tự kiểm.",
+  "@notifChosenLine": {
+    "placeholders": {
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "notifUrgentTaskTitle": "Làm ngay · {task}",
+  "@notifUrgentTaskTitle": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "notifUrgentDiseaseTitle": "Làm ngay · Dễ bị {name}",
+  "@notifUrgentDiseaseTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDecisionTitle": "Đã đến lúc chọn cách làm vụ tới",
+  "notifDecisionBody": "Còn khoảng {days} ngày là gặt.",
+  "@notifDecisionBody": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "notifDecisionAction": "Xem 3 cách",
+  "notifPinnedTitle": "Mặn dự báo tại cống gần ruộng: {value} phần ngàn",
+  "@notifPinnedTitle": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPinnedBody": "Cập nhật mỗi ngày trong mùa mặn.",
+  "channelBrief": "Bản tin sáng",
+  "channelUrgent": "Cảnh báo khẩn",
+  "channelDecision": "Mốc quyết định",
+  "channelPinned": "Theo dõi mùa nguy hiểm",
+  "widgetFallow": "Ruộng nghỉ giữa vụ",
+  "widgetDecision": "Chọn cách làm vụ tới",
+  "widgetUpdatedAt": "Cập nhật lúc {time}",
+  "@widgetUpdatedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetStale": "Chưa cập nhật được, mở app khi có sóng",
+  "notifRemindTitle": "Nhắc lại: {task}",
+  "@notifRemindTitle": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "notifRemindBody": "Việc này đã báo {days} ngày, vệ tinh chưa thấy dấu hiệu đã làm.",
+  "@notifRemindBody": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "channelRemind": "Nhắc lại việc",
+  "tabToday": "Hôm nay",
+  "tabFlow": "Sơ đồ vụ",
+  "tabStatus": "Tình trạng cây",
+  "tabStatusShort": "Cây",
+  "tabSoil": "Sổ đất",
+  "back": "Quay lại",
+  "close": "Đóng",
+  "next": "Tiếp",
+  "later": "Để sau",
+  "today": "Hôm nay",
+  "fieldWithArea": "{name} · {ha} ha",
+  "@fieldWithArea": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "ha": {
+        "type": "String"
+      }
+    }
+  },
+  "dayLabel": "ngày {date}",
+  "@dayLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dayUnit": "ngày",
+  "mm": "{value} mm",
+  "@mm": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "daysN": "{value} ngày",
+  "@daysN": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "percent": "{value}%",
+  "@percent": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "perMille": "{value} phần ngàn",
+  "@perMille": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonsN": "{value} vụ",
+  "@seasonsN": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "noNumber": "Chưa có số",
+  "noNumberYet": "Chưa có số. Nhóm dữ liệu đang làm phần này.",
+  "riskWatch": "Theo dõi",
+  "riskLow": "Thấp",
+  "confLevelHigh": "cao",
+  "confLevelMedium": "vừa",
+  "confLevelLow": "thấp",
+  "confShort": "chắc: {level}",
+  "@confShort": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "howSure": "Chắc cỡ nào",
+  "reason": "Lý do",
+  "why": "Vì sao?",
+  "fallowNow": "Ruộng đang nghỉ giữa hai vụ",
+  "sowOn": "gieo {date}",
+  "@sowOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "harvestAround": "gặt khoảng {date}",
+  "@harvestAround": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherNextDays": "Thời tiết mấy ngày tới",
+  "forecastIssued": "dự báo ra {date}",
+  "@forecastIssued": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "rainMm": "{value} mm",
+  "@rainMm": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "humidityMax": "ẩm {value}%",
+  "@humidityMax": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "nightLow": "đêm {value}°",
+  "@nightLow": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "tempRange": "{low}–{high}°",
+  "@tempRange": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "rain10d": "Mưa 10 ngày",
+  "waterDeficit7d": "Thiếu nước 7 ngày",
+  "hotDays35": "Ngày nóng trên 35 °C",
+  "noTasksLong": "Hôm nay chưa có việc gấp. App sẽ báo trong bản tin sáng khi có việc.",
+  "diseaseLikely": "Dễ bị {name}",
+  "@diseaseLikely": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "diseaseWatching": "Đang theo dõi: {names}",
+  "@diseaseWatching": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "satelliteChecked": "Vệ tinh vừa kiểm",
+  "checkOfTask": "Kiểm việc: {task}",
+  "@checkOfTask": {
+    "placeholders": {
+      "task": {
+        "type": "String"
+      }
+    }
+  },
+  "dataAsOfParts": "Số liệu tính đến: thời tiết {weather}, ảnh vệ tinh {satellite}",
+  "@dataAsOfParts": {
+    "placeholders": {
+      "weather": {
+        "type": "String"
+      },
+      "satellite": {
+        "type": "String"
+      }
+    }
+  },
+  "checkDoneSure": "Đã làm (chắc): vệ tinh thấy dấu hiệu đúng cách đã chọn",
+  "checkDoneBySatellite": "Đã làm (theo vệ tinh): vệ tinh thấy dấu hiệu đã làm",
+  "checkOtherOption": "Vệ tinh thấy dấu hiệu của một cách khác",
+  "checkNotMatched": "Ảnh đã phủ đủ ngày mà chưa thấy dấu hiệu",
+  "checkSkipSure": "Không làm, vệ tinh cũng không thấy dấu hiệu",
+  "checkUnclear": "Chưa rõ",
+  "checkPending": "Chưa kiểm được: ảnh vệ tinh chưa tới",
+  "checkUncheckable": "Việc này vệ tinh không kiểm trực tiếp được",
+  "eventFlooded": "Vệ tinh thấy ruộng ngập nước",
+  "eventGreenUp": "Vệ tinh thấy ruộng xanh lên",
+  "eventWaterUp": "Vệ tinh thấy mặt nước tăng",
+  "eventWaterDown": "Vệ tinh thấy mặt nước giảm",
+  "eventHarvested": "Vệ tinh thấy ruộng đã gặt",
+  "signWaterUp": "mặt nước tăng",
+  "signWaterDown": "mặt nước giảm",
+  "signOther": "dấu hiệu trên ảnh",
+  "satelliteChecks": "vệ tinh kiểm: {sign}",
+  "@satelliteChecks": {
+    "placeholders": {
+      "sign": {
+        "type": "String"
+      }
+    }
+  },
+  "taskCard": "Thẻ việc",
+  "alertCard": "Thẻ cảnh báo",
+  "diseaseCard": "Thẻ bệnh",
+  "taskNotToday": "Hôm nay app không đề xuất việc này.",
+  "chooseHow": "Chọn cách làm",
+  "chooseHowHint": "Chọn trước khi bắt đầu làm. Không phải quay lại bấm \"Đã làm\": vệ tinh tự kiểm.",
+  "callExtensionNoNumber": "Gọi khuyến nông · chưa có số của xã",
+  "whyAppWarns": "Vì sao app báo",
+  "diseaseForecastDays": "Dự báo {days} ngày tới trời còn thuận cho bệnh",
+  "@diseaseForecastDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "diseaseBulletin": "Cục Bảo vệ thực vật báo bệnh này đang có ở tỉnh mình (bản tin ngày {date})",
+  "@diseaseBulletin": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "diseaseSeasonOnly": "Vụ này lúa hay gặp bệnh này; trời chưa thuận cho bệnh",
+  "diseaseRiskTag": "nguy cơ bệnh",
+  "diseaseWhat": "Bệnh này là gì",
+  "diseaseLook": "Nhìn thế nào",
+  "diseaseNow": "Nên làm ngay",
+  "diseaseIfSeen": "Nếu đã thấy bệnh",
+  "waitingPhoto": "Chờ ảnh bệnh có giấy phép",
+  "flowNoSeason": "Chưa biết ngày gieo của vụ này, nên chưa vẽ được sơ đồ vụ.",
+  "legendDone": "đã làm",
+  "legendNow": "đang ở đây",
+  "legendNext": "sắp tới",
+  "legendDecision": "chọn vụ tới",
+  "stageWithSow": "Gieo · {stage}",
+  "@stageWithSow": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "doneOn": "xong · {date}",
+  "@doneOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "expectedOn": "dự kiến {date}",
+  "@expectedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "hereNow": "ĐANG Ở ĐÂY · ngày {day}/{length}",
+  "@hereNow": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "susceptible": "dễ nhiễm: {names}",
+  "@susceptible": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "noOptionChosen": "{date} · không chọn phương án",
+  "@noOptionChosen": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "chosenLine": "Đã chọn: {option}",
+  "@chosenLine": {
+    "placeholders": {
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "decisionNode": "Chọn cách làm vụ tới",
+  "decisionChosen": "Đã chọn cách {key}: {crop}",
+  "@decisionChosen": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "decisionOpenNow": "Đang mở · 3–4 tuần trước gặt",
+  "harvest": "Gặt",
+  "seeThreeWays": "Xem 3 cách",
+  "branchCaution": "cần chuẩn bị",
+  "branchLocked": "khóa",
+  "branchSuggested": "nên đổi",
+  "branchRestCrop": "nên nghỉ {crop}",
+  "@branchRestCrop": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "minFallow": "ruộng nghỉ ít nhất {days} ngày",
+  "@minFallow": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "branchesLegend": "Nét đứt: ruộng nghỉ · liền: vụ của cây · mờ: nhánh bị khóa hoặc không chọn",
+  "flowFootnote": "Việc sắp tới chỉ hiện khi đã có trong dự báo. Ngày dự kiến tính từ ngày gieo vệ tinh thấy.",
+  "progress": "Tiến độ",
+  "slowerThanPlan": "chậm hơn dự kiến",
+  "fasterThanPlan": "nhanh hơn dự kiến",
+  "onPlan": "đúng dự kiến",
+  "onTime": "Đúng",
+  "lagDays": "{value} ngày",
+  "@lagDays": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "greenness": "Độ xanh theo tuần",
+  "outOf10": "trên 10",
+  "rainByWeek": "Mưa theo tuần",
+  "weekN": "Tuần {week}",
+  "@weekN": {
+    "placeholders": {
+      "week": {
+        "type": "int"
+      }
+    }
+  },
+  "thisSeasonValue": "vụ này {value}",
+  "@thisSeasonValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "salinityForecast": "Mặn dự báo",
+  "diseaseRiskToday": "Nguy cơ bệnh hôm nay",
+  "diseaseBarHint": "Thanh dài theo số ngày liền thời tiết thuận cho bệnh. Màu theo mức: xanh nước theo dõi, vàng chuẩn bị, đỏ khẩn.",
+  "tasksInSeason": "Việc trong vụ",
+  "tasksReported": "Việc đã báo",
+  "tasksChosen": "Đã chọn cách làm",
+  "tasksChecked": "Vệ tinh đã kiểm",
+  "chartTapHint": "Chạm vào biểu đồ để xem số từng tuần.",
+  "backToField": "Về đúng thửa",
+  "soilBookTitle": "Sổ đất của thửa",
+  "soilBookIntro": "App tự lập từ ảnh vệ tinh từ 2015 tới nay. Không chấm điểm sức khỏe đất, vì vệ tinh không đo được chất trong đất.",
+  "riceInARow": "Lúa liền nhau",
+  "floodYears": "Ngập mùa lũ",
+  "ofYears": "số năm",
+  "soilLines": "Từng dòng",
+  "fallowPerYear": "Ngày nghỉ mỗi năm",
+  "cashCrops5y": "Cây màu 5 năm",
+  "strawBurning": "Đốt rơm",
+  "soilBase": "Nền đất",
+  "last15Seasons": "15 vụ gần nhất",
+  "srcIntensity": "cường độ canh tác",
+  "srcNdviRadar": "độ xanh và radar",
+  "srcSatellite": "ảnh vệ tinh",
+  "soilRulesNote": "Ngưỡng xếp 3 mức trạng thái đất chưa có nguồn [chưa xác minh].",
+  "planTitle": "3 cách làm",
+  "planFailed": "Chưa soạn được 3 cách làm. Mở lại sau.",
+  "planNotOpen": "Chưa tới mốc chọn cách làm vụ tới.",
+  "planRankedBy": "Xếp theo ưu tiên của bạn: {priority}.",
+  "@planRankedBy": {
+    "placeholders": {
+      "priority": {
+        "type": "String"
+      }
+    }
+  },
+  "planFromTemplate": "AI chưa dùng được, đây là mẫu câu soạn sẵn",
+  "optionTitle": "Cách {key}: {title}",
+  "@optionTitle": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "whyThis": "Vì sao nên làm",
+  "gains": "Được gì",
+  "soilGain": "Lợi để lại cho đất",
+  "risks": "Có thể gặp",
+  "prep": "Cần chuẩn bị",
+  "infoGaps": "App chưa biết chắc",
+  "fallowTitle": "Ruộng bỏ trống",
+  "fallowDays": "{days} ngày, từ gặt {from} tới gieo {to}",
+  "@fallowDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "fallowDaysOnly": "{days} ngày",
+  "@fallowDaysOnly": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "optionChosen": "Đã chọn cách này",
+  "chooseOption": "Chọn cách {key}",
+  "@chooseOption": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "optionSaved": "Đã lưu cách {key}. Vệ tinh sẽ kiểm ngày gieo.",
+  "@optionSaved": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "currentPractice": "cách đang làm",
+  "harvestShort": "gặt {date}",
+  "@harvestShort": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sowShort": "gieo {date}",
+  "@sowShort": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesChecked": "Code đã kiểm 6/6 luật",
+  "rulesPassed": "Đạt",
+  "rulesTapToSee": "AI soạn lời từ chỉ số. Bấm để xem 6 luật.",
+  "rulesExplain": "AI soạn lời, code kiểm. Sai thì AI soạn lại tối đa 2 lần, rồi dùng mẫu câu soạn sẵn.",
+  "rule1": "Cây đề xuất có trong kho cây",
+  "rule2": "Chuyển cây hợp lệ theo bảng chuyển đổi",
+  "rule3": "Ngày gieo, ngày gặt nằm trong thời vụ của cây",
+  "rule4": "Mọi con số khớp chỉ số code đã tính",
+  "rule5": "Cách A là cách đang làm",
+  "rule6": "Mỗi lý do gắn với một chỉ số, không có chữ khó",
+  "rollingPlanNote": "Chỉ vụ kế tiếp được chọn thật. Các vụ sau là tạm tính, tính lại ở mốc sau.",
+  "composing": "Đang soạn 3 cách làm",
+  "composingHint": "AI soạn từ số liệu của ruộng, code kiểm lại từng con số.",
+  "decisionNotYet": "Chưa tới lúc chọn cách làm vụ tới. Mốc mở khoảng {date}.",
+  "@decisionNotYet": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "decisionUnknown": "Chưa biết ngày gặt của vụ này, nên chưa có mốc chọn vụ tới.",
+  "prioritySafe": "An toàn là chính",
+  "prioritySafeSub": "ít rủi ro",
+  "priorityProfit": "Lời nhiều là chính",
+  "priorityProfitSub": "chịu rủi ro hơn",
+  "setupStep": "Bước {step}/{total} · {name}",
+  "@setupStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "setupPickName": "Chọn ruộng",
+  "setupPickTitle": "Ruộng tôi ở đây",
+  "setupLocating": "Đang tìm vị trí của điện thoại…",
+  "setupNoLocation": "Chưa lấy được vị trí. Lia bản đồ tới ruộng nhà mình rồi chạm vào ruộng.",
+  "setupTapField": "Chạm vào ruộng nhà mình để hiện khung.",
+  "setupDemoHint": "Demo: bản đồ mở ở thửa mẫu Trà Cú. Chạm vào ruộng để hiện khung. Số liệu demo luôn là của thửa mẫu.",
+  "demoSkipSetup": "Bỏ qua cài đặt (demo)",
+  "setupDragHint": "Kéo các nút tròn cho khung khớp bờ ruộng. Nút ↻ để xoay. Ruộng không vuông thì bấm \"Sửa từng góc\".",
+  "setupNoRect": "Chưa chọn ruộng",
+  "areaLine": "Khoảng {cong} công ({ha} ha)",
+  "@areaLine": {
+    "placeholders": {
+      "cong": {
+        "type": "String"
+      },
+      "ha": {
+        "type": "String"
+      }
+    }
+  },
+  "areaTooSmall": "Khung nhỏ hơn một ô ảnh vệ tinh. Xem lại đã đúng ruộng chưa.",
+  "areaTooLarge": "Khung lớn hơn 5 ha. Xem lại đã đúng ruộng chưa.",
+  "redraw": "Vẽ lại",
+  "setupPickDone": "Xong, đây là ruộng nhà tôi",
+  "myLocation": "Về vị trí của tôi",
+  "setupCropName": "Cây đang trồng",
+  "setupCropTitle": "Ruộng đang trồng {crop}, phải không?",
+  "@setupCropTitle": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "setupCropHint": "Một chạm để xác nhận. Không đúng thì app ghi lại là \"nông hộ báo\".",
+  "setupCropGuess": "Vệ tinh thấy ruộng ngập nước rồi xanh lên từ khoảng {date}. Có vẻ đang trồng {crop}.",
+  "@setupCropGuess": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "setupCropGuessNoDate": "Theo ảnh vệ tinh, có vẻ ruộng đang trồng {crop}.",
+  "@setupCropGuessNoDate": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "setupCropYes": "Đúng, ruộng {crop}",
+  "@setupCropYes": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "setupCropNo": "Không phải",
+  "setupCropUnknownTitle": "Chưa có ảnh vệ tinh của ruộng",
+  "setupCropUnknown": "App sẽ đoán cây đang trồng khi có ảnh, rồi hỏi lại bằng một chạm.",
+  "setupPriorityName": "Ưu tiên",
+  "setupPriorityTitle": "Nhà mình muốn làm theo kiểu nào?",
+  "setupPriorityHint": "App dùng để xếp 3 cách làm ở mỗi mốc chọn vụ tới.",
+  "setupHomeName": "Đưa trợ lý ra màn hình chính",
+  "setupHomeTitle": "Để báo mặn về, báo việc cần làm",
+  "setupHomeHint": "Không cần mở app vẫn biết việc chính: thông báo và ô trợ lý trên màn hình chính.",
+  "allowNotifications": "Cho phép gửi thông báo",
+  "allowNotificationsSub": "để báo việc mỗi sáng và báo khẩn",
+  "pinWidget": "Đưa ra màn hình chính",
+  "pinWidgetSub": "gắn ô trợ lý sau một lần bấm",
+  "setupFinish": "Xong",
+  "dataAsOfWeather": "Số liệu thời tiết tính đến {date}",
+  "@dataAsOfWeather": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTitle": "Cài đặt",
+  "bigText": "Chữ to",
+  "bigTextSub": "phóng to chữ cả app",
+  "on": "bật",
+  "off": "tắt",
+  "pickFieldAgain": "Chọn lại ruộng",
+  "waitingSoilData": "Đang chờ số: {items}.",
+  "@waitingSoilData": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "gddByWeek": "Nhiệt tích lũy theo tuần",
+  "unitGdd": "°C·ngày",
+  "unitMmWeek": "mm/tuần",
+  "labelThisSeason": "vụ này",
+  "labelNormal": "mọi năm",
+  "searchHint": "Tìm xã, ấp, địa chỉ…",
+  "searchButton": "Tìm",
+  "searchNoResult": "Không tìm thấy. Thử gõ tên xã kèm huyện, tỉnh.",
+  "searchError": "Chưa tìm được. Kiểm tra mạng rồi thử lại.",
+  "editCorners": "Sửa từng góc",
+  "setupPolygonHint": "Kéo từng góc cho khớp bờ. Kéo dấu + ở giữa cạnh để thêm góc, giữ lâu một góc để bỏ.",
+  "noForecast": "Chưa có bản dự báo mới.",
+  "noSatelliteNews": "Hai tuần qua vệ tinh chưa thấy gì mới trên ruộng.",
+  "pastHarvestDays": "quá ngày gặt dự kiến\n{days} ngày",
+  "@pastHarvestDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "harvestInDays": "còn khoảng {days} ngày\nnữa là gặt",
+  "@harvestInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "cropRice": "Lúa",
+  "cropBean": "Đậu xanh",
+  "cropCorn": "Bắp",
+  "cropFallowSeason": "Để trống",
+  "cropUplandSeason": "Cây màu",
+  "cropUnknownSeason": "Chưa rõ",
+  "seasonStripTip": "{label}: {crop}",
+  "@seasonStripTip": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "strawBurnedLegend": "Có đốt rơm",
+  "confLegendTitle": "Chấm cạnh số:",
+  "confLegendHigh": "chắc",
+  "confLegendMedium": "vừa",
+  "confLegendLow": "chưa chắc",
+  "cropOther": "Cây khác",
+  "setupPickCropTitle": "Ruộng đang trồng cây gì?",
+  "planCheckTitle": "Kiểm cách làm đã chọn: {crop}",
+  "@planCheckTitle": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "planMatchesRice": "Đúng như đã chọn: ảnh vệ tinh thấy ruộng ngập nước lúc gieo.",
+  "planMatchesUpland": "Đúng như đã chọn: ruộng không ngập, cây đã lên.",
+  "planDiffersRice": "Khác với đã chọn: ruộng không ngập mà cây đã lên, giống cây màu hơn lúa.",
+  "planDiffersUpland": "Khác với đã chọn: ảnh vệ tinh thấy ruộng ngập nước, giống làm lúa.",
+  "planNotSeen": "Đã qua ngày gieo dự kiến {date} mà ảnh vệ tinh chưa thấy ruộng được gieo.",
+  "@planNotSeen": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "peerTitle": "So với ruộng bên cạnh",
+  "peerWeaker": "Ruộng mình kém xanh hơn",
+  "peerStronger": "Ruộng mình xanh hơn",
+  "peerSame": "Xanh ngang ruộng bên cạnh",
+  "peerGap": "chênh {value} trên thang 10",
+  "@peerGap": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "peerShare": "{pct}% ruộng quanh đây cũng trồng {crop}",
+  "@peerShare": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "setupCropUplandHint": "Vệ tinh thấy ruộng không ngập nước mà cây đã lên, có vẻ là cây màu. Chọn cây đang trồng. App ghi lại là \"nông hộ báo\".",
+  "setupNotFieldTitle": "Chỗ này có phải ruộng nhà mình không?",
+  "setupNotFieldHint": "Ảnh vệ tinh thấy chỗ đã chọn không giống ruộng trồng lúa hay cây màu. Kiểm lại khung ruộng trên bản đồ.",
+  "setupCropFloodSince": "Vệ tinh thấy ruộng ngập nước rồi xanh lên từ khoảng {date}",
+  "@setupCropFloodSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "setupCropGreenSince": "Vệ tinh thấy cây xanh lên từ khoảng {date}",
+  "@setupCropGreenSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "setupSatelliteSaw": "Vệ tinh: {reason}.",
+  "@setupSatelliteSaw": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "setupPickCropHint": "App ghi lại là \"nông hộ báo\". Bản thử này mới tính cho ruộng lúa; cây khác sẽ có sau.",
+  "setupSowTitle": "Gieo khoảng tuần nào?",
+  "setupSowHint": "Ảnh vệ tinh chưa thấy rõ ngày gieo. Chọn khoảng gần đúng, app ghi là \"nông hộ báo\".",
+  "sowWithin2Weeks": "Trong 2 tuần qua",
+  "sow2to4Weeks": "2 tới 4 tuần trước",
+  "sow1to2Months": "1 tới 2 tháng trước",
+  "sowOver2Months": "Hơn 2 tháng trước",
+  "sowRange": "từ {from} tới {to}",
+  "@sowRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "sowBefore": "trước {date}",
+  "@sowBefore": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sowDontRemember": "Không nhớ, để vệ tinh tự tìm",
+  "reportedCropLine": "Cây: {crop} (nông hộ báo)",
+  "@reportedCropLine": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "reportedSowLine": "Gieo khoảng {date} (nông hộ báo)",
+  "@reportedSowLine": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "briefTimeLabel": "Giờ nhận bản tin sáng",
+  "briefTimeSub": "chạm để đổi giờ",
+  "demoPlay": "Chạy demo",
+  "demoPause": "Dừng demo",
+  "demoDate": "Ngày {day}/{month}/{year}",
+  "@demoDate": {
+    "placeholders": {
+      "day": {"type": "int"},
+      "month": {"type": "int"},
+      "year": {"type": "int"}
+    }
+  },
+  "demoEventDecision": "Chọn cách làm vụ tới",
+  "demoEventTask": "Việc cần làm: {names}",
+  "@demoEventTask": {
+    "placeholders": {
+      "names": {"type": "String"}
+    }
+  },
+  "demoEventDisease": "Bệnh khẩn: {names}",
+  "@demoEventDisease": {
+    "placeholders": {
+      "names": {"type": "String"}
+    }
+  },
+  "cancel": "Bỏ qua",
+  "ok": "Xong"
+}

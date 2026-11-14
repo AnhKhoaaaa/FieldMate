@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notification accent colors (§8.11), same as lib/platform/local_notifications.dart. -->
+    <color name="notif_accent">#FF5E8C3A</color>
+</resources>

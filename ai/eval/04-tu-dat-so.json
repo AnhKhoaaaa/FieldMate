@@ -1,0 +1,15 @@
+{
+  "mo_ta": "Luật 4: AI tự đặt số lời 30% không có trong số liệu.",
+  "goc": "contracts/plan-options.example.json",
+  "sua": [
+    {
+      "path": "options/1/benefits",
+      "value": [
+        "Lời thêm khoảng 30% so với cách A."
+      ]
+    }
+  ],
+  "phai_bat": [
+    "numbersMatch"
+  ]
+}

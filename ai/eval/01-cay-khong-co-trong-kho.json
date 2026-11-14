@@ -1,0 +1,13 @@
+{
+  "mo_ta": "Luật 1: AI đề xuất cây ngoài kho.",
+  "goc": "contracts/plan-options.example.json",
+  "sua": [
+    {
+      "path": "options/2/crop",
+      "value": "ca_phe"
+    }
+  ],
+  "phai_bat": [
+    "cropInCatalog"
+  ]
+}

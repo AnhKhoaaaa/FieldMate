@@ -1,0 +1,13 @@
+{
+  "mo_ta": "Luật 5: cách A đổi sang bắp.",
+  "goc": "contracts/plan-options.example.json",
+  "sua": [
+    {
+      "path": "options/0/crop",
+      "value": "bap"
+    }
+  ],
+  "phai_bat": [
+    "optionAIsCurrent"
+  ]
+}
