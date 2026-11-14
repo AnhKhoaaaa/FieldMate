@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.1.0",
+  "daily_schema_version": "0.1.0",
+  "_note": "File mẫu viết tay. Năm demo chưa chốt (mục 11.2 của tài liệu ý tưởng).",
+  "field_id": "thua-mau",
+  "start": "2026-08-27",
+  "end": "2027-08-26",
+  "days": 365,
+  "path": "fields/thua-mau/<YYYY-MM-DD>.json",
+  "data_source": "power",
+  "seasons": [
+    { "crop": "lua", "sow_date": "2026-08-27", "expected_length_days": 95 },
+    { "crop": "lua", "sow_date": "2026-12-15", "expected_length_days": 100 }
+  ],
+  "forecast_substitutes": [
+    {
+      "field": "forecast.rain_3d",
+      "method": "quan trắc cộng sai số",
+      "note": "Ví dụ: không tìm được bản dự báo mưa đã phát hành ở ngày đó, nên lấy mưa đo được 3 ngày sau rồi cộng sai số."
+    }
+  ]
+}

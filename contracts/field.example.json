@@ -1,0 +1,57 @@
+{
+  "schema_version": "0.1.1",
+  "field_id": "thua-mau",
+  "name": "Thửa mẫu",
+  "_note": "Thửa mẫu Trà Cú, xã Tân Sơn, Trà Vinh cũ (nay thuộc Vĩnh Long). Tâm thửa và 3 ô lưới đã khớp tâm điểm ảnh HLS, cả 3 đều là ruộng lúa trên chuỗi dữ liệu vệ tinh.",
+  "grid": {
+    "cell_size_m": 30,
+    "alignment": "Tâm điểm ảnh 30 m của HLS, lưới UTM 48N (EPSG:32648) của AppEEARS",
+    "cells": [
+      {
+        "lat": 9.72468,
+        "lon": 106.224903
+      },
+      {
+        "lat": 9.724679,
+        "lon": 106.225176
+      },
+      {
+        "lat": 9.724408,
+        "lon": 106.224902
+      }
+    ]
+  },
+  "boundary": {
+    "_note": "Khung bao các ô lưới 30 m của thửa. Nông hộ xác định ranh thửa trên bản đồ lúc cài đặt (các góc theo thứ tự đi quanh ruộng, 4 góc khung chữ nhật hoặc nhiều góc khi sửa từng góc).",
+    "corners": [
+      {
+        "lat": 9.724815,
+        "lon": 106.224765
+      },
+      {
+        "lat": 9.724815,
+        "lon": 106.225313
+      },
+      {
+        "lat": 9.724273,
+        "lon": 106.225313
+      },
+      {
+        "lat": 9.724273,
+        "lon": 106.224765
+      }
+    ]
+  },
+  "centroid": {
+    "lat": 9.7245,
+    "lon": 106.225
+  },
+  "area_ha": 0.27,
+  "farmer_reported": {
+    "_note": "Nông hộ báo lúc cài đặt (luật cứng 3): không ghi đè dữ liệu vệ tinh. crop_confirmed là cây vệ tinh đoán và nông hộ xác nhận, null nếu nông hộ chọn cây khác; reported_crop là cây nông hộ chọn (dau_xanh, bap, khac); sow_date chỉ có khi vệ tinh chưa rõ ngày gieo, pipeline chỉ dùng khi chưa thấy tín hiệu.",
+    "crop_confirmed": "lua",
+    "reported_crop": null,
+    "sow_date": null,
+    "priority": "an_toan"
+  }
+}

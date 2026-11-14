@@ -1,0 +1,149 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "daily-indices.schema.json",
+ "title": "File chỉ số hằng ngày của một thửa",
+ "description": "Pipeline xuất mỗi ngày một file; app chỉ đọc file này, không đọc dữ liệu thô. Chỉ số mới thì thêm khóa vào indices, không cần đổi schema_version. Đổi nghĩa một trường thì tăng schema_version.",
+ "type": "object",
+ "required": ["schema_version", "field_id", "date", "data_as_of", "indices"],
+ "properties": {
+  "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+  "field_id": { "type": "string" },
+  "date": { "type": "string", "format": "date", "description": "Ngày tính. Luật không nhìn trước: mọi số trong file chỉ dùng dữ liệu tới ngày này." },
+  "data_as_of": {
+   "type": "object",
+   "description": "Ngày số liệu mới nhất của từng nguồn, để app ghi 'số liệu tính đến ngày nào'.",
+   "additionalProperties": { "type": "string", "format": "date" }
+  },
+  "season": {
+   "type": "object",
+   "properties": {
+    "crop": { "enum": ["lua", "dau_xanh", "bap"] },
+    "season_name": { "type": "string" },
+    "sow_date": { "type": "string", "format": "date" },
+    "sow_date_source": { "enum": ["satellite", "farmer_reported"] },
+    "expected_length_days": { "type": "integer" },
+    "day_in_season": { "type": "integer" },
+    "stage": { "type": "string" }
+   }
+  },
+  "indices": {
+   "type": "object",
+   "description": "Mỗi chỉ số có đủ 3 trường: giá trị, đơn vị, độ tin cậy (luật cứng 4). progress_lag_days (ngày): số âm là cây chậm hơn dự kiến, số dương là nhanh hơn. Khóa sổ đất : consecutive_rice_seasons (vụ), flood_frequency (tỉ lệ 0–1), neighbor_flooded_pct (%), fallow_days_per_year (ngày), cash_crop_seasons_5y (vụ), straw_burn_count (lần trong 15 vụ gần nhất), soil_texture (chữ, ví dụ 'Đất sét nặng, hơi chua').",
+   "additionalProperties": { "$ref": "#/$defs/indicator" }
+  },
+  "weekly_series": {
+   "type": "array",
+   "description": "Chuỗi theo tuần của vụ, cho tab Tình trạng cây (mục 7.5). Chỉ có các tuần tới ngày tính. Khóa đang dùng: rain_mm, rain_normal_mm (mưa trong tuần), gdd, gdd_normal (nhiệt tích lũy từ ngày gieo tới cuối tuần), ndvi, ndvi_normal (độ xanh). Khóa _normal là trung bình cùng tuần các năm trước. Thiếu số thì null.",
+   "items": {
+    "type": "object",
+    "required": ["week"],
+    "properties": {
+     "week": { "type": "integer", "minimum": 1 }
+    },
+    "additionalProperties": { "type": ["number", "null"] }
+   }
+  },
+  "disease_risk": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["disease", "level", "confidence"],
+    "properties": {
+     "disease": { "type": "string", "description": "Mã bệnh trong knowledge/diseases" },
+     "level": { "enum": ["thap", "theo_doi", "chuan_bi", "khan"] },
+     "days_in_condition": { "type": "integer" },
+     "forecast_days_in_condition": { "type": "integer", "description": "Số ngày dự báo liền nhau còn thuận cho bệnh, từ ngày đầu của khối forecast. Chỉ có khi file có dự báo. ." },
+     "bulletin": {
+      "type": "object",
+      "description": "Bản tin BVTV của tỉnh đang báo bệnh này, ký tới ngày của file. .",
+      "required": ["issued", "url"],
+      "properties": { "issued": { "type": "string", "format": "date" }, "url": { "type": "string" } }
+     },
+     "confidence": { "$ref": "#/$defs/confidence" }
+    }
+   }
+  },
+  "season_events": {
+   "type": "array",
+   "description": "Mốc vụ vệ tinh phát hiện, dùng để tự kiểm phương án nông hộ đã chọn (mục 8.2).",
+   "items": {
+    "type": "object",
+    "required": ["type", "date", "confidence"],
+    "properties": {
+     "type": { "enum": ["flooded", "green_up", "water_up", "water_down", "harvest"] },
+     "date": { "type": "string", "format": "date" },
+     "confidence": { "$ref": "#/$defs/confidence" },
+     "sources": { "type": "array", "items": { "type": "string" } }
+    }
+   }
+  },
+  "season_history": {
+   "type": "array",
+   "description": "Các vụ gần nhất của thửa (tối đa 15), cũ trước mới sau, không gồm vụ đang làm. Cho dải 15 vụ ở tab Sổ đất (mục 3.1; mục 8.5 của tài liệu thiết kế). Nhóm cây từ nhận diện nhóm cây tầng 1 (pipeline/indices/crop_type.py); đốt rơm từ điểm cháy, chưa có thì bỏ khóa. gồm các giá trị: cay_mau, chua_ro và confidence.",
+   "items": {
+    "type": "object",
+    "required": ["crop"],
+    "properties": {
+     "label": { "type": "string", "description": "Tên vụ ngắn, ví dụ 'ĐX 2024'" },
+     "crop": { "enum": ["lua", "dau_xanh", "bap", "cay_mau", "bo_trong", "khac", "chua_ro"], "description": "bo_trong: ruộng để trống cả vụ; cay_mau: cây màu chưa tách được đậu hay bắp (vệ tinh tầng 1); khac: mía, cây lâu năm, mặt nước; chua_ro: vệ tinh chưa đủ dấu hiệu" },
+     "straw_burned": { "type": "boolean", "description": "Có đốt rơm sau vụ này không" },
+     "confidence": {
+      "type": "object",
+      "required": ["level", "reason"],
+      "properties": {
+       "level": { "enum": ["cao", "vua", "thap"] },
+       "reason": { "type": "string" }
+      },
+      "description": "Độ tin cậy của nhóm cây vụ này, lý do viết lời thường. ."
+     }
+    }
+   }
+  },
+  "forecast": {
+   "type": "object",
+   "properties": {
+    "issued": { "type": "string", "format": "date" },
+    "simulated_from_observations": { "type": "boolean", "description": "true khi gói demo dùng quan trắc cộng sai số thay cho dự báo lịch sử (mục 11.1)." },
+    "source": { "type": "string", "description": "Nguồn dự báo, ví dụ Open-Meteo. ." },
+    "days": {
+     "type": "array",
+     "description": "Mỗi ngày dự báo sau ngày phát hành. Thiếu số thì bỏ khóa. t_mean, rh_mean dùng để tính nguy cơ bệnh.",
+     "items": {
+      "type": "object",
+      "required": ["date"],
+      "properties": {
+       "date": { "type": "string", "format": "date" },
+       "rain_mm": { "type": "number" },
+       "rh_max": { "type": "number" },
+       "rh_mean": { "type": "number" },
+       "t_min": { "type": "number" },
+       "t_max": { "type": "number" },
+       "t_mean": { "type": "number" }
+      }
+     }
+    }
+   }
+  }
+ },
+ "$defs": {
+  "confidence": {
+   "type": "object",
+   "required": ["level", "reason"],
+   "properties": {
+    "level": { "enum": ["cao", "vua", "thap"] },
+    "reason": { "type": "string" }
+   }
+  },
+  "indicator": {
+   "type": "object",
+   "required": ["value", "unit", "confidence"],
+   "properties": {
+    "value": { "type": ["number", "boolean", "string", "null"] },
+    "unit": { "type": "string" },
+    "normal": { "type": ["number", "null"], "description": "Số mọi năm cùng lúc, nếu có" },
+    "confidence": { "$ref": "#/$defs/confidence" },
+    "sources": { "type": "array", "items": { "type": "string" } }
+   }
+  }
+ }
+}

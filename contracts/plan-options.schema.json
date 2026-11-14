@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "plan-options.schema.json",
+  "title": "3 cách làm cho vụ tới do AI soạn",
+  "description": "AI trả đúng định dạng này. Code kiểm theo 6 luật ở mục 4.4 của tài liệu ý tưởng trước khi hiện cho nông hộ. Chữ khó không tránh được thì viết [[mã_khái_niệm|chữ hiện ra]] để app gạch chân.",
+  "type": "object",
+  "required": ["schema_version", "field_id", "decision_date", "from_crop", "options"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "field_id": { "type": "string" },
+    "decision_date": { "type": "string", "format": "date" },
+    "from_crop": { "type": "string", "description": "Cây đang trồng" },
+    "next_season_name": { "type": "string" },
+    "options": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "$ref": "#/$defs/option" }
+    }
+  },
+  "$defs": {
+    "option": {
+      "type": "object",
+      "required": ["key", "is_current_practice", "crop", "title", "calendar", "evidence", "benefits", "risks", "info_gaps", "prep", "confidence"],
+      "properties": {
+        "key": { "enum": ["A", "B", "C"] },
+        "is_current_practice": { "type": "boolean", "description": "Chỉ cách A là true (mục 4.2)" },
+        "crop": { "type": "string", "description": "Mã cây trong kho cây" },
+        "title": { "type": "string", "description": "Strategy: tên cách làm" },
+        "calendar": {
+          "type": "object",
+          "description": "Fallow timing: lịch làm và khoảng ruộng bỏ trống",
+          "required": ["sow", "harvest", "fallow_days"],
+          "properties": {
+            "land_prep": { "type": "string", "format": "date" },
+            "sow": { "type": "string", "format": "date" },
+            "harvest": { "type": "string", "format": "date" },
+            "fallow_days": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "description": "Evidence: 2–3 dòng \"Vì sao nên làm\", mỗi dòng dựa trên đúng một chỉ số (mục 4.3)",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["index", "text"],
+            "properties": {
+              "index": { "type": "string", "description": "Mã chỉ số trong file chỉ số hằng ngày" },
+              "text": { "type": "string" }
+            }
+          }
+        },
+        "benefits": { "type": "array", "items": { "type": "string" }, "description": "Benefits: \"Được gì\"" },
+        "soil_benefit": { "type": "string", "description": "Lợi cho đất và lợi để lại cho vụ sau (mục 3.1)" },
+        "risks": { "type": "array", "items": { "type": "string" }, "description": "Risks: \"Có thể gặp\"" },
+        "info_gaps": { "type": "array", "items": { "type": "string" }, "description": "Information gaps: \"App chưa biết chắc\"" },
+        "prep": { "type": "array", "items": { "type": "string" }, "description": "\"Cần chuẩn bị\"" },
+        "confidence": {
+          "type": "object",
+          "required": ["level", "reason"],
+          "properties": {
+            "level": { "enum": ["cao", "vua", "thap"] },
+            "reason": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

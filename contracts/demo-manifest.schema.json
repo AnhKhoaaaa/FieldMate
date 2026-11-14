@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "demo-manifest.schema.json",
+  "title": "Mục lục gói demo 365 ngày",
+  "description": "Nằm ở gốc gói demo, cạnh thư mục fields/. Mỗi ngày của gói có một file theo daily-indices.schema.json ở đường dẫn ghi trong trường path (mục 11.1 của tài liệu ý tưởng).",
+  "type": "object",
+  "required": ["schema_version", "daily_schema_version", "field_id", "start", "end", "days", "path", "data_source", "seasons", "forecast_substitutes"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "daily_schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "schema_version của các file ngày trong gói"
+    },
+    "_note": { "type": "string" },
+    "field_id": { "type": "string" },
+    "start": { "type": "string", "format": "date" },
+    "end": { "type": "string", "format": "date" },
+    "days": { "type": "integer", "minimum": 1, "description": "Số file ngày, từ start tới end, mỗi ngày một file" },
+    "path": {
+      "type": "string",
+      "description": "Mẫu đường dẫn file ngày, tính từ gốc gói, ví dụ fields/thua-mau/<YYYY-MM-DD>.json"
+    },
+    "data_source": {
+      "enum": ["synthetic", "power"],
+      "description": "synthetic là dữ liệu giả, không dùng cho bài nộp"
+    },
+    "seasons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["crop", "sow_date", "expected_length_days"],
+        "properties": {
+          "crop": { "enum": ["lua", "dau_xanh", "bap"] },
+          "sow_date": { "type": "string", "format": "date" },
+          "expected_length_days": { "type": "integer" }
+        }
+      }
+    },
+    "forecast_substitutes": {
+      "type": "array",
+      "description": "Chỗ nào dùng quan trắc cộng sai số thay cho dự báo lịch sử (mục 11.1). Bài nộp phải ghi rõ các chỗ này.",
+      "items": {
+        "type": "object",
+        "required": ["field", "method"],
+        "properties": {
+          "field": { "type": "string", "description": "Trường trong file ngày, ví dụ forecast.rain_3d" },
+          "method": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

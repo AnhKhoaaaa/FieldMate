@@ -1,0 +1,57 @@
+{
+  "schema_version": "0.1.0",
+  "field_id": "thua-mau",
+  "start": "2026-10-01",
+  "end": "2026-10-01",
+  "data_source": "synthetic",
+  "now_rule": "Thông báo tính với now = 0:00 ngày D; widget ghi giờ cập nhật bằng giờ bản tin ngày D.",
+  "event_days": [
+    "2026-10-01"
+  ],
+  "days": [
+    {
+      "date": "2026-10-01",
+      "status": "watch",
+      "widget": {
+        "title": "Lúa · Làm đòng",
+        "progress": 36,
+        "progress_text": "ngày 35/95",
+        "status": "watch",
+        "status_text": "Cần để ý",
+        "task": "Cho nước vào ruộng",
+        "task_hint": "10 ngày qua mưa 12 mm, mọi năm cùng lúc khoảng 45 mm. Lúa đang cần ruộng có nước.",
+        "action_id": "chon|cho_nuoc|bom|2026-10-01",
+        "action_label": "Bơm hôm nay",
+        "open": "viec:cho_nuoc",
+        "alert": "",
+        "alert_open": "",
+        "alert_urgent": false,
+        "updated": "Cập nhật lúc 5:30"
+      },
+      "notifications": [
+        {
+          "kind": "brief",
+          "title": "Bản tin sáng 1/10 · Cần để ý",
+          "body": "Hôm nay: cho nước vào ruộng.\nRuộng: lúa làm đòng, ngày 35/95.\nSố liệu tính đến: thời tiết 30/9, ảnh vệ tinh 28/9",
+          "actions": [
+            {
+              "id": "chon|cho_nuoc|bom|2026-10-01",
+              "label": "Bơm nước vào hôm nay"
+            },
+            {
+              "id": "chon|cho_nuoc|cong|2026-10-01",
+              "label": "Chờ triều lên, mở cống lấy nước"
+            },
+            {
+              "id": "chon|cho_nuoc|khong|2026-10-01",
+              "label": "Không làm lần này"
+            }
+          ],
+          "at": "2026-10-01T05:30",
+          "payload": "viec:cho_nuoc"
+        }
+      ]
+    }
+  ],
+  "_note": "Sinh bằng app/test/web_export_test.dart (XUAT_MAU) từ file chỉ số mẫu ngày 1/10/2026. Không sửa tay."
+}

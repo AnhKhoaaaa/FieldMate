@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "web-snapshot.schema.json",
+  "title": "Bản chụp từng ngày demo cho bản web dự phòng",
+  "description": "App xuất từ gói demo bằng đúng bộ máy của app (compute, widgetSnapshot, planNotifications). Web chỉ đọc rồi vẽ, không tự tính (luật cứng 1 và 6). Nằm ở web-fallback/data/snapshots.json.",
+  "type": "object",
+  "required": ["schema_version", "field_id", "start", "end", "data_source", "now_rule", "event_days", "days"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "_note": { "type": "string" },
+    "field_id": { "type": "string" },
+    "start": { "type": "string", "format": "date" },
+    "end": { "type": "string", "format": "date" },
+    "data_source": { "enum": ["synthetic", "power"], "description": "Lấy từ manifest của gói demo" },
+    "now_rule": {
+      "type": "string",
+      "description": "Giờ dùng làm now khi xuất: thông báo tính với 0:00 ngày D (bản tin hẹn đúng giờ bản tin ngày D); widget ghi giờ cập nhật bằng giờ bản tin ngày D"
+    },
+    "event_days": {
+      "type": "array",
+      "description": "Ngày thanh tua tự dừng (lib/demo/event_days.dart)",
+      "items": { "type": "string", "format": "date" }
+    },
+    "days": { "type": "array", "items": { "$ref": "#/$defs/day" } }
+  },
+  "$defs": {
+    "day": {
+      "type": "object",
+      "required": ["date", "status", "widget", "notifications"],
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "status": { "enum": ["ok", "watch", "act", "noData"] },
+        "widget": {
+          "type": "object",
+          "description": "Đúng các khóa của WidgetKeys trong app/lib/platform/widget_snapshot.dart",
+          "required": ["title", "progress", "progress_text", "status", "status_text", "task", "task_hint", "action_id", "action_label", "open", "alert", "alert_open", "alert_urgent", "updated"],
+          "properties": {
+            "title": { "type": "string" },
+            "progress": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "progress_text": { "type": "string" },
+            "status": { "type": "string" },
+            "status_text": { "type": "string" },
+            "task": { "type": "string" },
+            "task_hint": { "type": "string" },
+            "action_id": { "type": "string" },
+            "action_label": { "type": "string" },
+            "open": { "type": "string" },
+            "alert": { "type": "string", "description": "Dòng cảnh báo bệnh (mức chuẩn bị, khẩn); rỗng khi không có" },
+            "alert_open": { "type": "string", "description": "Màn hình mở khi chạm dòng cảnh báo, dạng benh:<mã bệnh>; rỗng khi không có" },
+            "alert_urgent": { "type": "boolean", "description": "Cảnh báo ở mức khẩn" },
+            "updated": { "type": "string" }
+          }
+        },
+        "notifications": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kind", "title", "body", "actions", "at"],
+            "properties": {
+              "kind": { "enum": ["brief", "urgent", "decision", "remind", "pinned"] },
+              "title": { "type": "string" },
+              "body": { "type": "string" },
+              "actions": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "type": "object",
+                  "required": ["id", "label"],
+                  "properties": { "id": { "type": "string" }, "label": { "type": "string" } }
+                }
+              },
+              "at": {
+                "type": ["string", "null"],
+                "description": "Giờ hẹn gửi, dạng YYYY-MM-DDTHH:MM giờ máy; null là gửi ngay"
+              },
+              "payload": { "type": ["string", "null"], "description": "Màn hình mở khi chạm, ví dụ viec:cho_nuoc, moc" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

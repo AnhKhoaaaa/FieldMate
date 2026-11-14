@@ -1,0 +1,61 @@
+{
+  "schema_version": "0.1.0",
+  "field_id": "thua-mau",
+  "decision_date": "2026-11-10",
+  "from_crop": "lua",
+  "next_season_name": "Vụ Đông Xuân",
+  "_note": "File mẫu viết tay theo mục 4.2. Mọi số khớp với contracts/daily-indices.example.json và là minh họa.",
+  "options": [
+    {
+      "key": "A",
+      "is_current_practice": true,
+      "crop": "lua",
+      "title": "Lúa Đông Xuân như cũ",
+      "calendar": { "land_prep": "2026-12-01", "sow": "2026-12-25", "harvest": "2027-03-30", "fallow_days": 25 },
+      "evidence": [
+        { "index": "salinity_forecast_max", "text": "Mặn dự báo khoảng 0,6 phần ngàn, chưa tới mức hại lúa." },
+        { "index": "consecutive_rice_seasons", "text": "Ruộng đã làm lúa liền 9 vụ, quen làm, giống sẵn có." }
+      ],
+      "benefits": ["Không tốn thêm tiền giống mới, công làm đất như mọi năm."],
+      "soil_benefit": "Đất làm liên tục thêm một vụ.",
+      "risks": ["Nếu mặn về sớm hơn dự báo, lúa có thể bị hại lúc trổ bông.", "Đất đã làm lúa 3 vụ liên tục dễ sinh bệnh lùn xoắn lá, ngộ độc rơm rạ. Nên đổi sang trồng màu một vụ để cắt đứt mầm bệnh."],
+      "info_gaps": ["Dự báo mặn còn có thể đổi. App sẽ báo nếu đổi."],
+      "prep": ["Trữ sẵn nước ngọt trong mương trước tháng 2."],
+      "confidence": { "level": "vua", "reason": "dự báo mặn ra cách đây 5 ngày" }
+    },
+    {
+      "key": "B",
+      "is_current_practice": false,
+      "crop": "lua",
+      "title": "Lúa gieo sớm",
+      "calendar": { "land_prep": "2026-12-01", "sow": "2026-12-20", "harvest": "2027-03-22", "fallow_days": 20 },
+      "evidence": [
+        { "index": "rain_10d", "text": "10 ngày qua mưa 12 mm, mọi năm cùng lúc khoảng 45 mm." },
+        { "index": "progress_lag_days", "text": "Lúa vụ này chậm 2 ngày so với dự kiến, gieo sớm vụ tới để kịp lịch." }
+      ],
+      "benefits": ["Gặt sớm, tránh được đợt mặn cuối mùa khô."],
+      "soil_benefit": "Đất làm liên tục thêm một vụ, nghỉ ít hơn cách A 5 ngày.",
+      "risks": ["Ruộng chỉ nghỉ 20 ngày giữa hai vụ, mức ít nhất nên có."],
+      "info_gaps": ["Giống ngắn ngày nào hợp ruộng nhà mình. Nên hỏi cán bộ khuyến nông xã."],
+      "prep": ["Đặt giống trước khi gặt vụ này.", "Làm đất gấp ngay sau gặt."],
+      "confidence": { "level": "vua", "reason": "dựa trên mưa và tiến độ vụ này" }
+    },
+    {
+      "key": "C",
+      "is_current_practice": false,
+      "crop": "dau_xanh",
+      "title": "Trồng đậu xanh rồi quay lại lúa",
+      "calendar": { "land_prep": "2026-12-01", "sow": "2026-12-15", "harvest": "2027-02-23", "fallow_days": 15 },
+      "evidence": [
+        { "index": "consecutive_rice_seasons", "text": "Ruộng nhà mình làm lúa liền 9 vụ, đổi cây một vụ giúp đất được nghỉ." },
+        { "index": "neighbor_flooded_pct", "text": "Khoảng 55% ruộng quanh đây vẫn giữ nước, phải lên liếp cao." }
+      ],
+      "benefits": ["Tiết kiệm 50–65% nước so với lúa. Rễ đậu giữ lại 30–60 kg đạm mỗi héc-ta, bồi đạm tự nhiên cho vụ lúa sau.", "Cắt vòng rầy nâu của lúa."],
+      "soil_benefit": "Vụ lúa sau bớt được một phần phân đạm.",
+      "risks": ["Nước thấm qua bờ có thể làm úng rễ đậu."],
+      "info_gaps": ["Lượng đạm đậu để lại cho đất chưa có số đo ở vùng mình."],
+      "prep": ["Ruộng xung quanh còn giữ nước. Chọn giống chịu hạn tốt, lên luống cao, làm đất tơi xốp và làm cỏ kỹ lúc cây còn nhỏ.", "Giống đậu, công lên luống."],
+      "confidence": { "level": "thap", "reason": "hạ một mức vì ruộng xung quanh còn ngập nhiều" }
+    }
+  ]
+}

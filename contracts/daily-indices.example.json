@@ -1,0 +1,188 @@
+{
+  "schema_version": "0.1.1",
+  "field_id": "thua-mau",
+  "date": "2026-10-01",
+  "_note": "File mẫu viết tay. Mọi số là minh họa, chưa phải dữ liệu thật.",
+  "data_as_of": {
+    "nasa_power": "2026-09-30",
+    "gpm_imerg": "2026-09-30",
+    "smap_l4": "2026-09-27",
+    "hls": "2026-09-28",
+    "sentinel1_rtc": "2026-09-29",
+    "salinity_forecast": "2026-09-26"
+  },
+  "season": {
+    "crop": "lua",
+    "season_name": "Lúa Thu Đông",
+    "sow_date": "2026-08-27",
+    "sow_date_source": "satellite",
+    "expected_length_days": 95,
+    "day_in_season": 35,
+    "stage": "lam_dong"
+  },
+  "indices": {
+    "gdd": {
+      "value": 578,
+      "unit": "°C·ngày",
+      "normal": 590,
+      "confidence": { "level": "vua", "reason": "đo cho cả vùng, không riêng ruộng nhà mình" },
+      "sources": ["NASA POWER T2M"]
+    },
+    "progress_lag_days": {
+      "value": -2,
+      "unit": "ngày",
+      "confidence": { "level": "vua", "reason": "ngày gieo vệ tinh thấy rõ, nhiệt tích lũy tính theo cả vùng" },
+      "sources": ["NASA POWER T2M", "HLS NDVI"]
+    },
+    "water_deficit_7d": {
+      "value": 26,
+      "unit": "mm",
+      "confidence": { "level": "vua", "reason": "ước tính từ nắng, nhiệt và mưa của cả vùng; chưa có ảnh nhiệt trời quang" },
+      "sources": ["NASA POWER", "GPM IMERG"]
+    },
+    "rain_10d": {
+      "value": 12,
+      "unit": "mm",
+      "normal": 45,
+      "confidence": { "level": "cao", "reason": "số mưa vệ tinh đo cho ô rộng chừng 11 km quanh ruộng" },
+      "sources": ["GPM IMERG"]
+    },
+    "ndvi": {
+      "value": 0.61,
+      "unit": "",
+      "normal": 0.66,
+      "confidence": { "level": "thap", "reason": "ảnh vệ tinh bị mây che 3 lần liền" },
+      "sources": ["HLS", "MOD13Q1"]
+    },
+    "field_water": {
+      "value": false,
+      "unit": "",
+      "confidence": { "level": "vua", "reason": "ảnh thường bị mây, dùng vệ tinh nhìn xuyên mây" },
+      "sources": ["Sentinel-1 OPERA RTC-S1"]
+    },
+    "soil_moisture_anomaly": {
+      "value": -14,
+      "unit": "%",
+      "confidence": { "level": "vua", "reason": "đo cho cả vùng rộng chừng 9 km, không riêng ruộng nhà mình" },
+      "sources": ["SMAP SPL4SMGP"]
+    },
+    "salinity_forecast_max": {
+      "value": 0.6,
+      "unit": "g/l",
+      "confidence": { "level": "vua", "reason": "dự báo ra cách đây 5 ngày" },
+      "sources": ["SIWRR"]
+    },
+    "flood_frequency": {
+      "value": 0.1,
+      "unit": "",
+      "confidence": { "level": "vua", "reason": "1 trong 10 năm gần đây ruộng ngập ngoài ý muốn trong mùa lũ, đếm từ ảnh vệ tinh" },
+      "sources": ["HLS", "MOD13Q1", "Sentinel-1 OPERA RTC-S1"]
+    },
+    "neighbor_flooded_pct": {
+      "value": 55,
+      "unit": "%",
+      "confidence": { "level": "vua", "reason": "theo các năm trước cùng thời điểm, bán kính 400 m" },
+      "sources": ["Sentinel-1 OPERA RTC-S1", "HLS"]
+    },
+    "consecutive_rice_seasons": {
+      "value": 9,
+      "unit": "vụ",
+      "confidence": { "level": "vua", "reason": "đếm từ ảnh vệ tinh từ năm 2016" },
+      "sources": ["HLS", "MOD13Q1", "Sentinel-1 OPERA RTC-S1"]
+    },
+    "fallow_days_per_year": {
+      "value": 15,
+      "unit": "ngày",
+      "confidence": { "level": "vua", "reason": "đếm khoảng ruộng trống giữa các vụ trên ảnh vệ tinh từ năm 2016" },
+      "sources": ["HLS", "Sentinel-1 OPERA RTC-S1"]
+    },
+    "cash_crop_seasons_5y": {
+      "value": 0,
+      "unit": "vụ",
+      "confidence": { "level": "vua", "reason": "5 năm qua ảnh vệ tinh chưa thấy vụ nào khác lúa" },
+      "sources": ["HLS", "MOD13Q1"]
+    },
+    "straw_burn_count": {
+      "value": 4,
+      "unit": "lần",
+      "confidence": { "level": "vua", "reason": "vệ tinh thấy điểm cháy trên ruộng ngay sau gặt, có thể sót lần cháy nhỏ" },
+      "sources": ["FIRMS"]
+    },
+    "soil_texture": {
+      "value": "Đất sét nặng, hơi chua",
+      "unit": "",
+      "confidence": { "level": "thap", "reason": "ước tính cho cả vùng rộng chừng 250 m, không đo riêng ruộng nhà mình" },
+      "sources": ["SoilGrids"]
+    },
+    "heat_days_35c": {
+      "value": 0,
+      "unit": "ngày",
+      "normal": 1,
+      "confidence": { "level": "vua", "reason": "đo cho cả vùng, không riêng ruộng nhà mình" },
+      "sources": ["NASA POWER T2M_MAX"]
+    }
+  },
+  "weekly_series": [
+    { "week": 1, "ndvi": 0.22, "ndvi_normal": 0.24, "rain_mm": 62, "rain_normal_mm": 58, "gdd": 112, "gdd_normal": 115 },
+    { "week": 2, "ndvi": 0.31, "ndvi_normal": 0.33, "rain_mm": 55, "rain_normal_mm": 60, "gdd": 230, "gdd_normal": 236 },
+    { "week": 3, "ndvi": 0.42, "ndvi_normal": 0.44, "rain_mm": 14, "rain_normal_mm": 57, "gdd": 345, "gdd_normal": 352 },
+    { "week": 4, "ndvi": 0.53, "ndvi_normal": 0.57, "rain_mm": 9, "rain_normal_mm": 55, "gdd": 462, "gdd_normal": 471 },
+    { "week": 5, "ndvi": 0.61, "ndvi_normal": 0.66, "rain_mm": 11, "rain_normal_mm": 59, "gdd": 578, "gdd_normal": 590 }
+  ],
+  "disease_risk": [
+    {
+      "disease": "dao_on",
+      "level": "theo_doi",
+      "days_in_condition": 1,
+      "forecast_days_in_condition": 1,
+      "confidence": { "level": "vua", "reason": "tính từ thời tiết cả vùng, chưa biết ruộng đã có bệnh" }
+    },
+    {
+      "disease": "bac_la",
+      "level": "thap",
+      "days_in_condition": 0,
+      "confidence": { "level": "vua", "reason": "tính từ thời tiết cả vùng" }
+    }
+  ],
+  "season_events": [
+    {
+      "type": "flooded",
+      "date": "2026-08-22",
+      "confidence": { "level": "cao", "reason": "vệ tinh nhìn xuyên mây thấy mặt nước" },
+      "sources": ["Sentinel-1 OPERA RTC-S1"]
+    },
+    {
+      "type": "green_up",
+      "date": "2026-09-03",
+      "confidence": { "level": "vua", "reason": "vệ tinh nhìn xuyên mây, ảnh thường bị mây che" },
+      "sources": ["Sentinel-1 OPERA RTC-S1"]
+    }
+  ],
+  "season_history": [
+    { "label": "TĐ 2021", "crop": "lua", "straw_burned": false },
+    { "label": "ĐX 2022", "crop": "lua", "straw_burned": false },
+    { "label": "HT 2022", "crop": "lua", "straw_burned": true },
+    { "label": "TĐ 2022", "crop": "lua", "straw_burned": false },
+    { "label": "ĐX 2023", "crop": "lua", "straw_burned": false },
+    { "label": "HT 2023", "crop": "bo_trong", "straw_burned": true },
+    { "label": "TĐ 2023", "crop": "lua", "straw_burned": false },
+    { "label": "ĐX 2024", "crop": "lua", "straw_burned": false },
+    { "label": "HT 2024", "crop": "lua", "straw_burned": false },
+    { "label": "TĐ 2024", "crop": "lua", "straw_burned": true },
+    { "label": "ĐX 2025", "crop": "lua", "straw_burned": false },
+    { "label": "HT 2025", "crop": "lua", "straw_burned": false },
+    { "label": "TĐ 2025", "crop": "lua", "straw_burned": true },
+    { "label": "ĐX 2026", "crop": "lua", "straw_burned": false },
+    { "label": "HT 2026", "crop": "lua", "straw_burned": false }
+  ],
+  "forecast": {
+    "issued": "2026-09-30",
+    "simulated_from_observations": false,
+    "source": "Open-Meteo",
+    "days": [
+      { "date": "2026-10-01", "rain_mm": 3, "rh_max": 88, "rh_mean": 84, "t_min": 24, "t_mean": 27 },
+      { "date": "2026-10-02", "rain_mm": 1, "rh_max": 85, "rh_mean": 80, "t_min": 24, "t_mean": 27.5 },
+      { "date": "2026-10-03", "rain_mm": 0, "rh_max": 82, "rh_mean": 77, "t_min": 25, "t_mean": 28 }
+    ]
+  }
+}
