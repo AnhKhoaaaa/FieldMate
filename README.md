@@ -84,7 +84,6 @@ The codebase is partitioned into decoupled modules adhering to standard data con
 ├── knowledge/                # Agronomic database: crop catalog, transition rules, disease library
 ├── contracts/                # Unified JSON Schemas & data contract examples (v0.1.1)
 ├── submission/               # Space Apps pitch deck, video scripts, project page assets
-├── web-fallback/             # Static web simulator mirror for presentation fallback
 └── docs/                     # Comprehensive Vietnamese deep-dive technical specifications
 ```
 
@@ -107,7 +106,7 @@ To ensure seamless coordination between pipeline and mobile engineers, all inter
 * **[`field.example.json`](contracts/field.example.json)**: Boundary polygon geometry (`boundary.corners`), center coordinates, area, and farmer-reported priors.
 * **[`plan-options.schema.json`](contracts/plan-options.schema.json)**: AI-generated 3 rotation strategies (`A`, `B`, `C`) with evidence citations, calendar, and soil benefits.
 * **[`demo-manifest.schema.json`](contracts/demo-manifest.schema.json)**: 365-day historical replay manifest for the Trà Cú demo plot (historical 2019–2020 drought/salinity season).
-* **[`web-snapshot.schema.json`](contracts/web-snapshot.schema.json)**: Serialized widget and notification states for the web fallback simulator.
+* **[`web-snapshot.schema.json`](contracts/web-snapshot.schema.json)**: Per-day widget and notification snapshots of the demo year, used to lock the app output in tests.
 
 ---
 

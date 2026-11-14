@@ -57,8 +57,8 @@ abstract final class WidgetKeys {
   static const openLabel = 'open_label';
 }
 
-/// Keys read by the web fallback (contracts/web-snapshot.schema.json). Keys added later for the Android widget
-/// are left out of the web version so its contract does not change.
+/// Keys kept in the per-day snapshot (contracts/web-snapshot.schema.json). Keys added later for the Android widget
+/// are left out so the snapshot contract does not change.
 const webWidgetKeys = {
   WidgetKeys.title, WidgetKeys.progress, WidgetKeys.progressText, WidgetKeys.status, WidgetKeys.statusText,
   WidgetKeys.task, WidgetKeys.taskHint, WidgetKeys.actionId, WidgetKeys.actionLabel, WidgetKeys.open,

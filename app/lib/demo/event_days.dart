@@ -84,7 +84,7 @@ Future<List<DemoEvent>> findDemoEvents({
   return found;
 }
 
-/// Only the days of [findDemoEvents]: the web version uses the same days (`web_export.dart`).
+/// Only the days of [findDemoEvents]: the per-day snapshot export uses the same days (`web_export.dart`).
 Future<List<DateTime>> findEventDays({
   required IndicesSource source,
   required KnowledgeCatalog catalog,
