@@ -74,7 +74,7 @@ flutter emulators --launch Pixel_10 # mở máy ảo Android
 flutter run # chạy app lên máy ảo hoặc thiết bị Android
 flutter run --dart-define=DEMO=true # chế độ demo 365 ngày, đọc gói trong assets/demo/; mở bằng bước cài đặt ở thửa mẫu Trà Cú
 flutter run --dart-define-from-file=.env --dart-define=FIELD_ID=thua-mau # chế độ kết nối trực tiếp với file chỉ số trên Hosting
-flutter test test/web_export_test.dart --dart-define=XUAT_WEB=../web-fallback/data # xuất bản chụp từng ngày demo cho bản web
+flutter test test/web_export_test.dart --dart-define=XUAT_WEB=test/fixtures # xuất lại bản chụp từng ngày demo (khóa kết quả)
 flutter build apk --debug # build bản cài thử
 ```
 

@@ -13,7 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'support/demo_pack.dart';
 
 // Export command for the web version (run in app/):
-//   flutter test test/web_export_test.dart --dart-define=XUAT_WEB=../web-fallback/data
+//   flutter test test/web_export_test.dart --dart-define=XUAT_WEB=test/fixtures
 // Without XUAT_WEB the file-export test is skipped.
 const _outDir = String.fromEnvironment('XUAT_WEB');
 

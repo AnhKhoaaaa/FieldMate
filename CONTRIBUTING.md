@@ -11,7 +11,7 @@ To prevent team members from overwriting each other's work, each top-level modul
 * `pipeline/ingest/`, `pipeline/demo/` ➔ **Dev1** (NASA Earthdata Ingestion)
 * `pipeline/indices/`, `pipeline/export/` ➔ **Dev2** (Phenology & Disease Indices)
 * `app/lib/` (Core, Data, Logic), `ai/` ➔ **Dev3** (App Core & AI Engine)
-* `app/lib/ui/`, `app/android/` (Glance widgets), `web-fallback/` ➔ **Dev4** (UI & Widgets)
+* `app/lib/ui/`, `app/android/` (Glance widgets), `app/web/` ➔ **Dev4** (UI & Widgets)
 * `knowledge/` ➔ **Agronomy Lead** (Agronomic Rules & Thresholds)
 * `submission/` ➔ **Submission Lead** (Pitch, Slides, Video, Documentation)
 * `contracts/` ➔ **Jointly Owned by Dev2 & Dev3**
