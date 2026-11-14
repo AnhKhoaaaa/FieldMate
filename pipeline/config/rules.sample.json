@@ -1,0 +1,95 @@
+{
+  "_note": "Ngưỡng cho chỉ số vệ tinh, sổ đất, thửa nhỏ và mùa mưa. Các tham số đã có nguồn ghi _source riêng trong từng khối; các tham số chưa có nguồn là [tham số nhóm] để hiệu chỉnh sau.",
+  "seasons": {
+    "green_ndvi": 0.55,
+    "bare_ndvi": 0.35,
+    "flood_vh_db": -20.0,
+    "flood_window_days": 25,
+    "max_gap_days": 60,
+    "min_season_days": 50,
+    "_source": "Đã có nguồn: lswi_offset 0,05 theo Xiao và cộng sự 2005 [toàn văn] & Zhao và cộng sự 2026 [toàn văn] (LSWI + 0,05 ≥ EVI); flood_evi_max 0,35 và flood_lswi_min 0,05 (EVI ≤ 0,35 và LSWI > 0,05) theo Zhao và cộng sự 2026 [toàn văn]; modis_fill_gap_days 32 (4 chu kỳ 8 ngày của MOD09A1/HLS) theo Sakamoto và cộng sự 2009 [toàn văn, BCT]. Các ngưỡng còn lại là [tham số nhóm]: green_ndvi, bare_ndvi, flood_window_days, max_gap_days, min_season_days, radar_bare_gap_days, flood_vh_db (−20 dB từ 81 lượt Trà Cú), green_vh_db (−14 dB từ Trà Cú).",
+    "lswi_offset": 0.05,
+    "flood_evi_max": 0.35,
+    "flood_lswi_min": 0.05,
+    "modis_fill_gap_days": 32,
+    "radar_bare_gap_days": 10,
+    "green_vh_db": -14.0,
+    "pending_max_days": 150,
+    "sow_flood_max_lead_days": 15,
+    "overdue_close_days": 15,
+    "_source_sow_overdue": "[tham số nhóm] Đặt theo thửa Trà Cú, Nông học chưa duyệt. sow_flood_max_lead_days 15: lần đầu thấy nước đầu vụ sớm hơn lần cuối thấy ruộng ngập trước khi xanh lên quá số ngày này thì coi lần đầu là nước lúc ruộng nghỉ hoặc làm đất, lấy lần cuối làm ngày gieo (vụ Hè Thu 2019: ảnh thấy nước 11/5, radar thấy ngập 6/6, xanh 15/6, gặt 16/9; lấy 11/5 thì ngày 128/95). overdue_close_days 15: vụ đang chạy quá độ dài vụ cộng số ngày này mà chưa có ảnh quang học nào sau ngày gặt dự kiến (mây che, hoặc mùa khô radar không phân biệt được rạ với lúa chín) thì coi là có thể đã gặt quanh ngày gieo + độ dài vụ, độ tin cậy thấp. Lúa ĐBSCL thường 85–105 ngày"
+  },
+  "soil_rest": {
+    "long_rice_streak": 9,
+    "rice_streak": 3,
+    "enough_fallow_days": 60,
+    "_source": "[tham số nhóm] Luật 3 mức của sổ đất, mục 3.1. rice_streak 3 đồng bộ với rotationHint ≥ 3 trong catalog (hướng khuyến nghị luân canh từ vụ thứ 3 khớp Linh 2016 [tóm tắt, BCT]); mức 3, 9, 60 là [tham số nhóm]."
+  },
+  "small_field": {
+    "min_area_ha": 0.5,
+    "min_clean_cells": 3,
+    "cluster_radius_m": 120,
+    "cluster_min_corr": 0.8,
+    "cluster_min_cells": 33,
+    "_source": "[tham số nhóm] Mục 3.2: dưới 0,5 ha hoặc quá ít điểm ảnh sạch thì lấy cụm ruộng 3–5 ha"
+  },
+  "surrounding": {
+    "radius_m": 400,
+    "max_image_age_days": 30,
+    "_source": "Đã có nguồn cho điều kiện ngập flood_index_min 0,0: LSWI + 0,05 − EVI ≥ 0 kèm EVI ≤ 0,35 và LSWI > 0,05 theo Xiao và cộng sự 2005 [toàn văn] & Zhao và cộng sự 2026 [toàn văn]. radius_m 400 và max_image_age_days 30 là [tham số nhóm] (mục 3.2).",
+    "flood_index_min": 0.0
+  },
+  "water": {
+    "canopy_ndvi": 0.7,
+    "max_age_days": 30,
+    "fresh_days": 12,
+    "event_max_gap_days": 24,
+    "_source": "[tham số nhóm] Nước trên ruộng, mốc cho nước / rút nước (indices/water.py). NDVI ≥ canopy_ndvi coi là lúa đã giao tán, ảnh không thấy nước dưới lá. fresh_days 12: một chu kỳ radar Sentinel-1. event_max_gap_days 24: hai lượt chụp cách xa hơn thì mốc mang độ tin cậy thấp"
+  },
+  "flood_freq": {
+    "months": [8, 11],
+    "min_obs": 4,
+    "min_wet_obs": 2,
+    "_source": "[tham số nhóm] Tần suất ngập (indices/water.py, flood_frequency). Mùa lũ tháng 8–11; năm có dưới min_obs lượt chụp không tính; ngập khi có từ min_wet_obs lượt thấy nước ngoài vụ lúa. Định nghĩa 'ngập ngoài ý muốn' chờ Nông học"
+  },
+  "rain_onset": {
+    "from": [4, 1],
+    "until": [9, 30],
+    "start_min_mm": 5.0,
+    "window_days": 10,
+    "min_mm": 50.0,
+    "min_rain_days": 5,
+    "max_dry_run_days": 5,
+    "prob_days": 15,
+    "_source": "Đã có nguồn cho 5 ngưỡng tiêu chí (indices/climate.py): ngày mưa > 5 mm, 10 ngày tiếp theo tổng > 50 mm với ≥ 5 ngày mưa và không ngắt mưa liên tiếp > 5 ngày — tiêu chí Đài KTTV Nam Bộ qua SGGP 2020 [toàn văn] & Tuổi Trẻ 2025 [toàn văn] (bỏ điều kiện > 50% số trạm vì tính theo 1 ô lưới; văn bản gốc của Đài chưa tìm thấy). from, until, prob_days là [tham số nhóm]."
+  },
+  "crop_type": {
+    "green_after_flood_days": 40,
+    "rice_min_days": 80,
+    "rice_max_days": 125,
+    "short_crop_min_days": 45,
+    "short_crop_max_days": 85,
+    "long_crop_max_days": 130,
+    "cane_min_days": 270,
+    "young_days": 21,
+    "year_days": 365,
+    "water_frac": 0.7,
+    "water_vv_db": -18.0,
+    "water_ndvi_max": 0.3,
+    "perennial_ndvi_low": 0.5,
+    "perennial_amplitude": 0.25,
+    "bare_ndvi_high": 0.3,
+    "built_vv_db": -6.0,
+    "min_obs_year": 12,
+    "elev_high_m": 1.0,
+    "elev_low_m": -1.0,
+    "_source_elev": "[chưa xác minh] Độ cao tương đối của thửa so với trung vị các ô trong 500 m (ingest/dem.py), từ NASADEM_HGT v001 (NASA LP DAAC, doi:10.5067/MEASURES/NASADEM/NASADEM_HGT.001; SRTM xử lý lại, độ cao theo mét số nguyên). Cao hơn từ 1 m hợp cây trồng cạn (cây màu, vườn, mía); trũng hơn từ 1 m hợp lúa nước và mặt nước. Chỉ là bằng chứng phụ: SRTM đo năm 2000, sai số theo chiều cao cỡ mét, ĐBSCL sụt lún từ đó. Hợp thì nâng độ tin cậy tối đa tới vừa, trái thì hạ một bậc",
+    "peer_radius_m": 500,
+    "peer_min": 10,
+    "peer_sow_window_days": 15,
+    "peer_max_image_age_days": 20,
+    "peer_gap_warn": -0.1,
+    "_source_peers": "[chưa xác minh] So ruộng mình với ruộng xung quanh cùng nhóm cây (indices/peers.py, tài liệu ý tưởng mục 3.4). Bán kính 500 m theo mục 3.2 (300–500 m). Ruộng cùng đợt: ngày bắt đầu vụ lệch không quá 15 ngày, để so cùng giai đoạn cây. Cần ít nhất 10 ruộng cùng đợt mới so. Ảnh cũ hơn 20 ngày thì không so. Chênh độ xanh từ −0,1 trở xuống coi là kém hơn ruộng bên cạnh: số minh họa, chờ chấm điểm trên dữ liệu thật",
+    "_source": "[chưa xác minh cho ĐBSCL trừ chỗ ghi rõ] Nhận diện nhóm cây (indices/crop_type.py, tài liệu ý tưởng mục 3.4). green_after_flood_days 40: Xiao và cộng sự 2005 (Remote Sensing of Environment 95: 480–492, doi:10.1016/j.rse.2004.12.009) coi là lúa khi EVI đạt nửa đỉnh trong 5 kỳ 8 ngày sau lần thấy ngập; ở đây dùng lần đầu thấy cây xanh thay cho nửa đỉnh. Luật ngập LSWI + 0,05 ≥ EVI hoặc NDVI cùng bài đó (seasons.lswi_offset). Độ dài vụ lúa 80–125 ngày: lúa ĐBSCL thường 85–105 ngày (tài liệu ý tưởng mục 5.2), nới hai đầu vì ngày gieo và gặt đo bằng ảnh thưa. Cây màu ngắn ngày 45–85, dài ngày tới 130, mía từ 270: số minh họa, chờ Nông học. water_frac 0,7, water_vv_db −18, perennial_ndvi_low 0,5, perennial_amplitude 0,25, bare_ndvi_high 0,3, built_vv_db −6: số minh họa theo tài liệu ý tưởng mục 3.4. Radar VH thấp khi ngập và tăng khi lúa lớn là dấu hiệu chính để nhận lúa ở ĐBSCL (Nguyen và cộng sự 2016, Remote Sensing Letters 7, trang 1209, độ đúng 87,2%); ngưỡng VH của thửa Trà Cú ở mục seasons. young_days 21: cây màu mới lên dưới 3 tuần thì chưa xếp nhóm (tài liệu ý tưởng mục 3.4)."
+  }
+}
