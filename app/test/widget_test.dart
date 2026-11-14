@@ -120,9 +120,12 @@ void main() {
     expect(find.text('Thời tiết mấy ngày tới'), findsOneWidget);
     expect(find.text('Đang dùng số liệu mẫu, chưa phải số đo thật.'), findsOneWidget);
 
+    final taskHeader = find.text('Cho nước vào ruộng');
+    await _scrollTo(tester, taskHeader);
+    expect(taskHeader, findsOneWidget);
+    await tester.tap(taskHeader);
+    await tester.pumpAndSettle();
     final option = find.text('Bơm nước vào hôm nay');
-    await _scrollTo(tester, option);
-    expect(find.text('Cho nước vào ruộng'), findsOneWidget);
     await tester.tap(option);
     await tester.pumpAndSettle();
     expect(find.text('đã chọn'), findsWidgets);
@@ -281,12 +284,13 @@ void main() {
 
     final title = find.text('Cho nước vào ruộng');
     await _scrollTo(tester, title);
-    expect(find.text('Chọn cách làm trước khi bắt đầu. Vệ tinh sẽ tự kiểm.'), findsOneWidget);
+    expect(find.text('Chọn cách làm trước khi bắt đầu. Vệ tinh sẽ tự kiểm.'), findsNothing);
     expect(find.textContaining('Chắc cỡ nào'), findsNothing);
     expect(find.text('Thiếu nước 7 ngày'), findsNothing);
 
     await tester.tap(title);
     await tester.pumpAndSettle();
+    expect(find.text('Chọn cách làm trước khi bắt đầu. Vệ tinh sẽ tự kiểm.'), findsOneWidget);
     expect(find.textContaining('Chắc cỡ nào'), findsOneWidget);
     expect(find.text('Thiếu nước 7 ngày'), findsOneWidget);
     // Still on the Today tab, no new screen opened.
@@ -461,6 +465,8 @@ void main() {
     await tester.pumpAndSettle();
     // No source line sits under the cards.
     expect(find.textContaining('Nguồn: '), findsNothing);
+    await tester.tap(find.text('Thời tiết mấy ngày tới'));
+    await tester.pumpAndSettle();
     await _scrollTo(tester, find.text('Mưa 10 ngày'));
     await tester.tap(find.descendant(of: find.byType(StatRow), matching: find.byType(ConfidenceDot)).first);
     await tester.pump();
@@ -471,6 +477,8 @@ void main() {
   testWidgets('chạm chip dự báo thì ghi nguồn dự báo', (tester) async {
     _phone(tester);
     await tester.pumpWidget(_app(sampleData: false));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Thời tiết mấy ngày tới'));
     await tester.pumpAndSettle();
     await _scrollTo(tester, find.text('dự báo ra 30/9'));
     await tester.tap(find.text('dự báo ra 30/9'));
@@ -846,6 +854,8 @@ void main() {
   testWidgets('chấm độ tin cậy cạnh số: chạm thì hiện chữ, không chuyển tab; có chú thích màu', (tester) async {
     _phone(tester);
     await tester.pumpWidget(_app(sampleData: false));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Thời tiết mấy ngày tới'));
     await tester.pumpAndSettle();
     await _scrollTo(tester, find.text('Mưa 10 ngày'));
     final dots = find.byType(ConfidenceDot);
