@@ -63,14 +63,14 @@ class ScoreAxis {
 /// Multi-criteria score of one plan, computed by code (domain/rotation_engine.dart), not measured. Every input number
 /// has a source or an [unverified] label in the knowledge base; [total] is null when no axis has data.
 class RotationScore {
-  const RotationScore({required this.total, required this.axes, required this.priority});
+  const RotationScore({required this.total, required this.axes, required this.balance});
 
   /// 0–100: weighted mean of the axes that have data.
   final double? total;
   final List<ScoreAxis> axes;
 
-  /// Priority whose weights produced [total]: "an_toan" or "loi_nhieu".
-  final String priority;
+  /// Slider position whose weights produced [total]: 0 = "Lời nhiều", 1 = "Tốt cho đất".
+  final double balance;
 
   ScoreAxis? axis(ScoreAxisId id) => axes.where((a) => a.id == id).firstOrNull;
   List<ScoreAxisId> get missingAxes => [for (final a in axes) if (a.missing) a.id];

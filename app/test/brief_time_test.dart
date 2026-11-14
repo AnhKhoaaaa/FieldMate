@@ -75,7 +75,7 @@ void main() {
         corners: const [(10.0, 105.0), (10.0, 105.001), (9.999, 105.001), (9.999, 105.0)],
         areaM2: 1200,
         cropConfirmed: true,
-        priority: 'loi_nhieu',
+        balance: 0,
       );
       final j = fieldContractJson(p, fieldId: 'thua-mau', guessedCrop: 'lua');
       expect(j['schema_version'], example['schema_version']);

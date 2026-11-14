@@ -303,7 +303,7 @@ final seasonHistoryProvider = FutureProvider<SeasonHistory?>((ref) async {
 
 /// 3 plans for the next season, computed by code every day of the year (domain/rotation_engine.dart). Inside the
 /// decision milestone they are the real choice; before it they are a preview from the data up to today, marked
-/// [PlanOptions.isSimulationPreview]. Changing the priority ranks again at once. Null when the indices file has no
+/// [PlanOptions.isSimulationPreview]. Moving the profit-versus-soil slider ranks again at once. Null when the indices file has no
 /// crop yet, or the knowledge base has no strategy for it.
 final planProvider = FutureProvider.autoDispose<ComposeResult?>((ref) async {
   final result = await ref.watch(todayResultProvider.future);
@@ -322,7 +322,7 @@ final planProvider = FutureProvider.autoDispose<ComposeResult?>((ref) async {
     currentCrop: crop,
     today: result.day,
     harvestOn: harvestOn,
-    priority: profile.priority,
+    balance: profile.balance,
     preview: result.decision == null,
   );
   return ComposeResult(plan: plan);
