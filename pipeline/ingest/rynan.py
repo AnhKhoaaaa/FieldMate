@@ -84,7 +84,7 @@ WHAT = {
 FRESH_DAYS = 1
 NO_STATION = "chưa có số đo của trạm quan trắc ở cống gần ruộng"
 UNVERIFIED = "số của trạm chưa được nhóm đối chiếu với nguồn gốc"
-SIMULATED = "số ước tính theo diễn biến mặn năm đó, không phải số trạm đo thật"
+SIMULATED = "số ước tính, không phải số trạm đo thật"
 SURGE_WHY = "rầy nâu vào bẫy đêm {d} so với trung bình {n} đêm trước đó"
 
 

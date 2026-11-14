@@ -342,3 +342,17 @@ def test_bay_den_chi_nang_muc_khi_kho_tri_thuc_co_nguong():
     # Outside the susceptible stage the trap does nothing.
     early = SOW + timedelta(days=5)
     assert disease.disease_risk(_table(SOW, early), sow=SOW, day=early, params=PARAMS, diseases=rule, bph_surge=8.0)[0]["level"] == "theo_doi"
+
+
+def test_vang_lun_trong_kho_tri_thuc_dung_ty_le_ray_vao_bay():
+    """knowledge/benh.json: vàng lùn (spread by brown planthoppers) has light_trap_rule 2.0 / 3.5 from the Rynan spec; without a
+    BVTV bulletin it stays at "watch" (max_level_without_bulletin)."""
+    vang_lun = tuple(d for d in disease.load_diseases() if d["id"] == "vang_lun")
+    assert vang_lun[0]["risk_rule"]["light_trap_rule"] == {"theo_doi_from": 2.0, "chuan_bi_from": 3.5}
+    table = _table(SOW, DAY)
+    kw = dict(sow=SOW, day=DAY, params=PARAMS, diseases=vang_lun)
+    assert disease.disease_risk(table, **kw) == []
+    assert disease.disease_risk(table, bph_surge=1.9, **kw) == []
+    watch = disease.disease_risk(table, bph_surge=2.0, **kw)[0]
+    assert watch["level"] == "theo_doi" and "gấp 2 lần" in watch["confidence"]["reason"]
+    assert disease.disease_risk(table, bph_surge=4.1, **kw)[0]["level"] == "theo_doi"

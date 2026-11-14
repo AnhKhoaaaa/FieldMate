@@ -224,9 +224,11 @@
         "days_for_chuan_bi": 5,
         "days_for_khan": 10,
         "bulletin_raises_to": "khan",
-        "max_level_without_bulletin": "theo_doi"
+        "max_level_without_bulletin": "theo_doi",
+        "light_trap_rule": { "theo_doi_from": 2.0, "chuan_bi_from": 3.5 },
+        "light_trap_source": "Số rầy nâu vào bẫy đèn đêm gần nhất chia trung bình 7 đêm liền trước (bph_surge_ratio). Ngưỡng 2,0 (lứa rầy mới) và 3,5 lần (rầy di trú rộ) theo docs/02-nghien-cuu/rynan-iot-specs-tra-cu.md mục 4.2 và knowledge/iot/rynan_tra_cu_params.json (Nông học 14/11). Không có bản tin BVTV thì mức vẫn dừng ở theo dõi."
       },
-      "unverified": ["image_credit: chưa rõ nguồn và giấy phép ảnh (xem app/assets/knowledge/NGUON-ANH-BENH.md)", "risk_rule.daily_conditions.RH2M (nguồn ghi 'ẩm độ cao'; 85% là số tạm)", "risk_rule.days_for_chuan_bi, days_for_khan", "Bệnh phụ thuộc mật số rầy nâu mang vi-rút, thời tiết không đủ để báo: chỉ lên mức theo dõi, trừ khi bản tin BVTV báo"],
+      "unverified": ["image_credit: chưa rõ nguồn và giấy phép ảnh (xem app/assets/knowledge/NGUON-ANH-BENH.md)", "risk_rule.daily_conditions.RH2M (nguồn ghi 'ẩm độ cao'; 85% là số tạm)", "risk_rule.days_for_chuan_bi, days_for_khan", "risk_rule.light_trap_rule: ngưỡng 2,0 và 3,5 lần là ngưỡng tương đối nhóm chọn, Rynan và Chi cục BVTV Trà Vinh chưa công bố ngưỡng (đặc tả Rynan mục 4.1)", "Bệnh phụ thuộc mật số rầy nâu mang vi-rút, thời tiết không đủ để báo: chỉ lên mức theo dõi, trừ khi bản tin BVTV báo"],
       "source": "Theo bảng tổng hợp của Nông học 12/11 (nhiệt độ 25–30 °C, giai đoạn mạ tới đẻ nhánh). Cần ghi tên tài liệu và đường dẫn."
     },
     {
