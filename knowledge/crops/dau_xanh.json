@@ -1,0 +1,41 @@
+{
+  "_note": "Kho tri thức cây đậu xanh luân canh ĐBSCL (Đề án chuyển đổi cơ cấu cây trồng thích ứng biến đổi khí hậu). Pipeline (indices/knowledge.py) đọc các trường base_temp_c, kc_by_day, heat_threshold_c, stages, stages_gdd.",
+  "_sources": {
+    "fao56": "Allen, Pereira, Raes & Smith (1998). FAO Irrigation and Drainage Paper 56, Ch.6, Bảng 12 (Pulses / Mung bean).",
+    "cantho_crop": "Trung tâm Khuyến nông Quốc gia & Viện Khoa học Kỹ thuật Nông nghiệp Miền Nam (2020). Quy trình kỹ thuật canh tác đậu xanh trên nền đất lúa ĐBSCL."
+  },
+
+  "base_temp_c": 10.0,
+  "base_temp_status": "nguon",
+  "base_temp_source": "fao56: nhiệt độ nền sinh trưởng đậu hạt 10 °C.",
+
+  "kc_by_day": [
+    {"from_day": 0, "kc": 0.40},
+    {"from_day": 20, "kc": 1.05},
+    {"from_day": 50, "kc": 0.35}
+  ],
+  "kc_by_day_status": "nguon",
+  "kc_by_day_source": "fao56 Bảng 12: Đậu hạt / Mung bean Kc_ini 0,40; Kc_mid 1,05; Kc_end 0,35. Tiết kiệm 50–65% nước so với lúa nước.",
+
+  "heat_threshold_c": 36.0,
+  "heat_threshold_status": "nguon",
+  "heat_threshold_source": "Quy trình canh tác ĐBSCL: nhiệt độ cao trên 36 °C giai đoạn ra hoa gây rụng hoa đậu quả.",
+
+  "stages": [
+    {"id": "cay_con", "from_day": 0},
+    {"id": "ra_hoa", "from_day": 20},
+    {"id": "tao_qua", "from_day": 35},
+    {"id": "chin", "from_day": 58}
+  ],
+  "stages_status": "nguon",
+  "stages_source": "Khớp app/assets/knowledge/catalog.json và quy trình canh tác đậu xanh giống ĐX044 / ĐX11 tại ĐBSCL (vụ ngắn 60–75 ngày).",
+
+  "stages_gdd": [
+    {"id": "cay_con", "from_gdd": 0.0},
+    {"id": "ra_hoa", "from_gdd": 340.0},
+    {"id": "tao_qua", "from_gdd": 595.0},
+    {"id": "chin", "from_gdd": 986.0}
+  ],
+  "stages_gdd_status": "nhom",
+  "stages_gdd_source": "Lịch ngày nhân với mức tích lũy nhiệt độ bình quân ĐBSCL 17 °C·ngày (27 °C trừ nền 10 °C)."
+}

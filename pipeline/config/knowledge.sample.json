@@ -67,6 +67,56 @@
         }
       ],
       "stages_gdd_source": "Ước theo lịch ngày mẫu ở trên nhân với khoảng 17 °C·ngày mỗi ngày (nhiệt trung bình ĐBSCL 27 °C trừ nền 10 °C) [chưa xác minh; cần số của giống lúa thật]"
+    },
+    "dau_xanh": {
+      "base_temp_c": 10,
+      "base_temp_source": "FAO-56 [chưa xác minh]",
+      "kc_by_day": [
+        {"from_day": 0, "kc": 0.40},
+        {"from_day": 20, "kc": 1.05},
+        {"from_day": 50, "kc": 0.35}
+      ],
+      "kc_source": "FAO-56 Bảng 12 (đậu hạt)",
+      "heat_threshold_c": 36,
+      "heat_threshold_source": "Quy trình ĐBSCL [chưa xác minh]",
+      "stages": [
+        {"id": "cay_con", "from_day": 0},
+        {"id": "ra_hoa", "from_day": 20},
+        {"id": "tao_qua", "from_day": 35},
+        {"id": "chin", "from_day": 58}
+      ],
+      "stages_source": "app/assets/knowledge/catalog.json",
+      "stages_gdd": [
+        {"id": "cay_con", "from_gdd": 0},
+        {"id": "ra_hoa", "from_gdd": 340},
+        {"id": "tao_qua", "from_gdd": 595},
+        {"id": "chin", "from_gdd": 986}
+      ],
+      "stages_gdd_source": "Lịch ngày nhân 17 °C·ngày"
+    },
+    "bap": {
+      "base_temp_c": 10,
+      "base_temp_source": "FAO-56 [chưa xác minh]",
+      "kc_by_day": [
+        {"from_day": 0, "kc": 0.30},
+        {"from_day": 30, "kc": 1.20},
+        {"from_day": 65, "kc": 0.60}
+      ],
+      "kc_source": "FAO-56 Bảng 12 (bắp)",
+      "heat_threshold_c": 35,
+      "heat_threshold_source": "QĐ 18/2021 [chưa xác minh]",
+      "stages": [
+        {"id": "cay_con", "from_day": 0},
+        {"id": "tro_co", "from_day": 30},
+        {"id": "chin", "from_day": 55}
+      ],
+      "stages_source": "app/assets/knowledge/catalog.json",
+      "stages_gdd": [
+        {"id": "cay_con", "from_gdd": 0},
+        {"id": "tro_co", "from_gdd": 510},
+        {"id": "chin", "from_gdd": 935}
+      ],
+      "stages_gdd_source": "Lịch ngày nhân 17 °C·ngày"
     }
   }
 }
