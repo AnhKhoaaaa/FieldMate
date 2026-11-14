@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -19,6 +20,7 @@ import 'package:app/platform/services.dart';
 import 'package:app/ui/map/geocoder.dart';
 import 'package:app/ui/app_shell.dart';
 import 'package:app/ui/map/map_config.dart';
+import 'package:app/ui/screens/plan_screen.dart';
 import 'package:app/ui/setup/setup_screen.dart';
 import 'package:app/ui/widgets/glass.dart';
 import 'package:app/ui/widgets/task_icon.dart';
@@ -46,9 +48,11 @@ Widget _app({
   DecisionStore? decisions,
   void Function(Map<String, dynamic> json)? editData,
   FieldProfileStore? profiles,
+  bool? native,
 }) =>
     ProviderScope(
       overrides: [
+        if (native != null) platformServicesProvider.overrideWithValue(native),
         demoModeProvider.overrideWithValue(demo),
         clockProvider.overrideWithValue(FixedClock(day ?? DateTime(2026, 10, 1))),
         catalogProvider.overrideWith((ref) async => KnowledgeCatalog.fromJson(_json('assets/knowledge/catalog.json'))),
@@ -178,21 +182,22 @@ void main() {
     await tester.tap(find.text('Sơ đồ vụ'));
     await tester.pumpAndSettle();
     await _scrollTo(tester, find.text('nên nghỉ lúa'));
-    // Open: mung bean, corn, peanut, sesame. Locked by flood frequency 0,1: cucumber, bitter melon.
-    expect(find.text('nên đổi'), findsNWidgets(4));
-    expect(find.textContaining('Tiết kiệm 50–65% nước so với lúa'), findsNWidgets(3));
-    expect(find.text('ruộng nghỉ ít nhất 20 ngày'), findsOneWidget);
-    expect(find.text('ruộng nghỉ ít nhất 15 ngày'), findsNWidgets(4));
+    // Open: mung bean, corn, peanut, sesame, Tết watermelon, resting the land. Locked by flood frequency 0,1: cucumber,
+    // bitter melon.
+    expect(find.text('nên đổi'), findsNWidgets(6));
+    expect(find.textContaining('Tiết kiệm 50–65% nước so với lúa'), findsNWidgets(2));
+    expect(find.text('ruộng nghỉ ít nhất 14 ngày'), findsOneWidget);
+    expect(find.text('ruộng nghỉ ít nhất 7 ngày'), findsNWidgets(3));
     expect(find.text('khóa'), findsNWidgets(2));
     expect(find.text('Dưa leo'), findsOneWidget);
 
-    // Frequently flooded field: beans and corn locked, no suggestion to switch to a locked crop.
-    await tester.pumpWidget(_app(sampleData: false, editData: (j) => ((j['indices'] as Map)['flood_frequency'] as Map)['value'] = 0.3));
+    // Frequently flooded field (from 0,5): every upland crop locked, only watermelon on raised beds and resting stay.
+    await tester.pumpWidget(_app(sampleData: false, editData: (j) => ((j['indices'] as Map)['flood_frequency'] as Map)['value'] = 0.5));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Sơ đồ vụ'));
     await tester.pumpAndSettle();
     await _scrollTo(tester, find.text('nên nghỉ lúa'));
-    expect(find.text('nên đổi'), findsNothing);
+    expect(find.text('nên đổi'), findsNWidgets(2));
     expect(find.text('khóa'), findsNWidgets(6));
   });
 
@@ -387,13 +392,14 @@ void main() {
     expect(find.text('Chưa có số. Nhóm dữ liệu đang làm phần này.'), findsNWidgets(5));
   });
 
-  testWidgets('chưa tới mốc thì nút giữa báo ngày mốc mở', (tester) async {
+  testWidgets('chưa tới mốc thì nút giữa vẫn mở 3 cách làm, ghi xem trước và ngày mốc mở', (tester) async {
     _phone(tester);
     await tester.pumpWidget(_app(sampleData: false));
     await tester.pumpAndSettle();
     await tester.tap(_centerButton);
-    await tester.pump();
-    expect(find.text('Chưa tới lúc chọn cách làm vụ tới. Mốc mở khoảng 9/11.'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.byType(PlanScreen), findsOneWidget);
+    expect(find.text('Xem trước theo số liệu tới hôm nay · mốc chọn thật từ 9/11'), findsOneWidget);
   });
 
   testWidgets('tới mốc: nút giữa mở 3 cách làm do code xếp hạng, chọn được và lưu', (tester) async {
@@ -404,14 +410,72 @@ void main() {
     await tester.tap(_centerButton);
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('3 cách làm'), findsOneWidget);
-    expect(find.text('AI chưa dùng được, đây là mẫu câu soạn sẵn'), findsNothing);
+    expect(find.text('Mốc chọn cách làm vụ tới'), findsOneWidget);
+    expect(find.text('Bạn coi trọng điều gì?'), findsOneWidget);
+    expect(find.byType(Slider), findsNWidgets(4));
+    expect(find.textContaining('AI'), findsNothing);
     final choose = find.text('Chọn cách A');
     await _scrollTo(tester, choose);
     await tester.tap(choose);
     await tester.pumpAndSettle();
     expect((await decisions.forMilestone(DateTime(2026, 11, 30), DateTime(2026, 11, 10)))?.optionKey, 'A');
     expect(find.text('Đã chọn cách này'), findsOneWidget);
+  });
+
+  testWidgets('trước mốc: vẫn xem được 3 cách làm, ghi là xem trước, chưa chọn được; 4 thanh ưu tiên tự chỉnh, kéo tay rồi trả lại', (tester) async {
+    _phone(tester);
+    final profiles = MemoryFieldProfileStore(const FieldProfile(setupDone: true));
+    await tester.pumpWidget(_app(sampleData: false, day: DateTime(2026, 10, 1), profiles: profiles));
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(tester.element(find.byType(AppShell)));
+    unawaited(Navigator.of(tester.element(find.byType(AppShell))).push(MaterialPageRoute<void>(builder: (_) => const PlanScreen())));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Xem trước theo số liệu tới hôm nay'), findsOneWidget);
+    // The plan screen's own list (pushed over the tabs).
+    final list = find.descendant(of: find.byType(PlanScreen), matching: find.byType(Scrollable)).first;
+    expect(find.byType(Slider), findsNWidgets(4));
+    // A new field lets the app set the sliders, and says why with the field's numbers.
+    expect(find.text('Đang tự chỉnh theo ruộng'), findsWidgets);
+    expect(find.text('Ruộng đã làm lúa 9 vụ liền.'), findsOneWidget);
+    expect(find.text('Hạng 1'), findsWidgets);
+    // Drag the top slider to 0: the farmer's own levels are saved and the app stops adjusting them.
+    await tester.drag(find.byType(Slider).first, const Offset(-600, 0));
+    await tester.pumpAndSettle();
+    final saved = container.read(fieldProfileProvider).value?.weights;
+    expect(saved, isNotNull);
+    expect(saved!.values, contains(0));
+    expect(find.text('Đang tự chỉnh theo ruộng'), findsNothing);
+    await tester.tap(find.text('Tự chỉnh theo ruộng'));
+    await tester.pumpAndSettle();
+    expect(container.read(fieldProfileProvider).value?.weights, isNull);
+    // Every strategy of the rotation table is ranked under the table.
+    await tester.scrollUntilVisible(find.text('Xếp hạng mọi cách làm'), 300, scrollable: list);
+    expect(find.text('Cách A'), findsOneWidget);
+    await tester.scrollUntilVisible(find.textContaining('Chọn được từ 9/11'), 300, scrollable: list);
+    expect(find.text('Chọn cách A'), findsNothing);
+  });
+
+  testWidgets('nguồn chỉ hiện khi chạm: chấm độ tin cậy ghi nguồn NASA và độ phân giải', (tester) async {
+    _phone(tester);
+    await tester.pumpWidget(_app(sampleData: false));
+    await tester.pumpAndSettle();
+    // No source line sits under the cards.
+    expect(find.textContaining('Nguồn: '), findsNothing);
+    await _scrollTo(tester, find.text('Mưa 10 ngày'));
+    await tester.tap(find.descendant(of: find.byType(StatRow), matching: find.byType(ConfidenceDot)).first);
+    await tester.pump();
+    // Sample file: rain from GPM IMERG.
+    expect(find.textContaining('Nguồn: NASA GPM IMERG · ô ~10 km'), findsOneWidget);
+  });
+
+  testWidgets('chạm chip dự báo thì ghi nguồn dự báo', (tester) async {
+    _phone(tester);
+    await tester.pumpWidget(_app(sampleData: false));
+    await tester.pumpAndSettle();
+    await _scrollTo(tester, find.text('dự báo ra 30/9'));
+    await tester.tap(find.text('dự báo ra 30/9'));
+    await tester.pump();
+    expect(find.text('Nguồn dự báo: Open-Meteo'), findsOneWidget);
   });
 
   testWidgets('màn hình laptop: 3 cách làm xếp 3 cột, 4 tab nằm trong cột giữa, không tràn chữ', (tester) async {
@@ -428,6 +492,9 @@ void main() {
 
     await tester.tap(_centerButton);
     await tester.pumpAndSettle();
+    // Sliders beside the comparison table, then the ranking, then the 3 plans side by side.
+    expect(tester.getTopLeft(find.text('So 3 cách làm')).dx, greaterThan(tester.getTopLeft(find.text('Bạn coi trọng điều gì?')).dx));
+    await _scrollTo(tester, find.text('Chọn cách A'));
     for (final k in ['A', 'B', 'C']) {
       expect(find.text('Chọn cách $k'), findsOneWidget);
     }
@@ -560,6 +627,29 @@ void main() {
     await tester.tap(find.text('Xong'));
     await tester.pumpAndSettle();
     expect(find.text('Lúa · Làm đòng'), findsOneWidget);
+  });
+
+  testWidgets('bản web: bước 4 ghi thông báo và widget có ở bản Android, không có nút giả; cài đặt nhỏ không có giờ bản tin', (tester) async {
+    _phone(tester);
+    await tester.pumpWidget(_app(sampleData: false, setupDone: false, native: false));
+    await tester.pumpAndSettle();
+    await tester.tapAt(const Offset(180, 420));
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Xong, đây là ruộng nhà tôi'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Đúng, ruộng lúa'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tiếp'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('có ở bản Android'), findsOneWidget);
+    expect(find.text('Cho phép gửi thông báo'), findsNothing);
+    expect(find.text('Đưa ra màn hình chính'), findsNothing);
+    await tester.tap(find.text('Xong'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('Ruộng nhà mình').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Giờ nhận bản tin sáng'), findsNothing);
   });
 
   testWidgets('bấm "Không phải" thì chọn cây khác; vệ tinh chưa rõ ngày gieo thì hỏi tuần gieo', (tester) async {
@@ -701,9 +791,9 @@ void main() {
     await tester.pumpAndSettle();
     expect((await store.load()).bigText, isTrue);
     expect(tester.view.platformDispatcher.textScaleFactor, 1, reason: 'chỉ phóng chữ trong app, không đổi cài đặt của máy');
-    await tester.tap(find.text('Lời nhiều là chính'));
+    await tester.tap(find.text('Lời nhiều'));
     await tester.pumpAndSettle();
-    expect((await store.load()).priority, 'loi_nhieu');
+    expect((await store.load()).weights, {'salinity': 5, 'water': 4, 'soil': 2, 'profit': 10});
 
     await tester.tap(find.text('Chọn lại ruộng'));
     await tester.pumpAndSettle();
@@ -767,7 +857,7 @@ void main() {
     expect(dots, findsNWidgets(3));
     await tester.tap(dots.first);
     await tester.pump();
-    expect(find.text('Chắc cỡ nào: cao (số mưa vệ tinh đo cho ô rộng chừng 11 km quanh ruộng)'), findsOneWidget);
+    expect(find.textContaining('Chắc cỡ nào: cao (số mưa vệ tinh đo cho ô rộng chừng 11 km quanh ruộng)'), findsOneWidget);
     // Tapping the dot does not open Crop Condition like tapping the whole stat row.
     expect(find.text('Tiến độ'), findsNothing);
     await _scrollTo(tester, find.text('Chấm cạnh số:'));

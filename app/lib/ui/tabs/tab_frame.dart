@@ -107,7 +107,8 @@ class TabHeader extends ConsumerWidget {
               ),
             ),
             const SizedBox(width: 8),
-            StatusChip(result?.status ?? FieldStatus.noData),
+            // Flexible: on a narrow phone with large text the status chip wraps instead of squeezing the field chip.
+            Flexible(child: StatusChip(result?.status ?? FieldStatus.noData)),
           ],
         ),
         if (result != null) ...[
@@ -187,38 +188,39 @@ class _SettingsPanel extends ConsumerWidget {
           trailing: profile.bigText ? l.on : l.off,
           onTap: () => save(profile.copyWith(bigText: !profile.bigText)),
         ),
-        const SizedBox(height: 16),
-        const SizedBox(height: 8),
-        // Morning bulletin time (§7.2): a row like "Chữ to", tap to open the time picker.
-        OptionButton(
-          label: l.briefTimeLabel,
-          sub: l.briefTimeSub,
-          trailing: hhmm(brief),
-          onTap: () async {
-            final picked = await pickBriefTime(context, brief);
-            if (picked == null || picked == brief) return;
-            await save(profile.copyWith(briefMinutes: picked));
-            // Reschedule the bulletin at the new time, and move the background schedule with it (removing the old time's schedule).
-            ref.read(dataVersionProvider.notifier).bump();
-            if (context.mounted) {
-              unawaited(scheduleBackground(ProviderScope.containerOf(context), previousBriefMinutes: brief));
-            }
-          },
-        ),
+        // Morning bulletin time (§7.2): a row like "Chữ to", tap to open the time picker. Only where the app posts
+        // notifications (Android): elsewhere (web) the row would change nothing.
+        if (ref.watch(platformServicesProvider)) ...[
+          const SizedBox(height: 16),
+          const SizedBox(height: 8),
+          OptionButton(
+            label: l.briefTimeLabel,
+            sub: l.briefTimeSub,
+            trailing: hhmm(brief),
+            onTap: () async {
+              final picked = await pickBriefTime(context, brief);
+              if (picked == null || picked == brief) return;
+              await save(profile.copyWith(briefMinutes: picked));
+              // Reschedule the bulletin at the new time, and move the background schedule with it (removing the old time's schedule).
+              ref.read(dataVersionProvider.notifier).bump();
+              if (context.mounted) {
+                unawaited(scheduleBackground(ProviderScope.containerOf(context), previousBriefMinutes: brief));
+              }
+            },
+          ),
+        ],
         const SizedBox(height: 16),
         Text(l.setupPriorityName, style: AppText.label),
         const SizedBox(height: 8),
-        OptionButton(
-          label: l.prioritySafe,
-          selected: profile.priority == 'an_toan',
-          onTap: () => save(profile.copyWith(priority: 'an_toan')),
-        ),
-        const SizedBox(height: 8),
-        OptionButton(
-          label: l.priorityProfit,
-          selected: profile.priority == 'loi_nhieu',
-          onTap: () => save(profile.copyWith(priority: 'loi_nhieu')),
-        ),
+        // Same choices as the setup step; the plan screen has the 4 sliders themselves.
+        for (final (i, (label, _, levels)) in priorityChoices(l, ref.watch(catalogProvider).value).indexed) ...[
+          if (i > 0) const SizedBox(height: 8),
+          OptionButton(
+            label: label,
+            selected: samePriority(profile.weights, levels),
+            onTap: () => save(profile.copyWith(weights: levels, autoWeights: levels == null)),
+          ),
+        ],
         const SizedBox(height: 16),
         GlassBarButton(
           icon: Icons.edit_location_alt_rounded,

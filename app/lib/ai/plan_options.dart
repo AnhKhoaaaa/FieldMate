@@ -63,17 +63,71 @@ class ScoreAxis {
 /// Multi-criteria score of one plan, computed by code (domain/rotation_engine.dart), not measured. Every input number
 /// has a source or an [unverified] label in the knowledge base; [total] is null when no axis has data.
 class RotationScore {
-  const RotationScore({required this.total, required this.axes, required this.balance});
+  const RotationScore({required this.total, required this.axes});
 
   /// 0–100: weighted mean of the axes that have data.
   final double? total;
   final List<ScoreAxis> axes;
 
-  /// Slider position whose weights produced [total]: 0 = "Lời nhiều", 1 = "Tốt cho đất".
-  final double balance;
-
   ScoreAxis? axis(ScoreAxisId id) => axes.where((a) => a.id == id).firstOrNull;
   List<ScoreAxisId> get missingAxes => [for (final a in axes) if (a.missing) a.id];
+}
+
+/// The 4 sliders the plans were ranked with: a level 0–[maxLevel] per axis. [auto] is true when the levels come from
+/// "Tự chỉnh theo ruộng"; [reasons] then says, with the day's numbers, why each slider moved.
+class PriorityWeights {
+  const PriorityWeights({required this.levels, required this.maxLevel, this.auto = false, this.reasons = const []});
+
+  final Map<ScoreAxisId, int> levels;
+  final int maxLevel;
+  final bool auto;
+  final List<String> reasons;
+
+  int level(ScoreAxisId id) => levels[id] ?? 0;
+
+  /// Rank of [id] among the 4 sliders, 1 = highest level; equal levels share a rank.
+  int rankOf(ScoreAxisId id) => 1 + levels.values.where((v) => v > level(id)).length;
+}
+
+/// One candidate of the rotation table in the full ranking under the 3 plans: every strategy the engine looked at,
+/// best first, with the reason when it cannot be proposed.
+class RankedStrategy {
+  const RankedStrategy({
+    required this.strategyId,
+    required this.crop,
+    required this.title,
+    this.total,
+    this.planKey,
+    this.lockReasons = const [],
+    this.waitUntil,
+    this.missingAxes = const [],
+    this.sameNumbersAsCurrent = false,
+  });
+
+  final String strategyId;
+  final String crop;
+  final String title;
+
+  /// Score for the current sliders; null when locked or without data.
+  final double? total;
+
+  /// "A", "B" or "C" when the strategy is one of the 3 plans.
+  final String? planKey;
+
+  /// Why the rotation table locks this branch today; empty when open.
+  final List<String> lockReasons;
+
+  /// Earliest sowing day when the strategy misses its planting window this season (too far after the harvest).
+  final DateTime? waitUntil;
+  final List<ScoreAxisId> missingAxes;
+
+  /// A variety of the current crop without its own numbers: same score as plan A, only the calendar differs.
+  final bool sameNumbersAsCurrent;
+
+  /// Ranked with a place number: open, sowable this season.
+  bool get placed => !locked && waitUntil == null;
+
+  bool get locked => lockReasons.isNotEmpty;
 }
 
 class PlanOption {
@@ -154,6 +208,8 @@ class PlanOptions {
     required this.options,
     this.nextSeasonName,
     this.isSimulationPreview = false,
+    this.priority,
+    this.ranking = const [],
   });
 
   final String fieldId;
@@ -165,6 +221,12 @@ class PlanOptions {
   final String fromCrop;
   final String? nextSeasonName;
   final List<PlanOption> options;
+
+  /// Sliders the plans were ranked with; null for plans read from JSON.
+  final PriorityWeights? priority;
+
+  /// Every candidate strategy, best first, locked ones last.
+  final List<RankedStrategy> ranking;
 
   factory PlanOptions.fromJson(Map<String, dynamic> json) => PlanOptions(
         fieldId: (json['field_id'] ?? '').toString(),

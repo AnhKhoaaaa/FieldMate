@@ -347,12 +347,16 @@ class _DayNumber extends StatelessWidget {
 }
 
 class _SmallChip extends StatelessWidget {
-  const _SmallChip(this.text);
+  const _SmallChip(this.text, {this.onTap});
 
   final String text;
+  final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => Container(
+  Widget build(BuildContext context) => GestureDetector(
+    behavior: HitTestBehavior.opaque,
+    onTap: onTap,
+    child: Container(
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
     decoration: BoxDecoration(
       color: const Color(0x1FFFFFFF),
@@ -360,6 +364,7 @@ class _SmallChip extends StatelessWidget {
       border: Border.all(color: AppColors.glassBorder),
     ),
     child: Text(text, style: AppText.caption.copyWith(color: AppColors.text)),
+    ),
   );
 }
 
@@ -379,7 +384,17 @@ class WeatherCard extends StatelessWidget {
     final header = CardHeader(
       icon: Icons.wb_cloudy_rounded,
       title: Text(l.weatherNextDays),
-      trailing: forecast?.issued == null ? null : _SmallChip(l.forecastIssued(dm(forecast!.issued!))),
+      trailing: forecast?.issued == null
+          ? null
+          : _SmallChip(
+              l.forecastIssued(dm(forecast!.issued!)),
+              // Tap: where the forecast comes from; the demo says it is simulated, not a real issued forecast.
+              onTap: forecast.simulated || forecast.source != null
+                  ? () => ScaffoldMessenger.of(context)
+                    ..hideCurrentSnackBar()
+                    ..showSnackBar(SnackBar(content: Text(forecast.simulated ? l.forecastSimulated : l.forecastSource(forecast.source!))))
+                  : null,
+            ),
     );
     if (days.isEmpty) {
       return GlassCard(
@@ -466,6 +481,9 @@ class _QuickStats extends ConsumerWidget {
     // Confidence dot only when there is a value; "Chưa có số" cells get no dot.
     Confidence? conf(String key) => data[key]?.number == null ? null : data[key]!.confidence;
 
+    // Data behind each number, shown when its confidence dot is tapped.
+    String? src(String key) => sourceLabel(l, data[key]?.sources ?? const []);
+
     return StatRow(
       onTap: () => ref.read(shellTabProvider.notifier).go(ShellTab.status),
       columns: [
@@ -475,12 +493,14 @@ class _QuickStats extends ConsumerWidget {
           value: value('rain_10d', l.mm),
           sub: normal('rain_10d', l.mm),
           confidence: conf('rain_10d'),
+          source: src('rain_10d'),
         ),
         StatColumn(
           icon: Icons.opacity_rounded,
           label: l.waterDeficit7d,
           value: value('water_deficit_7d', l.mm),
           confidence: conf('water_deficit_7d'),
+          source: src('water_deficit_7d'),
         ),
         StatColumn(
           icon: Icons.wb_sunny_rounded,
@@ -488,6 +508,7 @@ class _QuickStats extends ConsumerWidget {
           value: value('heat_days_35c', l.daysN),
           sub: normal('heat_days_35c', l.daysN),
           confidence: conf('heat_days_35c'),
+          source: src('heat_days_35c'),
         ),
       ],
     );
