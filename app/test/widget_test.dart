@@ -514,6 +514,26 @@ void main() {
     expect(find.text('Chọn cách A'), findsNothing);
   });
 
+  testWidgets('4 thanh ưu tiên đứng yên một chỗ: kéo thanh hạng 1 xuống thấp nhất, thanh đó giữ mức mới, các thanh khác không đổi', (tester) async {
+    _phone(tester);
+    await tester.pumpWidget(_app(sampleData: false, day: DateTime(2026, 11, 10)));
+    await tester.pumpAndSettle();
+    await tester.tap(_centerButton);
+    await tester.pumpAndSettle();
+    List<double> values() => [for (final s in tester.widgetList<Slider>(find.byType(Slider))) s.value];
+    // Fixed order: salinity, water, soil, profit. The sample sets water and soil to 9 (rank 1).
+    final before = values();
+    expect(before[1], 9);
+    expect(find.text('Hạng 1'), findsNWidgets(2));
+    await tester.drag(find.byType(Slider).at(1), const Offset(-600, 0));
+    await tester.pumpAndSettle();
+    final after = values();
+    expect(after[1], 0, reason: 'thanh vừa kéo ở nguyên chỗ, giữ mức mới');
+    expect([after[0], after[2], after[3]], [before[0], before[2], before[3]], reason: 'các thanh khác không bị kéo theo');
+    expect(find.text('Hạng 1'), findsOneWidget);
+    expect(find.text('Hạng 4'), findsOneWidget);
+  });
+
   testWidgets('nguồn chỉ hiện khi chạm: chấm độ tin cậy ghi nguồn NASA và độ phân giải', (tester) async {
     _phone(tester);
     await tester.pumpWidget(_app(sampleData: false));

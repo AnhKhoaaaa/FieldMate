@@ -304,9 +304,10 @@ Map<ScoreAxisId, String> _axisNames(AppLocalizations l) => {
       ScoreAxisId.profit: l.scoreProfit,
     };
 
-/// The 4 priority sliders, 0–10 each, highest first. Dragging one saves the farmer's levels (the app stops adjusting
-/// them); "Tự chỉnh theo ruộng" hands them back to the app, which sets them from the day's indices and says why.
-/// The plans are ranked again at once (domain/rotation_engine.dart).
+/// The 4 priority sliders, 0–10 each, in a fixed order (salinity, water, soil, profit) with a rank chip on each. The rows
+/// never move: ranking them by level made a row jump away from the finger after release. Dragging one saves the
+/// farmer's levels (the app stops adjusting them); "Tự chỉnh theo ruộng" hands them back to the app, which sets them
+/// from the day's indices and says why. The plans are ranked again at once (domain/rotation_engine.dart).
 class _PriorityPanel extends ConsumerStatefulWidget {
   const _PriorityPanel({required this.priority, required this.plan, required this.catalog});
 
@@ -345,8 +346,6 @@ class _PriorityPanelState extends ConsumerState<_PriorityPanel> {
     final p = widget.priority;
     final names = _axisNames(l);
     final levels = _dragging ?? p.levels;
-    // Highest slider first, by the saved levels so a row does not jump while its thumb is held.
-    final order = [...names.keys]..sort((a, b) => p.level(b).compareTo(p.level(a)));
 
     Widget slider(ScoreAxisId id) {
       final level = levels[id] ?? 0;
@@ -424,7 +423,7 @@ class _PriorityPanelState extends ConsumerState<_PriorityPanel> {
           ),
           const SizedBox(height: 2),
           Text(l.weightsHint, style: AppText.caption.copyWith(color: AppColors.textSecondary)),
-          for (final id in order) slider(id),
+          for (final id in names.keys) slider(id),
           if (p.auto) ...[
             const SizedBox(height: 12),
             for (final r in p.reasons.isEmpty ? [l.weightsAutoNothing] : p.reasons)
