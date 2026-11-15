@@ -1,0 +1,70 @@
+{
+  "_note": "Kho tri thức cây dưa leo luân canh ĐBSCL (vụ Đông Xuân / mùa khô). Pipeline (indices/knowledge.py) đọc các trường base_temp_c, kc_by_day, heat_threshold_c, stages, stages_gdd.",
+  "_sources": {
+    "fao56": "Allen, Pereira, Raes & Smith (1998). FAO Irrigation and Drainage Paper 56, Ch.6, Bảng 12 (Cucumber).",
+    "hcmuaf": "ĐH Nông Lâm TP.HCM (Tạp chí Nông nghiệp và Phát triển, jad.hcmuaf.edu.vn): Quy trình kỹ thuật canh tác dưa leo thương phẩm.",
+    "fao29": "Ayers & Westcot (1985). FAO Irrigation and Drainage Paper 29 Rev.1, Bảng 4: Salt tolerance of crops (Maas-Hoffman 1977)."
+  },
+  "base_temp_c": 12.0,
+  "base_temp_status": "nguon",
+  "base_temp_source": "fao56: nhiệt độ nền sinh trưởng dưa leo 12 °C.",
+  "kc_by_day": [
+    {
+      "from_day": 0,
+      "kc": 0.6
+    },
+    {
+      "from_day": 20,
+      "kc": 1.0
+    },
+    {
+      "from_day": 50,
+      "kc": 0.75
+    }
+  ],
+  "kc_by_day_status": "nguon",
+  "kc_by_day_source": "fao56 Bảng 12: Dưa chuột / Cucumber Kc_ini 0,60; Kc_mid 1,00; Kc_end 0,75. Nhu cầu nước cả vụ 350 mm.",
+  "heat_threshold_c": 35.0,
+  "heat_threshold_status": "nguon",
+  "heat_threshold_source": "hcmuaf: nhiệt độ trên 35 °C làm hoa đực thoái hóa, giảm tỷ lệ đậu quả.",
+  "stages": [
+    {
+      "id": "cay_con",
+      "from_day": 0
+    },
+    {
+      "id": "leo_gian_ra_hoa",
+      "from_day": 20
+    },
+    {
+      "id": "cho_qua",
+      "from_day": 35
+    },
+    {
+      "id": "tan_vu",
+      "from_day": 65
+    }
+  ],
+  "stages_status": "nguon",
+  "stages_source": "hcmuaf: thu quả từ ngày 34–35 sau gieo, thu hoạch rộ kéo dài 30–35 ngày.",
+  "stages_gdd": [
+    {
+      "id": "cay_con",
+      "from_gdd": 0.0
+    },
+    {
+      "id": "leo_gian_ra_hoa",
+      "from_gdd": 300.0
+    },
+    {
+      "id": "cho_qua",
+      "from_gdd": 550.0
+    },
+    {
+      "id": "tan_vu",
+      "from_gdd": 1050.0
+    }
+  ],
+  "stages_gdd_status": "nguon",
+  "stages_gdd_source": "GDD tính với base_temp = 12 °C, nhiệt độ trung bình ngày ĐBSCL ~27 °C."
+}

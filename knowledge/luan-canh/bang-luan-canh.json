@@ -256,6 +256,51 @@
       "evidence_sources": "TTXVN (03/10/2019, mô hình Cầu Ngang lãi 50 tr/ha); FAO-56 Table 12 [ước tính ngoại suy]."
     },
     {
+      "id": "dua_leo",
+      "name": "Dưa leo (Dưa chuột ngắn ngày)",
+      "crop_group": "Rau màu thương phẩm (Họ Bầu bí)",
+      "role": "Khuyến nghị Tăng thu nhập nhanh & Cải tạo tầng đế cày",
+      "representative_varieties": [
+        "Giống lai F1 chịu nhiệt",
+        "Dưa leo bao tử",
+        "Dưa leo Hunter"
+      ],
+      "length_days": 70,
+      "sow_window": "15/11 đến 31/12 (Vụ Đông Xuân / Mùa khô)",
+      "harvest_window": "Thu quả từ 35 ngày sau sạ đến hết tháng 2",
+      "kc_fao56": {
+        "kc_ini": 0.6,
+        "kc_mid": 1.0,
+        "kc_end": 0.75
+      },
+      "etc_total_mm": 350,
+      "water_saving_pct_vs_rice": 36.0,
+      "salinity_tolerance": {
+        "ece_threshold_dsm": 2.5,
+        "ecw_threshold_dsm": 1.7,
+        "canal_salinity_cutoff_ppt": 1.2,
+        "salinity_risk_feb_mar": "CAO (Giai đoạn cho quả nhạy cảm mặn, cần nước ngọt < 1.2‰)",
+        "salinity_note": "FAO-29 & Maas-Hoffman (1977) xếp nhóm Moderately Sensitive (MS). Nước tưới vượt 1.2‰ làm quả bị cong vẹo, đắng và thối rễ non."
+      },
+      "soil_health_impact": {
+        "net_nitrogen_kg_ha": 0.0,
+        "organic_matter_score": "Khá (Phá vỡ tầng đế cày)",
+        "description": "Lên liếp cao rãnh sâu giúp phơi thoáng đất mặt, phá vỡ tầng đế cày yếm khí do làm lúa lâu năm; giải phóng độc chất hữu cơ H2S."
+      },
+      "pest_cycle_interruption": {
+        "score_100": 85,
+        "bph_interruption": "Triệt để 100% (Cắt đứt hoàn toàn nguồn thức ăn của rầy nâu lúa)",
+        "blast_interruption": "Triệt để (Cắt đứt nấm đạo ôn lúa; chú ý phòng trừ bọ trĩ và nấm phấn trắng dưa)"
+      },
+      "economics": {
+        "investment_cost_vnd_ha": 25000000,
+        "expected_revenue_vnd_ha": 60000000,
+        "net_profit_vnd_ha": 35000000,
+        "loss_risk_in_salinity_year": "Trung bình - Cao (nếu gặp hạn mặn hoặc mưa ngập rễ)"
+      },
+      "evidence_sources": "ĐH Nông Lâm TP.HCM (Tạp chí NN&PT); FAO-56 Bảng 12; FAO-29 Bảng 4, Maas-Hoffman (1977); Sở NN&PTNT Trà Vinh."
+    },
+    {
       "id": "fallow_managed",
       "name": "Fallow có quản lý (Nghỉ đất phơi ải / Che phủ rơm rạ)",
       "crop_group": "Nghỉ vụ sinh thái",
@@ -358,6 +403,21 @@
       "duoc_gi": "Lợi nhuận cao (có thể đạt 40-50 triệu/ha nếu trúng Tết), cắt đứt sâu bệnh của lúa.",
       "nguon": "TTXVN mô hình Cầu Ngang Trà Vinh (2019), FAO-56",
       "dung": "lua->dua_hau"
+    },
+    {
+      "truoc": "Lúa",
+      "sau": "Dưa leo (Dưa chuột ngắn ngày)",
+      "bo_trong": 10,
+      "khoa_khi": "flood_frequency >= 0.1 or neighbor_flooded_pct > 70 or salinity_forecast >= 1.5",
+      "ly_do_khoa": "Dưa leo không chịu được ngập, đất ngập úng rễ sẽ chết rũ; mặn kênh >= 1.5‰ làm chết rễ và đắng quả.",
+      "canh_bao_khi": "neighbor_flooded_pct >= 20",
+      "chuan_bi": "Lên liếp cao 25–30 cm, đào rãnh thoát nước sâu quanh liếp, trải màng phủ nông nghiệp và cắm giàn chữ A.",
+      "ha_tin_cay": true,
+      "nen_doi_khi": "consecutive_rice_seasons >= 2",
+      "goi_y": "Đổi sang dưa leo một vụ để thu tiền sớm, quay vòng vốn nhanh và phá vỡ tầng đế cày.",
+      "duoc_gi": "Thu tiền sớm sau 35 ngày, phá vỡ tầng đế cày giúp đất tơi xốp, cắt đứt 100% rầy nâu lúa.",
+      "nguon": "ĐH Nông Lâm TP.HCM; FAO-56; FAO-29; Bảng luân canh Luồng A",
+      "dung": "lua->dua_leo"
     },
     {
       "truoc": "Lúa",
