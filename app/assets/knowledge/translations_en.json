@@ -612,7 +612,18 @@
   "Bới đất trên liếp sâu một lóng tay kiểm tra ẩm độ thật và thử mặn nước kênh trước mọi lần mở nước.": "Dig a finger-joint deep into the bed to check the real moisture and test canal salinity before every time you let water in.",
   "chưa xét độ mặn: app chưa có dự báo mặn của vùng": "salinity not checked: the app has no salinity forecast for the area yet",
   "Độ tin cậy": "Confidence",
-  "App tin chắc tới đâu về điều mình nói. Ảnh bị mây hay dự báo còn xa thì app ghi \"vừa\" hoặc \"thấp\".": "How sure the app is about what it says. With cloudy images or a forecast far ahead, the app says \"medium\" or \"low\"."
+  "App tin chắc tới đâu về điều mình nói. Ảnh bị mây hay dự báo còn xa thì app ghi \"vừa\" hoặc \"thấp\".": "How sure the app is about what it says. With cloudy images or a forecast far ahead, the app says \"medium\" or \"low\".",
+  "Thu tiền sớm, dưa cho quả chỉ sau hơn một tháng (35 ngày).": "Early income: cucumbers bear fruit after just over a month (35 days).",
+  "Cắt đứt hoàn toàn nguồn thức ăn của rầy nâu lúa.": "Completely cuts off the food of rice brown planthoppers.",
+  "Đất được cày ải lên liếp cao, phá vỡ tầng đế cày, giải tỏa ngộ độc hữu cơ sau vụ lúa.": "The soil is plowed, dried and raised into beds, breaking the plow pan and relieving organic toxicity after the rice season.",
+  "Ruộng úng thì dưa dễ chết rũ (ngập rễ quá 24h).": "If the field waterlogs, cucumbers wilt easily (roots flooded over 24h).",
+  "Cần nước ngọt chủ động (< 1,2‰); nước kênh nhiễm mặn quả sẽ bị đắng và cong vẹo.": "Needs a reliable fresh water supply (< 1.2‰); with salty canal water the fruit turns bitter and crooked.",
+  "Lên liếp cao 25–30 cm, đào rãnh thoát nước sâu, trải màng phủ nông nghiệp.": "Build raised beds 25–30 cm high, dig deep drains, lay agricultural mulch film.",
+  "Cắm giàn chữ A hoặc giăng lưới cho dưa leo bám.": "Set up A-frame trellises or nets for the cucumbers to climb.",
+  "Ruộng xung quanh còn ngập nhiều: nước thấm sang làm dưa thối rễ.": "Nearby fields are still deeply flooded: water seeps in and rots the cucumber roots.",
+  "Mặn ở kênh đã từ 1,5‰: tưới vào dưa leo sẽ cháy lá, thối rễ non và đắng quả.": "Canal salinity is already 1.5‰ or more: irrigated cucumbers get scorched leaves, rotten young roots and bitter fruit.",
+  "Ruộng xung quanh còn giữ nước. Lên liếp cao 25–30 cm, đánh rãnh rút nước sâu, trải màng phủ.": "Nearby fields still hold water. Build raised beds 25–30 cm high, dig deep drains, lay mulch film.",
+  "Thu hồi vốn nhanh sau 35 ngày, phá vỡ tầng đế cày, cắt nguồn rầy nâu lúa.": "Quick return on investment after 35 days, breaks the plow pan, cuts off rice brown planthoppers."
  },
  "data_templates": [
   {
