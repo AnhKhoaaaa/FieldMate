@@ -83,6 +83,7 @@ class GlassCard extends StatelessWidget {
     this.radius = AppRadius.card,
     this.onTap,
     this.borderColor = AppColors.glassBorder,
+    this.borderWidth = 1,
   });
 
   final Widget child;
@@ -91,12 +92,13 @@ class GlassCard extends StatelessWidget {
   final double radius;
   final VoidCallback? onTap;
   final Color borderColor;
+  final double borderWidth;
 
   @override
   Widget build(BuildContext context) {
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(radius),
-      side: BorderSide(color: borderColor),
+      side: BorderSide(color: borderColor, width: borderWidth),
     );
     final card = Material(
       color: color,
@@ -172,8 +174,8 @@ class CardHeader extends StatelessWidget {
       Expanded(
         child: DefaultTextStyle(style: AppText.title, child: title),
       ),
-      // Flexible: on a narrow phone with large text the chip on the right shares the row instead of overflowing it.
-      if (trailing != null) Flexible(child: trailing!),
+      // At the right edge; capped so on a narrow phone with large text it wraps instead of overflowing the row.
+      if (trailing != null) ConstrainedBox(constraints: const BoxConstraints(maxWidth: 180), child: trailing!),
     ],
   );
 }
@@ -383,7 +385,7 @@ void _showConfidence(BuildContext context, Confidence c, [String? source]) {
 }
 
 /// Small dot next to a number, colored by that number's confidence (hard rule 4).
-/// Color never stands alone: tapping shows "Chắc cỡ nào: … (reason)", and the screen has
+/// Color never stands alone: tapping shows "Độ tin cậy …: reason" at the bottom, and the screen has
 /// a color legend (ConfidenceLegend). The hit area is larger than the dot for big fingers.
 class ConfidenceDot extends StatelessWidget {
   const ConfidenceDot(this.confidence, {super.key, this.size = 10, this.source});

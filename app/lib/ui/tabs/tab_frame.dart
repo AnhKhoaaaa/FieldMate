@@ -108,8 +108,11 @@ class TabHeader extends ConsumerWidget {
               ),
             ),
             const SizedBox(width: 8),
-            // Flexible: on a narrow phone with large text the status chip wraps instead of squeezing the field chip.
-            Flexible(child: StatusChip(result?.status ?? FieldStatus.noData)),
+            // At the right edge; capped so on a narrow phone with large text it wraps instead of squeezing the field chip.
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 150),
+              child: StatusChip(result?.status ?? FieldStatus.noData),
+            ),
           ],
         ),
         if (result != null) ...[
@@ -195,10 +198,10 @@ class _SettingsPanel extends ConsumerWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                ref.watch(localeProvider).languageCode == 'en' ? 'Language' : 'Ngôn ngữ',
-                style: AppText.label.copyWith(color: AppColors.text, fontWeight: FontWeight.w600),
+              Flexible(
+                child: Text(l.language, style: AppText.label.copyWith(color: AppColors.text, fontWeight: FontWeight.w600)),
               ),
+              const SizedBox(width: 8),
               const LanguageToggleButton(),
             ],
           ),

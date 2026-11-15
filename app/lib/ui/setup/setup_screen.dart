@@ -82,10 +82,14 @@ class _StepHeader extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              l.setupStep(step, total, name).toUpperCase(),
-              style: AppText.caption.copyWith(color: AppColors.lime, letterSpacing: 0.8),
+            // Flexible: on a narrow phone the step line wraps instead of pushing the language button off screen.
+            Flexible(
+              child: Text(
+                l.setupStep(step, total, name).toUpperCase(),
+                style: AppText.caption.copyWith(color: AppColors.lime, letterSpacing: 0.8),
+              ),
             ),
+            const SizedBox(width: 8),
             const LanguageToggleButton(),
           ],
         ),

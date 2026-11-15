@@ -96,6 +96,7 @@ class RankedStrategy {
     required this.strategyId,
     required this.crop,
     required this.title,
+    this.titleEn,
     this.total,
     this.planKey,
     this.lockReasons = const [],
@@ -107,6 +108,7 @@ class RankedStrategy {
   final String strategyId;
   final String crop;
   final String title;
+  final String? titleEn;
 
   /// Score for the current sliders; null when locked or without data.
   final double? total;
@@ -146,6 +148,7 @@ class PlanOption {
     required this.confidence,
     this.strategyId,
     this.score,
+    this.titleEn,
   });
 
   final String key;
@@ -158,6 +161,9 @@ class PlanOption {
   final bool isCurrentPractice;
   final String crop;
   final String title;
+
+  /// English title for the language switch; null shows [title].
+  final String? titleEn;
   final PlanCalendar? calendar;
   final List<EvidenceLine> evidence;
   final List<String> benefits;

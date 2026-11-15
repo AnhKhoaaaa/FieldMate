@@ -71,7 +71,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String confidenceLine(String level, String reason) {
-    return 'Chắc cỡ nào: $level ($reason)';
+    return 'Độ tin cậy $level: $reason';
   }
 
   @override
@@ -325,11 +325,59 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String confShort(String level) {
-    return 'chắc: $level';
+    return 'tin cậy: $level';
   }
 
   @override
-  String get howSure => 'Chắc cỡ nào';
+  String get language => 'Ngôn ngữ';
+
+  @override
+  String get planWhy => 'Vì sao?';
+
+  @override
+  String get tileWater => 'NƯỚC CẢ VỤ';
+
+  @override
+  String get tileSalt => 'CHỊU MẶN TỚI';
+
+  @override
+  String get tileNitrogen => 'ĐẠM ĐỂ LẠI';
+
+  @override
+  String get tileProfit => 'TIỀN LỜI';
+
+  @override
+  String get unitNitrogenLeft => 'kg N/ha cho đất';
+
+  @override
+  String get unitProfit => 'triệu đồng/ha';
+
+  @override
+  String get tileNoIrrigation => 'không tưới';
+
+  @override
+  String approxValue(String value) {
+    return '~$value';
+  }
+
+  @override
+  String get timelineHarvest => 'gặt';
+
+  @override
+  String timelineRest(String days) {
+    return 'nghỉ $days ngày';
+  }
+
+  @override
+  String optionSavedRest(String key, String date) {
+    return 'Đã lưu cách $key. Ruộng nghỉ tới $date.';
+  }
+
+  @override
+  String get confTapHint => 'Chạm chấm màu để xem vì sao';
+
+  @override
+  String get howSure => 'Độ tin cậy';
 
   @override
   String get reason => 'Lý do';
@@ -815,17 +863,18 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get rulesChecked => 'Code đã kiểm 6/6 luật';
+  String get rulesChecked => 'App đã tự kiểm 6/6 điều';
 
   @override
   String get rulesPassed => 'Đạt';
 
   @override
-  String get rulesTapToSee => 'Code tạo lời từ chỉ số. Bấm để xem 6 luật.';
+  String get rulesTapToSee =>
+      'Lời khuyên do app tạo từ số liệu của ruộng. Bấm để xem 6 điều app tự kiểm.';
 
   @override
   String get rulesExplain =>
-      'Lời và số do code tạo từ kho tri thức và chỉ số đã tính, rồi tự kiểm 6 luật trước khi hiện ra. Không dùng AI.';
+      'Lời và số do app tạo từ kho tri thức và số liệu đã tính, rồi tự kiểm 6 điều trước khi hiện ra. Không dùng AI.';
 
   @override
   String get rule1 => 'Cây đề xuất có trong kho cây';
@@ -837,7 +886,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get rule3 => 'Ngày gieo, ngày gặt nằm trong thời vụ của cây';
 
   @override
-  String get rule4 => 'Mọi con số khớp chỉ số code đã tính';
+  String get rule4 => 'Mọi con số khớp số liệu app đã tính';
 
   @override
   String get rule5 => 'Cách A là cách đang làm';
@@ -1115,16 +1164,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get strawBurnedLegend => 'Có đốt rơm';
 
   @override
-  String get confLegendTitle => 'Chấm cạnh số:';
+  String get confLegendTitle => 'Chấm độ tin cậy:';
 
   @override
-  String get confLegendHigh => 'chắc';
+  String get confLegendHigh => 'cao';
 
   @override
   String get confLegendMedium => 'vừa';
 
   @override
-  String get confLegendLow => 'chưa chắc';
+  String get confLegendLow => 'thấp';
 
   @override
   String get cropOther => 'Cây khác';
@@ -1382,6 +1431,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String weightsLevel(String level, String max) {
     return '$level/$max';
   }
+
+  @override
+  String get rankingOpen => 'Xem xếp hạng mọi cách làm';
 
   @override
   String get rankingTitle => 'Xếp hạng mọi cách làm';

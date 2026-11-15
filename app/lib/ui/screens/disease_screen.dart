@@ -41,7 +41,15 @@ class DiseaseScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (risk != null) LevelChip(risk.level),
+              if (risk != null)
+                Row(
+                  children: [
+                    LevelChip(risk.level),
+                    const Spacer(),
+                    // Confidence dot in the corner; tapping shows how sure and why at the bottom of the screen.
+                    ConfidenceDot(risk.confidence, size: 16),
+                  ],
+                ),
               const SizedBox(height: 10),
               Text(isEn ? '$name risk' : l.diseaseLikely(name.toLowerCase()), style: AppText.title.copyWith(fontSize: 24)),
               if (risk != null) ...[
@@ -61,8 +69,6 @@ class DiseaseScreen extends ConsumerWidget {
                   runSpacing: 6,
                   children: [TermLabel('nguyco', l.diseaseRiskTag, style: AppText.caption.copyWith(color: AppColors.text))],
                 ),
-                FieldLabel(l.howSure),
-                Text(l.confidenceLine(confidenceWord(l, risk.confidence.level), risk.confidence.reason), style: AppText.body),
               ],
             ],
           ),

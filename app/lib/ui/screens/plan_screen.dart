@@ -19,17 +19,8 @@ import '../widgets/responsive.dart';
 import '../widgets/term_text.dart';
 import 'screen_frame.dart';
 
-String _planTitle(PlanOption o, AppLocalizations l, KnowledgeCatalog? catalog) {
-  if (l.localeName == 'en') {
-    return switch (o.key) {
-      'A' => 'Rice as usual',
-      'B' => 'Rest the field, straw mulch',
-      'C' => 'Mung bean, then back to rice',
-      _ => catalog?.cropName(o.crop) ?? o.title,
-    };
-  }
-  return o.title;
-}
+/// Plan title in the app language: the knowledge base's English title when English is on.
+String _title(AppLocalizations l, String vi, String? en) => l.localeName == 'en' && en != null ? en : vi;
 
 /// 3-plans screen at the decision milestone (§4, design doc §8.7). While the AI drafts, show the waiting screen
 /// (design doc §8.9). If the AI fails or is wrong 3 times, the composer falls back to prewritten templates (§4.4).
@@ -96,6 +87,9 @@ class _PlanViewState extends ConsumerState<_PlanView> {
         day?.decision ?? (data == null || catalog == null ? null : milestoneFor(data.season, leadDays: catalog.decisionLeadDays));
     final harvestOn = milestone?.harvestOn;
     final canChoose = day?.decision != null;
+    // The plan to point at: the best-scored alternative to the current practice (ties: none, so the eye goes to one).
+    final best = plan.options.map((o) => o.score?.total).whereType<double>().fold<double?>(null, (a, b) => a == null || b > a ? b : a);
+    final recommended = plan.options.where((o) => !o.isCurrentPractice && best != null && o.score?.total == best).firstOrNull?.key;
     final wide = MediaQuery.sizeOf(context).width >= AppWidth.planColumns;
     return ScreenFrame(
       title: [l.planTitle, if (plan.nextSeasonName != null) plan.nextSeasonName!].join(' · '),
@@ -108,54 +102,29 @@ class _PlanViewState extends ConsumerState<_PlanView> {
           )
         else
           DotChip(color: AppColors.lime, label: l.planOfficialChip),
-        if (plan.priority case final priority?)
-          if (wide)
-            IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SizedBox(width: 360, child: _PriorityPanel(priority: priority)),
-                  const SizedBox(width: AppSpace.gap),
-                  Expanded(child: _ScoreTable(plan: plan, catalog: catalog)),
-                ],
-              ),
-            )
-          else ...[
-            _PriorityPanel(priority: priority),
-            _ScoreTable(plan: plan, catalog: catalog),
-          ]
-        else
-          _ScoreTable(plan: plan, catalog: catalog),
-        if (plan.ranking.isNotEmpty) _RankingCard(plan: plan, catalog: catalog),
-        if (wide)
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (final (i, o) in plan.options.indexed) ...[
-                if (i > 0) const SizedBox(width: AppSpace.gap),
-                Expanded(child: _detail(l, o, catalog, decided, harvestOn, canChoose, milestone?.opensOn, data)),
-              ],
-            ],
-          )
-        else ...[
-          Row(
-            children: [
-              for (final (i, o) in plan.options.indexed) ...[
-                if (i > 0) const SizedBox(width: 8),
-                Expanded(
-                  child: _OptionTab(
-                    option: o,
-                    cropName: _planTitle(o, l, catalog),
-                    selected: o.key == option.key,
-                    chosen: o.key == decided,
-                    onTap: () => setState(() => _viewing = o.key),
-                  ),
-                ),
-              ],
-            ],
-          ),
-          _detail(l, option, catalog, decided, harvestOn, canChoose, milestone?.opensOn, data),
-        ],
+        if (plan.priority case final priority?) _PriorityPanel(priority: priority, plan: plan, catalog: catalog),
+        _ScoreCards(
+          detail: _detail(l, option, catalog, recommended, harvestOn, data),
+          plan: plan,
+          catalog: catalog,
+          selected: option.key,
+          decided: decided,
+          recommended: recommended,
+          onTap: (k) => setState(() => _viewing = k),
+          action: (o) => o.key == decided
+              ? _CardNote(color: AppColors.lime, label: l.optionChosen)
+              : !canChoose
+                  ? _CardNote(
+                      color: AppColors.info,
+                      label: milestone == null ? l.planPreviewChipNoDate : l.choosePreviewLocked(dm(milestone.opensOn)),
+                    )
+                  : LimeButton(
+                      expand: true,
+                      icon: Icons.check_rounded,
+                      label: l.chooseOption(o.key),
+                      onTap: harvestOn == null ? null : () => _choose(o, harvestOn),
+                    ),
+        ),
         // Tapping the "Code đã kiểm" card expands how it was checked and the 6 rules.
         const _RulesCard(),
         FootNote(l.rollingPlanNote),
@@ -163,47 +132,61 @@ class _PlanViewState extends ConsumerState<_PlanView> {
     );
   }
 
-  /// Detail card of one plan. Phones show one card with tabs above; wide screens show all 3 side by side.
+  /// Full detail of the plan picked in the score cards (its 4 numbers stay in the card): the calendar line, why, then
+  /// gains, risks and preparation.
   Widget _detail(
     AppLocalizations l,
     PlanOption option,
     KnowledgeCatalog? catalog,
-    String? decided,
+    String? recommended,
     DateTime? harvestOn,
-    bool canChoose,
-    DateTime? opensOn,
     DailyIndices? data,
   ) => GlassCard(
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(l.optionTitle(option.key, _planTitle(option, l, catalog)), style: AppText.title.copyWith(fontSize: 22)),
+        Row(
+          children: [
+            _KeyAvatar(option, radius: 20),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(_title(l, option.title, option.titleEn), style: AppText.title.copyWith(fontSize: 22)),
+            ),
+          ],
+        ),
         if (option.calendar != null && harvestOn != null) ...[
-          const SizedBox(height: 14),
-          _CalendarBar(
+          const SizedBox(height: 16),
+          _Timeline(
             harvestOn: harvestOn,
             calendar: option.calendar!,
             restsLand: catalog?.crops[option.crop]?.isFallow ?? false,
           ),
         ],
-        FieldLabel(l.whyThis),
-        for (final e in option.evidence)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                TermText(e.text),
-                const SizedBox(height: 4),
-                IndexTag(
-                  [
-                    catalog?.indicatorName(e.index) ?? e.index,
-                    if (sourceLabel(l, data?[e.index]?.sources ?? const []) case final src?) src,
-                  ].join(' · '),
-                ),
-              ],
-            ),
+        if (option.evidence.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          Text(
+            l.planWhy.toUpperCase(),
+            style: AppText.title.copyWith(fontSize: 26, color: AppColors.lime, fontWeight: FontWeight.w800),
           ),
+          const SizedBox(height: 6),
+          for (final e in option.evidence)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  TermText(e.text),
+                  const SizedBox(height: 4),
+                  IndexTag(
+                    [
+                      catalog?.indicatorName(e.index) ?? e.index,
+                      if (sourceLabel(l, data?[e.index]?.sources ?? const []) case final src?) src,
+                    ].join(' · '),
+                  ),
+                ],
+              ),
+            ),
+        ],
         if (option.benefits.isNotEmpty) ...[FieldLabel(l.gains), _TermBullets(option.benefits)],
         if (option.soilBenefit.isNotEmpty) ...[
           FieldLabel(l.soilGain),
@@ -214,35 +197,6 @@ class _PlanViewState extends ConsumerState<_PlanView> {
         if (option.risks.isNotEmpty) ...[FieldLabel(l.risks), _TermBullets(option.risks)],
         if (option.prep.isNotEmpty) ...[FieldLabel(l.prep), _TermBullets(option.prep)],
         if (option.infoGaps.isNotEmpty) ...[FieldLabel(l.infoGaps), _TermBullets(option.infoGaps)],
-        if (option.calendar != null) ...[
-          FieldLabel(l.fallowTitle),
-          Text(
-            harvestOn == null
-                ? l.fallowDaysOnly(option.calendar!.fallowDays)
-                : l.fallowDays(option.calendar!.fallowDays, dm(harvestOn), dm(option.calendar!.sow)),
-            style: AppText.body,
-          ),
-        ],
-        FieldLabel(l.howSure),
-        Text(
-          l.confidenceLine(confidenceWord(l, option.confidence.level), option.confidence.reason),
-          style: AppText.body,
-        ),
-        const SizedBox(height: 18),
-        if (option.key == decided)
-          DotChip(color: AppColors.lime, label: l.optionChosen)
-        else if (!canChoose)
-          DotChip(
-            color: AppColors.info,
-            label: opensOn == null ? l.planPreviewChipNoDate : l.choosePreviewLocked(dm(opensOn)),
-          )
-        else
-          LimeButton(
-            expand: true,
-            icon: Icons.check_rounded,
-            label: l.chooseOption(option.key),
-            onTap: harvestOn == null ? null : () => _choose(option, harvestOn),
-          ),
       ],
     ),
   );
@@ -260,68 +214,9 @@ class _PlanViewState extends ConsumerState<_PlanView> {
     final catalog = ref.read(catalogProvider).value;
     final rests = catalog?.crops[option.crop]?.isFallow ?? false;
     final msg = rests && option.calendar != null
-        ? (l.localeName == 'en'
-            ? 'Plan ${option.key} saved. Your field rests until ${dm(option.calendar!.harvest)}.'
-            : 'Đã lưu cách ${option.key}. Ruộng nghỉ tới ${dm(option.calendar!.harvest)}.')
+        ? l.optionSavedRest(option.key, dm(option.calendar!.harvest))
         : l.optionSaved(option.key);
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
-  }
-}
-
-class _OptionTab extends StatelessWidget {
-  const _OptionTab({
-    required this.option,
-    required this.cropName,
-    required this.selected,
-    required this.chosen,
-    required this.onTap,
-  });
-
-  final PlanOption option;
-  final String cropName;
-  final bool selected;
-  final bool chosen;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return GlassCard(
-      onTap: onTap,
-      radius: AppRadius.tile,
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-      color: selected ? AppColors.glassTile : AppColors.glass,
-      borderColor: selected ? AppColors.lime : AppColors.glassBorder,
-      child: Column(
-        children: [
-          CircleAvatar(
-            radius: 18,
-            backgroundColor: selected ? AppColors.lime : const Color(0x33FFFFFF),
-            child: Text(
-              option.key,
-              style: AppText.title.copyWith(
-                color: selected ? AppColors.onLime : AppColors.text,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            cropName,
-            style: AppText.label.copyWith(color: AppColors.text, fontWeight: FontWeight.w500),
-            textAlign: TextAlign.center,
-            maxLines: 2,
-          ),
-          if (option.isCurrentPractice) Text(l.currentPractice, style: AppText.caption, textAlign: TextAlign.center),
-          if (chosen)
-            Text(
-              l.chosen,
-              style: AppText.caption.copyWith(color: AppColors.lime),
-              textAlign: TextAlign.center,
-            ),
-        ],
-      ),
-    );
   }
 }
 
@@ -350,78 +245,6 @@ class _TermBullets extends StatelessWidget {
         ),
     ],
   );
-}
-
-/// Small calendar bar [added from the reference]: harvest this season → fallow → sow → harvest next season.
-class _CalendarBar extends StatelessWidget {
-  const _CalendarBar({required this.harvestOn, required this.calendar, this.restsLand = false});
-
-  final DateTime harvestOn;
-  final PlanCalendar calendar;
-
-  /// The plan rests the land: the bar reads "nghỉ … làm lại …" instead of "gieo … gặt …".
-  final bool restsLand;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final fallow = daysBetween(harvestOn, calendar.sow).clamp(0, 400);
-    final grow = daysBetween(calendar.sow, calendar.harvest).clamp(1, 400);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(
-          height: 14,
-          child: Row(
-            children: [
-              if (fallow > 0)
-                Expanded(
-                  flex: fallow,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: const BorderRadius.horizontal(left: Radius.circular(7)),
-                      border: Border.all(color: AppColors.textMuted),
-                    ),
-                  ),
-                ),
-              Expanded(
-                flex: grow,
-                child: Container(
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(colors: [AppColors.ok, AppColors.lime]),
-                    borderRadius: BorderRadius.horizontal(
-                      left: Radius.circular(fallow > 0 ? 0 : 7),
-                      right: const Radius.circular(7),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 6),
-        Row(
-          children: [
-            Expanded(child: Text(l.harvestShort(dm(harvestOn)), style: AppText.caption)),
-            Expanded(
-              child: Text(
-                (restsLand ? l.restFromShort : l.sowShort)(dm(calendar.sow)),
-                style: AppText.caption,
-                textAlign: TextAlign.center,
-              ),
-            ),
-            Expanded(
-              child: Text(
-                (restsLand ? l.restToShort : l.harvestShort)(dm(calendar.harvest)),
-                style: AppText.caption,
-                textAlign: TextAlign.end,
-              ),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
 }
 
 /// "Code đã kiểm 6/6 luật · Đạt": tap to see the 6 rules (§4.4).
@@ -476,183 +299,6 @@ class _RulesCardState extends State<_RulesCard> {
   }
 }
 
-/// AI drafting wait screen (design doc §8.9), modeled on the reference's leaf analysis screen.
-
-/// Comparison of the 3 plans: the score for the farmer's priority as a big number with a bar, then one short bar per
-/// criterion that has data, the best cell of each row in lime. Criteria with no number for any plan collapse into one
-/// "waiting for numbers" line instead of rows of "Chưa có số". The note says the score is computed, not measured.
-class _ScoreTable extends StatelessWidget {
-  const _ScoreTable({required this.plan, required this.catalog});
-
-  final PlanOptions plan;
-  final KnowledgeCatalog? catalog;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final options = plan.options;
-    final names = {
-      ScoreAxisId.water: l.scoreWater,
-      ScoreAxisId.salinity: l.scoreSalt,
-      ScoreAxisId.soil: l.scoreSoil,
-      ScoreAxisId.profit: l.scoreProfit,
-    };
-    double? axisScore(PlanOption o, ScoreAxisId id) => o.score?.axis(id)?.score;
-    final shown = [for (final id in ScoreAxisId.values) if (options.any((o) => axisScore(o, id) != null)) id];
-    final waiting = [for (final id in ScoreAxisId.values) if (!shown.contains(id)) names[id]!];
-
-    double? best(Iterable<double?> xs) {
-      final known = xs.whereType<double>();
-      return known.isEmpty ? null : known.reduce((a, b) => a > b ? a : b);
-    }
-
-    final bestTotal = best(options.map((o) => o.score?.total));
-    // The engine already ranks B first among the alternatives; mark it when it has the top score (ties stay unmarked
-    // on C so the eye goes to one plan).
-    final recommended = options.where((o) => !o.isCurrentPractice && o.score?.total != null && o.score!.total == bestTotal).firstOrNull;
-    // Number under a bar: the sourced value with its unit when there is one (water m³/ha, salinity ‰…), else the score.
-    String detail(PlanOption o, ScoreAxisId id) {
-      final a = o.score?.axis(id);
-      if (a?.score == null) return '—';
-      final v = a!.value;
-      return v == null ? '${a.score!.round()}/100' : '${vnNum(v)} ${a.unit ?? ''}'.trim();
-    }
-
-    Widget header(PlanOption o) {
-      final top = o == recommended;
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              CircleAvatar(
-                radius: 12,
-                backgroundColor: top ? AppColors.lime : const Color(0x33FFFFFF),
-                child: Text(
-                  o.key,
-                  style: AppText.caption.copyWith(color: top ? AppColors.onLime : AppColors.text, fontWeight: FontWeight.w700),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Text(
-            _planTitle(o, l, catalog),
-            style: AppText.body.copyWith(fontWeight: FontWeight.w600),
-            maxLines: 2,
-          ),
-          // Third line: "cách đang làm" under A, "★ Hợp nhất" under the recommended plan.
-          Text(
-            top ? '★ ${l.scoreBest}' : (o.isCurrentPractice ? l.currentPractice : ''),
-            style: AppText.caption.copyWith(color: top ? AppColors.lime : null),
-          ),
-        ],
-      );
-    }
-
-    Widget totalCell(PlanOption o) {
-      final t = o.score?.total;
-      final isBest = t != null && t == bestTotal;
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text.rich(
-            TextSpan(
-              children: [
-                TextSpan(
-                  text: t == null ? '—' : '${t.round()}',
-                  style: AppText.title.copyWith(fontSize: 26, color: isBest ? AppColors.lime : AppColors.text),
-                ),
-                if (t != null) TextSpan(text: ' /100', style: AppText.caption),
-              ],
-            ),
-          ),
-          const SizedBox(height: 4),
-          _Bar(t, highlight: isBest),
-        ],
-      );
-    }
-
-    Widget axisCell(PlanOption o, ScoreAxisId id, double? rowBest) {
-      final sc = axisScore(o, id);
-      final isBest = sc != null && sc == rowBest;
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _Bar(sc, highlight: isBest, thin: true),
-          const SizedBox(height: 4),
-          Text(detail(o, id), style: AppText.caption.copyWith(color: isBest ? AppColors.lime : AppColors.textSecondary)),
-        ],
-      );
-    }
-
-    Widget row(String label, List<Widget> cells, {bool first = false}) => Padding(
-      padding: EdgeInsets.only(top: first ? 0 : 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label, style: AppText.label),
-          const SizedBox(height: 6),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (final (i, c) in cells.indexed) ...[
-                if (i > 0) const SizedBox(width: 12),
-                Expanded(child: c),
-              ],
-            ],
-          ),
-        ],
-      ),
-    );
-
-    return GlassCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(l.scoreTitle, style: AppText.title.copyWith(fontSize: 18)),
-          if (plan.priority case final p?)
-            Text(p.auto ? l.weightsAutoOn : l.weightsManual, style: AppText.caption.copyWith(color: AppColors.lime)),
-          const SizedBox(height: 12),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (final (i, o) in options.indexed) ...[
-                if (i > 0) const SizedBox(width: 12),
-                Expanded(child: header(o)),
-              ],
-            ],
-          ),
-          const Divider(color: AppColors.glassBorder, height: 20),
-          row(l.scoreTotal, [for (final o in options) totalCell(o)], first: true),
-          for (final id in shown)
-            row(names[id]!, [
-              for (final o in options) axisCell(o, id, best(options.map((x) => axisScore(x, id)))),
-            ]),
-          if (waiting.isNotEmpty) ...[
-            const SizedBox(height: 14),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Icon(Icons.hourglass_empty_rounded, size: 16, color: AppColors.textSecondary),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: Text(
-                    l.scoreWaiting(waiting.join(', ')),
-                    style: AppText.caption.copyWith(color: AppColors.textSecondary),
-                  ),
-                ),
-              ],
-            ),
-          ],
-          const SizedBox(height: 10),
-          Text(l.scoreNote, style: AppText.caption.copyWith(color: AppColors.textSecondary)),
-        ],
-      ),
-    );
-  }
-}
-
 /// Names of the 4 criteria, shared by the sliders, the table and the ranking.
 Map<ScoreAxisId, String> _axisNames(AppLocalizations l) => {
       ScoreAxisId.salinity: l.scoreSalt,
@@ -665,9 +311,13 @@ Map<ScoreAxisId, String> _axisNames(AppLocalizations l) => {
 /// them); "Tự chỉnh theo ruộng" hands them back to the app, which sets them from the day's indices and says why.
 /// The plans are ranked again at once (domain/rotation_engine.dart).
 class _PriorityPanel extends ConsumerStatefulWidget {
-  const _PriorityPanel({required this.priority});
+  const _PriorityPanel({required this.priority, required this.plan, required this.catalog});
 
   final PriorityWeights priority;
+
+  /// For the full ranking, opened from the panel: it is what the sliders change.
+  final PlanOptions plan;
+  final KnowledgeCatalog? catalog;
 
   @override
   ConsumerState<_PriorityPanel> createState() => _PriorityPanelState();
@@ -762,14 +412,24 @@ class _PriorityPanelState extends ConsumerState<_PriorityPanel> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(l.weightsTitle, style: AppText.title.copyWith(fontSize: 18)),
+          Row(
+            children: [
+              Expanded(child: Text(l.weightsTitle, style: AppText.title.copyWith(fontSize: 22))),
+              const SizedBox(width: 12),
+              // Right corner of the header; wraps its label on a narrow phone.
+              Flexible(
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: _AutoButton(on: p.auto, onTap: p.auto ? null : () => _save()),
+                ),
+              ),
+            ],
+          ),
           const SizedBox(height: 2),
           Text(l.weightsHint, style: AppText.caption.copyWith(color: AppColors.textSecondary)),
           for (final id in order) slider(id),
-          const SizedBox(height: 12),
           if (p.auto) ...[
-            DotChip(color: AppColors.lime, label: l.weightsAutoOn),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             for (final r in p.reasons.isEmpty ? [l.weightsAutoNothing] : p.reasons)
               Padding(
                 padding: const EdgeInsets.only(bottom: 4),
@@ -785,12 +445,44 @@ class _PriorityPanelState extends ConsumerState<_PriorityPanel> {
                   ],
                 ),
               ),
-          ] else
-            GlassBarButton(icon: Icons.auto_awesome_rounded, label: l.weightsAutoButton, onTap: () => _save()),
+          ],
+          if (widget.plan.ranking.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton.icon(
+                onPressed: () => _showRanking(context),
+                icon: const Icon(Icons.leaderboard_rounded, size: 18, color: AppColors.lime),
+                label: Text(l.rankingOpen, style: AppText.label.copyWith(color: AppColors.lime, fontWeight: FontWeight.w600)),
+              ),
+            ),
+          ],
         ],
       ),
     );
   }
+
+  /// Full ranking in a sheet from the bottom.
+  void _showRanking(BuildContext context) => showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    builder: (_) => DraggableScrollableSheet(
+      expand: false,
+      initialChildSize: 0.75,
+      maxChildSize: 0.95,
+      builder: (context, controller) => SingleChildScrollView(
+        controller: controller,
+        padding: const EdgeInsets.all(12),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: AppWidth.content),
+            child: _RankingCard(plan: widget.plan, catalog: widget.catalog),
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 /// Every strategy of the rotation table, best first for the current sliders: the 3 plans marked A/B/C, the others
@@ -839,7 +531,7 @@ class _RankingCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    r.title,
+                    _title(l, r.title, r.titleEn),
                     style: AppText.body.copyWith(
                       fontWeight: inPlan ? FontWeight.w600 : null,
                       color: open ? AppColors.text : AppColors.textMuted,
@@ -882,37 +574,408 @@ class _RankingCard extends StatelessWidget {
   }
 }
 
-/// Short rounded bar for a 0–100 score; dashed-looking empty track when there is no score.
-class _Bar extends StatelessWidget {
-  const _Bar(this.score, {this.highlight = false, this.thin = false});
+/// Letter of a plan on its crop's color.
+class _KeyAvatar extends StatelessWidget {
+  const _KeyAvatar(this.option, {this.radius = 18});
 
-  final double? score;
-  final bool highlight;
-  final bool thin;
+  final PlanOption option;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) => CircleAvatar(
+    radius: radius,
+    backgroundColor: AppColors.crop(option.crop),
+    child: Text(
+      option.key,
+      style: AppText.title.copyWith(color: AppColors.textOnLight, fontWeight: FontWeight.w700, fontSize: radius * 0.95),
+    ),
+  );
+}
+
+/// "Tự chỉnh theo ruộng" in the sliders' header: an outlined button while the farmer sets the sliders by hand, a lit
+/// label while the app sets them.
+class _AutoButton extends StatelessWidget {
+  const _AutoButton({required this.on, this.onTap});
+
+  final bool on;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    final h = thin ? 6.0 : 8.0;
-    return Container(
-      height: h,
-      alignment: Alignment.centerLeft,
-      decoration: BoxDecoration(
-        color: score == null ? const Color(0x14FFFFFF) : const Color(0x26FFFFFF),
-        borderRadius: BorderRadius.circular(h),
-      ),
-      child: score == null
-          ? null
-          : FractionallySizedBox(
-              widthFactor: (score! / 100).clamp(0.02, 1.0),
-              child: Container(
-                height: h,
-                decoration: BoxDecoration(
-                  color: highlight ? AppColors.lime : const Color(0xB3FFFFFF),
-                  borderRadius: BorderRadius.circular(h),
+    final l = AppLocalizations.of(context);
+    return Material(
+      color: on ? AppColors.lime : Colors.transparent,
+      shape: StadiumBorder(side: BorderSide(color: AppColors.lime, width: on ? 0 : 1.5)),
+      child: InkWell(
+        customBorder: const StadiumBorder(),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.auto_awesome_rounded, size: 18, color: on ? AppColors.onLime : AppColors.lime),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  on ? l.weightsAutoOn : l.weightsAutoButton,
+                  style: AppText.label.copyWith(color: on ? AppColors.onLime : AppColors.text, fontWeight: FontWeight.w600),
                 ),
               ),
-            ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
 
+/// The 3 plans as cards: letter, title, "cách đang làm" or a star and "Hợp nhất", the score ring, the 4 numbers behind it
+/// (the best value of each row has a lime border) and the confidence dot in the corner. The card being viewed has the
+/// lime border and glow, shows its full detail below and carries the choose button.
+class _ScoreCards extends StatelessWidget {
+  const _ScoreCards({
+    required this.plan,
+    required this.catalog,
+    required this.selected,
+    required this.decided,
+    required this.recommended,
+    required this.onTap,
+    required this.action,
+    required this.detail,
+  });
+
+  /// Full detail of the card being viewed: under the row of cards on wide screens, right under that card on phones.
+  final Widget detail;
+  final PlanOptions plan;
+  final KnowledgeCatalog? catalog;
+  final String selected;
+  final String? decided;
+  final String? recommended;
+  final ValueChanged<String> onTap;
+  final Widget Function(PlanOption) action;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final options = plan.options;
+    final totals = [for (final o in options) o.score?.total ?? -1];
+    int rank(PlanOption o) => 1 + totals.where((t) => t > (o.score?.total ?? -1)).length;
+    // Best value per axis among the 3 plans: the axis score, higher is better.
+    final best = {
+      for (final id in ScoreAxisId.values)
+        id: options
+            .map((o) => o.score?.axis(id)?.score)
+            .whereType<double>()
+            .fold<double?>(null, (a, b) => a == null || b > a ? b : a),
+    };
+    final row = MediaQuery.sizeOf(context).width >= 900;
+
+    Widget card(PlanOption o) {
+      final r = rank(o);
+      final on = o.key == selected;
+      final top = o.key == recommended;
+      return Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(AppRadius.card),
+          boxShadow: on ? const [BoxShadow(color: Color(0x55D4F26E), blurRadius: 24)] : null,
+        ),
+        child: GlassCard(
+          onTap: () => onTap(o.key),
+          color: on ? AppColors.glassTile : AppColors.glass,
+          borderColor: on ? AppColors.lime : AppColors.glassBorder,
+          borderWidth: on ? 2.5 : 1,
+          // The 3 cards share the tallest card's height (IntrinsicHeight). A non-scrolling box around the content keeps a
+          // 1 px rounding gap between that measure and the real layout on the web from showing as an overflow.
+          child: SingleChildScrollView(
+            physics: const NeverScrollableScrollPhysics(),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _KeyAvatar(o, radius: 18),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        _title(l, o.title, o.titleEn),
+                        style: AppText.title.copyWith(fontSize: 19, fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                    // Confidence dot in the corner; tapping shows how sure and why at the bottom of the screen.
+                    ConfidenceDot(o.confidence, size: 14),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                // The star is an icon, not the "★" character: the app font has no such glyph, and on the web the
+                // fallback font loads late and changes the line height after the 3 cards were sized alike (1 px overflow).
+                Row(
+                  children: [
+                    if (top) ...[
+                      const Icon(Icons.star_rounded, size: 18, color: AppColors.lime),
+                      const SizedBox(width: 4),
+                    ],
+                    Flexible(
+                      child: Text(
+                        top ? l.scoreBest : (o.isCurrentPractice ? l.currentPractice : ''),
+                        style: AppText.label.copyWith(
+                          color: top ? AppColors.lime : AppColors.textSecondary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Center(child: _ScoreRing(o.score?.total, rank: r)),
+                const SizedBox(height: 16),
+                if (o.score case final score?)
+                  _StatTiles(score: score, best: best, restsLand: catalog?.crops[o.crop]?.isFallow ?? false),
+                if (on) ...[
+                  const SizedBox(height: 16),
+                  action(o),
+                ] else if (o.key == decided) ...[
+                  const SizedBox(height: 16),
+                  _CardNote(color: AppColors.lime, label: l.optionChosen),
+                ],
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    if (!row) {
+      return Column(
+        children: [
+          for (final (i, o) in options.indexed) ...[
+            if (i > 0) const SizedBox(height: AppSpace.gap),
+            card(o),
+            if (o.key == selected) ...[const SizedBox(height: AppSpace.gap), detail],
+          ],
+        ],
+      );
+    }
+    return Column(
+      children: [
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (i, o) in options.indexed) ...[
+                if (i > 0) const SizedBox(width: AppSpace.gap),
+                Expanded(child: card(o)),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: AppSpace.gap),
+        detail,
+      ],
+    );
+  }
+}
+
+/// Score 0–100 in a ring; lime for the best of the 3.
+class _ScoreRing extends StatelessWidget {
+  const _ScoreRing(this.total, {required this.rank});
+
+  final double? total;
+  final int rank;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: 120,
+    height: 120,
+    child: Stack(
+      fit: StackFit.expand,
+      children: [
+        CircularProgressIndicator(
+          value: ((total ?? 0) / 100).clamp(0.0, 1.0),
+          strokeWidth: 8,
+          strokeCap: StrokeCap.round,
+          backgroundColor: const Color(0x26FFFFFF),
+          color: rank == 1 ? AppColors.lime : const Color(0xCCD4F26E),
+        ),
+        Center(
+          child: Text(
+            total == null ? '—' : '${total!.round()}',
+            style: AppText.title.copyWith(fontSize: 44, fontWeight: FontWeight.w700, color: rank == 1 ? AppColors.lime : AppColors.text),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/// The 4 numbers behind a plan's score in a 2 × 2 grid: water, salt limit, nitrogen left, profit. The best value of
+/// each among the 3 plans has a lime border. Tapping a tile names the source.
+class _StatTiles extends StatelessWidget {
+  const _StatTiles({required this.score, required this.best, required this.restsLand});
+
+  final RotationScore score;
+  final Map<ScoreAxisId, double?> best;
+  final bool restsLand;
+
+  /// "5.500": Vietnamese thousands separator.
+  static String _num(num v) {
+    final s = vnNum(v);
+    if (v.abs() < 1000 || s.contains(',')) return s;
+    return s.replaceAllMapped(RegExp(r'\B(?=(\d{3})+$)'), (_) => '.');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    Widget tile(ScoreAxisId id, IconData icon, String label, String Function(num v) value, String unit) {
+      final a = score.axis(id);
+      final v = a?.value;
+      final noWater = id == ScoreAxisId.salinity && restsLand;
+      final isBest = a?.score != null && a!.score == best[id];
+      return GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: a?.source == null
+            ? null
+            : () => ScaffoldMessenger.of(context)
+              ..hideCurrentSnackBar()
+              ..showSnackBar(SnackBar(content: Text(l.scoreSources(a!.source!)))),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+          decoration: BoxDecoration(
+            color: AppColors.glassTile,
+            borderRadius: BorderRadius.circular(AppRadius.tile),
+            border: Border.all(color: isBest ? AppColors.lime : Colors.transparent, width: 1.5),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(icon, size: 16, color: isBest ? AppColors.lime : AppColors.text),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(
+                      label,
+                      style: AppText.caption.copyWith(fontWeight: FontWeight.w700, letterSpacing: 0.6),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: noWater ? l.tileNoIrrigation : (v == null ? '—' : value(v)),
+                        style: AppText.title.copyWith(fontSize: 22, fontWeight: FontWeight.w700),
+                      ),
+                      if (!noWater && v != null) TextSpan(text: ' $unit', style: AppText.caption),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    final tiles = [
+      tile(ScoreAxisId.water, Icons.water_drop_outlined, l.tileWater, _num, 'm³/ha'),
+      tile(ScoreAxisId.salinity, Icons.waves_rounded, l.tileSalt, vnNum, '‰'),
+      tile(ScoreAxisId.soil, Icons.spa_outlined, l.tileNitrogen, (v) => v > 0 ? '+${_num(v)}' : _num(v), l.unitNitrogenLeft),
+      tile(ScoreAxisId.profit, Icons.payments_outlined, l.tileProfit, (v) => v == 0 ? '0' : l.approxValue(vnNum(v)), l.unitProfit),
+    ];
+    Widget pair(List<Widget> xs) => IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [Expanded(child: xs[0]), const SizedBox(width: 10), Expanded(child: xs[1])],
+      ),
+    );
+    return Column(children: [pair(tiles.sublist(0, 2)), const SizedBox(height: 10), pair(tiles.sublist(2))]);
+  }
+}
+
+/// Calendar line: harvest this season → rest N days → sow → harvest next season (for resting the land: rest from →
+/// back to work).
+class _Timeline extends StatelessWidget {
+  const _Timeline({required this.harvestOn, required this.calendar, this.restsLand = false});
+
+  final DateTime harvestOn;
+  final PlanCalendar calendar;
+  final bool restsLand;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final rest = daysBetween(harvestOn, calendar.sow).clamp(0, 400);
+    final stops = [
+      l.harvestShort(dm(harvestOn)),
+      l.timelineRest('$rest'),
+      (restsLand ? l.restFromShort : l.sowShort)(dm(calendar.sow)),
+      (restsLand ? l.restToShort : l.harvestShort)(dm(calendar.harvest)),
+    ];
+    return Stack(
+      children: [
+        Positioned(
+          left: 0,
+          right: 0,
+          top: 6,
+          child: Container(height: 2, color: AppColors.glassBorder),
+        ),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final (i, s) in stops.indexed)
+              Expanded(
+                child: Column(
+                  children: [
+                    Container(
+                      width: 14,
+                      height: 14,
+                      decoration: BoxDecoration(
+                        color: i == 1 ? AppColors.glassTile : AppColors.lime,
+                        shape: BoxShape.circle,
+                        border: i == 1 ? Border.all(color: AppColors.lime, width: 2) : null,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(s, style: AppText.caption, textAlign: TextAlign.center),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// Dot and text at the bottom of a plan card ("Đã chọn cách này", "Chọn được từ …"). A Row, not DotChip's Wrap: the
+/// cards are sized to the tallest with IntrinsicHeight, and a Wrap under-reports its height there, so the text would
+/// overflow the card.
+class _CardNote extends StatelessWidget {
+  const _CardNote({required this.color, required this.label});
+
+  final Color color;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+    decoration: BoxDecoration(color: AppColors.chip, borderRadius: BorderRadius.circular(AppRadius.tile)),
+    child: Row(
+      children: [
+        Container(width: 9, height: 9, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+        const SizedBox(width: 8),
+        Expanded(child: Text(label, style: AppText.caption.copyWith(color: AppColors.text))),
+      ],
+    ),
+  );
+}

@@ -42,7 +42,7 @@
     }
   },
   "confidenceUnknown": "chưa rõ",
-  "confidenceLine": "Chắc cỡ nào: {level} ({reason})",
+  "confidenceLine": "Độ tin cậy {level}: {reason}",
   "@confidenceLine": {
     "placeholders": {
       "level": {
@@ -352,7 +352,7 @@
   "confLevelHigh": "cao",
   "confLevelMedium": "vừa",
   "confLevelLow": "thấp",
-  "confShort": "chắc: {level}",
+  "confShort": "tin cậy: {level}",
   "@confShort": {
     "placeholders": {
       "level": {
@@ -360,7 +360,45 @@
       }
     }
   },
-  "howSure": "Chắc cỡ nào",
+  "language": "Ngôn ngữ",
+  "planWhy": "Vì sao?",
+  "tileWater": "NƯỚC CẢ VỤ",
+  "tileSalt": "CHỊU MẶN TỚI",
+  "tileNitrogen": "ĐẠM ĐỂ LẠI",
+  "tileProfit": "TIỀN LỜI",
+  "unitNitrogenLeft": "kg N/ha cho đất",
+  "unitProfit": "triệu đồng/ha",
+  "tileNoIrrigation": "không tưới",
+  "approxValue": "~{value}",
+  "@approxValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineHarvest": "gặt",
+  "timelineRest": "nghỉ {days} ngày",
+  "@timelineRest": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "optionSavedRest": "Đã lưu cách {key}. Ruộng nghỉ tới {date}.",
+  "@optionSavedRest": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "confTapHint": "Chạm chấm màu để xem vì sao",
+  "howSure": "Độ tin cậy",
   "reason": "Lý do",
   "why": "Vì sao?",
   "fallowNow": "Ruộng đang nghỉ giữa hai vụ",
@@ -761,14 +799,14 @@
       }
     }
   },
-  "rulesChecked": "Code đã kiểm 6/6 luật",
+  "rulesChecked": "App đã tự kiểm 6/6 điều",
   "rulesPassed": "Đạt",
-  "rulesTapToSee": "Code tạo lời từ chỉ số. Bấm để xem 6 luật.",
-  "rulesExplain": "Lời và số do code tạo từ kho tri thức và chỉ số đã tính, rồi tự kiểm 6 luật trước khi hiện ra. Không dùng AI.",
+  "rulesTapToSee": "Lời khuyên do app tạo từ số liệu của ruộng. Bấm để xem 6 điều app tự kiểm.",
+  "rulesExplain": "Lời và số do app tạo từ kho tri thức và số liệu đã tính, rồi tự kiểm 6 điều trước khi hiện ra. Không dùng AI.",
   "rule1": "Cây đề xuất có trong kho cây",
   "rule2": "Chuyển cây hợp lệ theo bảng chuyển đổi",
   "rule3": "Ngày gieo, ngày gặt nằm trong thời vụ của cây",
-  "rule4": "Mọi con số khớp chỉ số code đã tính",
+  "rule4": "Mọi con số khớp số liệu app đã tính",
   "rule5": "Cách A là cách đang làm",
   "rule6": "Mỗi lý do gắn với một chỉ số; chữ khó có thẻ giải thích",
   "rollingPlanNote": "Chỉ vụ kế tiếp được chọn thật. Các vụ sau là tạm tính, tính lại ở mốc sau.",
@@ -947,10 +985,10 @@
     }
   },
   "strawBurnedLegend": "Có đốt rơm",
-  "confLegendTitle": "Chấm cạnh số:",
-  "confLegendHigh": "chắc",
+  "confLegendTitle": "Chấm độ tin cậy:",
+  "confLegendHigh": "cao",
   "confLegendMedium": "vừa",
-  "confLegendLow": "chưa chắc",
+  "confLegendLow": "thấp",
   "cropOther": "Cây khác",
   "setupPickCropTitle": "Ruộng đang trồng cây gì?",
   "planCheckTitle": "Kiểm cách làm đã chọn: {crop}",
@@ -1152,6 +1190,7 @@
       }
     }
   },
+  "rankingOpen": "Xem xếp hạng mọi cách làm",
   "rankingTitle": "Xếp hạng mọi cách làm",
   "rankingHint": "Điểm theo 4 thanh ở trên, cao xếp trước. Cách B và C là 2 cách điểm cao nhất có đủ số. Cách lỡ lịch gieo hoặc bị khóa nằm cuối.",
   "rankingLocked": "Bị khóa: {reason}",

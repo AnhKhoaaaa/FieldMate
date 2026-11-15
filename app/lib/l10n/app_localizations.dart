@@ -93,7 +93,10 @@ abstract class AppLocalizations {
   ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('vi'), Locale('en')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('vi')
+  ];
 
   /// No description provided for @appTitle.
   ///
@@ -206,7 +209,7 @@ abstract class AppLocalizations {
   /// No description provided for @confidenceLine.
   ///
   /// In vi, this message translates to:
-  /// **'Chắc cỡ nào: {level} ({reason})'**
+  /// **'Độ tin cậy {level}: {reason}'**
   String confidenceLine(String level, String reason);
 
   /// No description provided for @dataAsOf.
@@ -596,13 +599,97 @@ abstract class AppLocalizations {
   /// No description provided for @confShort.
   ///
   /// In vi, this message translates to:
-  /// **'chắc: {level}'**
+  /// **'tin cậy: {level}'**
   String confShort(String level);
+
+  /// No description provided for @language.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngôn ngữ'**
+  String get language;
+
+  /// No description provided for @planWhy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vì sao?'**
+  String get planWhy;
+
+  /// No description provided for @tileWater.
+  ///
+  /// In vi, this message translates to:
+  /// **'NƯỚC CẢ VỤ'**
+  String get tileWater;
+
+  /// No description provided for @tileSalt.
+  ///
+  /// In vi, this message translates to:
+  /// **'CHỊU MẶN TỚI'**
+  String get tileSalt;
+
+  /// No description provided for @tileNitrogen.
+  ///
+  /// In vi, this message translates to:
+  /// **'ĐẠM ĐỂ LẠI'**
+  String get tileNitrogen;
+
+  /// No description provided for @tileProfit.
+  ///
+  /// In vi, this message translates to:
+  /// **'TIỀN LỜI'**
+  String get tileProfit;
+
+  /// No description provided for @unitNitrogenLeft.
+  ///
+  /// In vi, this message translates to:
+  /// **'kg N/ha cho đất'**
+  String get unitNitrogenLeft;
+
+  /// No description provided for @unitProfit.
+  ///
+  /// In vi, this message translates to:
+  /// **'triệu đồng/ha'**
+  String get unitProfit;
+
+  /// No description provided for @tileNoIrrigation.
+  ///
+  /// In vi, this message translates to:
+  /// **'không tưới'**
+  String get tileNoIrrigation;
+
+  /// No description provided for @approxValue.
+  ///
+  /// In vi, this message translates to:
+  /// **'~{value}'**
+  String approxValue(String value);
+
+  /// No description provided for @timelineHarvest.
+  ///
+  /// In vi, this message translates to:
+  /// **'gặt'**
+  String get timelineHarvest;
+
+  /// No description provided for @timelineRest.
+  ///
+  /// In vi, this message translates to:
+  /// **'nghỉ {days} ngày'**
+  String timelineRest(String days);
+
+  /// No description provided for @optionSavedRest.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu cách {key}. Ruộng nghỉ tới {date}.'**
+  String optionSavedRest(String key, String date);
+
+  /// No description provided for @confTapHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm chấm màu để xem vì sao'**
+  String get confTapHint;
 
   /// No description provided for @howSure.
   ///
   /// In vi, this message translates to:
-  /// **'Chắc cỡ nào'**
+  /// **'Độ tin cậy'**
   String get howSure;
 
   /// No description provided for @reason.
@@ -1412,7 +1499,7 @@ abstract class AppLocalizations {
   /// No description provided for @rulesChecked.
   ///
   /// In vi, this message translates to:
-  /// **'Code đã kiểm 6/6 luật'**
+  /// **'App đã tự kiểm 6/6 điều'**
   String get rulesChecked;
 
   /// No description provided for @rulesPassed.
@@ -1424,13 +1511,13 @@ abstract class AppLocalizations {
   /// No description provided for @rulesTapToSee.
   ///
   /// In vi, this message translates to:
-  /// **'Code tạo lời từ chỉ số. Bấm để xem 6 luật.'**
+  /// **'Lời khuyên do app tạo từ số liệu của ruộng. Bấm để xem 6 điều app tự kiểm.'**
   String get rulesTapToSee;
 
   /// No description provided for @rulesExplain.
   ///
   /// In vi, this message translates to:
-  /// **'Lời và số do code tạo từ kho tri thức và chỉ số đã tính, rồi tự kiểm 6 luật trước khi hiện ra. Không dùng AI.'**
+  /// **'Lời và số do app tạo từ kho tri thức và số liệu đã tính, rồi tự kiểm 6 điều trước khi hiện ra. Không dùng AI.'**
   String get rulesExplain;
 
   /// No description provided for @rule1.
@@ -1454,7 +1541,7 @@ abstract class AppLocalizations {
   /// No description provided for @rule4.
   ///
   /// In vi, this message translates to:
-  /// **'Mọi con số khớp chỉ số code đã tính'**
+  /// **'Mọi con số khớp số liệu app đã tính'**
   String get rule4;
 
   /// No description provided for @rule5.
@@ -1934,13 +2021,13 @@ abstract class AppLocalizations {
   /// No description provided for @confLegendTitle.
   ///
   /// In vi, this message translates to:
-  /// **'Chấm cạnh số:'**
+  /// **'Chấm độ tin cậy:'**
   String get confLegendTitle;
 
   /// No description provided for @confLegendHigh.
   ///
   /// In vi, this message translates to:
-  /// **'chắc'**
+  /// **'cao'**
   String get confLegendHigh;
 
   /// No description provided for @confLegendMedium.
@@ -1952,7 +2039,7 @@ abstract class AppLocalizations {
   /// No description provided for @confLegendLow.
   ///
   /// In vi, this message translates to:
-  /// **'chưa chắc'**
+  /// **'thấp'**
   String get confLegendLow;
 
   /// No description provided for @cropOther.
@@ -2375,6 +2462,12 @@ abstract class AppLocalizations {
   /// **'{level}/{max}'**
   String weightsLevel(String level, String max);
 
+  /// No description provided for @rankingOpen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem xếp hạng mọi cách làm'**
+  String get rankingOpen;
+
   /// No description provided for @rankingTitle.
   ///
   /// In vi, this message translates to:
@@ -2519,7 +2612,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['vi', 'en'].contains(locale.languageCode);
+      <String>['en', 'vi'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
