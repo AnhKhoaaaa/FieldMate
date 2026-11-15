@@ -126,6 +126,8 @@ void main() {
     await tester.tap(taskHeader);
     await tester.pumpAndSettle();
     final option = find.text('Bơm nước vào hôm nay');
+    await tester.ensureVisible(option);
+    await tester.pumpAndSettle();
     await tester.tap(option);
     await tester.pumpAndSettle();
     expect(find.text('đã chọn'), findsWidgets);
@@ -285,12 +287,13 @@ void main() {
     final title = find.text('Cho nước vào ruộng');
     await _scrollTo(tester, title);
     expect(find.text('Chọn cách làm trước khi bắt đầu. Vệ tinh sẽ tự kiểm.'), findsNothing);
-    expect(find.text('Thiếu nước 7 ngày'), findsNothing);
+    // The weather card (always open) also names this index: count the task card's tag on top of it.
+    final tagsBefore = find.text('Thiếu nước 7 ngày').evaluate().length;
 
     await tester.tap(title);
     await tester.pumpAndSettle();
     expect(find.text('Chọn cách làm trước khi bắt đầu. Vệ tinh sẽ tự kiểm.'), findsOneWidget);
-    expect(find.text('Thiếu nước 7 ngày'), findsOneWidget);
+    expect(find.text('Thiếu nước 7 ngày').evaluate().length, tagsBefore + 1);
     // Still on the Today tab, no new screen opened.
     expect(find.text('Thẻ việc'), findsNothing);
 
@@ -305,7 +308,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(title);
     await tester.pumpAndSettle();
-    expect(find.text('Thiếu nước 7 ngày'), findsNothing);
+    expect(find.text('Thiếu nước 7 ngày').evaluate().length, tagsBefore);
   });
 
   testWidgets('mục không có gì vẫn hiện và ghi là không có; chạm dòng ngày thì hiện số liệu tính đến', (tester) async {
@@ -322,7 +325,9 @@ void main() {
     await _scrollTo(tester, find.text('Bệnh cây'));
     // Sample has rice blast at watch level: only the watching card shows, no "không có".
     expect(find.text('Hôm nay không có nguy cơ bệnh đáng lo.'), findsNothing);
-    await _scrollTo(tester, find.text('Vệ tinh vừa kiểm'));
+    // No satellite news in the sample: the section is left out.
+    await _scrollTo(tester, find.text('Chấm độ tin cậy:'));
+    expect(find.text('Vệ tinh vừa kiểm'), findsNothing);
 
     await tester.pumpWidget(_app(sampleData: false, editData: (j) => j['disease_risk'] = []));
     await tester.pumpAndSettle();
@@ -453,11 +458,17 @@ void main() {
     await tester.tap(find.text('Tự chỉnh theo ruộng'));
     await tester.pumpAndSettle();
     expect(container.read(fieldProfileProvider).value?.weights, isNull);
-    // Every strategy of the rotation table is ranked under the table.
-    await tester.scrollUntilVisible(find.text('Xếp hạng mọi cách làm'), 300, scrollable: list);
+    // Every strategy of the rotation table is ranked in a sheet opened from the sliders' card.
+    await tester.ensureVisible(find.text('Xem xếp hạng mọi cách làm'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Xem xếp hạng mọi cách làm'));
+    await tester.pumpAndSettle();
+    expect(find.text('Xếp hạng mọi cách làm'), findsOneWidget);
     expect(find.text('Cách A'), findsOneWidget);
-    // The card being viewed (A) says when the choice opens, above the ranking.
-    await tester.scrollUntilVisible(find.textContaining('Chọn được từ 9/11'), -300, scrollable: list);
+    Navigator.of(tester.element(find.text('Xếp hạng mọi cách làm'))).pop();
+    await tester.pumpAndSettle();
+    // The card being viewed (A) says when the choice opens.
+    await tester.scrollUntilVisible(find.textContaining('Chọn được từ 9/11'), 300, scrollable: list);
     expect(find.text('Chọn cách A'), findsNothing);
   });
 

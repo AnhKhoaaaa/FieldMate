@@ -1499,7 +1499,7 @@ abstract class AppLocalizations {
   /// No description provided for @rulesChecked.
   ///
   /// In vi, this message translates to:
-  /// **'Code đã kiểm 6/6 luật'**
+  /// **'App đã tự kiểm 6/6 điều'**
   String get rulesChecked;
 
   /// No description provided for @rulesPassed.
@@ -1511,13 +1511,13 @@ abstract class AppLocalizations {
   /// No description provided for @rulesTapToSee.
   ///
   /// In vi, this message translates to:
-  /// **'Code tạo lời từ chỉ số. Bấm để xem 6 luật.'**
+  /// **'Lời khuyên do app tạo từ số liệu của ruộng. Bấm để xem 6 điều app tự kiểm.'**
   String get rulesTapToSee;
 
   /// No description provided for @rulesExplain.
   ///
   /// In vi, this message translates to:
-  /// **'Lời và số do code tạo từ kho tri thức và chỉ số đã tính, rồi tự kiểm 6 luật trước khi hiện ra. Không dùng AI.'**
+  /// **'Lời và số do app tạo từ kho tri thức và số liệu đã tính, rồi tự kiểm 6 điều trước khi hiện ra. Không dùng AI.'**
   String get rulesExplain;
 
   /// No description provided for @rule1.
@@ -1541,7 +1541,7 @@ abstract class AppLocalizations {
   /// No description provided for @rule4.
   ///
   /// In vi, this message translates to:
-  /// **'Mọi con số khớp chỉ số code đã tính'**
+  /// **'Mọi con số khớp số liệu app đã tính'**
   String get rule4;
 
   /// No description provided for @rule5.
@@ -2461,6 +2461,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'{level}/{max}'**
   String weightsLevel(String level, String max);
+
+  /// No description provided for @rankingOpen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem xếp hạng mọi cách làm'**
+  String get rankingOpen;
 
   /// No description provided for @rankingTitle.
   ///

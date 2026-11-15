@@ -102,7 +102,7 @@ class _PlanViewState extends ConsumerState<_PlanView> {
           )
         else
           DotChip(color: AppColors.lime, label: l.planOfficialChip),
-        if (plan.priority case final priority?) _PriorityPanel(priority: priority),
+        if (plan.priority case final priority?) _PriorityPanel(priority: priority, plan: plan, catalog: catalog),
         _ScoreCards(
           detail: _detail(l, option, catalog, recommended, harvestOn, data),
           plan: plan,
@@ -125,7 +125,6 @@ class _PlanViewState extends ConsumerState<_PlanView> {
                       onTap: harvestOn == null ? null : () => _choose(o, harvestOn),
                     ),
         ),
-        if (plan.ranking.isNotEmpty) _RankingCard(plan: plan, catalog: catalog),
         // Tapping the "Code đã kiểm" card expands how it was checked and the 6 rules.
         const _RulesCard(),
         FootNote(l.rollingPlanNote),
@@ -312,9 +311,13 @@ Map<ScoreAxisId, String> _axisNames(AppLocalizations l) => {
 /// them); "Tự chỉnh theo ruộng" hands them back to the app, which sets them from the day's indices and says why.
 /// The plans are ranked again at once (domain/rotation_engine.dart).
 class _PriorityPanel extends ConsumerStatefulWidget {
-  const _PriorityPanel({required this.priority});
+  const _PriorityPanel({required this.priority, required this.plan, required this.catalog});
 
   final PriorityWeights priority;
+
+  /// For the full ranking, opened from the panel: it is what the sliders change.
+  final PlanOptions plan;
+  final KnowledgeCatalog? catalog;
 
   @override
   ConsumerState<_PriorityPanel> createState() => _PriorityPanelState();
@@ -443,10 +446,43 @@ class _PriorityPanelState extends ConsumerState<_PriorityPanel> {
                 ),
               ),
           ],
+          if (widget.plan.ranking.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton.icon(
+                onPressed: () => _showRanking(context),
+                icon: const Icon(Icons.leaderboard_rounded, size: 18, color: AppColors.lime),
+                label: Text(l.rankingOpen, style: AppText.label.copyWith(color: AppColors.lime, fontWeight: FontWeight.w600)),
+              ),
+            ),
+          ],
         ],
       ),
     );
   }
+
+  /// Full ranking in a sheet from the bottom.
+  void _showRanking(BuildContext context) => showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    builder: (_) => DraggableScrollableSheet(
+      expand: false,
+      initialChildSize: 0.75,
+      maxChildSize: 0.95,
+      builder: (context, controller) => SingleChildScrollView(
+        controller: controller,
+        padding: const EdgeInsets.all(12),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: AppWidth.content),
+            child: _RankingCard(plan: widget.plan, catalog: widget.catalog),
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 /// Every strategy of the rotation table, best first for the current sliders: the 3 plans marked A/B/C, the others

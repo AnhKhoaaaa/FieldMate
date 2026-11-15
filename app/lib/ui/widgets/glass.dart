@@ -174,8 +174,8 @@ class CardHeader extends StatelessWidget {
       Expanded(
         child: DefaultTextStyle(style: AppText.title, child: title),
       ),
-      // Flexible: on a narrow phone with large text the chip on the right shares the row instead of overflowing it.
-      if (trailing != null) Flexible(child: trailing!),
+      // At the right edge; capped so on a narrow phone with large text it wraps instead of overflowing the row.
+      if (trailing != null) ConstrainedBox(constraints: const BoxConstraints(maxWidth: 180), child: trailing!),
     ],
   );
 }

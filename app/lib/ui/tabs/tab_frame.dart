@@ -108,8 +108,11 @@ class TabHeader extends ConsumerWidget {
               ),
             ),
             const SizedBox(width: 8),
-            // Flexible: on a narrow phone with large text the status chip wraps instead of squeezing the field chip.
-            Flexible(child: StatusChip(result?.status ?? FieldStatus.noData)),
+            // At the right edge; capped so on a narrow phone with large text it wraps instead of squeezing the field chip.
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 150),
+              child: StatusChip(result?.status ?? FieldStatus.noData),
+            ),
           ],
         ),
         if (result != null) ...[

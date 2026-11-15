@@ -107,9 +107,8 @@ class TodayTab extends ConsumerWidget {
       final text = seasonEventText(l, e.type);
       if (ago >= 0 && ago <= 14 && text != null) rows.add((e.date, text, e.confidence.reason));
     }
-    if (rows.isEmpty) {
-      return [SectionTitle(l.satelliteChecked), EmptyCard(l.noSatelliteNews, icon: Icons.satellite_alt_rounded)];
-    }
+    // Shown only when the satellite has news; otherwise the section is left out.
+    if (rows.isEmpty) return const [];
     rows.sort((a, b) => b.$1.compareTo(a.$1));
     return [
       SectionTitle(l.satelliteChecked),
@@ -481,16 +480,6 @@ class WeatherSection extends ConsumerStatefulWidget {
 }
 
 class _WeatherSectionState extends ConsumerState<WeatherSection> {
-  bool _open = false;
-
-  void _close() {
-    if (_open && mounted) setState(() => _open = false);
-  }
-
-  void _toggle() {
-    setState(() => _open = !_open);
-  }
-
   IconData _weatherIcon(num? rain) => rain == null
       ? Icons.cloud_queue_rounded
       : rain >= 20
@@ -525,179 +514,172 @@ class _WeatherSectionState extends ConsumerState<WeatherSection> {
 
     final rain10d = data['rain_10d']?.number;
 
-    return TapRegion(
-      onTapOutside: (_) => _close(),
-      child: GlassCard(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            InkWell(
-              onTap: _toggle,
-              borderRadius: BorderRadius.circular(AppRadius.tile),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 2),
-                child: Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(6),
-                      decoration: BoxDecoration(
-                        color: AppColors.lime.withValues(alpha: 0.15),
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(_weatherIcon(todayForecast?.rainMm), color: AppColors.lime, size: 20),
-                    ),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        l.weatherNextDays,
-                        style: AppText.body.copyWith(fontWeight: FontWeight.w600),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    const SizedBox(width: 6),
-                    if (rain10d != null) ...[
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF38BDF8).withValues(alpha: 0.15),
-                          borderRadius: BorderRadius.circular(99),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(Icons.water_drop_rounded, color: Color(0xFF38BDF8), size: 14),
-                            const SizedBox(width: 4),
-                            Text(
-                              '${vnNum(rain10d)} mm',
-                              style: AppText.caption.copyWith(color: const Color(0xFF38BDF8), fontWeight: FontWeight.w600),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-                    ],
-                    if (todayForecast?.tMax != null) ...[
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFFBBF24).withValues(alpha: 0.15),
-                          borderRadius: BorderRadius.circular(99),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(Icons.wb_sunny_rounded, color: Color(0xFFFBBF24), size: 14),
-                            const SizedBox(width: 4),
-                            Text(
-                              '${vnNum(todayForecast!.tMax!, decimals: 0)}°C',
-                              style: AppText.caption.copyWith(color: const Color(0xFFFBBF24), fontWeight: FontWeight.w600),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 4),
-                    ],
-                    ExpandHint(_open),
-                  ],
+    // Always open: the next days' weather is part of the day's first look (no tap to expand).
+    return GlassCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 2),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(6),
+                  decoration: BoxDecoration(color: AppColors.lime.withValues(alpha: 0.15), shape: BoxShape.circle),
+                  child: Icon(_weatherIcon(todayForecast?.rainMm), color: AppColors.lime, size: 20),
                 ),
-              ),
-            ),
-            AnimatedSize(
-              duration: const Duration(milliseconds: 240),
-              curve: Curves.easeOutCubic,
-              alignment: Alignment.topCenter,
-              child: _open
-                  ? Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(
+                    l.weatherNextDays,
+                    style: AppText.body.copyWith(fontWeight: FontWeight.w600),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                const SizedBox(width: 6),
+                if (rain10d != null) ...[
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF38BDF8).withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(99),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        const SizedBox(height: 12),
-                        if (forecast?.issued != null)
-                          Align(
-                            alignment: Alignment.centerRight,
-                            child: _SmallChip(
-                              l.forecastIssued(dm(forecast!.issued!)),
-                              onTap: forecast.simulated || forecast.source != null
-                                  ? () => ScaffoldMessenger.of(context)
-                                    ..hideCurrentSnackBar()
-                                    ..showSnackBar(SnackBar(content: Text(forecast.simulated ? l.forecastSimulated : l.forecastSource(forecast.source!))))
-                                  : null,
-                            ),
-                          ),
-                        if (days.isEmpty)
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 8),
-                            child: Text(l.noForecast, style: AppText.label),
-                          )
-                        else ...[
-                          const SizedBox(height: 8),
-                          IntrinsicHeight(
-                            child: Row(
-                              children: [
-                                for (final (i, d) in days.indexed) ...[
-                                  if (i > 0) const VerticalDivider(width: 1, color: AppColors.divider),
-                                  Expanded(
-                                    child: Column(
-                                      children: [
-                                        Text(d.date == day ? l.today : dm(d.date), style: AppText.caption),
-                                        const SizedBox(height: 6),
-                                        Icon(_weatherIcon(d.rainMm), color: AppColors.text, size: 28),
-                                        const SizedBox(height: 6),
-                                        if (d.rainMm != null)
-                                          Text(l.rainMm(vnNum(d.rainMm!)), style: AppText.title.copyWith(fontWeight: FontWeight.w600)),
-                                        if (d.rhMax != null) Text(l.humidityMax(vnNum(d.rhMax!, decimals: 0)), style: AppText.caption),
-                                        if (d.tMin != null || d.tMax != null)
-                                          Text(
-                                            d.tMax == null
-                                                ? l.nightLow(vnNum(d.tMin!, decimals: 0))
-                                                : l.tempRange(vnNum(d.tMin ?? d.tMax!, decimals: 0), vnNum(d.tMax!, decimals: 0)),
-                                            style: AppText.caption,
-                                          ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ],
-                            ),
-                          ),
-                        ],
-                        const SizedBox(height: 14),
-                        const Divider(height: 1, color: AppColors.divider),
-                        const SizedBox(height: 10),
-                        StatRow(
-                          onTap: () => ref.read(shellTabProvider.notifier).go(ShellTab.status),
-                          columns: [
-                            StatColumn(
-                              icon: Icons.water_drop_rounded,
-                              label: l.rain10d,
-                              value: statValue('rain_10d', l.mm),
-                              sub: statNormal('rain_10d', l.mm),
-                              confidence: conf('rain_10d'),
-                              source: src('rain_10d'),
-                            ),
-                            StatColumn(
-                              icon: Icons.opacity_rounded,
-                              label: l.waterDeficit7d,
-                              value: statValue('water_deficit_7d', l.mm),
-                              confidence: conf('water_deficit_7d'),
-                              source: src('water_deficit_7d'),
-                            ),
-                            StatColumn(
-                              icon: Icons.wb_sunny_rounded,
-                              label: l.hotDays35,
-                              value: statValue('heat_days_35c', l.daysN),
-                              sub: statNormal('heat_days_35c', l.daysN),
-                              confidence: conf('heat_days_35c'),
-                              source: src('heat_days_35c'),
-                            ),
-                          ],
+                        const Icon(Icons.water_drop_rounded, color: Color(0xFF38BDF8), size: 14),
+                        const SizedBox(width: 4),
+                        Text(
+                          '${vnNum(rain10d)} mm',
+                          style: AppText.caption.copyWith(color: const Color(0xFF38BDF8), fontWeight: FontWeight.w600),
                         ),
                       ],
-                    )
-                  : const SizedBox.shrink(),
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                ],
+                if (todayForecast?.tMax != null) ...[
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFBBF24).withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(99),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.wb_sunny_rounded, color: Color(0xFFFBBF24), size: 14),
+                        const SizedBox(width: 4),
+                        Text(
+                          '${vnNum(todayForecast!.tMax!, decimals: 0)}°C',
+                          style: AppText.caption.copyWith(color: const Color(0xFFFBBF24), fontWeight: FontWeight.w600),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                ],
+              ],
             ),
-          ],
-        ),
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 12),
+              if (forecast?.issued != null)
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: _SmallChip(
+                    l.forecastIssued(dm(forecast!.issued!)),
+                    onTap: forecast.simulated || forecast.source != null
+                        ? () => ScaffoldMessenger.of(context)
+                            ..hideCurrentSnackBar()
+                            ..showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  forecast.simulated ? l.forecastSimulated : l.forecastSource(forecast.source!),
+                                ),
+                              ),
+                            )
+                        : null,
+                  ),
+                ),
+              if (days.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Text(l.noForecast, style: AppText.label),
+                )
+              else ...[
+                const SizedBox(height: 8),
+                IntrinsicHeight(
+                  child: Row(
+                    children: [
+                      for (final (i, d) in days.indexed) ...[
+                        if (i > 0) const VerticalDivider(width: 1, color: AppColors.divider),
+                        Expanded(
+                          child: Column(
+                            children: [
+                              Text(d.date == day ? l.today : dm(d.date), style: AppText.caption),
+                              const SizedBox(height: 6),
+                              Icon(_weatherIcon(d.rainMm), color: AppColors.text, size: 28),
+                              const SizedBox(height: 6),
+                              if (d.rainMm != null)
+                                Text(
+                                  l.rainMm(vnNum(d.rainMm!)),
+                                  style: AppText.title.copyWith(fontWeight: FontWeight.w600),
+                                ),
+                              if (d.rhMax != null)
+                                Text(l.humidityMax(vnNum(d.rhMax!, decimals: 0)), style: AppText.caption),
+                              if (d.tMin != null || d.tMax != null)
+                                Text(
+                                  d.tMax == null
+                                      ? l.nightLow(vnNum(d.tMin!, decimals: 0))
+                                      : l.tempRange(vnNum(d.tMin ?? d.tMax!, decimals: 0), vnNum(d.tMax!, decimals: 0)),
+                                  style: AppText.caption,
+                                ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+              const SizedBox(height: 14),
+              const Divider(height: 1, color: AppColors.divider),
+              const SizedBox(height: 10),
+              StatRow(
+                onTap: () => ref.read(shellTabProvider.notifier).go(ShellTab.status),
+                columns: [
+                  StatColumn(
+                    icon: Icons.water_drop_rounded,
+                    label: l.rain10d,
+                    value: statValue('rain_10d', l.mm),
+                    sub: statNormal('rain_10d', l.mm),
+                    confidence: conf('rain_10d'),
+                    source: src('rain_10d'),
+                  ),
+                  StatColumn(
+                    icon: Icons.opacity_rounded,
+                    label: l.waterDeficit7d,
+                    value: statValue('water_deficit_7d', l.mm),
+                    confidence: conf('water_deficit_7d'),
+                    source: src('water_deficit_7d'),
+                  ),
+                  StatColumn(
+                    icon: Icons.wb_sunny_rounded,
+                    label: l.hotDays35,
+                    value: statValue('heat_days_35c', l.daysN),
+                    sub: statNormal('heat_days_35c', l.daysN),
+                    confidence: conf('heat_days_35c'),
+                    source: src('heat_days_35c'),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -808,8 +790,8 @@ class _TaskCardState extends ConsumerState<TaskCard> {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    // Flexible: on a narrow phone with large text the level chip wraps instead of overflowing.
-                    Flexible(child: LevelChip(task.template.level)),
+                    // At the right edge; capped so on a narrow phone with large text it wraps instead of overflowing.
+                    ConstrainedBox(constraints: const BoxConstraints(maxWidth: 110), child: LevelChip(task.template.level)),
                     const SizedBox(width: 4),
                     ExpandHint(_open),
                   ],

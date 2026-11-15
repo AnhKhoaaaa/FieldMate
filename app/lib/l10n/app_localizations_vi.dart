@@ -863,17 +863,18 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get rulesChecked => 'Code đã kiểm 6/6 luật';
+  String get rulesChecked => 'App đã tự kiểm 6/6 điều';
 
   @override
   String get rulesPassed => 'Đạt';
 
   @override
-  String get rulesTapToSee => 'Code tạo lời từ chỉ số. Bấm để xem 6 luật.';
+  String get rulesTapToSee =>
+      'Lời khuyên do app tạo từ số liệu của ruộng. Bấm để xem 6 điều app tự kiểm.';
 
   @override
   String get rulesExplain =>
-      'Lời và số do code tạo từ kho tri thức và chỉ số đã tính, rồi tự kiểm 6 luật trước khi hiện ra. Không dùng AI.';
+      'Lời và số do app tạo từ kho tri thức và số liệu đã tính, rồi tự kiểm 6 điều trước khi hiện ra. Không dùng AI.';
 
   @override
   String get rule1 => 'Cây đề xuất có trong kho cây';
@@ -885,7 +886,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get rule3 => 'Ngày gieo, ngày gặt nằm trong thời vụ của cây';
 
   @override
-  String get rule4 => 'Mọi con số khớp chỉ số code đã tính';
+  String get rule4 => 'Mọi con số khớp số liệu app đã tính';
 
   @override
   String get rule5 => 'Cách A là cách đang làm';
@@ -1430,6 +1431,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String weightsLevel(String level, String max) {
     return '$level/$max';
   }
+
+  @override
+  String get rankingOpen => 'Xem xếp hạng mọi cách làm';
 
   @override
   String get rankingTitle => 'Xếp hạng mọi cách làm';
