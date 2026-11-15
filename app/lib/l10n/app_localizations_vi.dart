@@ -329,6 +329,9 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get language => 'Ngôn ngữ';
+
+  @override
   String get howSure => 'Chắc cỡ nào';
 
   @override

@@ -8,9 +8,11 @@
  "event_days": [
   "2019-09-01",
   "2019-11-02",
+  "2019-12-06",
+  "2019-12-13",
   "2019-12-16",
   "2019-12-22",
-  "2020-03-08",
+  "2020-03-02",
   "2020-03-18",
   "2020-04-05",
   "2020-04-11",
@@ -3158,18 +3160,18 @@
   },
   {
    "date": "2019-12-06",
-   "status": "ok",
+   "status": "watch",
    "widget": {
     "title": "Lúa · Trổ bông",
     "progress": 67,
     "progress_text": "ngày 64/95",
-    "status": "ok",
-    "status_text": "Ổn",
-    "task": "Hôm nay chưa có việc gấp.",
-    "task_hint": "",
-    "action_id": "",
-    "action_label": "",
-    "open": "",
+    "status": "watch",
+    "status_text": "Cần để ý",
+    "task": "Cho nước vào ruộng",
+    "task_hint": "10 ngày qua mưa 1 mm, mọi năm cùng lúc khoảng 24 mm. Lúa đang cần ruộng có nước.",
+    "action_id": "chon|cho_nuoc|bom|2019-12-06",
+    "action_label": "Bơm hôm nay",
+    "open": "viec:cho_nuoc",
     "alert": "",
     "alert_open": "",
     "alert_urgent": false,
@@ -3178,28 +3180,41 @@
    "notifications": [
     {
      "kind": "brief",
-     "title": "Bản tin sáng 6/12 · Ổn",
-     "body": "Hôm nay chưa có việc gấp.\nRuộng: lúa trổ bông, ngày 64/95.\nTrời: 3 ngày tới mưa khoảng 1 mm, 22–29 °C.\nSố liệu tính đến: thời tiết 6/12, ảnh vệ tinh 5/12",
-     "actions": [],
+     "title": "Bản tin sáng 6/12 · Cần để ý",
+     "body": "Hôm nay: cho nước vào ruộng.\nRuộng: lúa trổ bông, ngày 64/95.\nTrời: 3 ngày tới mưa khoảng 1 mm, 22–29 °C.\nSố liệu tính đến: thời tiết 6/12, ảnh vệ tinh 5/12",
+     "actions": [
+      {
+       "id": "chon|cho_nuoc|bom|2019-12-06",
+       "label": "Bơm nước vào hôm nay"
+      },
+      {
+       "id": "chon|cho_nuoc|cong|2019-12-06",
+       "label": "Chờ triều lên, mở cống lấy nước"
+      },
+      {
+       "id": "chon|cho_nuoc|khong|2019-12-06",
+       "label": "Không làm lần này"
+      }
+     ],
      "at": "2019-12-06T05:30",
-     "payload": null
+     "payload": "viec:cho_nuoc"
     }
    ]
   },
   {
    "date": "2019-12-07",
-   "status": "ok",
+   "status": "watch",
    "widget": {
     "title": "Lúa · Trổ bông",
     "progress": 68,
     "progress_text": "ngày 65/95",
-    "status": "ok",
-    "status_text": "Ổn",
-    "task": "Hôm nay chưa có việc gấp.",
-    "task_hint": "",
-    "action_id": "",
-    "action_label": "",
-    "open": "",
+    "status": "watch",
+    "status_text": "Cần để ý",
+    "task": "Cho nước vào ruộng",
+    "task_hint": "10 ngày qua mưa 0 mm, mọi năm cùng lúc khoảng 21 mm. Lúa đang cần ruộng có nước.",
+    "action_id": "chon|cho_nuoc|bom|2019-12-07",
+    "action_label": "Bơm hôm nay",
+    "open": "viec:cho_nuoc",
     "alert": "",
     "alert_open": "",
     "alert_urgent": false,
@@ -3208,28 +3223,41 @@
    "notifications": [
     {
      "kind": "brief",
-     "title": "Bản tin sáng 7/12 · Ổn",
-     "body": "Hôm nay chưa có việc gấp.\nRuộng: lúa trổ bông, ngày 65/95.\nTrời: 3 ngày tới mưa khoảng 4 mm, 22–28 °C.\nSố liệu tính đến: thời tiết 7/12, ảnh vệ tinh 7/12",
-     "actions": [],
+     "title": "Bản tin sáng 7/12 · Cần để ý",
+     "body": "Hôm nay: cho nước vào ruộng.\nRuộng: lúa trổ bông, ngày 65/95.\nTrời: 3 ngày tới mưa khoảng 4 mm, 22–28 °C.\nSố liệu tính đến: thời tiết 7/12, ảnh vệ tinh 7/12",
+     "actions": [
+      {
+       "id": "chon|cho_nuoc|bom|2019-12-07",
+       "label": "Bơm nước vào hôm nay"
+      },
+      {
+       "id": "chon|cho_nuoc|cong|2019-12-07",
+       "label": "Chờ triều lên, mở cống lấy nước"
+      },
+      {
+       "id": "chon|cho_nuoc|khong|2019-12-07",
+       "label": "Không làm lần này"
+      }
+     ],
      "at": "2019-12-07T05:30",
-     "payload": null
+     "payload": "viec:cho_nuoc"
     }
    ]
   },
   {
    "date": "2019-12-08",
-   "status": "ok",
+   "status": "watch",
    "widget": {
     "title": "Lúa · Trổ bông",
     "progress": 69,
     "progress_text": "ngày 66/95",
-    "status": "ok",
-    "status_text": "Ổn",
-    "task": "Hôm nay chưa có việc gấp.",
-    "task_hint": "",
-    "action_id": "",
-    "action_label": "",
-    "open": "",
+    "status": "watch",
+    "status_text": "Cần để ý",
+    "task": "Cho nước vào ruộng",
+    "task_hint": "10 ngày qua mưa 0 mm, mọi năm cùng lúc khoảng 20 mm. Lúa đang cần ruộng có nước.",
+    "action_id": "chon|cho_nuoc|bom|2019-12-08",
+    "action_label": "Bơm hôm nay",
+    "open": "viec:cho_nuoc",
     "alert": "",
     "alert_open": "",
     "alert_urgent": false,
@@ -3238,28 +3266,62 @@
    "notifications": [
     {
      "kind": "brief",
-     "title": "Bản tin sáng 8/12 · Ổn",
-     "body": "Hôm nay chưa có việc gấp.\nRuộng: lúa trổ bông, ngày 66/95.\nTrời: 3 ngày tới mưa khoảng 2 mm, 23–28 °C.\nSố liệu tính đến: thời tiết 8/12, ảnh vệ tinh 7/12",
-     "actions": [],
+     "title": "Bản tin sáng 8/12 · Cần để ý",
+     "body": "Hôm nay: cho nước vào ruộng.\nRuộng: lúa trổ bông, ngày 66/95.\nTrời: 3 ngày tới mưa khoảng 2 mm, 23–28 °C.\nSố liệu tính đến: thời tiết 8/12, ảnh vệ tinh 7/12",
+     "actions": [
+      {
+       "id": "chon|cho_nuoc|bom|2019-12-08",
+       "label": "Bơm nước vào hôm nay"
+      },
+      {
+       "id": "chon|cho_nuoc|cong|2019-12-08",
+       "label": "Chờ triều lên, mở cống lấy nước"
+      },
+      {
+       "id": "chon|cho_nuoc|khong|2019-12-08",
+       "label": "Không làm lần này"
+      }
+     ],
      "at": "2019-12-08T05:30",
-     "payload": null
+     "payload": "viec:cho_nuoc"
+    },
+    {
+     "kind": "remind",
+     "title": "Nhắc lại: cho nước vào ruộng",
+     "body": "Việc này đã báo 3 ngày, vệ tinh chưa thấy dấu hiệu đã làm.",
+     "actions": [
+      {
+       "id": "chon|cho_nuoc|bom|2019-12-08",
+       "label": "Bơm nước vào hôm nay"
+      },
+      {
+       "id": "chon|cho_nuoc|cong|2019-12-08",
+       "label": "Chờ triều lên, mở cống lấy nước"
+      },
+      {
+       "id": "chon|cho_nuoc|khong|2019-12-08",
+       "label": "Không làm lần này"
+      }
+     ],
+     "at": null,
+     "payload": "viec:cho_nuoc"
     }
    ]
   },
   {
    "date": "2019-12-09",
-   "status": "ok",
+   "status": "watch",
    "widget": {
     "title": "Lúa · Trổ bông",
     "progress": 70,
     "progress_text": "ngày 67/95",
-    "status": "ok",
-    "status_text": "Ổn",
-    "task": "Hôm nay chưa có việc gấp.",
-    "task_hint": "",
-    "action_id": "",
-    "action_label": "",
-    "open": "",
+    "status": "watch",
+    "status_text": "Cần để ý",
+    "task": "Cho nước vào ruộng",
+    "task_hint": "10 ngày qua mưa 0 mm, mọi năm cùng lúc khoảng 19 mm. Lúa đang cần ruộng có nước.",
+    "action_id": "chon|cho_nuoc|bom|2019-12-09",
+    "action_label": "Bơm hôm nay",
+    "open": "viec:cho_nuoc",
     "alert": "",
     "alert_open": "",
     "alert_urgent": false,
@@ -3268,28 +3330,41 @@
    "notifications": [
     {
      "kind": "brief",
-     "title": "Bản tin sáng 9/12 · Ổn",
-     "body": "Hôm nay chưa có việc gấp.\nRuộng: lúa trổ bông, ngày 67/95.\nTrời: 3 ngày tới mưa khoảng 2 mm, 23–31 °C.\nSố liệu tính đến: thời tiết 9/12, ảnh vệ tinh 7/12",
-     "actions": [],
+     "title": "Bản tin sáng 9/12 · Cần để ý",
+     "body": "Hôm nay: cho nước vào ruộng.\nRuộng: lúa trổ bông, ngày 67/95.\nTrời: 3 ngày tới mưa khoảng 2 mm, 23–31 °C.\nSố liệu tính đến: thời tiết 9/12, ảnh vệ tinh 7/12",
+     "actions": [
+      {
+       "id": "chon|cho_nuoc|bom|2019-12-09",
+       "label": "Bơm nước vào hôm nay"
+      },
+      {
+       "id": "chon|cho_nuoc|cong|2019-12-09",
+       "label": "Chờ triều lên, mở cống lấy nước"
+      },
+      {
+       "id": "chon|cho_nuoc|khong|2019-12-09",
+       "label": "Không làm lần này"
+      }
+     ],
      "at": "2019-12-09T05:30",
-     "payload": null
+     "payload": "viec:cho_nuoc"
     }
    ]
   },
   {
    "date": "2019-12-10",
-   "status": "ok",
+   "status": "watch",
    "widget": {
     "title": "Lúa · Trổ bông",
     "progress": 71,
     "progress_text": "ngày 68/95",
-    "status": "ok",
-    "status_text": "Ổn",
-    "task": "Hôm nay chưa có việc gấp.",
-    "task_hint": "",
-    "action_id": "",
-    "action_label": "",
-    "open": "",
+    "status": "watch",
+    "status_text": "Cần để ý",
+    "task": "Cho nước vào ruộng",
+    "task_hint": "10 ngày qua mưa 0 mm, mọi năm cùng lúc khoảng 17 mm. Lúa đang cần ruộng có nước.",
+    "action_id": "chon|cho_nuoc|bom|2019-12-10",
+    "action_label": "Bơm hôm nay",
+    "open": "viec:cho_nuoc",
     "alert": "",
     "alert_open": "",
     "alert_urgent": false,
@@ -3298,28 +3373,41 @@
    "notifications": [
     {
      "kind": "brief",
-     "title": "Bản tin sáng 10/12 · Ổn",
-     "body": "Hôm nay chưa có việc gấp.\nRuộng: lúa trổ bông, ngày 68/95.\nTrời: 3 ngày tới mưa khoảng 2 mm, 24–29 °C.\nSố liệu tính đến: thời tiết 10/12, ảnh vệ tinh 7/12",
-     "actions": [],
+     "title": "Bản tin sáng 10/12 · Cần để ý",
+     "body": "Hôm nay: cho nước vào ruộng.\nRuộng: lúa trổ bông, ngày 68/95.\nTrời: 3 ngày tới mưa khoảng 2 mm, 24–29 °C.\nSố liệu tính đến: thời tiết 10/12, ảnh vệ tinh 7/12",
+     "actions": [
+      {
+       "id": "chon|cho_nuoc|bom|2019-12-10",
+       "label": "Bơm nước vào hôm nay"
+      },
+      {
+       "id": "chon|cho_nuoc|cong|2019-12-10",
+       "label": "Chờ triều lên, mở cống lấy nước"
+      },
+      {
+       "id": "chon|cho_nuoc|khong|2019-12-10",
+       "label": "Không làm lần này"
+      }
+     ],
      "at": "2019-12-10T05:30",
-     "payload": null
+     "payload": "viec:cho_nuoc"
     }
    ]
   },
   {
    "date": "2019-12-11",
-   "status": "ok",
+   "status": "watch",
    "widget": {
     "title": "Lúa · Trổ bông",
     "progress": 72,
     "progress_text": "ngày 69/95",
-    "status": "ok",
-    "status_text": "Ổn",
-    "task": "Hôm nay chưa có việc gấp.",
-    "task_hint": "",
-    "action_id": "",
-    "action_label": "",
-    "open": "",
+    "status": "watch",
+    "status_text": "Cần để ý",
+    "task": "Cho nước vào ruộng",
+    "task_hint": "10 ngày qua mưa 0 mm, mọi năm cùng lúc khoảng 16 mm. Lúa đang cần ruộng có nước.",
+    "action_id": "chon|cho_nuoc|bom|2019-12-11",
+    "action_label": "Bơm hôm nay",
+    "open": "viec:cho_nuoc",
     "alert": "",
     "alert_open": "",
     "alert_urgent": false,
@@ -3328,28 +3416,41 @@
    "notifications": [
     {
      "kind": "brief",
-     "title": "Bản tin sáng 11/12 · Ổn",
-     "body": "Hôm nay chưa có việc gấp.\nRuộng: lúa trổ bông, ngày 69/95.\nTrời: 3 ngày tới mưa khoảng 2 mm, 22–28 °C.\nSố liệu tính đến: thời tiết 11/12, ảnh vệ tinh 7/12",
-     "actions": [],
+     "title": "Bản tin sáng 11/12 · Cần để ý",
+     "body": "Hôm nay: cho nước vào ruộng.\nRuộng: lúa trổ bông, ngày 69/95.\nTrời: 3 ngày tới mưa khoảng 2 mm, 22–28 °C.\nSố liệu tính đến: thời tiết 11/12, ảnh vệ tinh 7/12",
+     "actions": [
+      {
+       "id": "chon|cho_nuoc|bom|2019-12-11",
+       "label": "Bơm nước vào hôm nay"
+      },
+      {
+       "id": "chon|cho_nuoc|cong|2019-12-11",
+       "label": "Chờ triều lên, mở cống lấy nước"
+      },
+      {
+       "id": "chon|cho_nuoc|khong|2019-12-11",
+       "label": "Không làm lần này"
+      }
+     ],
      "at": "2019-12-11T05:30",
-     "payload": null
+     "payload": "viec:cho_nuoc"
     }
    ]
   },
   {
    "date": "2019-12-12",
-   "status": "ok",
+   "status": "watch",
    "widget": {
     "title": "Lúa · Trổ bông",
     "progress": 73,
     "progress_text": "ngày 70/95",
-    "status": "ok",
-    "status_text": "Ổn",
-    "task": "Hôm nay chưa có việc gấp.",
-    "task_hint": "",
-    "action_id": "",
-    "action_label": "",
-    "open": "",
+    "status": "watch",
+    "status_text": "Cần để ý",
+    "task": "Cho nước vào ruộng",
+    "task_hint": "10 ngày qua mưa 0 mm, mọi năm cùng lúc khoảng 17 mm. Lúa đang cần ruộng có nước.",
+    "action_id": "chon|cho_nuoc|bom|2019-12-12",
+    "action_label": "Bơm hôm nay",
+    "open": "viec:cho_nuoc",
     "alert": "",
     "alert_open": "",
     "alert_urgent": false,
@@ -3358,28 +3459,41 @@
    "notifications": [
     {
      "kind": "brief",
-     "title": "Bản tin sáng 12/12 · Ổn",
-     "body": "Hôm nay chưa có việc gấp.\nRuộng: lúa trổ bông, ngày 70/95.\nTrời: 3 ngày tới mưa khoảng 0 mm, 24–28 °C.\nSố liệu tính đến: thời tiết 12/12, ảnh vệ tinh 7/12",
-     "actions": [],
+     "title": "Bản tin sáng 12/12 · Cần để ý",
+     "body": "Hôm nay: cho nước vào ruộng.\nRuộng: lúa trổ bông, ngày 70/95.\nTrời: 3 ngày tới mưa khoảng 0 mm, 24–28 °C.\nSố liệu tính đến: thời tiết 12/12, ảnh vệ tinh 7/12",
+     "actions": [
+      {
+       "id": "chon|cho_nuoc|bom|2019-12-12",
+       "label": "Bơm nước vào hôm nay"
+      },
+      {
+       "id": "chon|cho_nuoc|cong|2019-12-12",
+       "label": "Chờ triều lên, mở cống lấy nước"
+      },
+      {
+       "id": "chon|cho_nuoc|khong|2019-12-12",
+       "label": "Không làm lần này"
+      }
+     ],
      "at": "2019-12-12T05:30",
-     "payload": null
+     "payload": "viec:cho_nuoc"
     }
    ]
   },
   {
    "date": "2019-12-13",
-   "status": "ok",
+   "status": "watch",
    "widget": {
     "title": "Lúa · Trổ bông",
     "progress": 74,
     "progress_text": "ngày 71/95",
-    "status": "ok",
-    "status_text": "Ổn",
-    "task": "Hôm nay chưa có việc gấp.",
-    "task_hint": "",
-    "action_id": "",
-    "action_label": "",
-    "open": "",
+    "status": "watch",
+    "status_text": "Cần để ý",
+    "task": "Cho nước vào ruộng",
+    "task_hint": "10 ngày qua mưa 0 mm, mọi năm cùng lúc khoảng 16 mm. Lúa đang cần ruộng có nước.",
+    "action_id": "chon|cho_nuoc|bom|2019-12-13",
+    "action_label": "Bơm hôm nay",
+    "open": "viec:cho_nuoc",
     "alert": "",
     "alert_open": "",
     "alert_urgent": false,
@@ -3388,28 +3502,41 @@
    "notifications": [
     {
      "kind": "brief",
-     "title": "Bản tin sáng 13/12 · Ổn",
-     "body": "Hôm nay chưa có việc gấp.\nRuộng: lúa trổ bông, ngày 71/95.\nTrời: 3 ngày tới mưa khoảng 2 mm, 24–28 °C.\nSố liệu tính đến: thời tiết 13/12, ảnh vệ tinh 7/12",
-     "actions": [],
+     "title": "Bản tin sáng 13/12 · Cần để ý",
+     "body": "Hôm nay: cho nước vào ruộng.\nRuộng: lúa trổ bông, ngày 71/95.\nTrời: 3 ngày tới mưa khoảng 2 mm, 24–28 °C.\nSố liệu tính đến: thời tiết 13/12, ảnh vệ tinh 7/12",
+     "actions": [
+      {
+       "id": "chon|cho_nuoc|bom|2019-12-13",
+       "label": "Bơm nước vào hôm nay"
+      },
+      {
+       "id": "chon|cho_nuoc|cong|2019-12-13",
+       "label": "Chờ triều lên, mở cống lấy nước"
+      },
+      {
+       "id": "chon|cho_nuoc|khong|2019-12-13",
+       "label": "Không làm lần này"
+      }
+     ],
      "at": "2019-12-13T05:30",
-     "payload": null
+     "payload": "viec:cho_nuoc"
     }
    ]
   },
   {
    "date": "2019-12-14",
-   "status": "ok",
+   "status": "watch",
    "widget": {
     "title": "Lúa · Trổ bông",
     "progress": 75,
     "progress_text": "ngày 72/95",
-    "status": "ok",
-    "status_text": "Ổn",
-    "task": "Hôm nay chưa có việc gấp.",
-    "task_hint": "",
-    "action_id": "",
-    "action_label": "",
-    "open": "",
+    "status": "watch",
+    "status_text": "Cần để ý",
+    "task": "Cho nước vào ruộng",
+    "task_hint": "10 ngày qua mưa 0 mm, mọi năm cùng lúc khoảng 15 mm. Lúa đang cần ruộng có nước.",
+    "action_id": "chon|cho_nuoc|bom|2019-12-14",
+    "action_label": "Bơm hôm nay",
+    "open": "viec:cho_nuoc",
     "alert": "",
     "alert_open": "",
     "alert_urgent": false,
@@ -3418,28 +3545,41 @@
    "notifications": [
     {
      "kind": "brief",
-     "title": "Bản tin sáng 14/12 · Ổn",
-     "body": "Hôm nay chưa có việc gấp.\nRuộng: lúa trổ bông, ngày 72/95.\nTrời: 3 ngày tới mưa khoảng 0 mm, 24–30 °C.\nSố liệu tính đến: thời tiết 14/12, ảnh vệ tinh 7/12",
-     "actions": [],
+     "title": "Bản tin sáng 14/12 · Cần để ý",
+     "body": "Hôm nay: cho nước vào ruộng.\nRuộng: lúa trổ bông, ngày 72/95.\nTrời: 3 ngày tới mưa khoảng 0 mm, 24–30 °C.\nSố liệu tính đến: thời tiết 14/12, ảnh vệ tinh 7/12",
+     "actions": [
+      {
+       "id": "chon|cho_nuoc|bom|2019-12-14",
+       "label": "Bơm nước vào hôm nay"
+      },
+      {
+       "id": "chon|cho_nuoc|cong|2019-12-14",
+       "label": "Chờ triều lên, mở cống lấy nước"
+      },
+      {
+       "id": "chon|cho_nuoc|khong|2019-12-14",
+       "label": "Không làm lần này"
+      }
+     ],
      "at": "2019-12-14T05:30",
-     "payload": null
+     "payload": "viec:cho_nuoc"
     }
    ]
   },
   {
    "date": "2019-12-15",
-   "status": "ok",
+   "status": "watch",
    "widget": {
     "title": "Lúa · Trổ bông",
     "progress": 76,
     "progress_text": "ngày 73/95",
-    "status": "ok",
-    "status_text": "Ổn",
-    "task": "Hôm nay chưa có việc gấp.",
-    "task_hint": "",
-    "action_id": "",
-    "action_label": "",
-    "open": "",
+    "status": "watch",
+    "status_text": "Cần để ý",
+    "task": "Cho nước vào ruộng",
+    "task_hint": "10 ngày qua mưa 0 mm, mọi năm cùng lúc khoảng 14 mm. Lúa đang cần ruộng có nước.",
+    "action_id": "chon|cho_nuoc|bom|2019-12-15",
+    "action_label": "Bơm hôm nay",
+    "open": "viec:cho_nuoc",
     "alert": "",
     "alert_open": "",
     "alert_urgent": false,
@@ -3448,11 +3588,45 @@
    "notifications": [
     {
      "kind": "brief",
-     "title": "Bản tin sáng 15/12 · Ổn",
-     "body": "Hôm nay chưa có việc gấp.\nRuộng: lúa trổ bông, ngày 73/95.\nTrời: 3 ngày tới mưa khoảng 5 mm, 25–29 °C.\nSố liệu tính đến: thời tiết 15/12, ảnh vệ tinh 7/12",
-     "actions": [],
+     "title": "Bản tin sáng 15/12 · Cần để ý",
+     "body": "Hôm nay: cho nước vào ruộng.\nRuộng: lúa trổ bông, ngày 73/95.\nTrời: 3 ngày tới mưa khoảng 5 mm, 25–29 °C.\nSố liệu tính đến: thời tiết 15/12, ảnh vệ tinh 7/12",
+     "actions": [
+      {
+       "id": "chon|cho_nuoc|bom|2019-12-15",
+       "label": "Bơm nước vào hôm nay"
+      },
+      {
+       "id": "chon|cho_nuoc|cong|2019-12-15",
+       "label": "Chờ triều lên, mở cống lấy nước"
+      },
+      {
+       "id": "chon|cho_nuoc|khong|2019-12-15",
+       "label": "Không làm lần này"
+      }
+     ],
      "at": "2019-12-15T05:30",
-     "payload": null
+     "payload": "viec:cho_nuoc"
+    },
+    {
+     "kind": "remind",
+     "title": "Nhắc lại: trữ nước ngọt vào ruộng",
+     "body": "Việc này đã báo 3 ngày, vệ tinh chưa thấy dấu hiệu đã làm.",
+     "actions": [
+      {
+       "id": "chon|tru_nuoc_ngot|bom|2019-12-15",
+       "label": "Bơm trữ nước hôm nay"
+      },
+      {
+       "id": "chon|tru_nuoc_ngot|dong_cong|2019-12-15",
+       "label": "Đóng cống, giữ nước đang có"
+      },
+      {
+       "id": "chon|tru_nuoc_ngot|khong|2019-12-15",
+       "label": "Không làm lần này"
+      }
+     ],
+     "at": null,
+     "payload": "viec:tru_nuoc_ngot"
     }
    ]
   },
@@ -3479,10 +3653,23 @@
     {
      "kind": "brief",
      "title": "Bản tin sáng 16/12 · Cần để ý",
-     "body": "Hôm nay chưa có việc gấp.\nRuộng: lúa trổ bông, ngày 74/95.\nTrời: 3 ngày tới mưa khoảng 1 mm, 25–29 °C.\nSố liệu tính đến: thời tiết 16/12, ảnh vệ tinh 7/12",
-     "actions": [],
+     "body": "Hôm nay: cho nước vào ruộng.\nRuộng: lúa trổ bông, ngày 74/95.\nTrời: 3 ngày tới mưa khoảng 1 mm, 25–29 °C.\nSố liệu tính đến: thời tiết 16/12, ảnh vệ tinh 7/12",
+     "actions": [
+      {
+       "id": "chon|cho_nuoc|bom|2019-12-16",
+       "label": "Bơm nước vào hôm nay"
+      },
+      {
+       "id": "chon|cho_nuoc|cong|2019-12-16",
+       "label": "Chờ triều lên, mở cống lấy nước"
+      },
+      {
+       "id": "chon|cho_nuoc|khong|2019-12-16",
+       "label": "Không làm lần này"
+      }
+     ],
      "at": "2019-12-16T05:30",
-     "payload": null
+     "payload": "viec:cho_nuoc"
     },
     {
      "kind": "decision",
@@ -6121,11 +6308,11 @@
     "progress_text": "ngày 40/95",
     "status": "watch",
     "status_text": "Cần để ý",
-    "task": "Hôm nay chưa có việc gấp.",
-    "task_hint": "",
-    "action_id": "",
-    "action_label": "",
-    "open": "",
+    "task": "Cho nước vào ruộng",
+    "task_hint": "10 ngày qua mưa 0 mm, mọi năm cùng lúc khoảng 5 mm. Lúa đang cần ruộng có nước.",
+    "action_id": "chon|cho_nuoc|bom|2020-03-02",
+    "action_label": "Bơm hôm nay",
+    "open": "viec:cho_nuoc",
     "alert": "Dễ bị bạc lá vi khuẩn",
     "alert_open": "benh:bac_la",
     "alert_urgent": false,
@@ -6135,10 +6322,23 @@
     {
      "kind": "brief",
      "title": "Bản tin sáng 2/3 · Cần để ý",
-     "body": "Hôm nay chưa có việc gấp.\nRuộng: lúa làm đòng, ngày 40/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 1 mm, 24–31 °C.\nSố liệu tính đến: thời tiết 2/3, ảnh vệ tinh 25/2",
-     "actions": [],
+     "body": "Hôm nay: cho nước vào ruộng.\nRuộng: lúa làm đòng, ngày 40/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 1 mm, 24–31 °C.\nSố liệu tính đến: thời tiết 2/3, ảnh vệ tinh 25/2",
+     "actions": [
+      {
+       "id": "chon|cho_nuoc|bom|2020-03-02",
+       "label": "Bơm nước vào hôm nay"
+      },
+      {
+       "id": "chon|cho_nuoc|cong|2020-03-02",
+       "label": "Chờ triều lên, mở cống lấy nước"
+      },
+      {
+       "id": "chon|cho_nuoc|khong|2020-03-02",
+       "label": "Không làm lần này"
+      }
+     ],
      "at": "2020-03-02T05:30",
-     "payload": null
+     "payload": "viec:cho_nuoc"
     }
    ]
   },
@@ -6151,11 +6351,11 @@
     "progress_text": "ngày 41/95",
     "status": "watch",
     "status_text": "Cần để ý",
-    "task": "Hôm nay chưa có việc gấp.",
-    "task_hint": "",
-    "action_id": "",
-    "action_label": "",
-    "open": "",
+    "task": "Cho nước vào ruộng",
+    "task_hint": "10 ngày qua mưa 0 mm, mọi năm cùng lúc khoảng 3 mm. Lúa đang cần ruộng có nước.",
+    "action_id": "chon|cho_nuoc|bom|2020-03-03",
+    "action_label": "Bơm hôm nay",
+    "open": "viec:cho_nuoc",
     "alert": "Dễ bị bạc lá vi khuẩn",
     "alert_open": "benh:bac_la",
     "alert_urgent": false,
@@ -6165,10 +6365,23 @@
     {
      "kind": "brief",
      "title": "Bản tin sáng 3/3 · Cần để ý",
-     "body": "Hôm nay chưa có việc gấp.\nRuộng: lúa làm đòng, ngày 41/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 5 mm, 25–31 °C.\nSố liệu tính đến: thời tiết 3/3, ảnh vệ tinh 25/2",
-     "actions": [],
+     "body": "Hôm nay: cho nước vào ruộng.\nRuộng: lúa làm đòng, ngày 41/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 5 mm, 25–31 °C.\nSố liệu tính đến: thời tiết 3/3, ảnh vệ tinh 25/2",
+     "actions": [
+      {
+       "id": "chon|cho_nuoc|bom|2020-03-03",
+       "label": "Bơm nước vào hôm nay"
+      },
+      {
+       "id": "chon|cho_nuoc|cong|2020-03-03",
+       "label": "Chờ triều lên, mở cống lấy nước"
+      },
+      {
+       "id": "chon|cho_nuoc|khong|2020-03-03",
+       "label": "Không làm lần này"
+      }
+     ],
      "at": "2020-03-03T05:30",
-     "payload": null
+     "payload": "viec:cho_nuoc"
     }
    ]
   },
@@ -6181,11 +6394,11 @@
     "progress_text": "ngày 42/95",
     "status": "watch",
     "status_text": "Cần để ý",
-    "task": "Hôm nay chưa có việc gấp.",
-    "task_hint": "",
-    "action_id": "",
-    "action_label": "",
-    "open": "",
+    "task": "Cho nước vào ruộng",
+    "task_hint": "10 ngày qua mưa 0 mm, mọi năm cùng lúc khoảng 2 mm. Lúa đang cần ruộng có nước.",
+    "action_id": "chon|cho_nuoc|bom|2020-03-04",
+    "action_label": "Bơm hôm nay",
+    "open": "viec:cho_nuoc",
     "alert": "Dễ bị bạc lá vi khuẩn",
     "alert_open": "benh:bac_la",
     "alert_urgent": false,
@@ -6195,10 +6408,44 @@
     {
      "kind": "brief",
      "title": "Bản tin sáng 4/3 · Cần để ý",
-     "body": "Hôm nay chưa có việc gấp.\nRuộng: lúa làm đòng, ngày 42/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 13 mm, 24–31 °C.\nSố liệu tính đến: thời tiết 4/3, ảnh vệ tinh 25/2",
-     "actions": [],
+     "body": "Hôm nay: cho nước vào ruộng.\nRuộng: lúa làm đòng, ngày 42/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 13 mm, 24–31 °C.\nSố liệu tính đến: thời tiết 4/3, ảnh vệ tinh 25/2",
+     "actions": [
+      {
+       "id": "chon|cho_nuoc|bom|2020-03-04",
+       "label": "Bơm nước vào hôm nay"
+      },
+      {
+       "id": "chon|cho_nuoc|cong|2020-03-04",
+       "label": "Chờ triều lên, mở cống lấy nước"
+      },
+      {
+       "id": "chon|cho_nuoc|khong|2020-03-04",
+       "label": "Không làm lần này"
+      }
+     ],
      "at": "2020-03-04T05:30",
-     "payload": null
+     "payload": "viec:cho_nuoc"
+    },
+    {
+     "kind": "remind",
+     "title": "Nhắc lại: cho nước vào ruộng",
+     "body": "Việc này đã báo 3 ngày, vệ tinh chưa thấy dấu hiệu đã làm.",
+     "actions": [
+      {
+       "id": "chon|cho_nuoc|bom|2020-03-04",
+       "label": "Bơm nước vào hôm nay"
+      },
+      {
+       "id": "chon|cho_nuoc|cong|2020-03-04",
+       "label": "Chờ triều lên, mở cống lấy nước"
+      },
+      {
+       "id": "chon|cho_nuoc|khong|2020-03-04",
+       "label": "Không làm lần này"
+      }
+     ],
+     "at": null,
+     "payload": "viec:cho_nuoc"
     }
    ]
   },
@@ -6211,11 +6458,11 @@
     "progress_text": "ngày 43/95",
     "status": "watch",
     "status_text": "Cần để ý",
-    "task": "Hôm nay chưa có việc gấp.",
-    "task_hint": "",
-    "action_id": "",
-    "action_label": "",
-    "open": "",
+    "task": "Cho nước vào ruộng",
+    "task_hint": "10 ngày qua mưa 0 mm, mọi năm cùng lúc khoảng 2 mm. Lúa đang cần ruộng có nước.",
+    "action_id": "chon|cho_nuoc|bom|2020-03-05",
+    "action_label": "Bơm hôm nay",
+    "open": "viec:cho_nuoc",
     "alert": "Dễ bị bạc lá vi khuẩn",
     "alert_open": "benh:bac_la",
     "alert_urgent": false,
@@ -6225,10 +6472,23 @@
     {
      "kind": "brief",
      "title": "Bản tin sáng 5/3 · Cần để ý",
-     "body": "Hôm nay chưa có việc gấp.\nRuộng: lúa làm đòng, ngày 43/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 18 mm, 24–33 °C.\nSố liệu tính đến: thời tiết 5/3, ảnh vệ tinh 25/2",
-     "actions": [],
+     "body": "Hôm nay: cho nước vào ruộng.\nRuộng: lúa làm đòng, ngày 43/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 18 mm, 24–33 °C.\nSố liệu tính đến: thời tiết 5/3, ảnh vệ tinh 25/2",
+     "actions": [
+      {
+       "id": "chon|cho_nuoc|bom|2020-03-05",
+       "label": "Bơm nước vào hôm nay"
+      },
+      {
+       "id": "chon|cho_nuoc|cong|2020-03-05",
+       "label": "Chờ triều lên, mở cống lấy nước"
+      },
+      {
+       "id": "chon|cho_nuoc|khong|2020-03-05",
+       "label": "Không làm lần này"
+      }
+     ],
      "at": "2020-03-05T05:30",
-     "payload": null
+     "payload": "viec:cho_nuoc"
     }
    ]
   },
@@ -6241,11 +6501,11 @@
     "progress_text": "ngày 44/95",
     "status": "watch",
     "status_text": "Cần để ý",
-    "task": "Hôm nay chưa có việc gấp.",
-    "task_hint": "",
-    "action_id": "",
-    "action_label": "",
-    "open": "",
+    "task": "Cho nước vào ruộng",
+    "task_hint": "10 ngày qua mưa 0 mm, mọi năm cùng lúc khoảng 1 mm. Lúa đang cần ruộng có nước.",
+    "action_id": "chon|cho_nuoc|bom|2020-03-06",
+    "action_label": "Bơm hôm nay",
+    "open": "viec:cho_nuoc",
     "alert": "Dễ bị bạc lá vi khuẩn",
     "alert_open": "benh:bac_la",
     "alert_urgent": false,
@@ -6255,10 +6515,23 @@
     {
      "kind": "brief",
      "title": "Bản tin sáng 6/3 · Cần để ý",
-     "body": "Hôm nay chưa có việc gấp.\nRuộng: lúa làm đòng, ngày 44/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 12 mm, 25–33 °C.\nSố liệu tính đến: thời tiết 6/3, ảnh vệ tinh 25/2",
-     "actions": [],
+     "body": "Hôm nay: cho nước vào ruộng.\nRuộng: lúa làm đòng, ngày 44/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 12 mm, 25–33 °C.\nSố liệu tính đến: thời tiết 6/3, ảnh vệ tinh 25/2",
+     "actions": [
+      {
+       "id": "chon|cho_nuoc|bom|2020-03-06",
+       "label": "Bơm nước vào hôm nay"
+      },
+      {
+       "id": "chon|cho_nuoc|cong|2020-03-06",
+       "label": "Chờ triều lên, mở cống lấy nước"
+      },
+      {
+       "id": "chon|cho_nuoc|khong|2020-03-06",
+       "label": "Không làm lần này"
+      }
+     ],
      "at": "2020-03-06T05:30",
-     "payload": null
+     "payload": "viec:cho_nuoc"
     }
    ]
   },
@@ -6271,11 +6544,11 @@
     "progress_text": "ngày 45/95",
     "status": "watch",
     "status_text": "Cần để ý",
-    "task": "Hôm nay chưa có việc gấp.",
-    "task_hint": "",
-    "action_id": "",
-    "action_label": "",
-    "open": "",
+    "task": "Cho nước vào ruộng",
+    "task_hint": "10 ngày qua mưa 9 mm, mọi năm cùng lúc khoảng 1 mm. Lúa đang cần ruộng có nước.",
+    "action_id": "chon|cho_nuoc|bom|2020-03-07",
+    "action_label": "Bơm hôm nay",
+    "open": "viec:cho_nuoc",
     "alert": "Dễ bị bạc lá vi khuẩn",
     "alert_open": "benh:bac_la",
     "alert_urgent": false,
@@ -6285,10 +6558,23 @@
     {
      "kind": "brief",
      "title": "Bản tin sáng 7/3 · Cần để ý",
-     "body": "Hôm nay chưa có việc gấp.\nRuộng: lúa làm đòng, ngày 45/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 9 mm, 25–34 °C.\nSố liệu tính đến: thời tiết 7/3, ảnh vệ tinh 25/2",
-     "actions": [],
+     "body": "Hôm nay: cho nước vào ruộng.\nRuộng: lúa làm đòng, ngày 45/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 9 mm, 25–34 °C.\nSố liệu tính đến: thời tiết 7/3, ảnh vệ tinh 25/2",
+     "actions": [
+      {
+       "id": "chon|cho_nuoc|bom|2020-03-07",
+       "label": "Bơm nước vào hôm nay"
+      },
+      {
+       "id": "chon|cho_nuoc|cong|2020-03-07",
+       "label": "Chờ triều lên, mở cống lấy nước"
+      },
+      {
+       "id": "chon|cho_nuoc|khong|2020-03-07",
+       "label": "Không làm lần này"
+      }
+     ],
      "at": "2020-03-07T05:30",
-     "payload": null
+     "payload": "viec:cho_nuoc"
     }
    ]
   },
@@ -6387,11 +6673,11 @@
     "progress_text": "ngày 48/95",
     "status": "watch",
     "status_text": "Cần để ý",
-    "task": "Hôm nay chưa có việc gấp.",
-    "task_hint": "",
-    "action_id": "",
-    "action_label": "",
-    "open": "",
+    "task": "Trữ nước ngọt vào ruộng",
+    "task_hint": "Mặn ở cống gần ruộng 5,4 phần ngàn. Lúa đang ở giai đoạn dễ bị mặn hại, nên đóng cống tr…",
+    "action_id": "chon|tru_nuoc_ngot|bom|2020-03-10",
+    "action_label": "Bơm trữ nước",
+    "open": "viec:tru_nuoc_ngot",
     "alert": "Dễ bị bạc lá vi khuẩn",
     "alert_open": "benh:bac_la",
     "alert_urgent": false,
@@ -6401,10 +6687,23 @@
     {
      "kind": "brief",
      "title": "Bản tin sáng 10/3 · Cần để ý",
-     "body": "Hôm nay chưa có việc gấp.\nRuộng: lúa làm đòng, ngày 48/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 13 mm, 25–33 °C.\nSố liệu tính đến: thời tiết 10/3, ảnh vệ tinh 10/3",
-     "actions": [],
+     "body": "Hôm nay: trữ nước ngọt vào ruộng.\nRuộng: lúa làm đòng, ngày 48/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 13 mm, 25–33 °C.\nSố liệu tính đến: thời tiết 10/3, ảnh vệ tinh 10/3",
+     "actions": [
+      {
+       "id": "chon|tru_nuoc_ngot|bom|2020-03-10",
+       "label": "Bơm trữ nước hôm nay"
+      },
+      {
+       "id": "chon|tru_nuoc_ngot|dong_cong|2020-03-10",
+       "label": "Đóng cống, giữ nước đang có"
+      },
+      {
+       "id": "chon|tru_nuoc_ngot|khong|2020-03-10",
+       "label": "Không làm lần này"
+      }
+     ],
      "at": "2020-03-10T05:30",
-     "payload": null
+     "payload": "viec:tru_nuoc_ngot"
     }
    ]
   },
@@ -6417,11 +6716,11 @@
     "progress_text": "ngày 49/95",
     "status": "watch",
     "status_text": "Cần để ý",
-    "task": "Hôm nay chưa có việc gấp.",
-    "task_hint": "",
-    "action_id": "",
-    "action_label": "",
-    "open": "",
+    "task": "Trữ nước ngọt vào ruộng",
+    "task_hint": "Mặn ở cống gần ruộng 5,3 phần ngàn. Lúa đang ở giai đoạn dễ bị mặn hại, nên đóng cống tr…",
+    "action_id": "chon|tru_nuoc_ngot|bom|2020-03-11",
+    "action_label": "Bơm trữ nước",
+    "open": "viec:tru_nuoc_ngot",
     "alert": "Dễ bị bạc lá vi khuẩn",
     "alert_open": "benh:bac_la",
     "alert_urgent": false,
@@ -6431,10 +6730,23 @@
     {
      "kind": "brief",
      "title": "Bản tin sáng 11/3 · Cần để ý",
-     "body": "Hôm nay chưa có việc gấp.\nRuộng: lúa làm đòng, ngày 49/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 2 mm, 25–31 °C.\nSố liệu tính đến: thời tiết 11/3, ảnh vệ tinh 10/3",
-     "actions": [],
+     "body": "Hôm nay: trữ nước ngọt vào ruộng.\nRuộng: lúa làm đòng, ngày 49/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 2 mm, 25–31 °C.\nSố liệu tính đến: thời tiết 11/3, ảnh vệ tinh 10/3",
+     "actions": [
+      {
+       "id": "chon|tru_nuoc_ngot|bom|2020-03-11",
+       "label": "Bơm trữ nước hôm nay"
+      },
+      {
+       "id": "chon|tru_nuoc_ngot|dong_cong|2020-03-11",
+       "label": "Đóng cống, giữ nước đang có"
+      },
+      {
+       "id": "chon|tru_nuoc_ngot|khong|2020-03-11",
+       "label": "Không làm lần này"
+      }
+     ],
      "at": "2020-03-11T05:30",
-     "payload": null
+     "payload": "viec:tru_nuoc_ngot"
     }
    ]
   },
@@ -6447,11 +6759,11 @@
     "progress_text": "ngày 50/95",
     "status": "watch",
     "status_text": "Cần để ý",
-    "task": "Hôm nay chưa có việc gấp.",
-    "task_hint": "",
-    "action_id": "",
-    "action_label": "",
-    "open": "",
+    "task": "Trữ nước ngọt vào ruộng",
+    "task_hint": "Mặn ở cống gần ruộng 5,3 phần ngàn. Lúa đang ở giai đoạn dễ bị mặn hại, nên đóng cống tr…",
+    "action_id": "chon|tru_nuoc_ngot|bom|2020-03-12",
+    "action_label": "Bơm trữ nước",
+    "open": "viec:tru_nuoc_ngot",
     "alert": "Dễ bị bạc lá vi khuẩn",
     "alert_open": "benh:bac_la",
     "alert_urgent": false,
@@ -6461,10 +6773,23 @@
     {
      "kind": "brief",
      "title": "Bản tin sáng 12/3 · Cần để ý",
-     "body": "Hôm nay chưa có việc gấp.\nRuộng: lúa làm đòng, ngày 50/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 5 mm, 25–31 °C.\nSố liệu tính đến: thời tiết 12/3, ảnh vệ tinh 10/3",
-     "actions": [],
+     "body": "Hôm nay: trữ nước ngọt vào ruộng.\nRuộng: lúa làm đòng, ngày 50/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 5 mm, 25–31 °C.\nSố liệu tính đến: thời tiết 12/3, ảnh vệ tinh 10/3",
+     "actions": [
+      {
+       "id": "chon|tru_nuoc_ngot|bom|2020-03-12",
+       "label": "Bơm trữ nước hôm nay"
+      },
+      {
+       "id": "chon|tru_nuoc_ngot|dong_cong|2020-03-12",
+       "label": "Đóng cống, giữ nước đang có"
+      },
+      {
+       "id": "chon|tru_nuoc_ngot|khong|2020-03-12",
+       "label": "Không làm lần này"
+      }
+     ],
      "at": "2020-03-12T05:30",
-     "payload": null
+     "payload": "viec:tru_nuoc_ngot"
     }
    ]
   },
@@ -6477,11 +6802,11 @@
     "progress_text": "ngày 51/95",
     "status": "watch",
     "status_text": "Cần để ý",
-    "task": "Hôm nay chưa có việc gấp.",
-    "task_hint": "",
-    "action_id": "",
-    "action_label": "",
-    "open": "",
+    "task": "Trữ nước ngọt vào ruộng",
+    "task_hint": "Mặn ở cống gần ruộng 5,2 phần ngàn. Lúa đang ở giai đoạn dễ bị mặn hại, nên đóng cống tr…",
+    "action_id": "chon|tru_nuoc_ngot|bom|2020-03-13",
+    "action_label": "Bơm trữ nước",
+    "open": "viec:tru_nuoc_ngot",
     "alert": "Dễ bị bạc lá vi khuẩn",
     "alert_open": "benh:bac_la",
     "alert_urgent": false,
@@ -6491,10 +6816,23 @@
     {
      "kind": "brief",
      "title": "Bản tin sáng 13/3 · Cần để ý",
-     "body": "Hôm nay chưa có việc gấp.\nRuộng: lúa làm đòng, ngày 51/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 4 mm, 25–31 °C.\nSố liệu tính đến: thời tiết 13/3, ảnh vệ tinh 10/3",
-     "actions": [],
+     "body": "Hôm nay: trữ nước ngọt vào ruộng.\nRuộng: lúa làm đòng, ngày 51/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 4 mm, 25–31 °C.\nSố liệu tính đến: thời tiết 13/3, ảnh vệ tinh 10/3",
+     "actions": [
+      {
+       "id": "chon|tru_nuoc_ngot|bom|2020-03-13",
+       "label": "Bơm trữ nước hôm nay"
+      },
+      {
+       "id": "chon|tru_nuoc_ngot|dong_cong|2020-03-13",
+       "label": "Đóng cống, giữ nước đang có"
+      },
+      {
+       "id": "chon|tru_nuoc_ngot|khong|2020-03-13",
+       "label": "Không làm lần này"
+      }
+     ],
      "at": "2020-03-13T05:30",
-     "payload": null
+     "payload": "viec:tru_nuoc_ngot"
     }
    ]
   },
@@ -6507,11 +6845,11 @@
     "progress_text": "ngày 52/95",
     "status": "watch",
     "status_text": "Cần để ý",
-    "task": "Hôm nay chưa có việc gấp.",
-    "task_hint": "",
-    "action_id": "",
-    "action_label": "",
-    "open": "",
+    "task": "Trữ nước ngọt vào ruộng",
+    "task_hint": "Mặn ở cống gần ruộng 5,2 phần ngàn. Lúa đang ở giai đoạn dễ bị mặn hại, nên đóng cống tr…",
+    "action_id": "chon|tru_nuoc_ngot|bom|2020-03-14",
+    "action_label": "Bơm trữ nước",
+    "open": "viec:tru_nuoc_ngot",
     "alert": "Dễ bị bạc lá vi khuẩn",
     "alert_open": "benh:bac_la",
     "alert_urgent": false,
@@ -6521,10 +6859,23 @@
     {
      "kind": "brief",
      "title": "Bản tin sáng 14/3 · Cần để ý",
-     "body": "Hôm nay chưa có việc gấp.\nRuộng: lúa làm đòng, ngày 52/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 5 mm, 25–31 °C.\nSố liệu tính đến: thời tiết 14/3, ảnh vệ tinh 10/3",
-     "actions": [],
+     "body": "Hôm nay: trữ nước ngọt vào ruộng.\nRuộng: lúa làm đòng, ngày 52/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 5 mm, 25–31 °C.\nSố liệu tính đến: thời tiết 14/3, ảnh vệ tinh 10/3",
+     "actions": [
+      {
+       "id": "chon|tru_nuoc_ngot|bom|2020-03-14",
+       "label": "Bơm trữ nước hôm nay"
+      },
+      {
+       "id": "chon|tru_nuoc_ngot|dong_cong|2020-03-14",
+       "label": "Đóng cống, giữ nước đang có"
+      },
+      {
+       "id": "chon|tru_nuoc_ngot|khong|2020-03-14",
+       "label": "Không làm lần này"
+      }
+     ],
      "at": "2020-03-14T05:30",
-     "payload": null
+     "payload": "viec:tru_nuoc_ngot"
     }
    ]
   },
@@ -6537,11 +6888,11 @@
     "progress_text": "ngày 53/95",
     "status": "watch",
     "status_text": "Cần để ý",
-    "task": "Hôm nay chưa có việc gấp.",
-    "task_hint": "",
-    "action_id": "",
-    "action_label": "",
-    "open": "",
+    "task": "Trữ nước ngọt vào ruộng",
+    "task_hint": "Mặn ở cống gần ruộng 5,2 phần ngàn. Lúa đang ở giai đoạn dễ bị mặn hại, nên đóng cống tr…",
+    "action_id": "chon|tru_nuoc_ngot|bom|2020-03-15",
+    "action_label": "Bơm trữ nước",
+    "open": "viec:tru_nuoc_ngot",
     "alert": "Dễ bị bạc lá vi khuẩn",
     "alert_open": "benh:bac_la",
     "alert_urgent": false,
@@ -6551,10 +6902,23 @@
     {
      "kind": "brief",
      "title": "Bản tin sáng 15/3 · Cần để ý",
-     "body": "Hôm nay chưa có việc gấp.\nRuộng: lúa làm đòng, ngày 53/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 3 mm, 26–32 °C.\nSố liệu tính đến: thời tiết 15/3, ảnh vệ tinh 10/3",
-     "actions": [],
+     "body": "Hôm nay: trữ nước ngọt vào ruộng.\nRuộng: lúa làm đòng, ngày 53/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 3 mm, 26–32 °C.\nSố liệu tính đến: thời tiết 15/3, ảnh vệ tinh 10/3",
+     "actions": [
+      {
+       "id": "chon|tru_nuoc_ngot|bom|2020-03-15",
+       "label": "Bơm trữ nước hôm nay"
+      },
+      {
+       "id": "chon|tru_nuoc_ngot|dong_cong|2020-03-15",
+       "label": "Đóng cống, giữ nước đang có"
+      },
+      {
+       "id": "chon|tru_nuoc_ngot|khong|2020-03-15",
+       "label": "Không làm lần này"
+      }
+     ],
      "at": "2020-03-15T05:30",
-     "payload": null
+     "payload": "viec:tru_nuoc_ngot"
     }
    ]
   },
@@ -6567,11 +6931,11 @@
     "progress_text": "ngày 54/95",
     "status": "watch",
     "status_text": "Cần để ý",
-    "task": "Hôm nay chưa có việc gấp.",
-    "task_hint": "",
-    "action_id": "",
-    "action_label": "",
-    "open": "",
+    "task": "Trữ nước ngọt vào ruộng",
+    "task_hint": "Mặn ở cống gần ruộng 5,2 phần ngàn. Lúa đang ở giai đoạn dễ bị mặn hại, nên đóng cống tr…",
+    "action_id": "chon|tru_nuoc_ngot|bom|2020-03-16",
+    "action_label": "Bơm trữ nước",
+    "open": "viec:tru_nuoc_ngot",
     "alert": "Dễ bị bạc lá vi khuẩn",
     "alert_open": "benh:bac_la",
     "alert_urgent": false,
@@ -6581,10 +6945,23 @@
     {
      "kind": "brief",
      "title": "Bản tin sáng 16/3 · Cần để ý",
-     "body": "Hôm nay chưa có việc gấp.\nRuộng: lúa làm đòng, ngày 54/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 2 mm, 23–32 °C.\nSố liệu tính đến: thời tiết 16/3, ảnh vệ tinh 10/3",
-     "actions": [],
+     "body": "Hôm nay: trữ nước ngọt vào ruộng.\nRuộng: lúa làm đòng, ngày 54/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 2 mm, 23–32 °C.\nSố liệu tính đến: thời tiết 16/3, ảnh vệ tinh 10/3",
+     "actions": [
+      {
+       "id": "chon|tru_nuoc_ngot|bom|2020-03-16",
+       "label": "Bơm trữ nước hôm nay"
+      },
+      {
+       "id": "chon|tru_nuoc_ngot|dong_cong|2020-03-16",
+       "label": "Đóng cống, giữ nước đang có"
+      },
+      {
+       "id": "chon|tru_nuoc_ngot|khong|2020-03-16",
+       "label": "Không làm lần này"
+      }
+     ],
      "at": "2020-03-16T05:30",
-     "payload": null
+     "payload": "viec:tru_nuoc_ngot"
     }
    ]
   },
@@ -6597,11 +6974,11 @@
     "progress_text": "ngày 55/95",
     "status": "watch",
     "status_text": "Cần để ý",
-    "task": "Hôm nay chưa có việc gấp.",
-    "task_hint": "",
-    "action_id": "",
-    "action_label": "",
-    "open": "",
+    "task": "Trữ nước ngọt vào ruộng",
+    "task_hint": "Mặn ở cống gần ruộng 5,1 phần ngàn. Lúa đang ở giai đoạn dễ bị mặn hại, nên đóng cống tr…",
+    "action_id": "chon|tru_nuoc_ngot|bom|2020-03-17",
+    "action_label": "Bơm trữ nước",
+    "open": "viec:tru_nuoc_ngot",
     "alert": "Dễ bị bạc lá vi khuẩn",
     "alert_open": "benh:bac_la",
     "alert_urgent": false,
@@ -6611,10 +6988,23 @@
     {
      "kind": "brief",
      "title": "Bản tin sáng 17/3 · Cần để ý",
-     "body": "Hôm nay chưa có việc gấp.\nRuộng: lúa làm đòng, ngày 55/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 5 mm, 26–31 °C.\nSố liệu tính đến: thời tiết 17/3, ảnh vệ tinh 10/3",
-     "actions": [],
+     "body": "Hôm nay: trữ nước ngọt vào ruộng.\nRuộng: lúa làm đòng, ngày 55/95.\nBệnh: dễ bị bạc lá vi khuẩn tuần này.\nTrời: 3 ngày tới mưa khoảng 5 mm, 26–31 °C.\nSố liệu tính đến: thời tiết 17/3, ảnh vệ tinh 10/3",
+     "actions": [
+      {
+       "id": "chon|tru_nuoc_ngot|bom|2020-03-17",
+       "label": "Bơm trữ nước hôm nay"
+      },
+      {
+       "id": "chon|tru_nuoc_ngot|dong_cong|2020-03-17",
+       "label": "Đóng cống, giữ nước đang có"
+      },
+      {
+       "id": "chon|tru_nuoc_ngot|khong|2020-03-17",
+       "label": "Không làm lần này"
+      }
+     ],
      "at": "2020-03-17T05:30",
-     "payload": null
+     "payload": "viec:tru_nuoc_ngot"
     }
    ]
   },

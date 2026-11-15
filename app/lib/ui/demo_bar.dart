@@ -80,9 +80,13 @@ class _DemoBarState extends ConsumerState<DemoBar> {
                         s.playing ? s.pause() : s.play();
                       },
                     ),
-                    Text(
-                      l.demoDate(s.day.day, s.day.month, s.day.year),
-                      style: const TextStyle(color: AppColors.text, fontWeight: FontWeight.w600),
+                    Flexible(
+                      child: Text(
+                        l.demoDate(s.day.day, s.day.month, s.day.year),
+                        style: const TextStyle(color: AppColors.text, fontWeight: FontWeight.w600),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                     Expanded(
                       child: SliderTheme(

@@ -360,6 +360,7 @@
       }
     }
   },
+  "language": "Language",
   "howSure": "Confidence",
   "reason": "Reason",
   "why": "WHY?",

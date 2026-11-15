@@ -87,7 +87,7 @@ void main() {
     expect(out['event_days'] as List, isNotEmpty);
 
     if (_outDir.isEmpty) return;
-    final file = File('$_outDir/snapshots.json')..parent.createSync(recursive: true);
+    final file = File('$_outDir/demo_snapshots.json')..parent.createSync(recursive: true);
     file.writeAsStringSync('${const JsonEncoder.withIndent(' ').convert(out)}\n');
     // ignore: avoid_print
     print('Đã ghi ${file.path}');

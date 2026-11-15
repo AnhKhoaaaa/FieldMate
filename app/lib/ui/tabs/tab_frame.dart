@@ -195,10 +195,10 @@ class _SettingsPanel extends ConsumerWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                ref.watch(localeProvider).languageCode == 'en' ? 'Language' : 'Ngôn ngữ',
-                style: AppText.label.copyWith(color: AppColors.text, fontWeight: FontWeight.w600),
+              Flexible(
+                child: Text(l.language, style: AppText.label.copyWith(color: AppColors.text, fontWeight: FontWeight.w600)),
               ),
+              const SizedBox(width: 8),
               const LanguageToggleButton(),
             ],
           ),

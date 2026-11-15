@@ -38,7 +38,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noTasks => 'No urgent tasks today.';
 
   @override
-  String get chooseBeforeStart => 'Choose an option before starting. Satellites will verify.';
+  String get chooseBeforeStart =>
+      'Choose an option before starting. Satellites will verify.';
 
   @override
   String get chosen => 'chosen';
@@ -88,7 +89,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noDataYet => 'Could not load data. Reopen app when online.';
 
   @override
-  String get firstDataPending => 'Reading satellite imagery for your field. First run takes 1–2 hours to analyze 5-year history. You will be notified when ready.';
+  String get firstDataPending =>
+      'Reading satellite imagery for your field. First run takes 1–2 hours to analyze 5-year history. You will be notified when ready.';
 
   @override
   String loadError(String error) {
@@ -327,6 +329,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get language => 'Language';
+
+  @override
   String get howSure => 'Confidence';
 
   @override
@@ -386,7 +391,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hotDays35 => 'Days > 35 °C';
 
   @override
-  String get noTasksLong => 'No urgent tasks today. The app will notify you in the morning brief when tasks arise.';
+  String get noTasksLong =>
+      'No urgent tasks today. The app will notify you in the morning brief when tasks arise.';
 
   @override
   String diseaseLikely(String name) {
@@ -412,16 +418,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get checkDoneSure => 'Done (verified): satellite confirmed chosen option';
+  String get checkDoneSure =>
+      'Done (verified): satellite confirmed chosen option';
 
   @override
-  String get checkDoneBySatellite => 'Done (by satellite): satellite confirmed completion';
+  String get checkDoneBySatellite =>
+      'Done (by satellite): satellite confirmed completion';
 
   @override
-  String get checkOtherOption => 'Satellite detected signs of a different option';
+  String get checkOtherOption =>
+      'Satellite detected signs of a different option';
 
   @override
-  String get checkNotMatched => 'Images acquired for required days without detection';
+  String get checkNotMatched =>
+      'Images acquired for required days without detection';
 
   @override
   String get checkSkipSure => 'Skipped, satellite saw no action taken';
@@ -433,7 +443,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkPending => 'Pending: satellite pass not yet arrived';
 
   @override
-  String get checkUncheckable => 'This task cannot be directly checked by satellite';
+  String get checkUncheckable =>
+      'This task cannot be directly checked by satellite';
 
   @override
   String get eventFlooded => 'Satellite: field flooded';
@@ -480,10 +491,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chooseHow => 'Choose an option';
 
   @override
-  String get chooseHowHint => 'Choose before starting. No need to tap \'Done\': satellites verify automatically.';
+  String get chooseHowHint =>
+      'Choose before starting. No need to tap \'Done\': satellites verify automatically.';
 
   @override
-  String get callExtensionNoNumber => 'Call extension · commune number unavailable';
+  String get callExtensionNoNumber =>
+      'Call extension · commune number unavailable';
 
   @override
   String get whyAppWarns => 'Why the alert';
@@ -499,7 +512,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get diseaseSeasonOnly => 'Common disease this season; weather not favorable yet';
+  String get diseaseSeasonOnly =>
+      'Common disease this season; weather not favorable yet';
 
   @override
   String get diseaseRiskTag => 'disease risk';
@@ -606,10 +620,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get branchesLegend => 'Dashed: fallow · Solid: crop season · Dim: locked or unselected';
+  String get branchesLegend =>
+      'Dashed: fallow · Solid: crop season · Dim: locked or unselected';
 
   @override
-  String get flowFootnote => 'Upcoming tasks appear when in forecast. Expected date from satellite-detected sowing.';
+  String get flowFootnote =>
+      'Upcoming tasks appear when in forecast. Expected date from satellite-detected sowing.';
 
   @override
   String get progress => 'Progress';
@@ -657,7 +673,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get diseaseRiskToday => 'Disease risk today';
 
   @override
-  String get diseaseBarHint => 'Bar length shows consecutive weather-favorable days. Blue: watch, Yellow: prepare, Red: urgent.';
+  String get diseaseBarHint =>
+      'Bar length shows consecutive weather-favorable days. Blue: watch, Yellow: prepare, Red: urgent.';
 
   @override
   String get tasksInSeason => 'Season tasks';
@@ -681,7 +698,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get soilBookTitle => 'Field soil ledger';
 
   @override
-  String get soilBookIntro => 'Built automatically from satellite data since 2015. No soil health score, as satellites cannot measure soil chemistry directly.';
+  String get soilBookIntro =>
+      'Built automatically from satellite data since 2015. No soil health score, as satellites cannot measure soil chemistry directly.';
 
   @override
   String get riceInARow => 'Consecutive rice seasons';
@@ -720,7 +738,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get srcSatellite => 'satellite imagery';
 
   @override
-  String get soilRulesNote => 'Thresholds for 3 soil status levels are pending source verification.';
+  String get soilRulesNote =>
+      'Thresholds for 3 soil status levels are pending source verification.';
 
   @override
   String get planTitle => '3 plans';
@@ -808,10 +827,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rulesPassed => 'Passed';
 
   @override
-  String get rulesTapToSee => 'Code generates advice from indices. Tap to see 6 rules.';
+  String get rulesTapToSee =>
+      'Code generates advice from indices. Tap to see 6 rules.';
 
   @override
-  String get rulesExplain => 'Text and numbers are generated by deterministic code from the knowledge base and indices, verified against 6 rules before display. No generative hallucinations.';
+  String get rulesExplain =>
+      'Text and numbers are generated by deterministic code from the knowledge base and indices, verified against 6 rules before display. No generative hallucinations.';
 
   @override
   String get rule1 => 'Crop is in agronomic crop catalog';
@@ -829,16 +850,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rule5 => 'Plan A is the current practice';
 
   @override
-  String get rule6 => 'Every reason is tied to an index; technical terms have glossaries';
+  String get rule6 =>
+      'Every reason is tied to an index; technical terms have glossaries';
 
   @override
-  String get rollingPlanNote => 'Only the next season is committed. Subsequent seasons are indicative and recalculated at the next milestone.';
+  String get rollingPlanNote =>
+      'Only the next season is committed. Subsequent seasons are indicative and recalculated at the next milestone.';
 
   @override
   String get composing => 'Building 3 plans';
 
   @override
-  String get composingHint => 'Formulated from field data, code-checked across all figures.';
+  String get composingHint =>
+      'Formulated from field data, code-checked across all figures.';
 
   @override
   String decisionNotYet(String date) {
@@ -846,7 +870,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get decisionUnknown => 'Harvest date unknown, planning milestone not yet scheduled.';
+  String get decisionUnknown =>
+      'Harvest date unknown, planning milestone not yet scheduled.';
 
   @override
   String get prioritySafe => 'Safety first';
@@ -875,19 +900,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupLocating => 'Locating phone…';
 
   @override
-  String get setupNoLocation => 'Could not get location. Pan map to your field and tap.';
+  String get setupNoLocation =>
+      'Could not get location. Pan map to your field and tap.';
 
   @override
   String get setupTapField => 'Tap your field to outline boundary.';
 
   @override
-  String get setupDemoHint => 'Demo: map opens at Tra Cu sample plot. Tap field to place frame. Demo data is from this plot.';
+  String get setupDemoHint =>
+      'Demo: map opens at Tra Cu sample plot. Tap field to place frame. Demo data is from this plot.';
 
   @override
   String get demoSkipSetup => 'Skip setup (demo)';
 
   @override
-  String get setupDragHint => 'Drag handles to fit field bounds. ↻ to rotate. Tap \'Edit corners\' for non-rectangular fields.';
+  String get setupDragHint =>
+      'Drag handles to fit field bounds. ↻ to rotate. Tap \'Edit corners\' for non-rectangular fields.';
 
   @override
   String get setupNoRect => 'No field selected';
@@ -898,7 +926,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get areaTooSmall => 'Frame smaller than one satellite pixel. Verify field bounds.';
+  String get areaTooSmall =>
+      'Frame smaller than one satellite pixel. Verify field bounds.';
 
   @override
   String get areaTooLarge => 'Frame larger than 5 ha. Verify field bounds.';
@@ -921,7 +950,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get setupCropHint => 'One tap to confirm. If incorrect, app marks as \'farmer-reported\'.';
+  String get setupCropHint =>
+      'One tap to confirm. If incorrect, app marks as \'farmer-reported\'.';
 
   @override
   String setupCropGuess(String date, String crop) {
@@ -945,7 +975,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupCropUnknownTitle => 'No satellite imagery yet';
 
   @override
-  String get setupCropUnknown => 'App will detect current crop once imagery is processed, then confirm with one tap.';
+  String get setupCropUnknown =>
+      'App will detect current crop once imagery is processed, then confirm with one tap.';
 
   @override
   String get setupPriorityName => 'Priorities';
@@ -954,7 +985,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupPriorityTitle => 'What matters most to you?';
 
   @override
-  String get setupPriorityHint => 'Used to rank the 3 plans at each seasonal planning milestone.';
+  String get setupPriorityHint =>
+      'Used to rank the 3 plans at each seasonal planning milestone.';
 
   @override
   String get setupHomeName => 'Home screen widgets';
@@ -963,7 +995,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupHomeTitle => 'Stay informed on salinity and tasks';
 
   @override
-  String get setupHomeHint => 'Check key updates without opening the app: notifications and home screen widget.';
+  String get setupHomeHint =>
+      'Check key updates without opening the app: notifications and home screen widget.';
 
   @override
   String get allowNotifications => 'Allow notifications';
@@ -981,7 +1014,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupFinish => 'Done';
 
   @override
-  String get setupHomeWebNote => 'Notifications and widgets are supported on Android. On web, tasks, alerts, and diseases appear directly in tabs.';
+  String get setupHomeWebNote =>
+      'Notifications and widgets are supported on Android. On web, tasks, alerts, and diseases appear directly in tabs.';
 
   @override
   String dataAsOfWeather(String date) {
@@ -1033,7 +1067,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchButton => 'Search';
 
   @override
-  String get searchNoResult => 'Not found. Try adding district or province name.';
+  String get searchNoResult =>
+      'Not found. Try adding district or province name.';
 
   @override
   String get searchError => 'Search failed. Check connection and retry.';
@@ -1042,13 +1077,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editCorners => 'Edit corners';
 
   @override
-  String get setupPolygonHint => 'Drag corners to match borders. Drag + to add a corner, hold to remove.';
+  String get setupPolygonHint =>
+      'Drag corners to match borders. Drag + to add a corner, hold to remove.';
 
   @override
   String get noForecast => 'No new forecast available.';
 
   @override
-  String get noSatelliteNews => 'No new changes detected by satellite over the last 2 weeks.';
+  String get noSatelliteNews =>
+      'No new changes detected by satellite over the last 2 weeks.';
 
   @override
   String pastHarvestDays(int days) {
@@ -1110,16 +1147,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get planMatchesRice => 'Matches choice: satellite saw field flooded at sowing.';
+  String get planMatchesRice =>
+      'Matches choice: satellite saw field flooded at sowing.';
 
   @override
-  String get planMatchesUpland => 'Matches choice: field unflooded, crop emerged.';
+  String get planMatchesUpland =>
+      'Matches choice: field unflooded, crop emerged.';
 
   @override
-  String get planDiffersRice => 'Differs from choice: unflooded with crop emergence, resembles upland crop.';
+  String get planDiffersRice =>
+      'Differs from choice: unflooded with crop emergence, resembles upland crop.';
 
   @override
-  String get planDiffersUpland => 'Differs from choice: satellite saw field flooded, resembles rice.';
+  String get planDiffersUpland =>
+      'Differs from choice: satellite saw field flooded, resembles rice.';
 
   @override
   String planNotSeen(String date) {
@@ -1149,13 +1190,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get setupCropUplandHint => 'Satellite saw unflooded field with crop emergence, looks like upland crop. Select crop. App marks as \'farmer-reported\'.';
+  String get setupCropUplandHint =>
+      'Satellite saw unflooded field with crop emergence, looks like upland crop. Select crop. App marks as \'farmer-reported\'.';
 
   @override
   String get setupNotFieldTitle => 'Is this your field?';
 
   @override
-  String get setupNotFieldHint => 'Satellite imagery indicates this area does not resemble rice or upland crop fields. Verify boundary on map.';
+  String get setupNotFieldHint =>
+      'Satellite imagery indicates this area does not resemble rice or upland crop fields. Verify boundary on map.';
 
   @override
   String setupCropFloodSince(String date) {
@@ -1173,13 +1216,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get setupPickCropHint => 'App marks as \'farmer-reported\'. Demo currently optimized for rice; other crops coming soon.';
+  String get setupPickCropHint =>
+      'App marks as \'farmer-reported\'. Demo currently optimized for rice; other crops coming soon.';
 
   @override
   String get setupSowTitle => 'About when was it sown?';
 
   @override
-  String get setupSowHint => 'Satellite has not confirmed sowing date yet. Select approximate range; marked as \'farmer-reported\'.';
+  String get setupSowHint =>
+      'Satellite has not confirmed sowing date yet. Select approximate range; marked as \'farmer-reported\'.';
 
   @override
   String get sowWithin2Weeks => 'Within last 2 weeks';
@@ -1230,9 +1275,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String demoDate(int day, int month, int year) {
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    final m = month >= 1 && month <= 12 ? months[month - 1] : '$month';
-    return '$m $day, $year';
+    return 'Date $day/$month/$year';
   }
 
   @override
@@ -1255,7 +1298,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ok => 'OK';
 
   @override
-  String get planNotReady => 'Insufficient data to compare 3 plans: current crop unknown.';
+  String get planNotReady =>
+      'Insufficient data to compare 3 plans: current crop unknown.';
 
   @override
   String planPreviewChip(String date) {
@@ -1322,7 +1366,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weightsTitle => 'What matters to you?';
 
   @override
-  String get weightsHint => 'Higher slider weight gives more influence when ranking rotation options.';
+  String get weightsHint =>
+      'Higher slider weight gives more influence when ranking rotation options.';
 
   @override
   String get weightsAutoButton => 'Auto-tune to my field';
@@ -1334,7 +1379,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weightsManual => 'Manually adjusted';
 
   @override
-  String get weightsAutoNothing => 'No special field anomalies detected, using agronomic baseline.';
+  String get weightsAutoNothing =>
+      'No special field anomalies detected, using agronomic baseline.';
 
   @override
   String weightsRank(String rank) {
@@ -1350,7 +1396,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rankingTitle => 'Rank all rotation plans';
 
   @override
-  String get rankingHint => 'Scored by the 4 priority sliders above, highest first. Plans B and C are the top two with sufficient data. Window-missed or locked plans appear at the bottom.';
+  String get rankingHint =>
+      'Scored by the 4 priority sliders above, highest first. Plans B and C are the top two with sufficient data. Window-missed or locked plans appear at the bottom.';
 
   @override
   String rankingLocked(String reason) {
@@ -1368,7 +1415,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get rankingSameAsCurrent => 'Same metrics as current practice, different sowing calendar';
+  String get rankingSameAsCurrent =>
+      'Same metrics as current practice, different sowing calendar';
 
   @override
   String rankingPlan(String key) {
@@ -1396,7 +1444,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get scoreNote => '0–100 score calculated by app algorithm from the 4 priority sliders, not a direct field measurement. Values sourced from FAO-56, FAO-29, and Tra Vinh DARD rotation tables; profit and pest cycle disruption awaiting local verification.';
+  String get scoreNote =>
+      '0–100 score calculated by app algorithm from the 4 priority sliders, not a direct field measurement. Values sourced from FAO-56, FAO-29, and Tra Vinh DARD rotation tables; profit and pest cycle disruption awaiting local verification.';
 
   @override
   String scoreSources(String sources) {
@@ -1415,7 +1464,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get forecastSimulated => 'Demo pack: simulated forecast, based on NASA POWER observations with error perturbation; not real historical forecast bulletins.';
+  String get forecastSimulated =>
+      'Demo pack: simulated forecast, based on NASA POWER observations with error perturbation; not real historical forecast bulletins.';
 
   @override
   String get srcHls => 'NASA HLS · crop greenness · 30 m';
@@ -1431,5 +1481,4 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get srcDem => 'NASA NASADEM · 30 m';
-
 }

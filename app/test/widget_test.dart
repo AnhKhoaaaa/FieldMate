@@ -798,6 +798,9 @@ void main() {
     await tester.pumpAndSettle();
     expect((await store.load()).weights, {'salinity': 5, 'water': 4, 'soil': 2, 'profit': 10});
 
+    // The settings sheet scrolls: the language row pushed "Chọn lại ruộng" below the fold.
+    await tester.ensureVisible(find.text('Chọn lại ruộng'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Chọn lại ruộng'));
     await tester.pumpAndSettle();
     expect(find.text('Ruộng tôi ở đây'), findsOneWidget);
