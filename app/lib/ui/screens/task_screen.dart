@@ -56,7 +56,7 @@ class TaskScreen extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: 10),
-              Text(template.localizedTitle, style: AppText.title.copyWith(fontSize: 24)),
+              Text(template.title, style: AppText.title.copyWith(fontSize: 24)),
               if (task == null) ...[
                 const SizedBox(height: 8),
                 Text(l.taskNotToday, style: AppText.label),
@@ -83,7 +83,7 @@ class TaskScreen extends ConsumerWidget {
                 const SizedBox(height: 12),
                 for (final o in template.options) ...[
                   OptionButton(
-                    label: o.localizedLabel,
+                    label: o.label,
                     sub: checkSignText(l, o) == null ? null : l.satelliteChecks(checkSignText(l, o)!),
                     selected: chosen == o.id,
                     trailing: chosen == o.id ? l.chosen : null,

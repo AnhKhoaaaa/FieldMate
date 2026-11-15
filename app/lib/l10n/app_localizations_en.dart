@@ -52,7 +52,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String diseaseDays(int days) {
-    return '$days days in a row favor the disease';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days in a row favor the disease',
+      one: '1 day in a row favors the disease',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -181,7 +187,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String notifDecisionBody(int days) {
-    return 'About $days days to harvest.';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'About $days days to harvest.',
+      one: 'About 1 day to harvest.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -228,7 +240,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String notifRemindBody(int days) {
-    return 'This task was suggested $days days ago, no satellite verification yet.';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other:
+          'This task was suggested $days days ago, no satellite verification yet.',
+      one: 'This task was suggested 1 day ago, no satellite verification yet.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -284,7 +303,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String daysN(String value) {
-    return '$value days';
+    String _temp0 = intl.Intl.selectLogic(
+      value,
+      {
+        '1': '1 day',
+        'other': '$value days',
+      },
+    );
+    return '$_temp0';
   }
 
   @override
@@ -365,7 +391,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String timelineRest(String days) {
-    return 'rest $days days';
+    String _temp0 = intl.Intl.selectLogic(
+      days,
+      {
+        '1': 'rest 1 day',
+        'other': 'rest $days days',
+      },
+    );
+    return '$_temp0';
   }
 
   @override
@@ -375,6 +408,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get confTapHint => 'Tap the colored dot to see why';
+
+  @override
+  String seasonNamed(String name) {
+    return '$name season';
+  }
+
+  @override
+  String get seeTask => 'See task';
+
+  @override
+  String get sampleFieldName => 'Sample plot';
 
   @override
   String get howSure => 'Confidence';
@@ -548,7 +592,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String diseaseForecastDays(int days) {
-    return 'Weather favors disease for the next $days days';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Weather favors disease for the next $days days',
+      one: 'Weather favors disease for the next day',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -661,7 +711,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String minFallow(int days) {
-    return 'rest field for at least $days days';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'rest field for at least $days days',
+      one: 'rest field for at least 1 day',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -689,7 +745,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String lagDays(String value) {
-    return '$value days';
+    String _temp0 = intl.Intl.selectLogic(
+      value,
+      {
+        '1': '1 day',
+        'other': '$value days',
+      },
+    );
+    return '$_temp0';
   }
 
   @override
@@ -831,12 +894,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String fallowDays(int days, String from, String to) {
-    return '$days days, from harvest $from to sow $to';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days, from harvest $from to sow $to',
+      one: '1 day, from harvest $from to sow $to',
+    );
+    return '$_temp0';
   }
 
   @override
   String fallowDaysOnly(int days) {
-    return '$days days';
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1372,16 +1447,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scoreTotal => 'Fit to your priorities';
 
   @override
-  String get scoreWater => 'WATER';
+  String get scoreWater => 'Water need';
 
   @override
-  String get scoreSalt => 'SALT LIMIT';
+  String get scoreSalt => 'Salt tolerance';
 
   @override
   String get scoreNitrogen => 'NITROGEN';
 
   @override
-  String get scoreProfit => 'PROFIT';
+  String get scoreProfit => 'Profit';
 
   @override
   String get scoreSoil => 'Soil benefit';

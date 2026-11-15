@@ -279,7 +279,8 @@ Theo tài liệu ý tưởng mục 14. Mỗi dòng ghi nhánh chứa code.
 - [x] Chép tài liệu thiết kế, báo cáo nghiên cứu, hướng dẫn Earthdata, bảng luân canh, kịch bản thuyết trình; bỏ tên người và ngày cũ (`docs/strategy-pivot`)
 - [ ] Tạo bí mật `FIREBASE_SERVICE_ACCOUNT` (quyền Firebase Hosting Admin, dự án `field-mate`) và `GEMINI_API_KEY` trên GitHub, rồi deploy lần đầu
 - [ ] Giới hạn khóa Gemini trong Google Cloud: chỉ tên miền `field-mate.web.app`, chỉ Generative Language API, đặt hạn mức
-- [ ] Nút chuyển tiếng Anh / tiếng Việt cho Ban giám khảo (`app_en.arb`, chữ của kho tri thức)
+- [x] Nút chuyển tiếng Anh / tiếng Việt cho Ban giám khảo: chữ giao diện (`app_en.arb`), câu của kho tri thức và bảng luật (`app/assets/knowledge/translations_en.json`, 612 câu), câu lý do trong file chỉ số dịch theo từng vế (110 mẫu); bố cục giữ nguyên; test báo câu chưa dịch và chữ tiếng Việt còn sót trên màn hình (`app/i18n-english`)
+- [ ] Tiếng Anh cho chữ widget Android (`res/values/strings*.xml`) và thông báo đẩy trên Android
 - [ ] Nhóm chốt: lựa chọn ở bản tin sáng có đổi số các ngày sau không; đổi cây lúc cài đặt có tính lại chỉ số không (tài liệu ý tưởng mục 14)
 - [ ] Nông học: "Được gì" của nhánh lúa → lúa (lúa gieo sớm, lúa chịu mặn) đang ghi "Cắt đứt mầm bệnh rầy nâu…", không hợp với lúa nối lúa
 - [x] Viết lại kịch bản video 30 giây theo hướng mới (Bài nộp): bản nháp `submission/video-demo/kich-ban-video-30s.md`

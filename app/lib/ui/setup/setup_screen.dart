@@ -7,6 +7,7 @@ import '../../demo/demo_field.dart';
 import '../../domain/crop_guess.dart';
 import '../../app/providers.dart';
 import '../../data/field_profile.dart';
+import '../../knowledge/english.dart';
 import '../../l10n/app_localizations.dart';
 import '../../platform/home_widget_bridge.dart';
 import '../../platform/local_notifications.dart';
@@ -214,7 +215,6 @@ class _PickFieldStepState extends ConsumerState<_PickFieldStep> {
   Future<void> _skipDemo() async {
     final profile = await ref.read(fieldProfileProvider.future);
     await ref.read(fieldProfileProvider.notifier).save(profile.copyWith(
-      name: 'Thửa mẫu',
       corners: demoFieldCorners,
       areaM2: 2700,
       cropConfirmed: true,
@@ -233,7 +233,6 @@ class _PickFieldStepState extends ConsumerState<_PickFieldStep> {
     if (shape == null || area == null) return;
     final profile = await ref.read(fieldProfileProvider.future);
     await ref.read(fieldProfileProvider.notifier).save(profile.copyWith(
-          name: _demo && profile.name.isEmpty ? 'Thửa mẫu' : profile.name,
           corners: [for (final c in shape) (c.latitude, c.longitude)],
           areaM2: area,
         ));
@@ -721,7 +720,8 @@ class _CropStepState extends ConsumerState<_CropStep> {
 /// If the reason starts with "ngập nước đầu vụ rồi cây xanh lên", drop that part to avoid repetition, e.g.
 /// "Vệ tinh thấy ruộng ngập nước rồi xanh lên từ khoảng 15/6: cả ảnh thường và ảnh xuyên mây cùng thấy; …".
 String satelliteSawSince(AppLocalizations l, String date, String reason) {
-  const flood = 'ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên';
+  // The reason is shown in the app language, so the clause it starts with is too.
+  final flood = dataText('ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên');
   if (reason.startsWith(flood)) {
     final rest = reason.substring(flood.length).replaceFirst(RegExp(r'^[,;]\s*'), '').trim();
     return rest.isEmpty ? '${l.setupCropFloodSince(date)}.' : '${l.setupCropFloodSince(date)}: $rest.';

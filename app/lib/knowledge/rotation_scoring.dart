@@ -111,7 +111,6 @@ class RotationScoring {
     this.missingGap,
     this.salinityRisk,
     this.genericTitle,
-    this.genericTitleEn,
     this.source,
   });
 
@@ -162,7 +161,6 @@ class RotationScoring {
 
   /// Title with a `{crop}` slot for a candidate crop that has no written strategy.
   final String? genericTitle;
-  final String? genericTitleEn;
   final String? source;
 
   /// Weights summing to 1 for slider [levels] (missing axes take the default level). All at zero: equal weights.
@@ -213,7 +211,6 @@ class RotationScoring {
       missingGap: json['missing_gap']?.toString(),
       salinityRisk: json['salinity_risk']?.toString(),
       genericTitle: json['generic_title']?.toString(),
-      genericTitleEn: json['generic_title_en']?.toString(),
       source: json['source']?.toString(),
     );
   }

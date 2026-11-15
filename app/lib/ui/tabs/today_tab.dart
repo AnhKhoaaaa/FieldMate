@@ -47,7 +47,7 @@ class TodayTab extends ConsumerWidget {
             // Urgent tasks go on top, before the progress card.
             for (final t in urgentTasks)
               TaskAlertPill(
-                title: t.template.localizedTitle,
+                title: t.template.title,
                 body: plainTerms(t.reason),
                 onOpen: () => openTask(context, t),
               ),
@@ -449,7 +449,10 @@ class _TaskAlertPillState extends State<TaskAlertPill> {
                                     child: TextButton.icon(
                                       onPressed: widget.onOpen,
                                       icon: const Icon(Icons.arrow_forward_rounded, size: 16, color: AppColors.lime),
-                                      label: const Text('Xem việc', style: TextStyle(color: AppColors.lime, fontWeight: FontWeight.w600)),
+                                      label: Text(
+                                        AppLocalizations.of(context).seeTask,
+                                        style: const TextStyle(color: AppColors.lime, fontWeight: FontWeight.w600),
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -713,7 +716,7 @@ class _TaskCardState extends ConsumerState<TaskCard> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        task.template.localizedTitle,
+                        task.template.title,
                         style: AppText.title.copyWith(fontSize: 16),
                         maxLines: _open ? null : 1,
                         overflow: _open ? null : TextOverflow.ellipsis,
@@ -752,7 +755,7 @@ class _TaskCardState extends ConsumerState<TaskCard> {
                           const SizedBox(height: 8),
                           for (final o in task.template.options) ...[
                             OptionButton(
-                              label: o.localizedLabel,
+                              label: o.label,
                               selected: chosen == o.id,
                               trailing: chosen == o.id ? l.chosen : null,
                               onTap: () => ref.read(choicesProvider.notifier).choose(task.template.id, o.id),

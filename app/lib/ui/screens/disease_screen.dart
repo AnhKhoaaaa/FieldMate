@@ -24,13 +24,11 @@ class DiseaseScreen extends ConsumerWidget {
     final data = ref.watch(todayResultProvider).value?.indices;
     final info = catalog?.diseases[diseaseId];
     final risk = data?.diseaseRisk.where((r) => r.disease == diseaseId).firstOrNull;
-    final isEn = l.localeName == 'en';
-    final name = isEn ? (catalog?.diseaseName(diseaseId) ?? diseaseId) : (info?.name ?? diseaseId);
-    final lookText = isEn && diseaseId == 'dom_nau' ? 'Round brown spots, grey center, red-brown edge.' : info?.look;
-    final nowList = isEn && diseaseId == 'dom_nau'
-        ? const ['Balanced fertilizer with enough P and K. Keep water in the field.']
-        : info?.now ?? const <String>[];
-    final ifSeenText = isEn && diseaseId == 'dom_nau' ? 'Call the commune plant-protection officer.' : info?.ifSeen;
+    // The catalog is already in the app language (English when the language switch is on).
+    final name = info?.name ?? diseaseId;
+    final lookText = info?.look;
+    final nowList = info?.now ?? const <String>[];
+    final ifSeenText = info?.ifSeen;
     return ScreenFrame(
       title: l.diseaseCard,
       blur: 18,
@@ -51,18 +49,14 @@ class DiseaseScreen extends ConsumerWidget {
                   ],
                 ),
               const SizedBox(height: 10),
-              Text(isEn ? '$name risk' : l.diseaseLikely(name.toLowerCase()), style: AppText.title.copyWith(fontSize: 24)),
+              Text(l.diseaseLikely(name.toLowerCase()), style: AppText.title.copyWith(fontSize: 24)),
               if (risk != null) ...[
                 FieldLabel(l.whyAppWarns),
-                if (isEn && diseaseId == 'dom_nau')
-                  Text('Hot and humid 2 days. ~40 mm rain in the next 3 days.', style: AppText.body)
-                else ...[
-                  if (risk.daysInCondition > 0) Text(l.diseaseDays(risk.daysInCondition), style: AppText.body),
-                  if ((risk.forecastDays ?? 0) > 0) Text(l.diseaseForecastDays(risk.forecastDays!), style: AppText.body),
-                  if (risk.bulletinIssued case final issued?) Text(l.diseaseBulletin(dm(issued)), style: AppText.body),
-                  if (risk.daysInCondition == 0 && (risk.forecastDays ?? 0) == 0 && risk.bulletinIssued == null)
-                    Text(l.diseaseSeasonOnly, style: AppText.body),
-                ],
+                if (risk.daysInCondition > 0) Text(l.diseaseDays(risk.daysInCondition), style: AppText.body),
+                if ((risk.forecastDays ?? 0) > 0) Text(l.diseaseForecastDays(risk.forecastDays!), style: AppText.body),
+                if (risk.bulletinIssued case final issued?) Text(l.diseaseBulletin(dm(issued)), style: AppText.body),
+                if (risk.daysInCondition == 0 && (risk.forecastDays ?? 0) == 0 && risk.bulletinIssued == null)
+                  Text(l.diseaseSeasonOnly, style: AppText.body),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 6,

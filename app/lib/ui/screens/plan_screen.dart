@@ -19,9 +19,6 @@ import '../widgets/responsive.dart';
 import '../widgets/term_text.dart';
 import 'screen_frame.dart';
 
-/// Plan title in the app language: the knowledge base's English title when English is on.
-String _title(AppLocalizations l, String vi, String? en) => l.localeName == 'en' && en != null ? en : vi;
-
 /// 3-plans screen at the decision milestone (§4, design doc §8.7). While the AI drafts, show the waiting screen
 /// (design doc §8.9). If the AI fails or is wrong 3 times, the composer falls back to prewritten templates (§4.4).
 class PlanScreen extends ConsumerWidget {
@@ -92,7 +89,7 @@ class _PlanViewState extends ConsumerState<_PlanView> {
     final recommended = plan.options.where((o) => !o.isCurrentPractice && best != null && o.score?.total == best).firstOrNull?.key;
     final wide = MediaQuery.sizeOf(context).width >= AppWidth.planColumns;
     return ScreenFrame(
-      title: [l.planTitle, if (plan.nextSeasonName != null) plan.nextSeasonName!].join(' · '),
+      title: [l.planTitle, if (plan.nextSeasonName case final s?) l.seasonNamed(s)].join(' · '),
       maxWidth: wide ? AppWidth.plans : AppWidth.content,
       children: [
         if (plan.isSimulationPreview)
@@ -150,7 +147,7 @@ class _PlanViewState extends ConsumerState<_PlanView> {
             _KeyAvatar(option, radius: 20),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(_title(l, option.title, option.titleEn), style: AppText.title.copyWith(fontSize: 22)),
+              child: Text(option.title, style: AppText.title.copyWith(fontSize: 22)),
             ),
           ],
         ),
@@ -307,9 +304,10 @@ Map<ScoreAxisId, String> _axisNames(AppLocalizations l) => {
       ScoreAxisId.profit: l.scoreProfit,
     };
 
-/// The 4 priority sliders, 0–10 each, highest first. Dragging one saves the farmer's levels (the app stops adjusting
-/// them); "Tự chỉnh theo ruộng" hands them back to the app, which sets them from the day's indices and says why.
-/// The plans are ranked again at once (domain/rotation_engine.dart).
+/// The 4 priority sliders, 0–10 each, in a fixed order (salinity, water, soil, profit) with a rank chip on each. The rows
+/// never move: ranking them by level made a row jump away from the finger after release. Dragging one saves the
+/// farmer's levels (the app stops adjusting them); "Tự chỉnh theo ruộng" hands them back to the app, which sets them
+/// from the day's indices and says why. The plans are ranked again at once (domain/rotation_engine.dart).
 class _PriorityPanel extends ConsumerStatefulWidget {
   const _PriorityPanel({required this.priority, required this.plan, required this.catalog});
 
@@ -348,8 +346,6 @@ class _PriorityPanelState extends ConsumerState<_PriorityPanel> {
     final p = widget.priority;
     final names = _axisNames(l);
     final levels = _dragging ?? p.levels;
-    // Highest slider first, by the saved levels so a row does not jump while its thumb is held.
-    final order = [...names.keys]..sort((a, b) => p.level(b).compareTo(p.level(a)));
 
     Widget slider(ScoreAxisId id) {
       final level = levels[id] ?? 0;
@@ -427,7 +423,7 @@ class _PriorityPanelState extends ConsumerState<_PriorityPanel> {
           ),
           const SizedBox(height: 2),
           Text(l.weightsHint, style: AppText.caption.copyWith(color: AppColors.textSecondary)),
-          for (final id in order) slider(id),
+          for (final id in names.keys) slider(id),
           if (p.auto) ...[
             const SizedBox(height: 12),
             for (final r in p.reasons.isEmpty ? [l.weightsAutoNothing] : p.reasons)
@@ -531,7 +527,7 @@ class _RankingCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    _title(l, r.title, r.titleEn),
+                    r.title,
                     style: AppText.body.copyWith(
                       fontWeight: inPlan ? FontWeight.w600 : null,
                       color: open ? AppColors.text : AppColors.textMuted,
@@ -699,7 +695,7 @@ class _ScoreCards extends StatelessWidget {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        _title(l, o.title, o.titleEn),
+                        o.title,
                         style: AppText.title.copyWith(fontSize: 19, fontWeight: FontWeight.w600),
                       ),
                     ),

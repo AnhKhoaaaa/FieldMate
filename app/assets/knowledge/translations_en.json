@@ -1,0 +1,1070 @@
+{
+ "_note": "English for the language switch (app/lib/knowledge/english.dart). phrases: exact Vietnamese sentence of catalog.json and action_rules.json → English, keeping {slots} and [[term|text]] marks. data_templates: clauses of the indices file reason lines, # = a number in Vietnamese, {0}, {1}… in English. Adding a sentence to the knowledge base: add its English here (test/english_test.dart lists the missing ones).",
+ "phrases": {
+  "Lúa": "Rice",
+  "Nảy mầm": "Sprouting",
+  "Đẻ nhánh": "Tillering",
+  "Làm đòng": "Panicle initiation",
+  "Trổ bông": "Flowering",
+  "Chín": "Ripening",
+  "Đông Xuân": "Winter–Spring",
+  "Hè Thu": "Summer–Autumn",
+  "Thu Đông": "Autumn–Winter",
+  "Đậu xanh": "Mung bean",
+  "Cây con": "Seedling",
+  "Tạo quả": "Pod setting",
+  "Mùa khô": "Dry season",
+  "Bắp": "Corn",
+  "Trổ cờ": "Tasseling",
+  "Đầu mùa mưa": "Early rainy season",
+  "Dưa leo": "Cucumber",
+  "Cho quả": "Fruiting",
+  "Mùa mưa": "Rainy season",
+  "Khổ qua": "Bitter melon",
+  "Đậu phộng": "Peanut",
+  "Thu hoạch": "Harvest",
+  "Mè": "Sesame",
+  "Sau lúa Đông Xuân": "After Winter–Spring rice",
+  "Dưa hấu": "Watermelon",
+  "Đang trồng": "Growing",
+  "Dưa Tết": "Tết watermelon",
+  "Nghỉ đất": "Rest the field",
+  "Nhiệt tích lũy": "Heat units",
+  "Tiến độ so với dự kiến": "Progress vs. expected",
+  "Thiếu nước 7 ngày": "Water shortage, 7 days",
+  "Mưa 10 ngày": "Rain, 10 days",
+  "Độ xanh của ruộng": "Field greenness",
+  "Ruộng có nước": "Water in the field",
+  "Ẩm đất so với mọi năm": "Soil moisture vs. usual",
+  "Mặn dự báo tại cống": "Salinity forecast at the sluice",
+  "Ngày nóng trên 35 °C": "Days above 35 °C",
+  "Độ ẩm không khí": "Air humidity",
+  "Tần suất ngập mùa lũ": "Flood frequency in flood season",
+  "Ruộng xung quanh còn ngập": "Nearby fields still flooded",
+  "Số vụ lúa liền nhau": "Rice seasons in a row",
+  "Ngày ruộng nghỉ mỗi năm": "Rest days per year",
+  "Số vụ cây màu 5 năm qua": "Cash-crop seasons in 5 years",
+  "Số lần đốt rơm trong 15 vụ gần nhất": "Straw burnings in the last 15 seasons",
+  "Nền đất": "Soil base",
+  "So với ruộng bên cạnh": "Compared with the next field",
+  "Ruộng quanh đây cùng cây": "Nearby fields with the same crop",
+  "Nhóm cây vệ tinh thấy": "Crop group seen by satellite",
+  "Ngày vào mùa mưa": "Rainy season start",
+  "Mùa mưa về sớm hay muộn": "Rains early or late",
+  "Khả năng vào mùa mưa trong 15 ngày tới": "Chance the rains start within 15 days",
+  "Trạng thái đất": "Soil status",
+  "Ngày gieo vệ tinh đoán": "Sowing date guessed by satellite",
+  "Giai đoạn theo nhiệt độ": "Stage by temperature",
+  "Cây màu thiếu nước (ảnh nhiệt)": "Upland crop water stress (thermal image)",
+  "Phạm vi số liệu": "Data scope",
+  "Ruộng nhà mình đã làm lúa liền {consecutive_rice_seasons} vụ.": "Your field has grown rice {consecutive_rice_seasons} seasons in a row.",
+  "10 ngày qua mưa {rain_10d} mm, mọi năm cùng lúc khoảng {rain_10d.normal} mm.": "Rain in the last 10 days was {rain_10d} mm; usually about {rain_10d.normal} mm at this time.",
+  "Mặn dự báo khoảng {salinity_forecast_max} phần ngàn tới cống gần ruộng.": "Salinity forecast at the sluice near your field: about {salinity_forecast_max} per mille.",
+  "Khoảng {neighbor_flooded_pct}% ruộng quanh đây còn giữ nước.": "About {neighbor_flooded_pct}% of nearby fields still hold water.",
+  "mẫu câu cố định của app, chưa có lời giải thích chi tiết": "fixed app sentences, no detailed explanation yet",
+  "Lúa như cũ": "Rice as usual",
+  "Quen làm, không tốn thêm tiền giống mới.": "Familiar work, no extra cost for new seed.",
+  "Đất làm liên tục thêm một vụ.": "The soil is worked one more season in a row.",
+  "Nếu thời tiết xấu hơn dự báo, lúa vẫn có thể bị hại.": "If the weather is worse than forecast, the rice can still be hurt.",
+  "Dự báo còn có thể đổi. App sẽ báo nếu đổi.": "The forecast may still change. The app will tell you if it does.",
+  "Chuẩn bị giống và công làm đất như mọi năm.": "Prepare seed and land preparation work as every year.",
+  "Trồng đậu xanh rồi quay lại lúa": "Mung bean, then back to rice",
+  "Cắt vòng sâu bệnh của lúa.": "Breaks the pest and disease cycle of rice.",
+  "Vụ lúa sau bớt được một phần phân đạm.": "The next rice season needs less nitrogen fertilizer.",
+  "Ruộng úng thì đậu dễ chết rễ.": "If the field waterlogs, the beans' roots die easily.",
+  "Giá bán đậu lúc gặt chưa biết chắc. Nên hỏi thương lái trong xã.": "The bean price at harvest is not certain. Ask traders in the commune.",
+  "Giống đậu, công lên liếp.": "Bean seed, labor to build raised beds.",
+  "Lúa gieo sớm": "Early-sown rice",
+  "Gặt sớm, tránh rủi ro cuối vụ.": "Earlier harvest, avoids end-of-season risks.",
+  "Đất làm liên tục thêm một vụ, ít ngày nghỉ.": "The soil is worked one more season in a row, with few rest days.",
+  "Ruộng nghỉ ít ngày giữa hai vụ.": "The field rests only a few days between seasons.",
+  "Giống ngắn ngày nào hợp ruộng nhà mình. Nên hỏi cán bộ khuyến nông xã.": "Which short-duration variety suits your field. Ask the commune extension officer.",
+  "Đặt giống trước khi gặt vụ này.": "Order seed before harvesting this season.",
+  "Làm đất gấp ngay sau gặt.": "Prepare the land right after harvest.",
+  "Trồng bắp rồi quay lại lúa": "Corn, then back to rice",
+  "Đổi cây giúp đất được nghỉ khỏi ngập nước.": "Changing crops lets the soil rest from flooding.",
+  "Đất được nghỉ khỏi ngập nước một vụ.": "The soil rests from flooding for one season.",
+  "Mưa to đầu vụ dễ làm úng.": "Heavy rain early in the season can waterlog the field.",
+  "Giá bắp lúc gặt chưa biết chắc.": "The corn price at harvest is not certain.",
+  "Lên luống, đào rãnh thoát nước.": "Make raised rows, dig drainage ditches.",
+  "Lúa giống chịu mặn": "Salt-tolerant rice",
+  "Bớt thiệt nếu mặn về sớm.": "Less loss if salinity comes early.",
+  "Giống chịu mặn giá cao hơn giống thường.": "Salt-tolerant seed costs more than regular seed.",
+  "Giống chịu mặn nào hợp ruộng nhà mình. Nên hỏi cán bộ khuyến nông xã.": "Which salt-tolerant variety suits your field. Ask the commune extension officer.",
+  "Đặt giống chịu mặn trước khi gặt vụ này.": "Order salt-tolerant seed before harvesting this season.",
+  "Trồng dưa leo rồi quay lại lúa": "Cucumber, then back to rice",
+  "Thu tiền sớm, dưa cho quả chỉ sau hơn một tháng.": "Early income: cucumbers bear fruit after just over a month.",
+  "Đất được nghỉ lúa một vụ, tơi xốp hơn.": "The soil rests from rice for one season and gets looser.",
+  "Ruộng úng thì dưa dễ chết rũ.": "If the field waterlogs, cucumbers wilt easily.",
+  "Giá dưa lúc thu chưa biết chắc. Nên hỏi thương lái trong xã.": "The cucumber price at harvest is not certain. Ask traders in the commune.",
+  "Giống dưa, màng phủ, công lên liếp.": "Cucumber seed, mulch film, labor to build raised beds.",
+  "Trồng mè sau lúa": "Sesame after rice",
+  "Mè ít tốn công và tiền đầu tư.": "Sesame needs little labor and money.",
+  "Đất được nghỉ lúa một vụ.": "The soil rests from rice for one season.",
+  "Mưa trái mùa lúc mè còn nhỏ thì dễ úng rễ.": "Off-season rain while the sesame is small can waterlog its roots.",
+  "Giá mè lúc thu chưa biết chắc. Nên hỏi thương lái trong xã.": "The sesame price at harvest is not certain. Ask traders in the commune.",
+  "Giống mè, công làm đất ngay sau gặt.": "Sesame seed, labor to prepare the land right after harvest.",
+  "Trồng dưa hấu Tết rồi quay lại lúa": "Tết watermelon, then back to rice",
+  "Lời cao nếu bán kịp Tết.": "High profit if sold in time for Tết.",
+  "Đất được nghỉ lúa một vụ, mặt liếp tơi xốp.": "The soil rests from rice for one season; the bed surface gets looser.",
+  "Phải gieo xong trước 05/12 mới kịp bán Tết.": "Must be sown by 05/12 to sell in time for Tết.",
+  "Cần nước ngọt chủ động suốt vụ; nước kênh nhiễm mặn thì quả sượng, nứt.": "Needs fresh water all season; with salty canal water the fruit turns hard and cracks.",
+  "Tiền đầu tư cao, mất mùa thì lỗ nặng.": "High investment: a failed crop means a big loss.",
+  "Giá dưa lúc Tết chưa biết chắc. Nên hỏi thương lái trong xã.": "The watermelon price at Tết is not certain. Ask traders in the commune.",
+  "Lên liếp cao, trải màng phủ, chuẩn bị ao hoặc bồn trữ nước ngọt.": "Build high raised beds, lay mulch film, prepare a pond or tank to store fresh water.",
+  "Tết watermelon, then back to rice": "Tết watermelon, then back to rice",
+  "Cho đất nghỉ, phủ rơm": "Rest the field, straw mulch",
+  "Không tốn tiền đầu tư, giữ vốn trong năm hạn mặn.": "No investment, keeps your capital in a salinity-drought year.",
+  "Cắt nguồn rầy nâu và lúa cỏ.": "Cuts off brown planthoppers and weedy rice.",
+  "Đất được thở, hết ngộp sau nhiều vụ lúa liền.": "The soil breathes again after many rice seasons in a row.",
+  "Vụ này không có thu nhập.": "No income this season.",
+  "Rải rơm phủ đều mặt ruộng.": "Spread straw evenly over the field.",
+  "Đất phèn thì không cày sâu phơi nứt, chỉ phơi ẩm và phủ rơm.": "On acid sulfate soil, do not plow deep and dry it until it cracks; keep it moist and cover with straw.",
+  "Mặn ở kênh đã từ 2‰: sạ lúa lúc này mạ dễ chết.": "Canal salinity is already 2‰ or more: rice sown now loses many seedlings.",
+  "Mưa sớm dễ gây úng mạ non. Gieo sạ đồng loạt để né rầy. Cày vùi rạ kỹ, bón lót lân, vôi để hạ phèn và giải độc rơm rạ.": "Early rain can drown young seedlings. Sow together with neighbors to avoid planthoppers. Plow straw in well, apply phosphate and lime to lower acidity and detoxify the straw.",
+  "Đất đã làm lúa 3 vụ liên tục dễ sinh bệnh lùn xoắn lá, ngộ độc rơm rạ. Nên đổi sang trồng màu một vụ để cắt đứt mầm bệnh.": "Soil with 3 rice seasons in a row easily gets ragged stunt disease and straw toxicity. Grow an upland crop for one season to break the disease cycle.",
+  "Cắt đứt mầm bệnh rầy nâu, tuyến trùng; cho đất có thời gian nghỉ ngơi phục hồi.": "Breaks the cycle of brown planthoppers and nematodes; gives the soil time to rest and recover.",
+  "Ruộng trũng, hay ngập: đậu dễ úng thối rễ.": "Low-lying field that floods often: beans easily waterlog and rot at the roots.",
+  "Ruộng xung quanh còn ngập nhiều: nước thấm sang làm đậu úng rễ.": "Nearby fields are still deeply flooded: water seeps in and waterlogs the bean roots.",
+  "Mặn ở kênh đã từ 1,5‰: tưới vào đậu sẽ cháy lá, thối rễ non.": "Canal salinity is already 1.5‰ or more: irrigating beans will scorch leaves and rot young roots.",
+  "Ruộng xung quanh còn giữ nước. Lên liếp cao, đào rãnh thoát nước quanh bờ để nước ruộng bên không thấm sang.": "Nearby fields still hold water. Build high raised beds and dig drains around the bank so water from next door does not seep in.",
+  "Vào mùa khô, đổi sang trồng đậu xanh đỡ tốn nước tưới và né đỉnh mặn tháng 3.": "In the dry season, switch to mung bean to save irrigation water and avoid the March salinity peak.",
+  "Đỡ tốn nước. Rễ đậu để lại đạm cho đất, vụ lúa sau bớt được phân đạm. Cắt nguồn rầy nâu.": "Saves water. Bean roots leave nitrogen in the soil, so the next rice needs less fertilizer. Cuts off brown planthoppers.",
+  "Ruộng hay ngập: bắp sợ úng, dễ thối rễ.": "Field floods often: corn hates waterlogging and its roots rot easily.",
+  "Ruộng xung quanh còn ngập nhiều: rễ bắp bị ngộp, thối thân.": "Nearby fields are still deeply flooded: corn roots suffocate and stems rot.",
+  "Mặn ở kênh đã trên 2‰: bắp trổ cờ sẽ lép hạt.": "Canal salinity is already above 2‰: tasseling corn will have empty kernels.",
+  "Ruộng xung quanh còn giữ nước. Cày ải lên luống, bón lót phân hữu cơ.": "Nearby fields still hold water. Plow, build raised rows, apply organic fertilizer at planting.",
+  "Trồng bắp một vụ để cắt đứt lây lan rầy nâu.": "Grow corn for one season to stop brown planthoppers spreading.",
+  "Thân lá bắp vùi lại giúp cải tạo đất.": "Corn stalks and leaves plowed back in improve the soil.",
+  "Trồng đậu liền vụ dễ tích tụ sâu bệnh [chưa xác minh].": "Growing beans season after season builds up pests and diseases [unverified].",
+  "Dưa leo không chịu được ngập. Đất dễ ngập thì dưa chết rũ.": "Cucumber cannot stand flooding. On land that floods easily, cucumbers wilt and die.",
+  "Ruộng xung quanh còn giữ nước. Lên liếp cao, đánh rãnh rút nước sâu, trải màng phủ.": "Nearby fields still hold water. Build high raised beds, dig deep drains, lay mulch film.",
+  "Đổi sang dưa leo một vụ để tăng thu nhập, phá tầng đế cày.": "Switch to cucumber for one season to raise income and break the plow pan.",
+  "Phá vỡ tầng đế cày, đất tơi xốp.": "Breaks the plow pan; the soil gets looser.",
+  "Thu gom màng phủ, bơm nước ngâm ruộng diệt tuyến trùng.": "Collect the mulch film, flood the field to kill nematodes.",
+  "Đất trũng, hay ngập dù nhẹ, khó đánh rãnh thoát nước: trồng màu sẽ úng rễ.": "Low-lying field, floods often even lightly, hard to drain: upland crops will waterlog at the roots.",
+  "Ruộng xung quanh còn giữ nước. Lên liếp cao mái vòm, đánh rãnh thoát nước, trải màng phủ xám bạc, làm giàn chữ A cho khổ qua. Phải dự trữ nước ngọt.": "Nearby fields still hold water. Build high domed beds, dig drains, lay silver-gray mulch, build A-frame trellises for bitter melon. Store fresh water.",
+  "Luân canh rau màu sau 1–2 vụ lúa giúp cải tạo đất và cắt đứt vòng đời sâu bệnh trên lúa.": "Rotating vegetables after 1–2 rice seasons improves the soil and breaks the life cycle of rice pests and diseases.",
+  "Giảm áp lực sâu bệnh của lúa, tăng thu nhập phụ từ rau màu.": "Less pest and disease pressure on rice, extra income from vegetables.",
+  "Ruộng trũng, hay ngập dù nhẹ: đậu phộng dễ úng thối rễ nếu mưa trái mùa.": "Low-lying field, floods often even lightly: peanuts easily rot at the roots if it rains off-season.",
+  "Ruộng xung quanh còn giữ nước. Chọn giống chịu hạn, lên luống cao.": "Nearby fields still hold water. Choose a drought-tolerant variety, build high rows.",
+  "Mùa khô nên trồng đậu tiết kiệm nước.": "In the dry season, grow beans to save water.",
+  "Tiết kiệm 50–65% nước so với lúa. Rễ đậu giữ lại 30–60 kg đạm mỗi héc-ta, bồi đạm tự nhiên cho vụ lúa sau.": "Saves 50–65% of water compared with rice. Bean roots keep 30–60 kg of nitrogen per hectare, a natural boost for the next rice.",
+  "Ruộng trũng, hay ngập dù nhẹ: mè dễ úng thối rễ nếu mưa trái mùa.": "Low-lying field, floods often even lightly: sesame easily rots at the roots if it rains off-season.",
+  "Ruộng xung quanh còn giữ nước. Chọn giống chịu hạn tốt, lên luống cao, làm đất tơi xốp và làm cỏ kỹ lúc cây còn nhỏ.": "Nearby fields still hold water. Choose a good drought-tolerant variety, build high rows, keep the soil loose and weed well while the plants are small.",
+  "Vào cao điểm mùa khô, đổi sang trồng mè tiết kiệm nước tưới và giúp đất màu mỡ trở lại.": "At the peak of the dry season, switch to sesame to save irrigation water and help the soil recover.",
+  "Tiết kiệm 50–65% nước so với lúa.": "Saves 50–65% of water compared with rice.",
+  "Mặn ở kênh đã từ 1,2‰: tưới vào dưa thì quả sượng, nứt, cháy dây.": "Canal salinity is already 1.2‰ or more: irrigated watermelon gets hard, cracked fruit and scorched vines.",
+  "Ruộng xung quanh còn giữ nước. Lên liếp cao mái vòm, trải màng phủ, giữ sẵn nước ngọt để tưới.": "Nearby fields still hold water. Build high domed beds, lay mulch film, keep fresh water ready for irrigation.",
+  "Trồng dưa hấu Tết một vụ để có tiền Tết, chỉ làm khi chủ động được nước ngọt.": "Grow Tết watermelon for one season for Tết money, only if you control a fresh water supply.",
+  "Lời cao nếu kịp Tết, cắt nguồn sâu bệnh của lúa.": "High profit if in time for Tết; cuts off rice pests and diseases.",
+  "Năm hạn mặn, không nên cố xuống giống thêm vụ. Cho đất nghỉ để giữ vốn và cho đất hồi lại.": "In a salinity-drought year, do not push for another season. Rest the field to keep your capital and let the soil recover.",
+  "Giữ vốn, đất hết ngộp sau nhiều vụ lúa, cắt nguồn rầy nâu và lúa cỏ.": "Keeps your capital, the soil recovers after many rice seasons, cuts off brown planthoppers and weedy rice.",
+  "Đạo ôn": "Blast",
+  "Bệnh nấm hại lá và cổ bông lúa, lây nhanh khi trời âm u, ẩm, có sương nhiều ngày liền.": "A fungal disease of rice leaves and panicle necks; spreads fast in cloudy, humid weather with dew for days in a row.",
+  "Trên lá có vết hình thoi, giữa xám trắng, viền nâu đỏ; nặng thì các vết dính lại thành mảng cháy. Ở cổ bông có vết xám hay nâu đen, bông dễ khô, gãy, hạt lép lửng.": "Leaves have diamond-shaped spots with gray-white centers and red-brown edges; when severe, spots merge into burnt patches. Panicle necks show gray or dark brown lesions; panicles dry and break, grains stay empty.",
+  "Thăm đồng sáng sớm, xem kỹ lá và cổ bông.": "Walk the field early in the morning; check leaves and panicle necks closely.",
+  "Không bón thêm phân đạm.": "Do not add more nitrogen fertilizer.",
+  "Giữ nước ruộng thường xuyên.": "Keep water in the field all the time.",
+  "Dọn cỏ và tàn dư cây bệnh quanh bờ.": "Clear weeds and diseased plant residue along the banks.",
+  "Báo cán bộ BVTV xã để được hướng dẫn. Chỉ dùng biện pháp, sản phẩm được khuyến cáo cho bệnh này trên lúa.": "Tell the commune plant-protection officer for guidance. Only use methods and products recommended for this disease on rice.",
+  "Bạc lá vi khuẩn": "Bacterial leaf blight",
+  "Bệnh do vi khuẩn, phát mạnh khi trời nóng, ẩm, có mưa gió làm rách lá.": "A bacterial disease that spreads strongly in hot, humid weather when wind and rain tear the leaves.",
+  "Vết bệnh bắt đầu ở mép lá, từ phía trên lan vào trong, dài, màu trắng xám, rìa gợn sóng. Sáng sớm có thể thấy giọt nhựa trắng đục; khi khô thì vàng hay nâu. Nặng thì cả lá cháy khô.": "Lesions start at the leaf edge, spread down and inward, long, gray-white, with wavy margins. Early morning you may see milky drops; dry lesions turn yellow or brown. When severe, whole leaves dry out.",
+  "Thăm đồng sau mỗi đợt mưa gió.": "Walk the field after each storm.",
+  "Giữ mực nước ruộng khoảng 3–5 cm.": "Keep the field water about 3–5 cm deep.",
+  "Tạm ngưng bón phân đạm ở ruộng có bệnh.": "Stop nitrogen fertilizer on the diseased field for now.",
+  "Báo cán bộ BVTV xã. Bệnh khó trị, nên làm theo hướng dẫn của họ, đừng tự ý xử lý.": "Tell the commune plant-protection officer. The disease is hard to treat; follow their guidance, do not treat it on your own.",
+  "Đốm sọc vi khuẩn": "Bacterial leaf streak",
+  "Bệnh do vi khuẩn, hay phát sau các đợt mưa giông khi trời nóng ẩm.": "A bacterial disease that often appears after thunderstorms in hot, humid weather.",
+  "Trên lá có những vệt ngắn, trông như thấm nước, nằm giữa các gân lá. Dễ nhầm với bạc lá.": "Leaves have short streaks that look water-soaked, between the leaf veins. Easily mistaken for leaf blight.",
+  "Thăm đồng sau mưa giông.": "Walk the field after thunderstorms.",
+  "Bón phân cân đối, không bón dư đạm.": "Use balanced fertilizer, no excess nitrogen.",
+  "Báo cán bộ BVTV xã để xem có đúng bệnh không, vì dễ nhầm với bạc lá. Làm theo hướng dẫn của họ.": "Tell the commune plant-protection officer to confirm the disease, as it is easily mistaken for leaf blight. Follow their guidance.",
+  "Thối bẹ": "Sheath rot",
+  "Bệnh nấm hại bẹ lá ôm bông non, phát mạnh khi trời nóng, mưa bão nhiều, ẩm cao, nhất là ruộng sạ dày.": "A fungal disease of the leaf sheath around the young panicle; strong in hot, stormy, very humid weather, especially in densely sown fields.",
+  "Trên bẹ ôm bông non có vết thối hình bầu dục hay không đều, giữa xám đến nâu nhạt, viền nâu đỏ sẫm. Vết lan rộng làm bông và hạt phát triển không bình thường.": "The sheath around the young panicle has oval or irregular rot lesions, gray to light brown centers, dark red-brown edges. Lesions spread and the panicle and grains develop abnormally.",
+  "Thăm đồng từ lúc làm đòng tới trổ, xem kỹ bẹ lá.": "Walk the field from panicle initiation to flowering; check the leaf sheaths closely.",
+  "Lần sau sạ thưa hơn.": "Sow less densely next time.",
+  "Báo cán bộ BVTV xã để kiểm tra ruộng trước khi làm gì thêm.": "Tell the commune plant-protection officer to inspect the field before doing anything else.",
+  "Vàng lá chín sớm": "Yellow leaf",
+  "Bệnh nấm làm lá vàng và cháy sớm từ chóp, phát mạnh khi mưa nhiều, có sương mù, ẩm cao.": "A fungal disease that yellows and burns leaves early from the tip; strong with much rain, fog and high humidity.",
+  "Có vệt vàng cam đến vàng chanh chạy dọc theo gân lá, từ chóp lá kéo xuống. Lá cháy khô sớm từ chóp, lúa trổ không thoát, hạt lép lửng.": "Orange-yellow to lemon-yellow streaks run along the leaf veins from the tip down. Leaves dry early from the tip, panicles do not fully emerge, grains stay empty.",
+  "Bón phân cân đối, không bón dư đạm giai đoạn cuối vụ.": "Use balanced fertilizer, no excess nitrogen late in the season.",
+  "Giữ mực nước ruộng ổn định.": "Keep the field water level steady.",
+  "Báo cán bộ BVTV xã khi bệnh mới chớm, trước và sau trổ, để được hướng dẫn xử lý.": "Tell the commune plant-protection officer when the disease first appears, before and after flowering, for guidance.",
+  "Khô vằn": "Sheath blight",
+  "Bệnh nấm hại bẹ và lá lúa, phát triển khi trời mưa ướt, ấm đến nóng, ẩm cao.": "A fungal disease of rice sheaths and leaves; develops in wet, warm to hot, very humid weather.",
+  "Trên cây có vết bệnh màu vàng và những vùng đổi màu loang lổ xen kẽ.": "Plants have yellow lesions and blotchy discolored patches.",
+  "Thăm đồng, xem kỹ phần bẹ lá sát gốc.": "Walk the field; check the leaf sheaths near the base closely.",
+  "Dọn sạch tàn dư cây bệnh sau gặt.": "Clear diseased plant residue after harvest.",
+  "Bón phân cân đối.": "Use balanced fertilizer.",
+  "Báo cán bộ BVTV xã để xác định đúng bệnh rồi mới xử lý.": "Tell the commune plant-protection officer to identify the disease before treating it.",
+  "Đốm nâu": "Brown spot",
+  "Bệnh nấm hại lá và hạt, phát mạnh khi trời nóng ẩm, nặng nhất ở ruộng đất nghèo, đất phèn, thiếu phân hay khô hạn giữ nước kém.": "A fungal disease of leaves and grains; strong in hot, humid weather, worst on poor, acid sulfate, underfertilized or dry fields that hold water badly.",
+  "Cây con có đốm nâu tròn nhỏ, lá non có thể biến dạng. Cây lớn có đốm tròn đến bầu dục, giữa nâu nhạt hay xám, viền nâu đỏ; nặng thì các đốm dính lại, vỏ hạt có đốm nâu đen.": "Seedlings have small round brown spots; young leaves may deform. Older plants have round to oval spots, light brown or gray centers, red-brown edges; when severe, spots merge and grain husks get dark brown spots.",
+  "Bón phân cân đối, chú ý đủ lân và kali.": "Use balanced fertilizer with enough phosphorus and potassium.",
+  "Giữ nước ruộng, tránh để ruộng khô hạn.": "Keep water in the field; do not let it dry out.",
+  "Báo cán bộ BVTV xã để xem giống và tình trạng ruộng rồi mới chọn cách xử lý.": "Tell the commune plant-protection officer to check the variety and field before choosing a treatment.",
+  "Vàng lùn": "Grassy stunt",
+  "Bệnh do vi-rút, rầy nâu truyền từ cây này sang cây khác. Rầy bùng phát khi trời nắng nóng xen mưa to, ẩm cao.": "A virus disease carried from plant to plant by brown planthoppers. Planthoppers surge when hot sun alternates with heavy rain and high humidity.",
+  "Lá chuyển từ xanh nhạt, vàng nhạt, vàng cam tới vàng khô, vàng từ chóp và mép lá lan vào, lá xòe ngang. Cây lùn, ít chồi, cao thấp không đều trong ruộng.": "Leaves turn from light green to pale yellow, orange-yellow and dry yellow, from the tip and edges inward; leaves spread out flat. Plants are stunted with few tillers, uneven height across the field.",
+  "Thăm đồng, xem có rầy nâu dưới gốc lúa không.": "Walk the field; look for brown planthoppers at the base of the plants.",
+  "Nhổ bỏ cây bệnh sớm.": "Pull out diseased plants early.",
+  "Vụ sau sạ tập trung để né rầy, dọn gốc rạ và để ruộng nghỉ giữa hai vụ.": "Next season sow together with neighbors to avoid planthoppers, clear the stubble and rest the field between seasons.",
+  "Báo cán bộ BVTV xã. Cây đã nhiễm vi-rút thì không chữa được; trừ rầy phải theo hướng dẫn của họ.": "Tell the commune plant-protection officer. Infected plants cannot be cured; control planthoppers only as they advise.",
+  "Bệnh nấm biến một số hạt trên bông thành cục bào tử, hay thấy khi trời ẩm, ấm lúc lúa trổ.": "A fungal disease that turns some grains on the panicle into spore balls; common in humid, warm weather at flowering.",
+  "Một số hạt trên bông thành khối tròn, mặt như nhung, lúc đầu nhỏ rồi to dần, màu cam rồi vàng xanh hay xanh đen.": "Some grains on the panicle become round velvety balls, small at first then larger, orange then yellow-green or dark green.",
+  "Thăm đồng lúc lúa trổ tới chín, xem bông.": "Walk the field from flowering to ripening; check the panicles.",
+  "Báo cán bộ BVTV xã để được hướng dẫn, chỉ dùng biện pháp được khuyến cáo hiện hành.": "Tell the commune plant-protection officer for guidance; only use currently recommended methods.",
+  "Cho nước vào ruộng": "Let water into the field",
+  "10 ngày qua mưa {rain_10d} mm, mọi năm cùng lúc khoảng {rain_10d.normal} mm. Lúa đang cần ruộng có nước.": "Rain in the last 10 days was {rain_10d} mm; usually about {rain_10d.normal} mm at this time. The rice needs water in the field now.",
+  "Bơm nước vào hôm nay": "Pump water in today",
+  "Bơm hôm nay": "Pump today",
+  "Chờ triều lên, mở cống lấy nước": "Wait for high tide, open the sluice",
+  "Chờ triều": "Wait for tide",
+  "Không làm lần này": "Skip this time",
+  "Không làm": "Skip",
+  "Trữ nước ngọt vào ruộng": "Store fresh water in the field",
+  "chờ mô hình dự báo mặn 7 ngày": "waiting for the 7-day salinity forecast model",
+  "Mặn ở cống gần ruộng {salinity_canal} phần ngàn. Lúa đang ở giai đoạn dễ bị mặn hại, nên đóng cống trữ nước ngọt.": "Salinity at the sluice near your field is {salinity_canal} per mille. The rice is at a stage easily hurt by salt; close the sluice and store fresh water.",
+  "Bơm trữ nước hôm nay": "Pump and store water today",
+  "Bơm trữ nước": "Pump and store",
+  "Đóng cống, giữ nước đang có": "Close the sluice, keep the water you have",
+  "Đóng cống": "Close the sluice",
+  "Giữ nước mát ruộng khi trổ gặp nóng": "Keep the field water cool when flowering meets heat",
+  "Từ đầu vụ đã có {heat_days_35c} ngày nắng trên 35 °C và độ ẩm không khí khoảng {rh2m}%. Lúa đang trổ gặp nóng ẩm rất dễ bị lép.": "Since the start of the season there have been {heat_days_35c} days above 35 °C, with air humidity around {rh2m}%. Rice flowering in hot, humid weather easily gets empty grains.",
+  "Giữ nước ngọt tối đa 5 cm hạ nhiệt tán lá (khi nước < 1‰)": "Keep fresh water up to 5 cm to cool the canopy (when water < 1‰)",
+  "Đóng kín giữ ẩm ruộng vì ngoài kênh đang mặn": "Close tightly to keep the field moist, the canal is salty",
+  "Rút nước phơi ruộng": "Drain and dry the field",
+  "Lúa ngày {day_in_season} sau gieo, cuối giai đoạn đẻ nhánh (nhiệt tích lũy từ lúc gieo cũng cho thấy vậy). Ruộng còn nước thì rút nước phơi ruộng 5–7 ngày: rễ ăn sâu, bớt chồi không ra bông.": "Rice is {day_in_season} days after sowing, at the end of tillering (heat units since sowing agree). If the field still has water, drain and dry it for 5–7 days: roots grow deeper, fewer tillers without panicles.",
+  "Rút nước phơi ruộng 5–7 ngày": "Drain and dry for 5–7 days",
+  "Rút nước": "Drain",
+  "Để nước, xem lại sau vài ngày": "Keep the water, check again in a few days",
+  "Để sau": "Later",
+  "Tháo cạn nước trước khi gặt": "Drain before harvest",
+  "Lúa đang chín, còn khoảng 1–2 tuần nữa là gặt (nhiệt tích lũy từ lúc gieo cũng cho thấy lúa đã vào giai đoạn chín). Ruộng còn nước thì tháo cạn để lúa chín đều, ruộng khô dễ gặt.": "The rice is ripening, about 1–2 weeks to harvest (heat units since sowing show it has entered ripening). If the field still has water, drain it so the rice ripens evenly and the dry field is easy to harvest.",
+  "Tháo cạn nước hôm nay": "Drain today",
+  "Tháo nước": "Drain",
+  "Để vài hôm nữa mới tháo": "Wait a few days before draining",
+  "Chờ mưa rồi mới sạ": "Wait for rain before sowing",
+  "Mưa chưa về. Các năm trước, tới cùng lúc này mà chưa có mưa thì chỉ {rain_onset_15d_prob}% số năm mưa về trong 15 ngày sau. Sạ sớm khi chưa có nước ngọt dễ thiếu nước cho mạ.": "The rains have not come yet. In past years, when there was no rain by this time, the rains came within the next 15 days in only {rain_onset_15d_prob}% of years. Sowing early without fresh water easily leaves seedlings short of water.",
+  "Hoãn sạ, chờ mưa về": "Delay sowing, wait for rain",
+  "Chờ mưa": "Wait for rain",
+  "Vẫn sạ, có nước tưới sẵn": "Sow anyway, irrigation water is ready",
+  "Vẫn sạ": "Sow anyway",
+  "Vệ tinh chụp ruộng từ trên cao và đo xem ruộng xanh tốt cỡ nào, từ 0 tới 10. Lúa đang lớn khỏe thì xanh cao; lúa yếu, bệnh hoặc mới gặt thì thấp.": "A satellite photographs the field from above and measures how green and healthy it is, from 0 to 10. Healthy growing rice scores high; weak, diseased or just-harvested rice scores low.",
+  "Ruộng nhà mình đang xanh {ndvi*10} trên 10. Mọi năm cùng lúc khoảng {ndvi.normal*10}.": "Your field is {ndvi*10} out of 10 green. Usually about {ndvi.normal*10} at this time.",
+  "Độ ấm cây đã nhận": "Warmth the crop has received",
+  "nhiệt tích lũy": "heat units",
+  "Cây lớn theo độ ấm chứ không chỉ theo số ngày. Trời ấm thì lúa trổ sớm hơn, trời mát thì trổ muộn hơn.": "Crops grow with warmth, not just with days. Warmer weather makes rice flower earlier, cooler weather later.",
+  "Từ lúc gieo, ruộng nhà mình đã nhận khoảng {gdd} độ-ngày. Mọi năm cùng lúc khoảng {gdd.normal}.": "Since sowing, your field has received about {gdd} degree-days. Usually about {gdd.normal} at this time.",
+  "Nước ruộng mất mỗi ngày": "Water the field loses each day",
+  "bốc thoát hơi": "evapotranspiration",
+  "Nắng gió làm nước trên ruộng bay hơi, cây cũng hút nước rồi thải qua lá. Cộng lại là lượng nước ruộng mất. Trời càng nắng gió, mất càng nhiều.": "Sun and wind evaporate the water in the field, and the crop also takes up water and releases it through its leaves. Together that is the water the field loses. The sunnier and windier, the more it loses.",
+  "7 ngày qua ruộng nhà mình thiếu khoảng {water_deficit_7d} mm nước so với cây cần.": "Over the last 7 days your field was short about {water_deficit_7d} mm of the water the crop needs.",
+  "Đất khô hay ướt hơn mọi năm": "Soil drier or wetter than usual",
+  "dị thường ẩm đất": "soil moisture anomaly",
+  "Vệ tinh đo độ ẩm đất cả vùng rộng, không riêng ruộng nhà mình, rồi so với mọi năm cùng thời điểm.": "A satellite measures soil moisture over a wide area, not just your field, and compares it with the same time in past years.",
+  "Đất cả vùng đang lệch {soil_moisture_anomaly}% so với mọi năm.": "Soil across the area is {soil_moisture_anomaly}% off its usual level.",
+  "Phần ngàn": "Per mille",
+  "độ mặn": "salinity",
+  "4 phần ngàn là 4 gam muối trong 1 lít nước. Theo FAO-29, lúa bắt đầu giảm năng suất quanh 1,3 phần ngàn và mất khoảng một nửa quanh 3,1–3,8 phần ngàn; lúc làm đòng, trổ bông cần nước dưới 1 phần ngàn (Chi cục Cần Thơ 2026).": "4 per mille is 4 grams of salt in 1 liter of water. Per FAO-29, rice yield starts to drop around 1.3 per mille and halves around 3.1–3.8 per mille; at panicle initiation and flowering it needs water below 1 per mille (Can Tho sub-department 2026).",
+  "Mặn dự báo cao nhất tại cống gần ruộng: {salinity_forecast_max} phần ngàn.": "Highest salinity forecast at the sluice near your field: {salinity_forecast_max} per mille.",
+  "độ tin cậy": "confidence",
+  "Dễ bị bệnh": "Disease risk",
+  "nguy cơ bệnh": "disease risk",
+  "App tính từ thời tiết và giai đoạn của lúa xem bệnh nào dễ phát. \"Dễ bị\" chưa có nghĩa là ruộng đã bị, nên cần ra thăm đồng.": "The app works out from the weather and the rice stage which diseases may break out. \"At risk\" does not mean the field is already sick, so go and check the field.",
+  "Đổi cây giữa các vụ": "Changing crops between seasons",
+  "luân canh": "crop rotation",
+  "Trồng cây khác sau vụ lúa để đất nghỉ, cắt vòng sâu bệnh của lúa, có khi còn giúp đất tốt lên.": "Growing a different crop after rice lets the soil rest, breaks the rice pest cycle, and can improve the soil.",
+  "Cho ruộng nghỉ": "Resting the field",
+  "bỏ trống": "fallow",
+  "Khoảng thời gian ruộng không trồng gì, để làm đất hoặc tránh lúc rủi ro cao.": "A period when nothing is grown, for land preparation or to avoid high-risk times.",
+  "Vệ tinh nhìn xuyên mây": "Satellite that sees through clouds",
+  "ảnh radar": "radar image",
+  "Có loại vệ tinh tự phát sóng xuống rồi đo sóng dội lại, nên trời mây vẫn thấy ruộng có nước hay không.": "Some satellites send waves down and measure the echo, so they can tell whether the field holds water even under clouds.",
+  "Sổ đất": "Soil Ledger",
+  "sổ đất": "soil ledger",
+  "App xem lại ảnh vệ tinh nhiều năm của ruộng: làm lúa liền mấy vụ, có cho đất nghỉ không, có đốt rơm không.": "The app looks back at many years of satellite images of the field: how many rice seasons in a row, whether the soil rested, whether straw was burned.",
+  "Đất làm liên tục lâu năm": "Worked without rest for years",
+  "Đất làm liên tục": "Worked continuously",
+  "Đất được nghỉ đủ": "Rested enough",
+  "Mặn ở kênh đang {salinity_canal}‰, từ 1‰ là cống phải đóng.": "Canal salinity is {salinity_canal}‰; from 1‰ the sluice must close.",
+  "Đất cả vùng khô hơn mọi năm ({soil_moisture_anomaly}% so với mọi năm).": "Soil across the area is drier than usual ({soil_moisture_anomaly}% vs. usual).",
+  "7 ngày qua ruộng thiếu {water_deficit_7d} mm nước.": "Over the last 7 days the field was short {water_deficit_7d} mm of water.",
+  "Ruộng đã làm lúa {consecutive_rice_seasons} vụ liền.": "The field has grown rice {consecutive_rice_seasons} seasons in a row.",
+  "Cả năm qua đất gần như không được nghỉ.": "The soil has had almost no rest over the past year.",
+  "Đất mới đổi cây gần đây, có thể ưu tiên tiền lời.": "The field changed crops recently; profit can come first.",
+  "nhu cầu nước": "water need",
+  "sức chịu mặn": "salt tolerance",
+  "lợi cho đất": "soil benefit",
+  "tiền lời": "profit",
+  "Chưa có số {axis} để so cách này với các cách khác; nên hỏi cán bộ khuyến nông xã.": "No {axis} figure yet to compare this plan with the others; ask the commune extension officer.",
+  "Độ mặn đo ở cống đã tới mức cây này khó chịu được.": "Salinity measured at the sluice has reached what this crop can tolerate.",
+  "Đổi sang trồng {crop}": "Switch to {crop}",
+  "Rửa mặn, phèn và cày san phẳng mặt ruộng khi nước còn ngọt": "Flush salt and acidity and plow the field level while the water is fresh",
+  "Đất phù sa ngọt: dọn sạch lúa chét, cày ải phơi đất 7–10 ngày cho thoáng rồi mới trục": "Fresh alluvial soil: clear the ratoon rice, plow and sun-dry the soil 7–10 days to air it before puddling",
+  "Đất phèn: chỉ trục sạch lúa chét trong nước nông, giữ đất ẩm liên tục tới ngày sạ, không phơi nứt sâu kẻo xì phèn": "Acid sulfate soil: only puddle out ratoon rice in shallow water, keep the soil moist until sowing, do not dry it until it cracks or acidity leaks out",
+  "Hoãn xuống giống để chờ nguồn ngọt và đủ ít nhất 14 ngày nghỉ sau Đông Xuân": "Delay planting until fresh water arrives and the field has rested at least 14 days after Winter–Spring",
+  "Ruộng đã xuống giống hoặc bỏ qua lần này": "The field is already sown or skipped this time",
+  "Chuẩn bị đất và chốt lịch xuống giống đầu vụ": "Prepare the land and fix the planting date for the new season",
+  "Thời tiết đầu mùa đang chuyển mưa nhưng cần bảo đảm đất đã nghỉ đủ tối thiểu 14 ngày sau vụ Đông Xuân (hoặc 2–3 tuần theo lịch xã) và nước ngoài kênh chưa nhiễm mặn.": "Early-season weather is turning rainy, but make sure the soil has rested at least 14 days after Winter–Spring (or 2–3 weeks per the commune calendar) and canal water is not yet salty.",
+  "Chỉ xuống giống khi đất đã phơi nghỉ đủ ngày, mặt ruộng bằng phẳng và nước kênh ngọt dưới 1 phần ngàn.": "Only plant when the soil has rested enough days, the field is level and canal water is fresh, below 1 per mille.",
+  "Ngó ngày cắt vụ trước, kiểm tra đồng cỏ/lúa chét đã dọn sạch và thử độ mặn miệng cống.": "Check the previous harvest date, check that weeds and ratoon rice are cleared, and test salinity at the sluice mouth.",
+  "Ngâm nước ngọt 2–3 ngày rồi tháo xả rửa phèn mặn (lặp 2–3 lần)": "Soak with fresh water 2–3 days then drain to flush acidity and salt (repeat 2–3 times)",
+  "Bón lót lân hoặc vôi theo độ chua của đất trước khi cày bừa": "Apply phosphate or lime at planting according to soil acidity before plowing",
+  "Đất phù sa ngọt không nhiễm phèn mặn": "Fresh alluvial soil, no acidity or salt",
+  "Rửa phèn, rửa mặn đất trước khi xuống giống": "Flush acidity and salt from the soil before planting",
+  "Đất đầu vụ có dấu hiệu chua phèn hoặc nhiễm mặn tồn dư từ mùa khô; rửa sạch trước khi sạ giúp mạ non không bị cháy rễ.": "Early-season soil shows signs of acidity or salt left from the dry season; flushing before sowing keeps young seedlings from root burn.",
+  "Lấy nước ngọt dưới 1 phần ngàn ngâm xả 2–3 lượt, kết hợp bón lót lân hoặc vôi nếu đất chua nặng.": "Use fresh water below 1 per mille, soak and drain 2–3 times, and apply phosphate or lime if the soil is very acid.",
+  "Xem mặt ruộng có váng đỏ hay muối trắng đóng vảy; dùng giấy đo độ chua hoặc hỏi khuyến nông xã liều vôi theo đất.": "Look for a red film or white salt crust on the field; use pH paper or ask the commune extension officer for the lime rate for your soil.",
+  "Mua giống xác nhận (nảy mầm từ 80% trở lên), coi trời 3–5 ngày tới êm mới ngâm 24–48 giờ (thay nước sau 12 giờ), ủ 12–24 giờ tới khi mầm dài 0,5–1 ly, dùng nước ngọt dưới 1 phần ngàn": "Buy certified seed (80% germination or more), check that the next 3–5 days are calm, then soak 24–48 hours (change water after 12 hours) and incubate 12–24 hours until sprouts are 0.5–1 mm, using fresh water below 1 per mille",
+  "Ruộng gần cống ven biển: chọn giống ngắn ngày sạ sớm né mặn, hoặc giống chịu mặn 2–4 phần ngàn Viện Lúa khuyến cáo": "Field near a coastal sluice: choose a short-duration variety sown early to avoid salt, or a variety tolerating 2–4 per mille recommended by the Rice Institute",
+  "Hoãn ngâm giống: ruộng chưa nghỉ đủ ngày, rầy đang vô đèn nhiều, sắp mưa bão hay nước chỉ còn mặn": "Delay seed soaking: the field has not rested enough days, many planthoppers at the light trap, a storm is coming or only salty water is left",
+  "Đã ngâm ủ giống xong hoặc đã sạ": "Seed already soaked and incubated, or already sown",
+  "Chọn giống xác nhận, ngâm ủ giống và chốt ngày sạ né mặn, né rầy": "Choose certified seed, soak and incubate it, and fix a sowing date that avoids salt and planthoppers",
+  "Còn vài ngày tới ngày sạ theo lịch xã. Giống xác nhận nảy mầm tốt và sạ đồng loạt cả cánh đồng giúp né rầy nâu; ngâm ủ đúng giờ bằng nước ngọt thì mầm đều, không thối.": "A few days left until sowing per the commune calendar. Certified seed sprouts well, and sowing the whole field area together helps avoid brown planthoppers; soaking on time with fresh water gives even sprouts without rot.",
+  "Chỉ ngâm giống khi ruộng đã nghỉ đủ ngày, trời mấy ngày tới êm và có nước ngọt dưới 1 phần ngàn; không ngâm bằng nước mặn trên 2 phần ngàn.": "Only soak seed when the field has rested enough days, the next few days are calm and fresh water below 1 per mille is available; never soak with salty water above 2 per mille.",
+  "Coi bao bì giống xác nhận, thử nảy mầm một nắm hạt; đo mặn nước dùng ngâm; hỏi lịch xuống giống và tin bẫy đèn rầy của xã.": "Check the certified seed packaging, test germination on a handful of seeds; measure the salinity of the soaking water; ask the commune for the planting calendar and light-trap planthopper news.",
+  "Tháo cạn nước mặt từ chiều hôm trước (6–12 giờ trước sạ), đánh rãnh xương cá thoát nước rồi sạ thưa 7–8 kg giống cho một công 1.000 m²": "Drain surface water from the afternoon before (6–12 hours before sowing), dig herringbone drains, then sow thinly at 7–8 kg of seed per 1,000 m² công",
+  "Trời chuyển mây sắp mưa: đánh thêm rãnh thoát dày hơn (3–4 m một đường) và mở sẵn bọng tháo nước mặt để hột giống không bị trôi": "Clouds gathering, rain coming: dig more drains (one every 3–4 m) and open the outlet in advance so seed is not washed away",
+  "Hoãn sạ vài giờ đến 1 ngày, trải mỏng giống chỗ mát cho chậm mầm, khi đang mưa giông, gió mạnh hoặc ruộng còn ngập sâu": "Delay sowing a few hours to 1 day, spread the seed thinly in a cool place to slow sprouting, during thunderstorms, strong wind or while the field is deeply flooded",
+  "Đã sạ xong hoặc ruộng sạ ngầm theo quy trình riêng": "Already sown, or the field is wet-sown under water with its own procedure",
+  "Rút nước mặt trước sạ và sạ thưa đúng lượng giống": "Drain surface water before sowing and sow thinly at the right seed rate",
+  "Hột giống nằm trên bùn ẩm mới đủ hơi để lên mầm đều; ruộng đọng vũng sâu thì hột thối, trôi dồn chỗ trũng và ốc dễ ăn. Sạ thưa cây mập, ít sâu bệnh, ít đổ ngã.": "Seed lying on moist mud gets enough air to sprout evenly; deep puddles rot the seed, wash it into low spots and let snails eat it. Thin sowing gives sturdy plants, fewer pests and diseases, less lodging.",
+  "Tháo nước từ chiều hôm trước, sáng ra sạ thưa 7–8 kg giống một công (từ năm 2028 không quá 7 kg); đang mưa giông, gió mạnh hay ruộng còn ngập sâu thì hoãn sạ.": "Drain water the afternoon before, sow thinly in the morning at 7–8 kg of seed per công (from 2028 no more than 7 kg); delay sowing during thunderstorms, strong wind or if the field is still deeply flooded.",
+  "Đi coi mặt ruộng còn vũng nước sâu quá 2–3 phân không, rãnh thoát đã thông ra cống chưa và có nhiều ốc bươu vàng không.": "Check the field for puddles deeper than 2–3 cm, whether the drains reach the sluice, and whether there are many golden apple snails.",
+  "Tháo cạn mặt ruộng qua rãnh thoát nước, chỉ giữ bùn ẩm cho lúa 1–6 ngày sau sạ": "Drain the field surface through the drains, keep only moist mud for the rice 1–6 days after sowing",
+  "Cho nước ngọt vào nông 2–3 phân (tối đa 5 phân) khi lúa được 7–10 ngày": "Let in fresh water shallow, 2–3 cm (at most 5 cm), when the rice is 7–10 days old",
+  "Mặt bùn đang ẩm đều, chưa cần chỉnh nước": "The mud surface is evenly moist; no water change needed yet",
+  "Giữ ẩm khi mới sạ và nhử nước nhẹ lúc 7–10 ngày": "Keep moist right after sowing and let water in lightly at 7–10 days",
+  "Lúa mới sạ 1–6 ngày nếu ngập nước hay gặp mưa to từ 50 đến 100 ly một ngày rất dễ nghẹt mộng; sang ngày 7–10 mới cần nhử nước nông 2–3 phân để giữ cây và ém cỏ.": "Rice 1–6 days after sowing easily suffocates if flooded or hit by 50 to 100 mm of rain a day; only at day 7–10 does it need a shallow 2–3 cm of water to hold the plants and suppress weeds.",
+  "Rút nước ngay nếu ruộng sũng hay sắp mưa to trong tuần đầu; tới ngày 7–10 nếu mặt đất khô nứt thì nhử nước ngọt 2–3 phân (không quá 5 phân).": "Drain at once if the field is soggy or heavy rain is coming in the first week; at day 7–10, if the soil surface is dry and cracked, let in 2–3 cm of fresh water (no more than 5 cm).",
+  "Đi thăm rãnh thoát nước xem mặt bùn có đọng vũng sâu quá đốt ngón tay không; kiểm tra nước kênh dưới 1 phần ngàn trước khi nhử nước.": "Walk the drains and check for puddles deeper than a finger joint; check canal water is below 1 per mille before letting water in.",
+  "Đặt lưới chắn ở bọng nước, cắm cọc dọc rãnh gom trứng; sáng sớm, chiều mát đi lượm ốc và ổ trứng màu hồng": "Put a screen on the water outlet, set stakes along the ditch to collect eggs; pick snails and pink egg clusters early morning and late afternoon",
+  "Lúa 7–10 ngày: cho nước ngọt vô xăm xắp 2–3 phân để kìm cỏ mọc": "Rice at 7–10 days: let in fresh water just covering the soil, 2–3 cm, to hold back weeds",
+  "Cỏ hoặc ốc dày quá bắt không xuể: báo cán bộ BVTV xã hướng dẫn xử lý theo '4 đúng', chỉ làm chiều mát lặng gió, không mưa": "Too many weeds or snails to handle by hand: ask the commune plant-protection officer to guide treatment by the '4 rights', only in a cool, calm, dry afternoon",
+  "Ruộng sạch cỏ, ốc rất ít": "The field is clean of weeds, very few snails",
+  "Giữ ruộng sạch cỏ và ốc bươu vàng cho lúa mới mọc": "Keep the young rice free of weeds and golden apple snails",
+  "Từ lúc sạ tới khoảng 12 ngày, ốc bươu vàng cắn trống từng chòm mạ và cỏ mọc cùng lúc giành phân; làm sớm bằng tay và bằng nước thì đỡ tốn công sạ dặm.": "From sowing to about day 12, golden apple snails clear whole patches of seedlings and weeds compete for fertilizer; acting early by hand and with water saves replanting work.",
+  "Ưu tiên lưới chắn bọng, lượm ốc bằng tay và ém nước nông lúc 7–10 ngày; không tự mua thuốc cỏ hay thuốc ốc, cần thì hỏi cán bộ BVTV xã.": "Prefer outlet screens, hand-picking snails and shallow water at 7–10 days; do not buy herbicides or snail poison yourself, ask the commune plant-protection officer if needed.",
+  "Sáng sớm đếm thử số ốc trên một mét vuông dọc rãnh, coi ổ trứng hồng trên cọc và cỏ mọc mấy lá.": "Early morning, count the snails per square meter along the ditch, check pink egg clusters on the stakes and how many leaves the weeds have.",
+  "Bón thúc đợt 1 đạm và lân cân đối trên nền nước 2–3 phân khi rễ đã ra trắng": "First top-dressing: balanced nitrogen and phosphate on 2–3 cm of water once white roots appear",
+  "Hoãn rải phân đạm, tháo thay nước mới nếu nhổ thấy rễ đen hoặc mùi hôi": "Delay nitrogen; drain and change the water if pulled roots are black or smell bad",
+  "Trời sắp mưa bão lớn hoặc đã bón xong": "A big storm is coming, or fertilizer already applied",
+  "Bón thúc đợt 1 khi mạ 7–10 ngày và rễ đã bén trắng": "First top-dressing when seedlings are 7–10 days and white roots have taken",
+  "Thời điểm 7–10 ngày sau sạ lúa bắt đầu hút phân mạnh để đẻ nhánh sớm, nhưng rễ phải khỏe mới ăn được phân.": "At 7–10 days after sowing, rice starts taking up fertilizer strongly for early tillering, but the roots must be healthy to use it.",
+  "Chỉ rải phân thúc 1 khi nước ngọt và rễ trắng khỏe; nếu rễ đen hay đất xì phèn chua dưới 4,5 thì ngưng đạm và thay nước trước.": "Only apply the first top-dressing with fresh water and healthy white roots; if roots are black or the soil leaks acidity below pH 4.5, stop nitrogen and change the water first.",
+  "Nhổ vài bụi lúa coi rễ có trắng mập không và bùn có mùi hôi hay váng phèn đỏ không.": "Pull a few hills and check whether roots are white and plump, and whether the mud smells bad or has a red acid film.",
+  "Tỉa chỗ dày, dặm chỗ trống chòm cho lúa đều ruộng, xong giữ nước ổn định": "Thin dense spots, fill empty patches so the field is even, then keep the water steady",
+  "Lúa lên đều, không có chỗ trống chòm": "The rice came up evenly, no empty patches",
+  "Dặm tỉa cho lúa đều ruộng": "Fill and thin for an even field",
+  "Khoảng 10–15 ngày sau sạ (Đông Xuân lạnh thì trễ hơn 2–3 ngày) là lúc dặm chỗ trống, tỉa chỗ dày để tán lúa đều, đẻ nhánh khỏe.": "About 10–15 days after sowing (2–3 days later in a cold Winter–Spring) is the time to fill empty spots and thin dense ones so the canopy is even and tillering strong.",
+  "Đi coi ruộng, chỗ nào trống chòm lớn thì dặm, chỗ dày thì tỉa bớt; ruộng đều thì bỏ qua.": "Walk the field: fill large empty patches, thin dense spots; skip if the field is even.",
+  "Đi dọc bờ coi có khoảng trống cỡ hai gang tay trở lên không, và nhổ thử vài bụi coi rễ trắng hay đen.": "Walk along the bank looking for gaps of two hand-spans or more, and pull a few hills to see if roots are white or black.",
+  "So màu lá bằng bảng so màu trước rồi bón thúc đợt 2 vừa đủ, không bón thừa đạm": "Check the leaf color chart first, then apply just enough second top-dressing, no excess nitrogen",
+  "Cắt phân đạm hoàn toàn nếu lá đã xanh đậm hoặc đang có nguy cơ đạo ôn, bạc lá": "Stop nitrogen completely if leaves are already dark green or there is a risk of blast or leaf blight",
+  "Lá đang xanh mướt hoặc sắp mưa bão lớn": "Leaves are lush green, or a big storm is coming",
+  "Bón thúc đợt 2 theo màu lá lúc lúa đẻ nhánh": "Second top-dressing by leaf color during tillering",
+  "Lúa 18–25 ngày quyết định số chồi hữu hiệu, nhưng nếu lá đã xanh đậm hoặc trời đang dễ phát đạo ôn, bạc lá thì rải thêm đạm sẽ làm bệnh bùng phát.": "Rice at 18–25 days decides the number of productive tillers, but if leaves are already dark green or the weather favors blast or leaf blight, more nitrogen will make disease flare up.",
+  "Đo bằng bảng so màu lá ngoài ruộng: lá vàng nhạt mới bón, lá xanh đậm hoặc chớm bệnh là ngưng đạm ngay.": "Use the leaf color chart in the field: fertilize only pale yellow leaves; stop nitrogen at once if leaves are dark green or disease is starting.",
+  "Áp bảng so màu lá ở 10–20 lá trưởng thành và lật lá coi có chấm mắt én hay cháy bìa không.": "Hold the leaf color chart against 10–20 mature leaves and turn them over to look for eye-shaped spots or burnt edges.",
+  "Phơi mặt ruộng tối thiểu 3 ngày cho nước trong ống rút xuống khoảng 10–15 phân rồi mới bơm vô lại": "Dry the field surface at least 3 days until the water in the tube drops about 10–15 cm, then pump back in",
+  "Hủy rút khô vì sắp có mặn >= 1 phần ngàn hoặc chớm đạo ôn, bơm giữ nước ngọt ngay": "Cancel drying: salinity ≥ 1 per mille is coming or blast is starting; pump and keep fresh water now",
+  "Tháo nhẹ theo con nước ròng nếu xung quanh còn giữ nước": "Drain gently with the ebb tide if nearby fields still hold water",
+  "Ruộng đã rút khô đủ đợt theo chuẩn": "The field has been dried a full round as required",
+  "Rút nước khô xen kẽ giữa vụ cho cứng cây": "Alternate wetting and drying mid-season for sturdy plants",
+  "Giữa kỳ đẻ nhánh đến trước làm đòng, rút nước cho đất nứt chân chim nhẹ giúp rễ ăn sâu, cây cứng không đổ ngã và giảm khí thải.": "From mid-tillering to before panicle initiation, drain until the soil shows fine cracks so roots grow deeper, plants stay upright and emissions drop.",
+  "Chỉ rút khô khi nguồn ngọt còn an toàn dưới 1 phần ngàn, đất không phèn nặng và ruộng không bị đạo ôn hay rầy nâu.": "Only dry the field when fresh water is still safe below 1 per mille, the soil is not strongly acid and there is no blast or brown planthopper.",
+  "Nhìn ống đo nước cắm ngoài ruộng tụt khoảng 10–15 phân dưới mặt đất và kiểm tra rễ lúa không bị đen phèn.": "Watch the water tube in the field drop about 10–15 cm below the surface and check the rice roots are not blackened by acidity.",
+  "Xé thân thấy tim đèn 1–3 ly và nước 3–5 phân thì bón đón đòng đạm + kali cân đối": "When a split stem shows a 1–3 mm young panicle and water is 3–5 cm, apply balanced nitrogen + potassium for panicle initiation",
+  "Bỏ hẳn phân đạm Urê nếu lá quá xanh hoặc có nguy cơ đạo ôn, bạc lá; chỉ giữ phần kali khi cần": "Drop urea entirely if leaves are too green or there is a risk of blast or leaf blight; keep only potassium if needed",
+  "Chưa có tim đèn hoặc sắp giông bão lớn": "No young panicle yet, or a big thunderstorm is coming",
+  "Kiểm tra tim đèn và bón phân đón đòng đúng cữ": "Check the young panicle and fertilize for panicle initiation on time",
+  "Bón đón đòng đúng lúc tim đèn 1–3 ly giúp bông to nhiều gié, nhưng bón trễ hoặc quá nhiều đạm lúc có bệnh sẽ làm cháy lá đòng và lép hạt.": "Fertilizing when the young panicle is 1–3 mm gives big panicles with many branches, but late or excess nitrogen during disease scorches the flag leaf and empties the grains.",
+  "Xé thân cái coi tim đèn đạt 1–3 ly, nước ruộng ngọt 3–5 phân mới bón; thấy lá xanh đậm hoặc chớm bệnh thì cắt đạm ngay.": "Split main stems to check the young panicle is 1–3 mm and the field has 3–5 cm of fresh water before fertilizing; if leaves are dark green or disease is starting, stop nitrogen at once.",
+  "Xé 10 thân cái đại diện thấy tim đèn trắng dài 1–3 ly và áp bảng so màu lá trước khi rải phân.": "Split 10 typical main stems to see a white young panicle 1–3 mm long, and check the leaf color chart before spreading fertilizer.",
+  "Bơm nước ngọt vào ruộng mức 3–5 phân (tối đa 5 phân) hôm nay": "Pump fresh water into the field to 3–5 cm (at most 5 cm) today",
+  "Chờ triều lên, thử nước dưới 1 phần ngàn rồi mở cống lấy nước": "Wait for high tide, test that water is below 1 per mille, then open the sluice",
+  "Ruộng vẫn còn đủ nước hoặc vừa mưa": "The field still has enough water or it just rained",
+  "Cho nước vào ruộng lúc làm đòng, trổ bông": "Let water into the field at panicle initiation and flowering",
+  "7 ngày qua ruộng bị thiếu nước rõ trong khi lúa đang giai đoạn làm đòng hoặc trổ bông rất cần nước ngọt giữ mát bông.": "Over the last 7 days the field was clearly short of water while the rice is at panicle initiation or flowering and badly needs fresh water to keep the panicles cool.",
+  "Kiểm tra nước kênh dưới 1 phần ngàn rồi bơm hoặc mở cống cho nước vô khoảng 3–5 phân (tối đa 5 phân).": "Check canal water is below 1 per mille, then pump or open the sluice to let in about 3–5 cm (at most 5 cm).",
+  "Ngó ống đo nước ngoài ruộng và thử nước miệng cống trước khi mở máy bơm.": "Look at the water tube in the field and test water at the sluice mouth before starting the pump.",
+  "Tranh thủ kênh còn ngọt dưới 1 phần ngàn, hủy rút khô và bơm trữ tối đa 5 phân vào ruộng ngay": "While the canal is still fresh below 1 per mille, cancel drying and pump in up to 5 cm of water now",
+  "Nếu ngoài kênh đã từ 1 phần ngàn trở lên thì đóng chặt cống, giữ kín nước đang có": "If the canal is already 1 per mille or more, close the sluice tight and keep the water you have",
+  "Vùng ngọt quanh năm không bị mặn": "Fresh-water area, never salty",
+  "Trữ nước ngọt trước khi mặn chạm ngưỡng 1 phần ngàn": "Store fresh water before salinity reaches 1 per mille",
+  "Dự báo mặn tại cống gần ruộng có thể từ 1 phần ngàn trở lên đúng lúc lúa làm đòng hoặc trổ bông là giai đoạn dễ bị mặn làm lép hạt nhất.": "The salinity forecast at the sluice near your field may reach 1 per mille or more right when the rice is at panicle initiation or flowering, the stage when salt most easily empties the grains.",
+  "Đo nước kênh lúc triều ròng: còn dưới 1 phần ngàn thì bơm trữ ngay tối đa 5 phân; đã từ 1 phần ngàn trở lên thì khóa kín bọng cống.": "Measure canal water at low tide: below 1 per mille, pump and store up to 5 cm at once; 1 per mille or more, lock the sluice tight.",
+  "Bấm bút đo mặn ở miệng cống lúc nước ròng kiệt và kiểm tra bờ bao có bị rò rỉ không.": "Use a salinity pen at the sluice mouth at lowest tide and check the bank for leaks.",
+  "Khóa chặt bọng cống ngay lập tức, tuyệt đối không bơm nước mặn và ngưng bón phân đạm": "Lock the sluice at once, never pump salty water and stop nitrogen fertilizer",
+  "Dùng nguồn nước ngọt trữ sẵn trong ao hoặc mương nội đồng riêng nếu có": "Use fresh water stored in your own pond or field ditch if you have one",
+  "Đo thực địa miệng cống lúc ròng kiệt dưới 1 phần ngàn mới lấy nhanh": "Only take water quickly if measured at the sluice mouth at lowest tide below 1 per mille",
+  "KHẨN: Cấm mở cống bơm nước nhiễm mặn vào ruộng": "URGENT: Do not open the sluice or pump salty water into the field",
+  "Độ mặn đã vượt ngưỡng chịu của lúa theo giai đoạn hiện tại; cố bơm nước mặn cứu khô sẽ làm cháy rễ và lép trắng toàn bộ bông.": "Salinity has passed what the rice can tolerate at this stage; pumping salty water to fight drought will burn roots and empty every panicle.",
+  "Đóng kín toàn bộ cống bọng, gia cố bờ bao chống thấm mặn, tuyệt đối không bơm nước ngoài kênh khi chưa đo lại dưới 1 phần ngàn.": "Close all sluices and outlets, reinforce the bank against salt seepage, never pump canal water until it measures below 1 per mille again.",
+  "Dùng bút đo mặn đo trực tiếp tại miệng cống hai cữ nước ròng và nước lớn trong ngày.": "Measure salinity with a pen right at the sluice mouth at both low and high tide each day.",
+  "Giữ nước ngọt trên ruộng 3–5 phân (tối đa 5 phân) để hạ nhiệt quanh bông (khi nước < 1 phần ngàn)": "Keep 3–5 cm of fresh water (at most 5 cm) on the field to cool the panicles (when water < 1 per mille)",
+  "Nếu ngoài kênh đang mặn >= 1 phần ngàn thì đóng kín giữ ẩm, tuyệt đối không bơm": "If the canal is salty ≥ 1 per mille, close tight to keep moisture and never pump",
+  "Ruộng đã có sẵn 3–5 phân nước ngọt mát gốc": "The field already has 3–5 cm of cool fresh water at the base",
+  "Giữ nước mát ruộng khi lúa trổ gặp nắng nóng": "Keep the field water cool when flowering rice meets heat",
+  "Lúa đang trổ gặp nắng trên 35 độ dễ làm hạt phấn bị chết dẫn tới lép trắng; rủi ro tăng vọt khi độ ẩm không khí cũng cao từ 85% trở lên.": "Rice flowering in sun above 35 degrees easily loses pollen and gets empty grains; the risk jumps when air humidity is also high, 85% or more.",
+  "Giữ lớp nước ngọt xăm xắp tối đa 5 phân (nếu nước dưới 1 phần ngàn) và tuyệt đối không phun xịt thuốc buổi sáng 8–12 giờ lúc lúa đang phơi màu.": "Keep a thin layer of fresh water, at most 5 cm (if water is below 1 per mille), and never spray in the morning 8–12 o'clock while the rice is flowering.",
+  "Ra đồng buổi trưa xem gốc lúa còn nước xăm xắp không; quan sát giờ lúa nở hoa phơi màu (khoảng 9–11h30) tránh làm động bông.": "Go to the field at noon to see if there is still thin water at the base; note when the rice opens its flowers (about 9–11:30) and avoid disturbing the panicles.",
+  "Giữ mực nước ngọt 4–5 phân để giữ ấm gốc và đòng lúa qua đợt gió lạnh ban đêm": "Keep fresh water at 4–5 cm to keep the base and young panicle warm through cold night winds",
+  "Tạm ngưng rải phân đạm khi trời lạnh, đợi ấm trở lại mới chăm bón tiếp": "Pause nitrogen while it is cold; resume when it warms up",
+  "Nhiệt độ ban đêm từ 21 độ trở lên, lúa ấm bình thường": "Night temperature 21 degrees or more, the rice is warm enough",
+  "Giữ nước ấm gốc khi lúa gặp rét ban đêm": "Keep water to warm the base when rice meets cold nights",
+  "Đêm trở lạnh dưới 18–20 độ lúc làm đòng hoặc trổ bông dễ làm bông trổ nghẹn và tăng hạt lép do lạnh.": "Nights colder than 18–20 degrees at panicle initiation or flowering cause panicles to stick in the sheath and more empty grains from cold.",
+  "Giữ nước ngọt vừa 4–5 phân để ổn định nhiệt quanh gốc (riêng mạ 0–5 ngày không cho ngập tràn đọt) và tạm ngưng bón đạm chờ trời ấm.": "Keep fresh water at 4–5 cm to steady the temperature around the base (seedlings 0–5 days must not be flooded over the tips) and pause nitrogen until it warms.",
+  "Xem dự báo nhiệt độ ban đêm và kiểm tra mức nước ruộng vào sáng sớm.": "Check the night temperature forecast and the field water level early in the morning.",
+  "Mở bọng hạ bớt nước ngập cao kẻo úng ngã, nhưng giữ lại 2–3 phân ẩm mặt, không rút khô kiệt": "Open the outlet to lower high water before the rice lodges, but keep 2–3 cm of surface moisture, do not drain completely",
+  "Tạm ngưng mọi việc phun xịt, đợi tạnh ráo hẳn mới ra thăm đồng": "Pause all spraying; wait until it is fully dry before visiting the field",
+  "Mưa gió đã qua, ruộng giữ 3–5 phân nước, bông không ngã": "The storm has passed, the field holds 3–5 cm of water, panicles are upright",
+  "Lúa đang trổ gặp mưa bão, gió mạnh": "Flowering rice hit by storm and strong wind",
+  "Mưa to gió mạnh lúc lúa trổ làm rửa trôi phấn, va đập bông, nước dâng cao dễ úng ngã; nhưng rút khô kiệt lúc này lại làm lép hạt.": "Heavy rain and strong wind at flowering wash off pollen, batter the panicles, and rising water can lodge the rice; but draining completely now would empty the grains.",
+  "Hạ bớt nước ngập cao, giữ lại 2–3 phân ẩm mặt; ngưng mọi việc phun xịt tới khi tạnh ráo.": "Lower high water, keep 2–3 cm of surface moisture; stop all spraying until it is dry.",
+  "Sau mưa gió ra coi mực nước dưới gốc, bông có ngã từng chòm không, cờ lá có rách không.": "After the storm, check the water level at the base, whether patches of panicles have lodged, and whether flag leaves are torn.",
+  "Ngưng ngay phân đạm Urê và phân bón lá giàu đạm; giữ nước xăm xắp 3–5 phân, hoãn rút khô ruộng": "Stop urea and nitrogen-rich foliar fertilizer at once; keep thin water 3–5 cm, delay drying the field",
+  "Thăm đồng sáng sớm xem vết mắt én; nếu bệnh lan thì gọi cán bộ BVTV xã xử lý chiều mát sau 15 giờ": "Walk the field early in the morning for eye-shaped spots; if the disease spreads, call the commune plant-protection officer to treat in the cool afternoon after 3 pm",
+  "Trời nắng ấm khô ráo, lá sạch không có vết mắt én": "Sunny, warm and dry; leaves are clean with no eye-shaped spots",
+  "Cảnh báo thời tiết dễ phát bệnh Đạo ôn": "Weather warning: blast is likely",
+  "Trời âm u mát mẻ 20–28 độ kèm ẩm cao nhiều sương đêm rất thuận lợi cho nấm đạo ôn hại lá và cổ bông phát triển nhanh.": "Cloudy, cool 20–28 degrees with high humidity and heavy night dew strongly favors blast spreading fast on leaves and panicle necks.",
+  "Ngưng bón đạm ngay, không rút khô ruộng lúc này (giữ nước 3–5 phân) và thăm đồng sáng sớm tìm vết chấm mắt én.": "Stop nitrogen at once, do not dry the field now (keep 3–5 cm of water) and walk the field early morning looking for eye-shaped spots.",
+  "Vạch chòm lúa xanh rậm coi lá có chấm hình thoi viền nâu giữa xám trắng không; lúc trổ coi kỹ cổ gié bông.": "Part dense green rice hills to check leaves for diamond spots with brown edges and gray-white centers; at flowering check the panicle necks closely.",
+  "Ngưng bón đạm ngay, hạ bớt nước ngập sâu xuống vừa phải và không lội vào ruộng khi lá còn ướt": "Stop nitrogen at once, lower deep water to a moderate level and do not walk into the field while leaves are wet",
+  "Nếu thấy bìa lá cháy trắng lượn sóng lan nhanh sau mưa gió, gọi cán bộ BVTV xã kiểm tra": "If you see wavy white burnt leaf edges spreading fast after a storm, call the commune plant-protection officer",
+  "Trời nắng ráo lặng gió, lá đòng sạch không cháy bìa": "Dry, sunny and calm; flag leaves are clean with no burnt edges",
+  "Cảnh báo thời tiết dễ bùng phát Bạc lá vi khuẩn": "Weather warning: bacterial leaf blight may flare up",
+  "Trời ấm ẩm kèm mưa dông gió mạnh làm lá lúa cọ xát bị xước, tạo đường cho vi khuẩn gây cháy trắng dọc hai bìa lá lây rất nhanh.": "Warm, humid weather with thunderstorms and strong wind rubs and scratches rice leaves, opening a way for bacteria that burn white streaks along both leaf edges and spread very fast.",
+  "Không rải thêm phân đạm, hạ mực nước nếu ruộng đang ngập sâu và tránh lội ruộng lúc còn ướt sương mưa để khỏi quệt lây bệnh.": "Add no more nitrogen, lower the water if the field is deeply flooded, and avoid walking in the field while it is wet with dew or rain so you do not spread the disease.",
+  "Xem mép và chóp lá sau trận mưa gió coi có vệt vàng chuyển trắng xám lượn sóng hay giọt dịch đục sáng sớm không.": "After a storm, check leaf edges and tips for yellow streaks turning wavy gray-white, or cloudy drops early in the morning.",
+  "Ngưng đạm, hạ bớt nước ngập cho gốc thoáng (riêng lúc trổ không rút khô kiệt) và dọn cỏ bờ": "Stop nitrogen, lower deep water so the base gets air (but do not drain completely at flowering) and clear weeds from the banks",
+  "Nếu vết loang da trăn leo quá nửa thân gần lá đòng, báo cán bộ BVTV xã xử lý chiều mát": "If the snakeskin-like blotches climb past half the stem toward the flag leaf, tell the commune plant-protection officer to treat in the cool afternoon",
+  "Gốc lúa thoáng, sạch không có đốm loang trên bẹ": "The rice base is airy and clean, no blotches on the sheaths",
+  "Cảnh báo Khô vằn khi tán lúa rậm, nóng ẩm": "Sheath blight warning: dense canopy in hot, humid weather",
+  "Lúa đã khép tán rậm gặp thời tiết nóng hầm 28–32 độ xen mưa làm gốc bẹ bị bí ẩm, nấm khô vằn rất dễ leo từ bẹ dưới lên cổ bông.": "The canopy has closed in muggy 28–32 degree weather with rain, keeping the sheaths damp; sheath blight easily climbs from lower sheaths to the panicle neck.",
+  "Ngưng phân đạm, hạ bớt mực nước sâu để thoáng gốc (trừ tuần lúa trổ vẫn giữ ẩm) và vạch gốc kiểm tra bẹ lá sát mặt nước.": "Stop nitrogen, lower deep water to air the base (except in flowering week, keep moist) and part the hills to check sheaths near the water surface.",
+  "Vạch gốc bụi lúa coi sát mặt nước có đốm loang lổ giống da con trăn hay hạch nấm nâu nhỏ bám trên bẹ không.": "Part the base of rice hills to look near the water for snakeskin-like blotches or small brown fungal balls on the sheaths.",
+  "Ngưng phân đạm muộn, giữ nước 3–5 phân và coi kỹ nhện gié hoặc bọ xít hôi": "Stop late nitrogen, keep 3–5 cm of water and look closely for panicle mites or rice bugs",
+  "Nhờ cán bộ BVTV xã hướng dẫn bảo vệ bông hai cữ lúc trổ lẹt xẹt và trổ đều vào chiều mát": "Ask the commune plant-protection officer how to protect the panicles twice, at early and full flowering, in the cool afternoon",
+  "Tuần trổ bông nắng ráo, vỏ hạt sáng sạch": "Sunny flowering week, grain husks bright and clean",
+  "Cảnh báo Lem lép hạt khi lúa trổ gặp mưa ẩm": "Discolored grain warning: flowering rice meets wet weather",
+  "Lúc lúa mở vỏ trấu phơi màu mà gặp mưa dông, ẩm cao kéo dài thì nấm và vi khuẩn dễ xâm nhập làm vỏ hạt lem đen hoặc lép vàng đứng bông.": "When rice opens its husks to flower and meets thunderstorms with long high humidity, fungi and bacteria easily enter, staining husks black or leaving empty yellow grains.",
+  "Không bón đạm trễ, giữ mực nước 3–5 phân ổn định và kiểm tra bẹ lá xem có nhện gié hay bọ xít chích hút không; hoãn phun khi đang mưa hoặc buổi sáng phơi màu.": "Do not apply late nitrogen, keep water steady at 3–5 cm and check the leaf sheaths for panicle mites or sucking rice bugs; delay spraying while it rains or in the morning during flowering.",
+  "Xem hạt mới trổ có chấm nâu đen hay vàng lép không và bóc bẹ lá đòng coi có vết thâm nâu của nhện gié không.": "Check whether new grains have dark brown spots or are empty and yellow, and peel the flag leaf sheath for brown panicle-mite marks.",
+  "Ngưng bón đạm, giữ nước 3–5 phân che gốc (không rút khô ruộng), gọi BVTV xã coi khi rầy cám tuổi 1–3 nở rộ": "Stop nitrogen, keep 3–5 cm of water over the base (do not dry the field), call the commune plant-protection officer when young planthoppers (instars 1–3) hatch en masse",
+  "Nếu chỉ còn dưới 10–14 ngày trước cắt mà rầy nhiều, ưu tiên thu hoạch chạy sớm thay vì phun thuốc": "If fewer than 10–14 days remain before harvest and planthoppers are many, harvest early instead of spraying",
+  "Vạch gốc thấy ít rầy và còn nhiều nhện, bọ xít thiên địch": "Parting the base shows few planthoppers and many spiders and predatory bugs",
+  "Theo dõi rầy nâu và phòng bệnh Vàng lùn – Lùn xoắn lá": "Watch brown planthoppers and prevent grassy stunt and ragged stunt",
+  "Thời tiết 25–30 độ ẩm cao kèm sạ gần vụ trước dưới 21 ngày hoặc xung quanh vừa cắt rất dễ kéo rầy nâu vào đẻ trứng truyền bệnh virus.": "Weather of 25–30 degrees with high humidity, sowing less than 21 days after the last season, or fields just harvested nearby easily draw brown planthoppers in to lay eggs and spread virus disease.",
+  "Vạch gốc sát mặt nước đếm rầy và thiên địch; tuyệt đối không phun thuốc sâu phổ rộng dưới 40 ngày sau sạ để giữ nhện và bọ xít bắt rầy.": "Part the base near the water to count planthoppers and natural enemies; never spray broad-spectrum insecticide in the first 40 days after sowing, to keep the spiders and bugs that eat planthoppers.",
+  "Vạch gốc 10–20 bụi nhiều chỗ xem có rầy nâu nhỏ bò nhảy dày đặc hay thấy lá vàng cam xoắn chóp không.": "Part 10–20 hills in several spots to see if many small brown planthoppers crawl and jump, or if leaves turn orange-yellow and twist at the tip.",
+  "Nếu lúa dưới 40 ngày: không phun thuốc sâu phổ rộng, theo dõi cây tự mọc lá mới và giữ ong ký sinh thiên địch": "If the rice is under 40 days: no broad-spectrum insecticide, let the plants grow new leaves and keep the parasitic wasps",
+  "Nếu lúa từ 40 ngày trở lên: ngưng đạm và nhờ BVTV xã hướng dẫn bảo vệ bộ 3 lá đòng vào chiều mát": "If the rice is 40 days or older: stop nitrogen and ask the commune plant-protection officer how to protect the top 3 leaves in the cool afternoon",
+  "Ít bướm, lá đòng còn xanh nguyên": "Few moths, flag leaves still fully green",
+  "Kiểm tra sâu cuốn lá nhỏ (tách trước và sau 40 ngày)": "Check the rice leaffolder (before and after 40 days)",
+  "Thời tiết mát ẩm 25–29 độ hấp dẫn bướm vàng nâu đẻ trứng; dưới 40 ngày lúa tự bù lá hoàn toàn, còn từ làm đòng trở đi phải giữ nguyên 3 lá trên cùng.": "Cool, humid 25–29 degree weather draws yellow-brown moths to lay eggs; under 40 days the rice fully regrows its leaves, but from panicle initiation the top 3 leaves must be kept whole.",
+  "Dưới 40 ngày tuyệt đối không phun thuốc trừ sâu phổ rộng; từ 40 ngày trở lên nếu thấy bướm rộ xong 5–7 ngày có sâu non cuốn lá đòng thì báo BVTV xã.": "Under 40 days never spray broad-spectrum insecticide; from 40 days, if 5–7 days after a moth flush larvae roll the flag leaves, tell the commune plant-protection officer.",
+  "Đi ruộng sáng sớm coi có bướm vàng nâu bay rập rờn không và xé ống lá non xem tuổi sâu.": "Walk the field early morning to see yellow-brown moths fluttering, and open young leaf rolls to check the larvae's age.",
+  "Thăm đồng sau mưa giông, bón phân cân đối, không bón dư đạm": "Walk the field after thunderstorms, use balanced fertilizer, no excess nitrogen",
+  "Thấy vệt ngắn như thấm nước giữa các gân lá thì báo cán bộ BVTV xã coi có đúng bệnh không, vì rất dễ nhầm với bạc lá": "If you see short water-soaked streaks between the leaf veins, tell the commune plant-protection officer to confirm the disease, as it is easily mistaken for leaf blight",
+  "Trời ráo, lá sạch không có vệt sọc": "Dry weather, clean leaves without streaks",
+  "Cảnh báo thời tiết dễ phát bệnh Đốm sọc vi khuẩn": "Weather warning: bacterial leaf streak is likely",
+  "Trời nóng ẩm, có mưa giông mấy ngày liền là lúc vi khuẩn đốm sọc dễ phát trên lá lúa đang làm đòng, trổ bông.": "Hot, humid weather with thunderstorms several days in a row is when bacterial leaf streak easily appears on rice at panicle initiation and flowering.",
+  "Không bón dư đạm, thăm đồng sau mỗi trận mưa giông; thấy vệt bệnh thì báo cán bộ BVTV xã phân biệt với bạc lá, không tự mua thuốc.": "No excess nitrogen, walk the field after each thunderstorm; if you see lesions, tell the commune plant-protection officer to tell it apart from leaf blight; do not buy pesticides yourself.",
+  "Soi lá dưới nắng coi có vệt ngắn trong như thấm nước nằm giữa các gân lá không (bạc lá thì cháy từ mép lá vào).": "Hold leaves against the sun to look for short clear water-soaked streaks between the veins (leaf blight burns in from the leaf edge).",
+  "Thăm đồng từ làm đòng tới trổ, vạch coi kỹ bẹ lá ôm bông non": "Walk the field from panicle initiation to flowering, part the hills to check the sheath around the young panicle",
+  "Thấy vết thối bầu dục giữa xám, viền nâu đỏ trên bẹ thì báo cán bộ BVTV xã kiểm tra ruộng trước khi làm gì thêm": "If you see oval rot lesions with gray centers and red-brown edges on the sheath, tell the commune plant-protection officer to inspect the field before doing anything else",
+  "Bẹ lá sạch, không có vết thối": "Clean leaf sheaths, no rot",
+  "Cảnh báo thời tiết dễ phát bệnh Thối bẹ": "Weather warning: sheath rot is likely",
+  "Trời nóng 28–32 độ, ẩm cao mấy ngày liền lúc lúa làm đòng tới trổ thì nấm thối bẹ dễ phát, nhất là ruộng sạ dày.": "Hot 28–32 degrees and high humidity for several days from panicle initiation to flowering easily bring sheath rot, especially in densely sown fields.",
+  "Thăm đồng coi kỹ bẹ lá ôm bông non; thấy bệnh thì báo cán bộ BVTV xã. Vụ sau sạ thưa hơn để ruộng thoáng.": "Walk the field and check the sheath around the young panicle; if diseased, tell the commune plant-protection officer. Sow thinner next season for an airy field.",
+  "Vạch bụi lúa coi bẹ lá trên cùng (bẹ ôm bông) có vết thối bầu dục hay không đều, giữa xám tới nâu nhạt, viền nâu đỏ không.": "Part the hills to check the top sheath (around the panicle) for oval or irregular rot lesions, gray to light brown centers, red-brown edges.",
+  "Bón phân cân đối, không bón dư đạm cuối vụ, giữ mực nước ruộng ổn định": "Use balanced fertilizer, no excess nitrogen late in the season, keep the field water level steady",
+  "Bệnh mới chớm (vệt vàng cam dọc gân từ chóp lá) thì báo cán bộ BVTV xã trước và sau trổ để được hướng dẫn": "When the disease first appears (orange-yellow streaks along the veins from the leaf tip), tell the commune plant-protection officer before and after flowering for guidance",
+  "Lá còn xanh đều, chóp lá không vàng cháy": "Leaves are evenly green, tips not yellow or burnt",
+  "Cảnh báo thời tiết dễ phát bệnh Vàng lá chín sớm": "Weather warning: yellow leaf is likely",
+  "Mưa nhiều, sương mù, ẩm rất cao mấy ngày liền làm nấm vàng lá chín sớm phát mạnh, lá cháy từ chóp, lúa trổ không thoát, hạt lép lửng.": "Much rain, fog and very high humidity several days in a row make yellow leaf spread strongly: leaves burn from the tip, panicles do not fully emerge, grains stay empty.",
+  "Không bón dư đạm cuối vụ, giữ nước ổn định; thấy bệnh chớm thì báo cán bộ BVTV xã. Còn dưới 10–14 ngày nữa cắt thì không phun gì nữa.": "No excess nitrogen late in the season, keep water steady; if the disease starts, tell the commune plant-protection officer. With fewer than 10–14 days to harvest, spray nothing more.",
+  "Coi lá có vệt vàng cam tới vàng chanh chạy dọc gân, từ chóp lá kéo xuống không.": "Check leaves for orange-yellow to lemon-yellow streaks along the veins, running down from the tip.",
+  "Bón phân cân đối, chú ý đủ lân và kali; giữ nước ruộng, đừng để ruộng khô hạn (nhất là đất nghèo, đất phèn)": "Use balanced fertilizer with enough phosphorus and potassium; keep water in the field, do not let it dry out (especially poor or acid sulfate soil)",
+  "Thấy đốm nâu tròn hay bầu dục, viền nâu đỏ trên lá hoặc hạt thì báo cán bộ BVTV xã coi giống và tình trạng ruộng": "If you see round or oval brown spots with red-brown edges on leaves or grains, tell the commune plant-protection officer to check the variety and field",
+  "Lá sạch, không có đốm nâu": "Clean leaves, no brown spots",
+  "Cảnh báo thời tiết dễ phát bệnh Đốm nâu": "Weather warning: brown spot is likely",
+  "Trời nóng ẩm nhiều ngày liền dễ phát bệnh đốm nâu, nặng nhất ở ruộng đất nghèo, đất phèn, thiếu phân hay để khô hạn.": "Hot, humid weather for many days easily brings brown spot, worst on poor, acid sulfate, underfertilized or dry fields.",
+  "Bón đủ lân và kali, giữ nước ruộng không để khô hạn; thấy bệnh thì báo cán bộ BVTV xã.": "Apply enough phosphorus and potassium, keep water in the field; if diseased, tell the commune plant-protection officer.",
+  "Coi lá và vỏ hạt có đốm nâu tròn nhỏ hay bầu dục, giữa nâu nhạt hay xám, viền nâu đỏ không.": "Check leaves and husks for small round or oval brown spots with light brown or gray centers and red-brown edges.",
+  "Thăm đồng lúc lúa trổ tới chín, coi bông có hạt biến thành cục tròn như nhung không": "Walk the field from flowering to ripening, check the panicles for grains turned into velvety balls",
+  "Thấy hạt thành khối màu cam, vàng xanh hay xanh đen thì báo cán bộ BVTV xã để được hướng dẫn": "If grains become orange, yellow-green or dark green masses, tell the commune plant-protection officer for guidance",
+  "Bông sạch, hạt bình thường": "Clean panicles, normal grains",
+  "Theo dõi bệnh Lem than (hoa cúc) lúc lúa trổ": "Watch false smut at flowering",
+  "Trời ấm 25–30 độ, ẩm rất cao mấy ngày liền lúc lúa trổ thì nấm lem than dễ biến một số hạt thành cục bào tử.": "Warm 25–30 degrees and very high humidity for several days at flowering easily turn some grains into false smut spore balls.",
+  "Thăm đồng xem bông; thấy bệnh thì báo cán bộ BVTV xã, chỉ dùng biện pháp được khuyến cáo hiện hành.": "Walk the field and check the panicles; if diseased, tell the commune plant-protection officer; only use currently recommended methods.",
+  "Coi trên bông có hạt to tròn, mặt như nhung, màu cam rồi vàng xanh hay xanh đen không.": "Look on the panicles for big round velvety grains, orange then yellow-green or dark green.",
+  "Thăm đồng vạch gốc coi rầy nâu; nhổ bỏ sớm cây lùn, lá vàng cam xòe ngang": "Walk the field, part the base to look for brown planthoppers; pull out early any stunted plants with spread-out orange-yellow leaves",
+  "Báo cán bộ BVTV xã: bệnh do vi-rút không có thuốc trị, trừ rầy phải theo hướng dẫn của họ": "Tell the commune plant-protection officer: virus disease has no cure, control planthoppers only as they advise",
+  "Ruộng đều cây, không thấy rầy hay cây lùn vàng": "Even plants, no planthoppers or stunted yellow plants",
+  "Theo dõi rầy nâu và bệnh Vàng lùn": "Watch brown planthoppers and grassy stunt",
+  "Trời 25–30 độ, ẩm cao nhiều ngày lúc lúa còn mạ, đẻ nhánh là lúc rầy nâu dễ bùng và truyền vi-rút vàng lùn.": "25–30 degrees with high humidity for many days at seedling and tillering is when brown planthoppers surge and spread grassy stunt virus.",
+  "Vạch gốc coi rầy, nhổ bỏ cây bệnh sớm; không có thuốc trị vi-rút, trừ rầy theo hướng dẫn cán bộ BVTV xã. Vụ sau sạ tập trung, dọn gốc rạ, để ruộng nghỉ giữa hai vụ.": "Part the base to look for planthoppers, pull out diseased plants early; there is no cure for the virus, control planthoppers as the commune plant-protection officer advises. Next season sow together, clear stubble, rest the field between seasons.",
+  "Coi cây lùn, ít chồi, lá vàng từ chóp và mép lá lan vào, xòe ngang; vạch gốc đếm rầy nâu.": "Look for stunted plants with few tillers, leaves yellowing from the tip and edges inward and spread flat; part the base to count brown planthoppers.",
+  "Ngưng ngay phân đạm Urê, tháo xả bỏ nước cũ ứ đọng độc chất rồi thay nước ngọt mới (< 1 phần ngàn)": "Stop urea at once, drain the stale toxic water and replace with fresh water (< 1 per mille)",
+  "Hỏi cán bộ khuyến nông xã cách rải vôi hoặc lân kích ra rễ trắng mới trước khi bón phân lại": "Ask the commune extension officer how to apply lime or phosphate to grow new white roots before fertilizing again",
+  "Nhổ bụi thấy đa số rễ trắng mập sáng": "Pulled hills show mostly plump, bright white roots",
+  "Kiểm tra thối rễ đen hoặc xì phèn — CẤM rải thêm Urê": "Check for black root rot or acid leaking — NO more urea",
+  "Nếu ruộng vừa cày vùi rơm tươi ngập nước (nghỉ dưới 14 ngày) hoặc đất phèn chua dưới 4,5 làm rễ đen thối không ăn phân nổi, rải thêm đạm sẽ làm lúa chết càng nhanh.": "If straw was just plowed in fresh under water (rested less than 14 days) or acid soil below pH 4.5 has blackened and rotted the roots so they cannot take up fertilizer, more nitrogen kills the rice faster.",
+  "Thấy lá vàng chựng cây phải nhổ bụi soi rễ trước; nếu rễ đen hôi hoặc đỏ phèn thì ngưng tuyệt đối phân đạm, tháo thay nước ngọt mới (không phơi nứt đất phèn nặng).": "If leaves yellow and plants stall, pull hills and check roots first; if roots are black and smelly or red with acid, stop nitrogen completely, drain and replace with fresh water (do not dry strongly acid soil until it cracks).",
+  "Nhổ 3–5 bụi lúa rửa nhẹ bùn coi rễ trắng hay đen thối mùi hôi; ngó mặt nước có váng phèn đỏ không.": "Pull 3–5 hills, wash off the mud and check whether roots are white or black, rotten and smelly; look for a red acid film on the water.",
+  "Hạt còn ngậm sữa: giữ mặt ruộng ẩm, không để khô nứt trắng (đất phèn dễ xì phèn, gạo bạc bụng); chưa tháo cạn": "Grains still in the milk stage: keep the field surface moist, do not let it crack white (acid soil leaks acidity, rice turns chalky); do not drain yet",
+  "Thăm đồng vạch gốc coi rầy, đi quanh bờ coi vết chuột cắn bông; thấy nặng thì báo cán bộ BVTV xã": "Walk the field, part the base for planthoppers, walk the banks for rat damage on panicles; if severe, tell the commune plant-protection officer",
+  "Ruộng còn ẩm đều, không thấy rầy hay chuột": "The field is evenly moist, no planthoppers or rats",
+  "Giữ ẩm ruộng lúc hạt ngậm sữa, chưa vội rút nước": "Keep the field moist at the milk stage, do not drain yet",
+  "Hạt đang ngậm sữa cần ẩm để vô gạo; rút cạn quá sớm (còn hơn 18 ngày mới cắt) làm hạt lép lửng, gạo bạc bụng, đất phèn dễ xì phèn.": "Grains in the milk stage need moisture to fill; draining too early (more than 18 days before harvest) leaves grains empty and chalky, and acid soil leaks acidity.",
+  "Giữ mặt ruộng ẩm tới khi còn khoảng 15 ngày nữa cắt mới tháo cạn; nước kênh mặn từ 3 phần ngàn trở lên thì đóng cống, giữ ẩm tự nhiên.": "Keep the field moist until about 15 days before harvest, then drain; if canal water is 3 per mille or saltier, close the sluice and keep natural moisture.",
+  "Bóp hạt ở giữa bông coi còn sữa trắng đục không; ngó mặt ruộng có nứt chân chim không; coi vết chuột cắn phá quanh bờ.": "Squeeze grains in the middle of the panicle to see if they still have milky sap; look for fine cracks in the field; check the banks for rat damage.",
+  "Tháo kiệt nước trước ngày gặt 7–15 ngày để cứng đất, máy gặt vào không bị lầy và giảm gãy rụng": "Drain the field completely 7–15 days before harvest so the soil firms up, the harvester does not sink, and fewer grains break off",
+  "Chốt cắt khi bông chín vàng 85–90% (hoặc cắt chạy ở mức 80–85% nếu sắp có bão dông lớn)": "Harvest when panicles are 85–90% golden (or harvest early at 80–85% if a big storm is coming)",
+  "Mưa nhiều đọng nước sát ngày cắt: khơi rãnh tháo cạn liền, có đê bao thì bơm tiêu, kẻo lúa ngã ngập mọc mộng trên bông": "Heavy rain pooling near harvest day: open drains at once, pump out if there is a dike, before lodged rice sprouts on the panicle",
+  "Hạt mới ngậm sữa, còn sớm chưa cần tháo cạn": "Grains just entering the milk stage, too early to drain",
+  "Rút nước trước gặt và chốt độ chín thu hoạch": "Drain before harvest and fix the harvest ripeness",
+  "Tháo kiệt nước mặt ruộng 7–15 ngày trước khi gặt giúp nền đất khô ráo cho máy cắt chạy êm, giữ hạt chắc và đỡ đổ ngã.": "Draining the field 7–15 days before harvest gives firm dry ground for the harvester, keeps grains full and reduces lodging.",
+  "Kiểm tra bông đạt độ chín vàng 85–90% thì gặt ngay, tuyệt đối ngưng mọi thuốc bảo vệ thực vật ít nhất 10–14 ngày trước cắt.": "Harvest as soon as panicles are 85–90% golden; stop all pesticides at least 10–14 days before harvest.",
+  "Bóp hạt ở 1/3 dưới của gié bông xem đã chắc cứng chưa và thử mặt đất quanh ruộng đủ ráo chưa. Đi quanh bờ coi có vết chuột cắn phá bông hay lúa ngã từng chòm không.": "Squeeze grains in the lower third of the panicle branches to see if they are firm, and check the field soil is dry enough. Walk the banks for rat damage or patches of lodged rice.",
+  "Thu gom cuộn rơm khỏi đồng hoặc ủ mục bằng nấm đối kháng nơi khô ráo, không đốt rơm ngoài đồng": "Collect the straw rolls from the field or compost them with beneficial fungi in a dry place; do not burn straw in the field",
+  "Để rơm lại ruộng thì phun nấm đối kháng Trichoderma lên rơm ẩm, xới trộn rồi tháo cạn cho mặt ruộng ráo 5–7 ngày mới lấy nước vô sạ": "If you leave straw in the field, spray Trichoderma on the moist straw, mix it in, then drain the field dry for 5–7 days before letting water in to sow",
+  "Sát ngày sạ không kịp ủ: kéo gom rơm lên bờ ủ đống, đừng vùi rơm tươi dưới nước rồi sạ liền": "Too close to sowing to compost: rake the straw onto the bank in a pile; do not bury fresh straw under water and sow right away",
+  "Nếu giữ lúa lại gặp trời mưa ẩm thì đưa đi sấy trong 24 giờ về ẩm độ từ 14% trở xuống (giống <= 13,5%); tuyệt đối không cột bao kín lúa tươi ướt quá 24 giờ": "If you keep the rice in wet weather, dry it within 24 hours to 14% moisture or less (seed ≤ 13.5%); never tie wet fresh rice in closed bags for more than 24 hours",
+  "Trời nắng ráo tự phơi: trải mỏng trên bạt, đảo đều mỗi 2–3 giờ, tránh nắng gắt giữa trưa; cắn hạt giòn mới đóng bao kê cao": "Sunny, drying it yourself: spread thin on a tarp, turn every 2–3 hours, avoid harsh noon sun; bag it only when grains crack crisp when bitten, and store off the ground",
+  "Đã bán lúa tươi tại bờ và thu gom sạch rơm": "Already sold the fresh rice at the field and cleared the straw",
+  "Xử lý rơm rạ không đốt và sấy lúa kịp trong 24 giờ": "Handle straw without burning and dry the rice within 24 hours",
+  "Đốt rơm làm mất dinh dưỡng đất và gây khói bụi; còn ủ lúa ướt quá 24 giờ sẽ làm hạt nóng lên men, vàng gạo mất giá.": "Burning straw loses soil nutrients and makes smoke; keeping wet rice piled more than 24 hours makes the grain heat up and ferment, yellowing the rice and lowering its price.",
+  "Cuộn rơm ra khỏi ruộng hoặc ủ khô với chế phẩm phân hủy; tránh cày vùi rơm tươi ngập nước nếu sắp sạ lại sớm. Lúa tươi ướt không cột bao kín quá 24 giờ.": "Roll the straw out of the field or compost it dry with a decomposer; avoid plowing fresh straw in under water if you will sow again soon. Never tie wet fresh rice in closed bags for more than 24 hours.",
+  "Sờ đống lúa mới cắt xem có nóng ấm hay chưa và coi đồng đã gọn rơm trước khi cày ải chưa.": "Touch the pile of fresh-cut rice to see if it is getting warm, and check the field is cleared of straw before plowing.",
+  "Cho đất nghỉ đủ tối thiểu 14 ngày sau Đông Xuân (2–3 tuần lịch tỉnh) và cân nhắc đổi 1 vụ đậu xanh hoặc bắp nếu vùng đất khô ráo": "Rest the soil at least 14 days after Winter–Spring (2–3 weeks per the provincial calendar) and consider one season of mung bean or corn if the land is dry",
+  "Giữ hướng làm lúa hoặc bỏ trống xả lũ rửa phèn nếu ruộng thấp hay ngập theo hàng xóm": "Keep growing rice, or leave the field empty for flood flushing to wash out acidity, if the field is low or floods with the neighbors",
+  "Ruộng vùng lũ sâu đã có chu kỳ xả lũ tự nhiên": "Field in a deep-flood area that already has a natural flood flushing cycle",
+  "Nhắc nghỉ đất và đổi cây sau nhiều vụ lúa liên tiếp": "Reminder to rest the soil and change crops after many rice seasons in a row",
+  "Ruộng đã làm lúa liên tục từ 3 vụ trở lên (nhất là >= 9 vụ) dễ tích tụ sâu rầy và chai đất; đổi sang 1 vụ cây màu hoặc cho đất nghỉ giúp cắt vòng bệnh.": "Fields with 3 or more rice seasons in a row (especially ≥ 9) build up planthoppers and the soil hardens; switching to one upland crop season or resting the soil breaks the disease cycle.",
+  "Bắt buộc giữ đất nghỉ đủ ít nhất 14 ngày sau vụ Đông Xuân; chỉ chuyển trồng đậu xanh hoặc bắp nếu ruộng cao ráo và hàng xóm cùng rút nước.": "The soil must rest at least 14 days after Winter–Spring; only switch to mung bean or corn if the field is high and dry and the neighbors also drain.",
+  "Ngó xem ruộng xung quanh có còn giữ nước làm lúa hay cùng rút cạn đất mùa khô không.": "Look whether surrounding fields still hold water for rice or are also drained for the dry season.",
+  "Gắn nhãn 'kiểm theo cánh đồng' và tự ra ruộng ngó ống đo nước, bảng so màu lá, bút đo mặn trước khi làm": "Mark it 'checked at field-cluster level' and go to the field yourself to check the water tube, leaf color chart and salinity pen before acting",
+  "Trời quang và số liệu đo đúng riêng thửa nhà mình": "Clear sky and data measured for your own plot",
+  "Lưu ý độ chắc chắn thấp — cần ngó thực tế tại ruộng": "Note the low confidence — check the field in person",
+  "Trời nhiều mây lâu ngày, lúa đã che kín mặt nước, dữ liệu thời tiết về chậm hoặc thửa ruộng nhỏ phải đọc gộp chung cả cụm cánh đồng 120 mét quanh ruộng.": "Long cloudy spells, rice canopy covering the water, late weather data, or a small plot that must be read together with the whole 120-meter field cluster around it.",
+  "Khoan bơm nước hay rải phân theo máy ngay; ưu tiên những gì bà con tận mắt thấy tại ruộng nhà mình và coi kỹ bản tin nếu dự báo vừa đổi chiều.": "Do not pump water or spread fertilizer just because the app says so; trust what you see in your own field and read the bulletin carefully if the forecast just changed.",
+  "Ra thăm trực tiếp mực nước ống đo, màu lá thực tế và độ mặn miệng cống ngay tại ruộng.": "Go and check the water tube level, the real leaf color and the salinity at the sluice mouth in your field.",
+  "Từ 1,0 phần ngàn trở lên: cấm mở cống lấy nước kênh tưới đậu; từ 1,5 phần ngàn trở lên: cấm xuống giống nếu không có ao ngọt riêng": "From 1.0 per mille: do not open the sluice to irrigate beans with canal water; from 1.5 per mille: do not plant unless you have your own fresh water pond",
+  "Dùng nguồn nước ngọt từ ao trữ riêng của vườn (nếu có và đã đo an toàn)": "Use fresh water from your farm's own storage pond (if you have one and it measures safe)",
+  "Nước kênh hoàn toàn ngọt dưới 0,5 phần ngàn": "Canal water is fully fresh, below 0.5 per mille",
+  "Cảnh báo mặn và chặn xuống giống đậu xanh": "Salinity warning and stop on planting mung bean",
+  "Cây đậu xanh rất mẫn cảm với muối; nước kênh từ 1,0 phần ngàn trở lên làm cháy rễ, rụng bông và từ 1,5 phần ngàn sẽ chết cây non.": "Mung bean is very sensitive to salt; canal water from 1.0 per mille burns roots and drops flowers, and from 1.5 per mille kills young plants.",
+  "Nước kênh ngoài sông mặn từ 1,0 phần ngàn trở lên là cấm mở cống tưới đậu; từ 1,5 phần ngàn trở lên thì tuyệt đối không xuống giống hay lấy nước kênh nếu vườn không có ao trữ ngọt riêng.": "With canal water at 1.0 per mille or more, do not open the sluice to irrigate beans; at 1.5 per mille or more, never plant or take canal water unless the farm has its own fresh water pond.",
+  "Bấm bút đo mặn nước kênh trước khi mở máy bơm và kiểm tra lượng nước ngọt còn lại trong ao trữ vườn.": "Measure canal salinity with a pen before starting the pump and check how much fresh water is left in the farm pond.",
+  "Tháo nước ngọt dưới 0,8 phần ngàn vào rãnh cho thấm ẩm gốc (nếu lỡ ở mức 0,5–0,99 phần ngàn thì tưới thưa, không tưới dồn)": "Let fresh water below 0.8 per mille into the furrows to moisten the base (if it is 0.5–0.99 per mille, irrigate sparingly, not all at once)",
+  "Đất trên liếp còn ẩm và lá đậu đứng xanh tươi": "The soil on the beds is still moist and the bean leaves stand fresh and green",
+  "Tưới rãnh cứu hạn cho đậu xanh giữ bông, giữ trái": "Furrow irrigation to save mung bean flowers and pods from drought",
+  "Đất màu đang thiếu nước rõ đúng lúc đậu ra hoa tạo trái nên dễ héo lá trưa nắng và rụng bông.": "The upland soil is clearly short of water right when the beans flower and set pods, so leaves wilt at noon and flowers drop.",
+  "Kiểm tra nước kênh còn ngọt dưới 0,8 phần ngàn (hoặc dưới 1 phần ngàn nhưng không tưới dồn nhiều lần) thì tháo tưới thấm vào rãnh vừa đủ ẩm.": "Check that canal water is fresh below 0.8 per mille (or below 1 per mille without heavy repeated irrigation), then let just enough water seep into the furrows.",
+  "Ra liếp lúc trưa coi lá non có cụp héo không và bới đất sâu một lóng tay thử xem đất còn nắm thành cục được không.": "Go to the beds at noon to see if young leaves droop, and dig a finger-joint deep to see if the soil still holds together in a ball.",
+  "Tưới thấm nhẹ rãnh vào sáng sớm hoặc chiều mát để giữ mát rễ, tránh tưới xối lên hoa lúc giữa trưa": "Water the furrows lightly early morning or late afternoon to keep roots cool; never pour water on the flowers at noon",
+  "Thời tiết dịu mát, hoa đậu bình thường": "Mild, cool weather, bean flowers normal",
+  "Cảnh báo sốc nhiệt rụng hoa đậu xanh": "Heat shock warning: mung bean flowers dropping",
+  "Trời nắng nóng từ 35 độ trở lên kéo dài đúng lúc đậu đang trổ bông dễ làm khô phấn và rụng hoa hàng loạt.": "Long heat of 35 degrees or more right when the beans are flowering dries the pollen and drops flowers en masse.",
+  "Giữ ẩm rãnh nhẹ vào sáng sớm hoặc chiều mát khi nước còn ngọt; tuyệt đối không tưới phun xối thẳng lên bông giữa trưa nắng gắt.": "Keep the furrows lightly moist early morning or late afternoon while water is fresh; never spray water straight onto the flowers in harsh noon sun.",
+  "Quan sát hoa rụng dưới rãnh vào sáng sớm và sờ mặt đất gốc đậu.": "Look for fallen flowers in the furrows early morning and feel the soil at the base of the beans.",
+  "Mặn trên 2 phần ngàn (không ao ngọt riêng) hoặc quanh đồng ngập trên 70% thì hoãn xuống giống; từ 1,5 phần ngàn cấm mở cống": "Salinity above 2 per mille (no own fresh pond) or more than 70% of nearby fields flooded: delay planting; from 1.5 per mille do not open the sluice",
+  "Nếu bắp đang trổ cờ gặp nắng nóng gắt mà nước còn dưới 1 phần ngàn (tối đa dưới 1,5 phần ngàn tưới thưa), tưới rãnh chiều mát": "If tasseling corn meets harsh heat and water is below 1 per mille (at most below 1.5 per mille, irrigating sparingly), water the furrows in the late afternoon",
+  "Nước ngọt, đất ráo và không nắng gắt": "Fresh water, dry soil and no harsh sun",
+  "Chặn mặn, chống úng và bảo vệ bắp trổ cờ gặp nắng gắt": "Block salt, prevent waterlogging and protect tasseling corn in harsh sun",
+  "Bắp chịu mặn kém hơn lúa và rất dễ thối rễ nếu ruộng quanh còn ngập nhiều; khi trổ cờ gặp nắng từ 35 độ phấn bắp dễ bị chết gây sún bắp thưa hạt.": "Corn tolerates salt less than rice and its roots rot easily if nearby fields are still flooded; when tasseling in sun of 35 degrees or more, corn pollen dies easily and ears fill poorly.",
+  "Nước kênh mặn trên 2 phần ngàn (không ao ngọt riêng) thì không xuống giống bắp; từ 1,5 phần ngàn cấm mở cống; đang trổ cờ gặp nóng thì tưới ẩm rãnh chiều mát nếu nước còn ngọt.": "With canal salinity above 2 per mille (no own fresh pond), do not plant corn; from 1.5 per mille do not open the sluice; if tasseling in heat, water the furrows in the late afternoon while water is fresh.",
+  "Kiểm tra độ mặn miệng cống, ngó ruộng hàng xóm xung quanh và coi cờ bắp phơi phấn buổi sáng.": "Check salinity at the sluice mouth, look at the neighbors' fields and watch the corn tassels shedding pollen in the morning.",
+  "Khi cây con hoặc trổ cờ bị hụt ẩm và nước dưới 1 phần ngàn (tối đa dưới 1,5 phần ngàn tưới thưa): tưới rãnh giữ ẩm": "When seedlings or tasseling corn lack moisture and water is below 1 per mille (at most below 1.5 per mille, irrigating sparingly): water the furrows",
+  "Khi bắp đã chắc hạt gần thu hoạch (10–15 ngày cuối): ngưng tưới hoàn toàn để trái khô nhanh, không mốc đầu trái": "When the kernels are firm near harvest (last 10–15 days): stop irrigating completely so the ears dry fast and do not mold at the tip",
+  "Đất còn đủ ẩm hoặc vừa có mưa": "The soil still has enough moisture or it just rained",
+  "Tưới rãnh giữ ẩm cho bắp — Ngưng tưới 10–15 ngày trước thu": "Furrow irrigation for corn — stop 10–15 days before harvest",
+  "Bắp giai đoạn trổ cờ cần nhiều nước nhất để thụ phấn và vào hạt, nhưng 10–15 ngày cuối phải ngưng tưới cho hạt mau khô chắc.": "Tasseling corn needs the most water to pollinate and fill kernels, but in the last 10–15 days irrigation must stop so kernels dry and firm up.",
+  "Chỉ tưới rãnh khi nước kênh dưới 1 phần ngàn (hoặc dưới 1,5 phần ngàn tưới thưa); tới lúc bắp chắc hạt cuối vụ thì ngưng tưới hẳn.": "Only water the furrows when canal water is below 1 per mille (or below 1.5 per mille, sparingly); once kernels are firm at the end of the season, stop irrigating.",
+  "Xem lá bắp có cuốn ống buổi trưa không; cuối vụ bấm móng tay vô hạt thấy chắc cứng là ngưng nước.": "Check whether corn leaves roll up at noon; late in the season, press a fingernail into a kernel: if it is firm, stop the water.",
+  "Nếu hay ngập hoặc hơn 70% ruộng quanh còn giữ nước: khóa hướng đổi cây màu, giữ lúa hoặc để nghỉ": "If the field floods often or more than 70% of nearby fields still hold water: lock out upland crops, keep rice or rest the field",
+  "Nếu 30–70% ruộng quanh còn nước: chỉ trồng đậu/bắp khi lên liếp cao 20–30 phân và đào rãnh sâu quanh bờ": "If 30–70% of nearby fields still hold water: only grow beans/corn on beds raised 20–30 cm with deep drains around the bank",
+  "Nếu dưới 30% ruộng quanh còn nước và ruộng cao ráo: chuẩn bị giống đậu/bắp trước gặt 21 ngày": "If under 30% of nearby fields hold water and the field is high and dry: prepare bean/corn seed 21 days before harvest",
+  "Kiểm tra điều kiện thủy văn trước khi đổi sang đậu xanh hoặc bắp": "Check the water conditions before switching to mung bean or corn",
+  "Đậu xanh và bắp rất sợ úng rễ; nếu các thửa xung quanh còn giữ nước làm lúa thì nước sẽ thấm ngang qua bờ làm thối rễ cây màu.": "Mung bean and corn hate waterlogged roots; if nearby plots still hold water for rice, it seeps sideways through the bank and rots the upland crop's roots.",
+  "Chỉ chuyển đổi sang trồng màu khi ít ruộng kế bên còn giữ nước, hoặc phải đắp bờ bao kín và lên liếp cao có rãnh thoát sâu.": "Only switch to upland crops when few neighboring fields still hold water, or build a tight bank and high raised beds with deep drains.",
+  "Nhìn một vòng quanh ruộng xem hàng xóm đã rút nước hết chưa và thử độ cao bờ bao nhà mình.": "Look around the field to see whether the neighbors have drained, and check the height of your bank.",
+  "Làm lúa nối vụ: giữ nghỉ đất 21–30 ngày và dọn sạch lúa chét để né rầy nâu (tối thiểu 14 ngày sau Đông Xuân)": "Rice after rice: rest the soil 21–30 days and clear the ratoon rice to avoid brown planthoppers (at least 14 days after Winter–Spring)",
+  "Đổi sang đậu xanh/bắp: tháo ráo và để đất nghỉ đủ 7–10 ngày cho khô đất trước khi lên liếp trỉa hạt": "Switch to mung bean/corn: drain and rest the soil 7–10 days to dry before building beds and sowing",
+  "Vụ lúa sau khi trồng đậu xanh: chủ động giảm khoảng 20–30% phân đạm đợt đầu để tránh lúa tốt lốp dễ đạo ôn": "Rice after mung bean: cut first-round nitrogen by about 20–30% so the rice does not grow too lush and get blast",
+  "Giữ số ngày nghỉ đất giữa hai vụ & chỉnh đạm sau vụ đậu xanh": "Keep rest days between seasons & adjust nitrogen after mung bean",
+  "Sạ lúa nối đuôi quá sát sẽ nối cầu rầy nâu và gây ngộ độc rơm rạ; đất mới cắt lúa còn sũng nước cũng dễ làm thối hạt đậu/bắp; còn đất sau trồng đậu đã có sẵn đạm tự nhiên.": "Sowing rice too soon after the last season bridges brown planthoppers and causes straw toxicity; soil just harvested is still soggy and rots bean/corn seed; and soil after beans already has natural nitrogen.",
+  "Tùy hướng đổi cây giữa các vụ mà cho ruộng nghỉ đúng số ngày trước khi cày trỉa, và bớt phân đạm đợt 1 nếu vụ trước mới trồng đậu xanh.": "Depending on the crop change between seasons, rest the field the right number of days before plowing and sowing, and cut first-round nitrogen if the last season was mung bean.",
+  "Xem đất sau cày đã ráo tơi chưa; sau đậu xanh thì kiểm màu lá lúa đầu vụ bằng bảng so màu trước khi rải đạm.": "Check the soil after plowing is dry and crumbly; after mung bean, check the young rice's leaf color with the chart before spreading nitrogen.",
+  "Khi vệ tinh đo độ khát cây màu bị mây che hoặc quá hạn 16 ngày: lùi về xem nắng mưa vùng và ra thăm lá héo": "When the satellite's crop thirst reading is clouded over or older than 16 days: fall back to regional sun and rain and check for wilting leaves",
+  "Nếu sắp có mưa lớn: hoãn tưới và mở ngay rãnh thoát nước quanh liếp chống úng": "If heavy rain is coming: delay irrigation and open the drains around the beds at once",
+  "Nếu vừa khát vừa mặn vượt ngưỡng cây màu: luật mặn thắng, tuyệt đối không mở cống lấy nước kênh": "If the crop is both thirsty and salinity is above the upland crop's limit: the salt rule wins, never open the sluice for canal water",
+  "Xử lý xung đột mặn–hạn, mưa lớn và mây che trên cây màu": "Resolve salt–drought, heavy rain and cloud conflicts on upland crops",
+  "Ảnh đo độ khát của cây màu dễ bị mây che hoặc lọt bờ mương vì ô đo rộng tới 70 mét; còn khi trời sắp mưa lớn hay nước kênh đã mặn thì tuyệt đối không tưới liều.": "The crop thirst image is easily clouded over or picks up ditch banks because each pixel is 70 meters wide; and when heavy rain is coming or the canal is salty, never irrigate blindly.",
+  "Ra liếp kiểm tra lá đậu/bắp lúc trưa nắng và bới đất xem độ ẩm; nếu kênh đang mặn hoặc sắp mưa lớn thì khóa cống và khơi rãnh thoát ngay.": "Go to the beds to check bean/corn leaves at noon and dig to feel the moisture; if the canal is salty or heavy rain is coming, lock the sluice and open the drains at once.",
+  "Bới đất trên liếp sâu một lóng tay kiểm tra ẩm độ thật và thử mặn nước kênh trước mọi lần mở nước.": "Dig a finger-joint deep into the bed to check the real moisture and test canal salinity before every time you let water in.",
+  "chưa xét độ mặn: app chưa có dự báo mặn của vùng": "salinity not checked: the app has no salinity forecast for the area yet",
+  "Độ tin cậy": "Confidence",
+  "App tin chắc tới đâu về điều mình nói. Ảnh bị mây hay dự báo còn xa thì app ghi \"vừa\" hoặc \"thấp\".": "How sure the app is about what it says. With cloudy images or a forecast far ahead, the app says \"medium\" or \"low\".",
+  "Thu tiền sớm, dưa cho quả chỉ sau hơn một tháng (35 ngày).": "Early income: cucumbers bear fruit after just over a month (35 days).",
+  "Cắt đứt hoàn toàn nguồn thức ăn của rầy nâu lúa.": "Completely cuts off the food of rice brown planthoppers.",
+  "Đất được cày ải lên liếp cao, phá vỡ tầng đế cày, giải tỏa ngộ độc hữu cơ sau vụ lúa.": "The soil is plowed, dried and raised into beds, breaking the plow pan and relieving organic toxicity after the rice season.",
+  "Ruộng úng thì dưa dễ chết rũ (ngập rễ quá 24h).": "If the field waterlogs, cucumbers wilt easily (roots flooded over 24h).",
+  "Cần nước ngọt chủ động (< 1,2‰); nước kênh nhiễm mặn quả sẽ bị đắng và cong vẹo.": "Needs a reliable fresh water supply (< 1.2‰); with salty canal water the fruit turns bitter and crooked.",
+  "Lên liếp cao 25–30 cm, đào rãnh thoát nước sâu, trải màng phủ nông nghiệp.": "Build raised beds 25–30 cm high, dig deep drains, lay agricultural mulch film.",
+  "Cắm giàn chữ A hoặc giăng lưới cho dưa leo bám.": "Set up A-frame trellises or nets for the cucumbers to climb.",
+  "Ruộng xung quanh còn ngập nhiều: nước thấm sang làm dưa thối rễ.": "Nearby fields are still deeply flooded: water seeps in and rots the cucumber roots.",
+  "Mặn ở kênh đã từ 1,5‰: tưới vào dưa leo sẽ cháy lá, thối rễ non và đắng quả.": "Canal salinity is already 1.5‰ or more: irrigated cucumbers get scorched leaves, rotten young roots and bitter fruit.",
+  "Ruộng xung quanh còn giữ nước. Lên liếp cao 25–30 cm, đánh rãnh rút nước sâu, trải màng phủ.": "Nearby fields still hold water. Build raised beds 25–30 cm high, dig deep drains, lay mulch film.",
+  "Thu hồi vốn nhanh sau 35 ngày, phá vỡ tầng đế cày, cắt nguồn rầy nâu lúa.": "Quick return on investment after 35 days, breaks the plow pan, cuts off rice brown planthoppers."
+ },
+ "data_templates": [
+  {
+   "vi": "# ha nữa chưa rõ trồng gì",
+   "en": "{0} ha more, crop unknown"
+  },
+  {
+   "vi": "# năm qua ảnh vệ tinh chưa thấy vụ nào khác lúa",
+   "en": "in the past {0} years the satellite has seen no season other than rice"
+  },
+  {
+   "vi": "# trong # mùa lũ (#–#) ruộng ngập lúc không có vụ lúa, đếm từ ảnh vệ tinh",
+   "en": "{0} of {1} flood seasons ({2}–{3}) the field flooded with no rice season, counted from satellite images"
+  },
+  {
+   "vi": "# trong # năm gần đây ruộng ngập ngoài ý muốn trong mùa lũ, đếm từ ảnh vệ tinh",
+   "en": "{0} of the last {1} years the field flooded unintentionally in the flood season, counted from satellite images"
+  },
+  {
+   "vi": "# trên # ha có vụ gần đây trong vòng # m trồng lúa và xuống giống lệch ruộng mình không quá # ngày",
+   "en": "{0} of {1} ha with a recent season within {2} m grow rice sown within {3} days of your field"
+  },
+  {
+   "vi": "# trên # ha có vụ gần đây trong vòng # m đang trồng lúa",
+   "en": "{0} of {1} ha with a recent season within {2} m are growing rice"
+  },
+  {
+   "vi": "Cục Bảo vệ thực vật báo bệnh này đang có ở tỉnh mình (bản tin ngày #)",
+   "en": "The Plant Protection Department reports this disease in your province (bulletin of {0})"
+  },
+  {
+   "vi": "Lúa Hè Thu",
+   "en": "Summer–Autumn rice"
+  },
+  {
+   "vi": "Lúa Thu Đông",
+   "en": "Autumn–Winter rice"
+  },
+  {
+   "vi": "Lúa Đông Xuân",
+   "en": "Winter–Spring rice"
+  },
+  {
+   "vi": "Mekong Rynan cống Cần Chông",
+   "en": "Mekong Rynan, Can Chong sluice"
+  },
+  {
+   "vi": "Mekong Rynan cống Cần Chông (số ước tính)",
+   "en": "Mekong Rynan, Can Chong sluice (estimated figures)"
+  },
+  {
+   "vi": "NASA POWER cộng sai số (mô phỏng dự báo, mục #)",
+   "en": "NASA POWER plus error (simulated forecast, section {0})"
+  },
+  {
+   "vi": "TĐ #",
+   "en": "AW {0}"
+  },
+  {
+   "vi": "chưa biết ruộng mình đang trồng nhóm cây gì",
+   "en": "the crop group of your field is not known yet"
+  },
+  {
+   "vi": "chưa có số rầy nâu vào bẫy đèn để so",
+   "en": "no light-trap planthopper count to compare yet"
+  },
+  {
+   "vi": "chưa có ảnh cùng lúc các năm trước để so",
+   "en": "no image from the same time in past years to compare"
+  },
+  {
+   "vi": "chưa có ảnh nhiệt trời quang",
+   "en": "no clear-sky thermal image yet"
+  },
+  {
+   "vi": "chưa thấy vụ nào gần đây trên ảnh vệ tinh",
+   "en": "no recent season seen in satellite images"
+  },
+  {
+   "vi": "chưa tới mùa mưa năm nay (tính từ ngày #)",
+   "en": "the rainy season has not started this year (counted from {0})"
+  },
+  {
+   "vi": "chỉ số #–#",
+   "en": "index {0}–{1}"
+  },
+  {
+   "vi": "con/bẫy/đêm",
+   "en": "insects/trap/night"
+  },
+  {
+   "vi": "cách đếm ngập ngoài vụ chưa được kiểm",
+   "en": "off-season flood counting has not been checked"
+  },
+  {
+   "vi": "có thấy ruộng ngập rồi cây xanh lên nhưng vụ ngắn hơn vụ lúa, có thể mây che làm tách nhầm vụ",
+   "en": "the field flooded then turned green, but the season is shorter than a rice season; clouds may have split it by mistake"
+  },
+  {
+   "vi": "dự báo mấy ngày tới trời còn thuận cho bệnh",
+   "en": "the forecast for the next days still favors the disease"
+  },
+  {
+   "vi": "dự báo ra cách đây # ngày",
+   "en": "forecast issued {0} days ago"
+  },
+  {
+   "vi": "giai đoạn",
+   "en": "stage"
+  },
+  {
+   "vi": "hai lượt chụp cách xa nên ngày có thể lệch",
+   "en": "the two images are far apart, so the date may be off"
+  },
+  {
+   "vi": "không có ảnh trời quang trong # ngày qua",
+   "en": "no clear-sky image in the last {0} days"
+  },
+  {
+   "vi": "không có ảnh vệ tinh trời quang trong # ngày qua",
+   "en": "no clear-sky satellite image in the last {0} days"
+  },
+  {
+   "vi": "lần",
+   "en": "times"
+  },
+  {
+   "vi": "lần thấy nước đầu tiên (#) sớm hơn # ngày, coi là nước lúc ruộng nghỉ hoặc làm đất",
+   "en": "the first water seen ({0}) was {1} days earlier, taken as water while the field rested or was prepared"
+  },
+  {
+   "vi": "mây che nên chưa có ảnh thấy cây xanh",
+   "en": "clouds, so no image yet showing the crop turning green"
+  },
+  {
+   "vi": "mưa trên # mm và # ngày sau tổng trên # mm",
+   "en": "rain above {0} mm and over {2} mm in total in the {1} days after"
+  },
+  {
+   "vi": "mọi năm (# năm) thường vào mùa mưa khoảng ngày #",
+   "en": "usually ({0} years) the rainy season starts around {1}"
+  },
+  {
+   "vi": "mới dựa vào mùa hay gặp bệnh này, trời chưa thuận cho bệnh",
+   "en": "based only on the season this disease is common; the weather does not favor it yet"
+  },
+  {
+   "vi": "mức",
+   "en": "level"
+  },
+  {
+   "vi": "ngày",
+   "en": "days"
+  },
+  {
+   "vi": "ngày gieo vệ tinh thấy rõ, nhiệt tích lũy tính theo cả vùng",
+   "en": "sowing date clearly seen by satellite; heat units computed for the whole area"
+  },
+  {
+   "vi": "nhóm cây",
+   "en": "crop group"
+  },
+  {
+   "vi": "năm nay mưa chưa đạt ngưỡng vào mùa",
+   "en": "this year's rain has not reached the rainy-season threshold"
+  },
+  {
+   "vi": "năm nay đã vào mùa mưa",
+   "en": "the rainy season has started this year"
+  },
+  {
+   "vi": "phạm vi",
+   "en": "scope"
+  },
+  {
+   "vi": "radar vệ tinh ngày # thấy lúa đã giao tán, sóng radar không xuyên qua lớp lá lúa dày nên không biết dưới gốc còn nước hay không",
+   "en": "satellite radar on {0} saw the rice canopy closed; radar waves do not pass through thick rice leaves, so it cannot tell whether there is water at the base"
+  },
+  {
+   "vi": "radar vệ tinh ngày # thấy ruộng có nước",
+   "en": "satellite radar on {0} saw water in the field"
+  },
+  {
+   "vi": "radar vệ tinh ngày # thấy ruộng không ngập nước",
+   "en": "satellite radar on {0} saw the field not flooded"
+  },
+  {
+   "vi": "radar vệ tinh thấy mặt ruộng có nước",
+   "en": "satellite radar saw water on the field surface"
+  },
+  {
+   "vi": "ruộng đang nghỉ, vệ tinh chưa thấy vụ mới",
+   "en": "the field is resting; the satellite has not seen a new season yet"
+  },
+  {
+   "vi": "ruộng đang trồng lúa nước",
+   "en": "the field is growing paddy rice"
+  },
+  {
+   "vi": "rầy nâu vào bẫy đêm # so với trung bình # đêm trước đó",
+   "en": "brown planthoppers in the trap on the night of {0} compared with the average of the {1} nights before"
+  },
+  {
+   "vi": "so với # ha lúa gieo cùng đợt trong vòng # m, ảnh trời quang ngày #",
+   "en": "compared with {0} ha of rice sown in the same batch within {1} m, clear-sky image of {2}"
+  },
+  {
+   "vi": "so với # năm trước",
+   "en": "compared with {0} years earlier"
+  },
+  {
+   "vi": "so với nhiệt độ # năm trước của cả vùng",
+   "en": "compared with the area's temperature over {0} past years"
+  },
+  {
+   "vi": "số của cống, không đo riêng trong ruộng",
+   "en": "sluice figure, not measured in the field itself"
+  },
+  {
+   "vi": "số của trạm chưa được nhóm đối chiếu với nguồn gốc",
+   "en": "station figures not yet checked against their source by the team"
+  },
+  {
+   "vi": "số dương là mưa đến muộn",
+   "en": "a positive number means the rains came late"
+  },
+  {
+   "vi": "số mưa vệ tinh đo cho ô rộng chừng # km quanh ruộng",
+   "en": "rainfall measured by satellite for a cell about {0} km wide around the field"
+  },
+  {
+   "vi": "số đo chung cho cả vùng rộng chừng # km, không riêng ruộng nhà mình",
+   "en": "one figure for a wide area about {0} km across, not your field alone"
+  },
+  {
+   "vi": "số ước tính, không phải số trạm đo thật",
+   "en": "estimated figure, not a real station measurement"
+  },
+  {
+   "vi": "theo các năm trước cùng thời điểm, bán kính # m",
+   "en": "from past years at the same time, within {0} m"
+  },
+  {
+   "vi": "thửa # ha, nhỏ hơn # ha nên lấy số của cả cụm ruộng xung quanh",
+   "en": "plot of {0} ha, smaller than {1} ha, so figures are taken from the surrounding field cluster"
+  },
+  {
+   "vi": "thửa nhỏ hơn # ha nên ô ảnh vệ tinh # m lẫn cả bờ và ruộng bên cạnh, số này chỉ để tham khảo",
+   "en": "the plot is smaller than {0} ha, so the {1} m satellite pixels mix in banks and neighboring fields; for reference only"
+  },
+  {
+   "vi": "trong # năm trước chưa có mưa vào mùa tới ngày này, # năm mưa đến trong # ngày sau",
+   "en": "in {0} past years the rains had not started by this day; in {1} year(s) they came within the next {2} days"
+  },
+  {
+   "vi": "trung bình # năm gần nhất",
+   "en": "average of the last {0} years"
+  },
+  {
+   "vi": "trạm chưa có số rầy nâu vào bẫy đèn trong # ngày qua",
+   "en": "the station has no light-trap planthopper count in the last {0} days"
+  },
+  {
+   "vi": "trạm chưa có số độ kiềm của nước ở cống trong # ngày qua",
+   "en": "the station has no sluice water alkalinity figure in the last {0} days"
+  },
+  {
+   "vi": "trạm đo ở cống Cần Chông, cách ruộng chừng # km",
+   "en": "station at Can Chong sluice, about {0} km from the field"
+  },
+  {
+   "vi": "trạm đo ở cống Cần Chông, cách ruộng chừng # km, đo ngày #",
+   "en": "station at Can Chong sluice, about {0} km from the field, measured on {1}"
+  },
+  {
+   "vi": "tính từ thời tiết cả vùng",
+   "en": "computed from the area's weather"
+  },
+  {
+   "vi": "tính từ thời tiết cả vùng, chưa biết ruộng nhà mình đã có bệnh",
+   "en": "computed from the area's weather; not known yet whether your field already has the disease"
+  },
+  {
+   "vi": "tính từ thời tiết cả vùng, chưa biết ruộng đã có bệnh",
+   "en": "computed from the area's weather; not known yet whether the field already has the disease"
+  },
+  {
+   "vi": "từ #",
+   "en": "from {0}"
+  },
+  {
+   "vi": "vệ tinh nhìn xuyên mây thấy mặt nước",
+   "en": "satellite seeing through clouds saw water on the surface"
+  },
+  {
+   "vi": "vệ tinh nhìn xuyên mây, ảnh thường bị mây che",
+   "en": "satellite seeing through clouds; regular images are cloudy"
+  },
+  {
+   "vi": "vệ tinh thấy rút nước khỏi ruộng trong khoảng # – #",
+   "en": "the satellite saw the field drained between {0} – {1}"
+  },
+  {
+   "vi": "vệ tinh thấy điểm cháy trên ruộng ngay sau gặt, có thể sót lần cháy nhỏ",
+   "en": "the satellite saw fire on the field right after harvest; small burns may be missed"
+  },
+  {
+   "vi": "vệ tinh đo ẩm đất theo ô rộng # km, chỉ cho biết cả vùng đang khô hay ẩm hơn mọi năm, không đo riêng ruộng nhà mình",
+   "en": "the satellite measures soil moisture in {0} km cells; it only tells whether the whole area is drier or wetter than usual, not your field alone"
+  },
+  {
+   "vi": "vụ",
+   "en": "seasons"
+  },
+  {
+   "vi": "vụ dài bất thường, có thể là hai vụ liền nhau bị mây che",
+   "en": "unusually long season, possibly two seasons in a row hidden by clouds"
+  },
+  {
+   "vi": "xếp theo số vụ lúa liền nhau và số ngày ruộng nghỉ",
+   "en": "ranked by rice seasons in a row and rest days"
+  },
+  {
+   "vi": "°C·ngày",
+   "en": "°C·days"
+  },
+  {
+   "vi": "ĐX #",
+   "en": "WS {0}"
+  },
+  {
+   "vi": "Đất sét nặng, hơi chua",
+   "en": "Heavy clay, slightly acid"
+  },
+  {
+   "vi": "đo cho cả vùng rộng chừng # km, không riêng ruộng nhà mình",
+   "en": "measured for a wide area about {0} km across, not your field alone"
+  },
+  {
+   "vi": "đo cho cả vùng, không riêng ruộng nhà mình",
+   "en": "measured for the whole area, not your field alone"
+  },
+  {
+   "vi": "đo chung cho cụm ruộng quanh thửa vì mỗi ô ảnh vệ tinh rộng # m, lớn so với thửa",
+   "en": "measured for the field cluster around the plot, as each satellite pixel is {0} m wide, large compared with the plot"
+  },
+  {
+   "vi": "đoán theo nhiệt độ của cả vùng, chưa đối chiếu ảnh vệ tinh",
+   "en": "guessed from the area's temperature, not yet checked against satellite images"
+  },
+  {
+   "vi": "đoán từ lần cuối vệ tinh thấy ruộng ngập trước khi cây xanh lên",
+   "en": "guessed from the last time the satellite saw the field flooded before the crop turned green"
+  },
+  {
+   "vi": "đoán từ ngày vệ tinh thấy ruộng có nước đầu vụ",
+   "en": "guessed from the date the satellite saw water in the field at the start of the season"
+  },
+  {
+   "vi": "đoán từ ngày vệ tinh thấy ruộng có nước, cây chưa lên",
+   "en": "guessed from the date the satellite saw water in the field, crop not up yet"
+  },
+  {
+   "vi": "đếm khoảng ruộng trống giữa các vụ trên ảnh vệ tinh từ năm #",
+   "en": "counting the empty gaps between seasons in satellite images since {0}"
+  },
+  {
+   "vi": "đếm từ ảnh vệ tinh các năm trước",
+   "en": "counted from satellite images of past years"
+  },
+  {
+   "vi": "đếm từ ảnh vệ tinh từ năm #",
+   "en": "counted from satellite images since {0}"
+  },
+  {
+   "vi": "độ xanh",
+   "en": "greenness"
+  },
+  {
+   "vi": "ước tính cho cả vùng rộng chừng # m, không đo riêng ruộng nhà mình",
+   "en": "estimated for a wide area about {0} m across, not measured in your field"
+  },
+  {
+   "vi": "ước tính từ nắng, nhiệt và mưa của cả vùng",
+   "en": "estimated from the area's sun, temperature and rain"
+  },
+  {
+   "vi": "ảnh nhiệt chủ yếu đo mặt nước nên không dùng cho lúa",
+   "en": "thermal images mostly measure the water surface, so they are not used for rice"
+  },
+  {
+   "vi": "ảnh thường bị mây, dùng vệ tinh nhìn xuyên mây",
+   "en": "regular images are cloudy; using the satellite that sees through clouds"
+  },
+  {
+   "vi": "ảnh trời quang ngày #, trong vòng # m quanh ruộng",
+   "en": "clear-sky image of {0}, within {1} m around the field"
+  },
+  {
+   "vi": "ảnh vệ tinh bị mây che # lần liền",
+   "en": "satellite images clouded over {0} times in a row"
+  },
+  {
+   "vi": "ảnh vệ tinh thấy cây xanh lên",
+   "en": "satellite images saw the crop turn green"
+  },
+  {
+   "vi": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên",
+   "en": "satellite images saw the field flooded at the start of the season, then the crop turned green"
+  },
+  {
+   "vi": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên, cả ảnh thường và ảnh xuyên mây cùng thấy",
+   "en": "satellite images saw the field flooded at the start of the season, then the crop turned green; both regular and cloud-piercing images agree"
+  },
+  {
+   "vi": "ảnh vệ tinh thấy ruộng ngập nước đầu vụ rồi cây xanh lên, nhưng mây che quãng giữa nên không rõ cây xanh lên lúc nào",
+   "en": "satellite images saw the field flooded at the start of the season, then the crop turned green, but clouds hid the middle so it is unclear when it turned green"
+  },
+  {
+   "vi": "ảnh vệ tinh thấy ruộng trống lại sau vụ",
+   "en": "satellite images saw the field empty again after the season"
+  },
+  {
+   "vi": "ảnh vệ tinh trời quang ngày #",
+   "en": "clear-sky satellite image of {0}"
+  },
+  {
+   "vi": "ảnh vệ tinh trời quang ngày # thấy lúa đã giao tán, ảnh thường không nhìn xuyên qua lá nên không biết dưới gốc còn nước hay không",
+   "en": "clear-sky satellite image of {0} saw the rice canopy closed; regular images cannot see through leaves, so it is unknown whether there is water at the base"
+  },
+  {
+   "vi": "ảnh vệ tinh trời quang ngày # thấy ruộng có nước",
+   "en": "clear-sky satellite image of {0} saw water in the field"
+  },
+  {
+   "vi": "ảnh vệ tinh trời quang ngày # thấy ruộng không ngập nước",
+   "en": "clear-sky satellite image of {0} saw the field not flooded"
+  },
+  {
+   "vi": "ảnh vệ tinh trời quang thấy ruộng có nước",
+   "en": "clear-sky satellite image saw water in the field"
+  }
+ ]
+}

@@ -289,7 +289,8 @@ class LegendDot extends StatelessWidget {
         decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(2)),
       ),
       const SizedBox(width: 6),
-      Text(label, style: AppText.caption.copyWith(color: AppColors.text)),
+      // Flexible: a long label (larger text, English) wraps under the swatch line instead of overflowing.
+      Flexible(child: Text(label, style: AppText.caption.copyWith(color: AppColors.text))),
     ],
   );
 }

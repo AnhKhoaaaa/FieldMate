@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/providers.dart';
 import '../../data/models.dart';
 import '../../knowledge/catalog.dart';
+import '../../knowledge/english.dart';
 import '../../l10n/app_localizations.dart';
 import '../format.dart';
 import '../theme/tokens.dart';
@@ -106,7 +107,7 @@ class StatusTab extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(horizontal: AppSpace.pad, vertical: 14),
             child: CardHeader(
               icon: Icons.grass_rounded,
-              title: Text(season.seasonName ?? catalog.crops[season.crop]?.name ?? season.crop),
+              title: Text(season.seasonName == null ? catalog.crops[season.crop]?.name ?? season.crop : dataText(season.seasonName!)),
               trailing: season.dayInSeason == null || season.expectedLengthDays == null
                   ? null
                   : DotChip(

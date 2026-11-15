@@ -398,6 +398,16 @@
     }
   },
   "confTapHint": "Chạm chấm màu để xem vì sao",
+  "seasonNamed": "Vụ {name}",
+  "@seasonNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seeTask": "Xem việc",
+  "sampleFieldName": "Thửa mẫu",
   "howSure": "Độ tin cậy",
   "reason": "Lý do",
   "why": "Vì sao?",
