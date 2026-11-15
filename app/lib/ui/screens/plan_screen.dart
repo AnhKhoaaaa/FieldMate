@@ -19,9 +19,6 @@ import '../widgets/responsive.dart';
 import '../widgets/term_text.dart';
 import 'screen_frame.dart';
 
-/// Plan title in the app language: the knowledge base's English title when English is on.
-String _title(AppLocalizations l, String vi, String? en) => l.localeName == 'en' && en != null ? en : vi;
-
 /// 3-plans screen at the decision milestone (§4, design doc §8.7). While the AI drafts, show the waiting screen
 /// (design doc §8.9). If the AI fails or is wrong 3 times, the composer falls back to prewritten templates (§4.4).
 class PlanScreen extends ConsumerWidget {
@@ -92,7 +89,7 @@ class _PlanViewState extends ConsumerState<_PlanView> {
     final recommended = plan.options.where((o) => !o.isCurrentPractice && best != null && o.score?.total == best).firstOrNull?.key;
     final wide = MediaQuery.sizeOf(context).width >= AppWidth.planColumns;
     return ScreenFrame(
-      title: [l.planTitle, if (plan.nextSeasonName != null) plan.nextSeasonName!].join(' · '),
+      title: [l.planTitle, if (plan.nextSeasonName case final s?) l.seasonNamed(s)].join(' · '),
       maxWidth: wide ? AppWidth.plans : AppWidth.content,
       children: [
         if (plan.isSimulationPreview)
@@ -150,7 +147,7 @@ class _PlanViewState extends ConsumerState<_PlanView> {
             _KeyAvatar(option, radius: 20),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(_title(l, option.title, option.titleEn), style: AppText.title.copyWith(fontSize: 22)),
+              child: Text(option.title, style: AppText.title.copyWith(fontSize: 22)),
             ),
           ],
         ),
@@ -531,7 +528,7 @@ class _RankingCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    _title(l, r.title, r.titleEn),
+                    r.title,
                     style: AppText.body.copyWith(
                       fontWeight: inPlan ? FontWeight.w600 : null,
                       color: open ? AppColors.text : AppColors.textMuted,
@@ -699,7 +696,7 @@ class _ScoreCards extends StatelessWidget {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        _title(l, o.title, o.titleEn),
+                        o.title,
                         style: AppText.title.copyWith(fontSize: 19, fontWeight: FontWeight.w600),
                       ),
                     ),

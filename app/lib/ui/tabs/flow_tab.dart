@@ -9,6 +9,7 @@ import '../../domain/decision.dart';
 import '../../domain/season_history.dart';
 import '../../domain/update_engine.dart';
 import '../../knowledge/catalog.dart';
+import '../../knowledge/english.dart';
 import '../../l10n/app_localizations.dart';
 import '../format.dart';
 import '../navigation.dart';
@@ -56,7 +57,7 @@ class FlowTab extends ConsumerWidget {
               children: [
                 CardHeader(
                   leading: const LineIcon(LineIconKind.flow, size: 22),
-                  title: Text(season.seasonName ?? crop.name),
+                  title: Text(season.seasonName == null ? crop.name : dataText(season.seasonName!)),
                   trailing: season.dayInSeason == null || season.expectedLengthDays == null
                       ? null
                       : DotChip(

@@ -2,9 +2,9 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
-import '../domain/rules.dart' show currentAppLocale;
 import '../data/models.dart';
 import 'action_rules.dart';
+import 'english.dart';
 import 'rotation_scoring.dart';
 
 /// Knowledge base bundled in the app: crops, indices, diseases, tasks and options.
@@ -62,12 +62,22 @@ class KnowledgeCatalog {
   final RotationScoring? rotationScoring;
 
   /// Knowledge base plus the action rule table ([rulesPath], knowledge/action_rules.dart).
+  /// Reads the catalog and the action rule table; with [english], every sentence that has an English version is
+  /// replaced (language switch, knowledge/english.dart).
   static Future<KnowledgeCatalog> load(AssetBundle bundle,
-          {String path = 'assets/knowledge/catalog.json', String? rulesPath = 'assets/knowledge/action_rules.json'}) async =>
-      KnowledgeCatalog.fromJson(
-        jsonDecode(await bundle.loadString(path)) as Map<String, dynamic>,
-        actionTable: rulesPath == null ? null : jsonDecode(await bundle.loadString(rulesPath)) as Map<String, dynamic>,
-      );
+      {String path = 'assets/knowledge/catalog.json',
+      String? rulesPath = 'assets/knowledge/action_rules.json',
+      EnglishText? english}) async {
+    Map<String, dynamic> read(String raw) {
+      final json = jsonDecode(raw);
+      return (english == null ? json : english.translateJson(json)) as Map<String, dynamic>;
+    }
+
+    return KnowledgeCatalog.fromJson(
+      read(await bundle.loadString(path)),
+      actionTable: rulesPath == null ? null : read(await bundle.loadString(rulesPath)),
+    );
+  }
 
   /// [actionTable]: action rule table; when present, its tasks are added after the catalog tasks.
   factory KnowledgeCatalog.fromJson(Map<String, dynamic> json, {Map<String, dynamic>? actionTable}) {
@@ -123,41 +133,12 @@ class KnowledgeCatalog {
   /// Display name of an index. New indices not yet in the catalog show their code.
   String indicatorName(String key) => indicators[key]?.name ?? key;
 
-  String diseaseName(String id, [String? localeCode]) {
-    final loc = localeCode ?? currentAppLocale;
-    if (loc == 'en') {
-      const enDiseases = {
-        'dom_nau': 'Brown spot',
-        'dao_on': 'Blast',
-        'bac_la': 'Bacterial leaf blight',
-        'dom_soc_vi_khuan': 'Bacterial leaf streak',
-        'thoi_be': 'Sheath rot',
-        'vang_la_chin_som': 'Yellow leaf',
-        'kho_van': 'Sheath blight',
-        'vang_lun': 'Rice grassy stunt',
-        'lem_than': 'Grain rot',
-      };
-      if (enDiseases.containsKey(id)) return enDiseases[id]!;
-    }
+  /// Disease name in the catalog's language (English when the language switch loaded the English catalog).
+  String diseaseName(String id) {
     return diseases[id]?.name ?? id;
   }
 
-  String cropName(String id, [String? localeCode]) {
-    final loc = localeCode ?? currentAppLocale;
-    if (loc == 'en') {
-      const enCrops = {
-        'lua': 'Rice',
-        'dau_xanh': 'Mung bean',
-        'bap': 'Corn',
-        'dua_leo': 'Cucumber',
-        'kho_qua': 'Bitter melon',
-        'dau_phong': 'Peanut',
-        'me': 'Sesame',
-        'dua_hau': 'Watermelon',
-        'nghi_dat': 'Rest the field',
-      };
-      if (enCrops.containsKey(id)) return enCrops[id]!;
-    }
+  String cropName(String id) {
     return crops[id]?.name ?? id;
   }
 
@@ -250,19 +231,7 @@ class CropInfo {
     );
   }
 
-  String stageName(String? stageId, [String? localeCode]) {
-    final loc = localeCode ?? currentAppLocale;
-    if (loc == 'en') {
-      const enStages = {
-        'nay_mam': 'Germination',
-        'de_nhanh': 'Tillering',
-        'lam_dong': 'Panicle initiation',
-        'tro_bong': 'Flowering',
-        'chin': 'Ripening',
-        'fallow': 'Fallow',
-      };
-      if (enStages.containsKey(stageId)) return enStages[stageId]!;
-    }
+  String stageName(String? stageId) {
     return stages.where((s) => s.id == stageId).map((s) => s.name).firstOrNull ?? (stageId ?? '');
   }
 }
@@ -390,25 +359,6 @@ class TaskOption {
   final String id;
   final String label;
 
-  String get localizedLabel {
-    if (currentAppLocale == 'en') {
-      const enOptions = {
-        'rut_nuoc': 'Drain',
-        'de_sau': 'Later',
-        'khong_lam': 'Skip',
-        'bom_ngay': 'Pump today',
-        'cho_trieu': 'Wait for tide',
-        'bom_tru': 'Pump & store',
-        'dong_cong': 'Close sluice',
-        'thao_can': 'Drain',
-        'giu_nuoc_sau': 'Keep deep water',
-        'cho_mua': 'Wait for rain',
-        'sa_luon': 'Sow anyway',
-      };
-      if (enOptions.containsKey(id)) return enOptions[id]!;
-    }
-    return label;
-  }
 
   /// Short label for the widget button, e.g. "Bơm hôm nay"; null uses [label].
   final String? short;
@@ -496,20 +446,6 @@ class TaskTemplate {
   final RiskLevel level;
   final String title;
 
-  String get localizedTitle {
-    if (currentAppLocale == 'en') {
-      const enTitles = {
-        'rut_nuoc_phoi_ruong': 'Drain the field',
-        'cho_nuoc': 'Let water into the field',
-        'tru_nuoc_ngot': 'Store fresh water',
-        'thao_nuoc_truoc_gat': 'Drain before harvest',
-        'han_nong_tro': 'Heat wave during flowering',
-        'cho_mua_moi_sa': 'Wait for rain before sowing',
-      };
-      if (enTitles.containsKey(id)) return enTitles[id]!;
-    }
-    return title;
-  }
 
   /// Every condition must hold to generate the task.
   final List<Condition> when;
@@ -710,15 +646,11 @@ class FallbackVariant {
     required this.prep,
     this.isCurrent = false,
     this.profile,
-    this.titleEn,
   });
 
   final String id;
   final String crop;
   final String title;
-
-  /// English title for the language switch; null shows [title].
-  final String? titleEn;
   final int fallowDays;
   final int lengthDays;
 
@@ -740,7 +672,6 @@ class FallbackVariant {
       id: m['id'].toString(),
       crop: (m['crop'] ?? '').toString(),
       title: (m['title'] ?? '').toString(),
-      titleEn: m['title_en']?.toString(),
       fallowDays: (m['fallow_days'] as num?)?.toInt() ?? 0,
       lengthDays: (m['length_days'] as num?)?.toInt() ?? 0,
       evidence: strings('evidence'),

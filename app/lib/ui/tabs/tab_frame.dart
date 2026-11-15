@@ -66,7 +66,12 @@ class TabHeader extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final result = ref.watch(todayResultProvider).value;
     final profile = ref.watch(fieldProfileProvider).value;
-    final name = (profile?.name.isNotEmpty ?? false) ? profile!.name : l.fieldName;
+    // No name given: "Thửa mẫu" in the demo, "Ruộng nhà mình" otherwise, in the app language.
+    final name = (profile?.name.isNotEmpty ?? false)
+        ? profile!.name
+        : ref.watch(demoModeProvider)
+            ? l.sampleFieldName
+            : l.fieldName;
     final area = profile?.areaM2;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

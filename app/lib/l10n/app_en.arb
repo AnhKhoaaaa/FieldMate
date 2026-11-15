@@ -23,7 +23,7 @@
   "chosen": "chosen",
   "diseaseTitle": "Plant disease",
   "noDiseaseRisk": "No alarming disease risk today.",
-  "diseaseDays": "{days} days in a row favor the disease",
+  "diseaseDays": "{days, plural, =1{1 day in a row favors the disease} other{{days} days in a row favor the disease}}",
   "@diseaseDays": {
     "placeholders": {
       "days": {
@@ -225,7 +225,7 @@
     }
   },
   "notifDecisionTitle": "Time to plan next season",
-  "notifDecisionBody": "About {days} days to harvest.",
+  "notifDecisionBody": "{days, plural, =1{About 1 day to harvest.} other{About {days} days to harvest.}}",
   "@notifDecisionBody": {
     "placeholders": {
       "days": {
@@ -266,7 +266,7 @@
       }
     }
   },
-  "notifRemindBody": "This task was suggested {days} days ago, no satellite verification yet.",
+  "notifRemindBody": "{days, plural, =1{This task was suggested 1 day ago, no satellite verification yet.} other{This task was suggested {days} days ago, no satellite verification yet.}}",
   "@notifRemindBody": {
     "placeholders": {
       "days": {
@@ -313,7 +313,7 @@
       }
     }
   },
-  "daysN": "{value} days",
+  "daysN": "{value, select, 1{1 day} other{{value} days}}",
   "@daysN": {
     "placeholders": {
       "value": {
@@ -378,7 +378,7 @@
     }
   },
   "timelineHarvest": "harvest",
-  "timelineRest": "rest {days} days",
+  "timelineRest": "{days, select, 1{rest 1 day} other{rest {days} days}}",
   "@timelineRest": {
     "placeholders": {
       "days": {
@@ -398,6 +398,16 @@
     }
   },
   "confTapHint": "Tap the colored dot to see why",
+  "seasonNamed": "{name} season",
+  "@seasonNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seeTask": "See task",
+  "sampleFieldName": "Sample plot",
   "howSure": "Confidence",
   "reason": "Reason",
   "why": "WHY?",
@@ -534,7 +544,7 @@
   "chooseHowHint": "Choose before starting. No need to tap 'Done': satellites verify automatically.",
   "callExtensionNoNumber": "Call extension · commune number unavailable",
   "whyAppWarns": "Why the alert",
-  "diseaseForecastDays": "Weather favors disease for the next {days} days",
+  "diseaseForecastDays": "{days, plural, =1{Weather favors disease for the next day} other{Weather favors disease for the next {days} days}}",
   "@diseaseForecastDays": {
     "placeholders": {
       "days": {
@@ -647,7 +657,7 @@
       }
     }
   },
-  "minFallow": "rest field for at least {days} days",
+  "minFallow": "{days, plural, =1{rest field for at least 1 day} other{rest field for at least {days} days}}",
   "@minFallow": {
     "placeholders": {
       "days": {
@@ -662,7 +672,7 @@
   "fasterThanPlan": "ahead of schedule",
   "onPlan": "on schedule",
   "onTime": "On time",
-  "lagDays": "{value} days",
+  "lagDays": "{value, select, 1{1 day} other{{value} days}}",
   "@lagDays": {
     "placeholders": {
       "value": {
@@ -743,7 +753,7 @@
   "prep": "Preparation",
   "infoGaps": "Uncertain data",
   "fallowTitle": "Field fallow",
-  "fallowDays": "{days} days, from harvest {from} to sow {to}",
+  "fallowDays": "{days, plural, =1{1 day, from harvest {from} to sow {to}} other{{days} days, from harvest {from} to sow {to}}}",
   "@fallowDays": {
     "placeholders": {
       "days": {
@@ -757,7 +767,7 @@
       }
     }
   },
-  "fallowDaysOnly": "{days} days",
+  "fallowDaysOnly": "{days, plural, =1{1 day} other{{days} days}}",
   "@fallowDaysOnly": {
     "placeholders": {
       "days": {
@@ -1163,10 +1173,10 @@
   "priorityQuick": "Your priorities",
   "scoreTitle": "Compare 3 plans",
   "scoreTotal": "Fit to your priorities",
-  "scoreWater": "WATER",
-  "scoreSalt": "SALT LIMIT",
+  "scoreWater": "Water need",
+  "scoreSalt": "Salt tolerance",
   "scoreNitrogen": "NITROGEN",
-  "scoreProfit": "PROFIT",
+  "scoreProfit": "Profit",
   "scoreSoil": "Soil benefit",
   "scoreBest": "Best fit",
   "balanceProfit": "Max profit",

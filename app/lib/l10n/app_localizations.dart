@@ -686,6 +686,24 @@ abstract class AppLocalizations {
   /// **'Chạm chấm màu để xem vì sao'**
   String get confTapHint;
 
+  /// No description provided for @seasonNamed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vụ {name}'**
+  String seasonNamed(String name);
+
+  /// No description provided for @seeTask.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem việc'**
+  String get seeTask;
+
+  /// No description provided for @sampleFieldName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thửa mẫu'**
+  String get sampleFieldName;
+
   /// No description provided for @howSure.
   ///
   /// In vi, this message translates to:

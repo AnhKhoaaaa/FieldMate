@@ -377,6 +377,17 @@ class AppLocalizationsVi extends AppLocalizations {
   String get confTapHint => 'Chạm chấm màu để xem vì sao';
 
   @override
+  String seasonNamed(String name) {
+    return 'Vụ $name';
+  }
+
+  @override
+  String get seeTask => 'Xem việc';
+
+  @override
+  String get sampleFieldName => 'Thửa mẫu';
+
+  @override
   String get howSure => 'Độ tin cậy';
 
   @override

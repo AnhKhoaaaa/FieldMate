@@ -14,6 +14,7 @@ import 'package:app/data/indices_source.dart';
 import 'package:app/data/models.dart';
 import 'package:app/data/task_log.dart';
 import 'package:app/knowledge/catalog.dart';
+import 'package:app/knowledge/english.dart';
 import 'package:app/l10n/app_localizations.dart';
 import 'package:app/main.dart';
 import 'package:app/platform/services.dart';
@@ -21,6 +22,8 @@ import 'package:app/ui/map/geocoder.dart';
 import 'package:app/ui/app_shell.dart';
 import 'package:app/ui/map/map_config.dart';
 import 'package:app/ui/screens/plan_screen.dart';
+import 'package:app/ui/screens/disease_screen.dart';
+import 'package:app/ui/screens/task_screen.dart';
 import 'package:app/ui/setup/setup_screen.dart';
 import 'package:app/ui/widgets/glass.dart';
 import 'package:app/ui/widgets/task_icon.dart';
@@ -105,6 +108,8 @@ Future<void> _tapTextStart(WidgetTester tester, Finder f) => tester.tapAt(tester
 
 /// Round button in the middle of the navigation bar.
 final _centerButton = find.byTooltip('3 cách làm');
+
+final _vi = RegExp(r'[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]', caseSensitive: false);
 
 void main() {
   testWidgets('tab Hôm nay: tiến độ vụ, thời tiết, việc, chọn được phương án', (tester) async {
@@ -951,5 +956,108 @@ void main() {
       expect(File(p).existsSync(), isTrue, reason: p);
     }
   });
+
+  // Language switch: the whole app reads in English, layout unchanged (knowledge/english.dart).
+  for (final day in [DateTime(2026, 10, 1), DateTime(2026, 11, 10)]) {
+  testWidgets('tiếng Anh: không còn chữ tiếng Việt ở các tab, 3 cách làm, bảng xếp hạng, màn việc và bệnh (${day.month}/${day.year})', (tester) async {
+    tester.view.physicalSize = const Size(1440, 1200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final j = _json('assets/knowledge/translations_en.json');
+    final en = EnglishText(
+      phrases: {for (final e in (j['phrases'] as Map).entries) e.key.toString(): e.value.toString()},
+      templates: [for (final t in j['data_templates'] as List) (vi: t['vi'].toString(), en: t['en'].toString())],
+    );
+    activeEnglish = en;
+    addTearDown(() => activeEnglish = null);
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        demoModeProvider.overrideWithValue(false),
+        clockProvider.overrideWithValue(FixedClock(day)),
+        catalogProvider.overrideWith((ref) async => KnowledgeCatalog.fromJson(
+            en.translateJson(_json('assets/knowledge/catalog.json')) as Map<String, dynamic>,
+            actionTable: en.translateJson(_json('assets/knowledge/action_rules.json')) as Map<String, dynamic>)),
+        indicesSourceProvider.overrideWithValue(MemoryIndicesSource([DailyIndices.fromJson(_sample(null))])),
+        choiceStoreProvider.overrideWithValue(MemoryChoiceStore()),
+        decisionStoreProvider.overrideWithValue(MemoryDecisionStore()),
+        taskLogProvider.overrideWithValue(MemoryTaskLog()),
+        notificationServiceProvider.overrideWithValue(RecordingNotificationService()),
+        widgetBridgeProvider.overrideWithValue(RecordingWidgetBridge()),
+        fieldUploaderProvider.overrideWithValue(RecordingFieldUploader()),
+        usingSampleDataProvider.overrideWithValue(false),
+        fieldProfileStoreProvider.overrideWithValue(MemoryFieldProfileStore(const FieldProfile(setupDone: true))),
+        mapTilesEnabledProvider.overrideWithValue(false),
+        locateProvider.overrideWithValue(() async => null),
+        geocoderProvider.overrideWithValue(_FakeGeocoder()),
+      ],
+      child: const TroLyMuaVuApp(),
+    ));
+    await tester.pumpAndSettle();
+    ProviderScope.containerOf(tester.element(find.byType(AppShell))).read(localeProvider.notifier).toggle();
+    await tester.pumpAndSettle();
+    final seen = <String>{};
+    void scan(String where) {
+      for (final w in tester.allWidgets.whereType<RichText>()) {
+        final t = w.text.toPlainText();
+        if (_vi.hasMatch(t.replaceAll('Tết', ''))) seen.add('[$where] $t');
+      }
+    }
+    for (final tab in ['Season map', 'Crop', 'Soil ledger', 'Today']) {
+      final f = find.text(tab);
+      if (f.evaluate().isEmpty) continue;
+      await tester.tap(f.last);
+      await tester.pumpAndSettle();
+      for (var i = 0; i < 8; i++) {
+        scan(tab);
+        await tester.drag(find.byType(Scrollable).hitTestable().first, const Offset(0, -500));
+        await tester.pumpAndSettle();
+      }
+    }
+    unawaited(Navigator.of(tester.element(find.byType(AppShell))).push(MaterialPageRoute<void>(builder: (_) => const PlanScreen())));
+    await tester.pumpAndSettle();
+    for (final k in ['A', 'B', 'C']) {
+      await tester.tap(find.text(k).first, warnIfMissed: false);
+      await tester.pumpAndSettle();
+      for (var i = 0; i < 6; i++) {
+        scan('plan $k');
+        await tester.drag(find.byType(Scrollable).hitTestable().first, const Offset(0, -500));
+        await tester.pumpAndSettle();
+      }
+      for (var i = 0; i < 6; i++) {
+        await tester.drag(find.byType(Scrollable).hitTestable().first, const Offset(0, 500));
+        await tester.pumpAndSettle();
+      }
+    }
+    await tester.ensureVisible(find.text('See all plans ranked'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('See all plans ranked'));
+    await tester.pumpAndSettle();
+    scan('ranking');
+    Navigator.of(tester.element(find.text('Rank all rotation plans'))).pop();
+    await tester.pumpAndSettle();
+    final nav = Navigator.of(tester.element(find.byType(PlanScreen)));
+    final c = ProviderScope.containerOf(tester.element(find.byType(PlanScreen)));
+    final catalog = await c.read(catalogProvider.future);
+    for (final t in catalog.tasks.take(60)) {
+      unawaited(nav.push(MaterialPageRoute<void>(builder: (_) => TaskScreen(taskId: t.id))));
+      await tester.pumpAndSettle();
+      scan('task ${t.id}');
+      nav.pop();
+      await tester.pumpAndSettle();
+    }
+    for (final d in catalog.diseases.keys) {
+      unawaited(nav.push(MaterialPageRoute<void>(builder: (_) => DiseaseScreen(diseaseId: d))));
+      await tester.pumpAndSettle();
+      for (var i = 0; i < 3; i++) {
+        scan('disease $d');
+        await tester.drag(find.byType(Scrollable).hitTestable().first, const Offset(0, -500));
+        await tester.pumpAndSettle();
+      }
+      nav.pop();
+      await tester.pumpAndSettle();
+    }
+    expect(seen, isEmpty, reason: seen.join('\n'));
+  });
+  }
 }
 

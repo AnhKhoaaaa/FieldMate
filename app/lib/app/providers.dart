@@ -22,6 +22,7 @@ import '../domain/rotation_engine.dart';
 import '../domain/season_history.dart';
 import '../domain/update_engine.dart';
 import '../knowledge/catalog.dart';
+import '../knowledge/english.dart';
 import '../knowledge/rotation_scoring.dart';
 import '../domain/rules.dart' show currentAppLocale;
 import 'package:flutter/widgets.dart' show Locale;
@@ -167,7 +168,13 @@ final scrubberProvider = FutureProvider<Scrubber>((ref) async {
   return scrubber;
 });
 
-final catalogProvider = FutureProvider<KnowledgeCatalog>((ref) => KnowledgeCatalog.load(rootBundle));
+/// Knowledge base in the app language: in English every sentence is replaced from translations_en.json, and the
+/// same English is used for the indices-file text ([dataText]). Switching language reloads it.
+final catalogProvider = FutureProvider<KnowledgeCatalog>((ref) async {
+  final english = ref.watch(localeProvider).languageCode == 'en' ? await EnglishText.load(rootBundle) : null;
+  activeEnglish = english;
+  return KnowledgeCatalog.load(rootBundle, english: english);
+});
 
 /// Notifications, widget and background work are implemented for Android only.
 /// Other platforms (web, iPhone) get no-op versions so the UI and data still work.

@@ -1,6 +1,9 @@
 // Model of the daily indices file (contracts/daily-indices.schema.json).
 // Parsed leniently: unknown fields are ignored, missing optional fields are null,
 // so the pipeline can add new indices without app changes.
+// Text shown to the farmer (reasons, units, season labels) goes through [dataText] for the language switch.
+
+import '../knowledge/english.dart';
 
 enum ConfidenceLevel { cao, vua, thap, unknown }
 
@@ -12,10 +15,15 @@ ConfidenceLevel _confidenceLevel(Object? v) => switch (v) {
     };
 
 class Confidence {
-  const Confidence(this.level, this.reason);
+  const Confidence(this.level, this.rawReason);
 
   final ConfidenceLevel level;
-  final String reason;
+
+  /// Reason as written in the indices file (Vietnamese), for code that matches it.
+  final String rawReason;
+
+  /// Reason in the app language.
+  String get reason => dataText(rawReason);
 
   static const unknown = Confidence(ConfidenceLevel.unknown, '');
 
@@ -29,14 +37,17 @@ class Confidence {
 class Indicator {
   const Indicator({
     required this.value,
-    required this.unit,
+    required String unit,
     required this.confidence,
     this.normal,
     this.sources = const [],
-  });
+  }) : rawUnit = unit;
+
+  /// Unit in the app language ("ngày" → "days").
+  String get unit => dataText(rawUnit);
 
   final Object? value;
-  final String unit;
+  final String rawUnit;
   final num? normal;
   final Confidence confidence;
   final List<String> sources;
@@ -143,14 +154,15 @@ class ForecastDay {
 }
 
 class Forecast {
-  const Forecast({required this.issued, required this.days, this.source, this.simulated = false});
+  const Forecast({required this.issued, required this.days, String? source, this.simulated = false}) : rawSource = source;
 
   /// Forecast issue date. No-lookahead rule: not after the file's computation date.
   final DateTime? issued;
   final List<ForecastDay> days;
 
   /// Where the forecast comes from, e.g. Open-Meteo; in the demo pack "NASA POWER cộng sai số".
-  final String? source;
+  final String? rawSource;
+  String? get source => rawSource == null ? null : dataText(rawSource!);
 
   /// Demo pack: built from observations plus error to mimic a forecast issued that day (§11.1), not a real forecast.
   final bool simulated;
@@ -253,10 +265,13 @@ class DailyIndices {
 /// A finished season in the field history: which crop (`bo_trong` is fallow; `cay_mau` is a cash crop the satellite
 /// could not yet split into beans or corn; `chua_ro` is not enough satellite evidence), straw burned or not, crop group confidence.
 class PastSeason {
-  const PastSeason({required this.crop, this.label, this.strawBurned = false, this.confidence});
+  const PastSeason({required this.crop, String? label, this.strawBurned = false, this.confidence}) : rawLabel = label;
 
   final String crop;
-  final String? label;
+  final String? rawLabel;
+
+  /// Season label in the app language ("ĐX 2017" → "WS 2017").
+  String? get label => rawLabel == null ? null : dataText(rawLabel!);
   final bool strawBurned;
   final Confidence? confidence;
 

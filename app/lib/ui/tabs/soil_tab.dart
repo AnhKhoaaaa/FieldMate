@@ -6,6 +6,7 @@ import 'package:latlong2/latlong.dart' show LatLng;
 import '../../app/providers.dart';
 import '../../data/models.dart';
 import '../../knowledge/catalog.dart';
+import '../../knowledge/english.dart';
 import '../../l10n/app_localizations.dart';
 import '../format.dart';
 import '../map/map_config.dart';
@@ -41,7 +42,12 @@ class _SoilTabState extends ConsumerState<SoilTab> {
             corners.map((c) => c.latitude).reduce((a, b) => a + b) / corners.length,
             corners.map((c) => c.longitude).reduce((a, b) => a + b) / corners.length,
           );
-    final name = (profile?.name.isNotEmpty ?? false) ? profile!.name : l.fieldName;
+    // No name given: "Thửa mẫu" in the demo, "Ruộng nhà mình" otherwise, in the app language.
+    final name = (profile?.name.isNotEmpty ?? false)
+        ? profile!.name
+        : ref.watch(demoModeProvider)
+            ? l.sampleFieldName
+            : l.fieldName;
     final pad = MediaQuery.paddingOf(context);
     return Stack(
       children: [
@@ -191,7 +197,7 @@ class _SoilSheet extends ConsumerWidget {
       if (ind == null || v == null || (v is String && v.isEmpty)) return null;
       // Flood frequency is a 0–1 ratio in the file, shown as a percentage of years.
       if (key == 'flood_frequency' && v is num) return l.percent(vnNum(v * 100, decimals: 0));
-      return v is num ? '${vnNum(v)} ${ind.unit}'.trim() : '$v';
+      return v is num ? '${vnNum(v)} ${ind.unit}'.trim() : dataText('$v');
     }
 
     final history = data.seasonHistory;
