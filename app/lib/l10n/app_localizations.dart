@@ -209,7 +209,7 @@ abstract class AppLocalizations {
   /// No description provided for @confidenceLine.
   ///
   /// In vi, this message translates to:
-  /// **'Chắc cỡ nào: {level} ({reason})'**
+  /// **'Độ tin cậy {level}: {reason}'**
   String confidenceLine(String level, String reason);
 
   /// No description provided for @dataAsOf.
@@ -599,7 +599,7 @@ abstract class AppLocalizations {
   /// No description provided for @confShort.
   ///
   /// In vi, this message translates to:
-  /// **'chắc: {level}'**
+  /// **'tin cậy: {level}'**
   String confShort(String level);
 
   /// No description provided for @language.
@@ -608,10 +608,88 @@ abstract class AppLocalizations {
   /// **'Ngôn ngữ'**
   String get language;
 
+  /// No description provided for @planWhy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vì sao?'**
+  String get planWhy;
+
+  /// No description provided for @tileWater.
+  ///
+  /// In vi, this message translates to:
+  /// **'NƯỚC CẢ VỤ'**
+  String get tileWater;
+
+  /// No description provided for @tileSalt.
+  ///
+  /// In vi, this message translates to:
+  /// **'CHỊU MẶN TỚI'**
+  String get tileSalt;
+
+  /// No description provided for @tileNitrogen.
+  ///
+  /// In vi, this message translates to:
+  /// **'ĐẠM ĐỂ LẠI'**
+  String get tileNitrogen;
+
+  /// No description provided for @tileProfit.
+  ///
+  /// In vi, this message translates to:
+  /// **'TIỀN LỜI'**
+  String get tileProfit;
+
+  /// No description provided for @unitNitrogenLeft.
+  ///
+  /// In vi, this message translates to:
+  /// **'kg N/ha cho đất'**
+  String get unitNitrogenLeft;
+
+  /// No description provided for @unitProfit.
+  ///
+  /// In vi, this message translates to:
+  /// **'triệu đồng/ha'**
+  String get unitProfit;
+
+  /// No description provided for @tileNoIrrigation.
+  ///
+  /// In vi, this message translates to:
+  /// **'không tưới'**
+  String get tileNoIrrigation;
+
+  /// No description provided for @approxValue.
+  ///
+  /// In vi, this message translates to:
+  /// **'~{value}'**
+  String approxValue(String value);
+
+  /// No description provided for @timelineHarvest.
+  ///
+  /// In vi, this message translates to:
+  /// **'gặt'**
+  String get timelineHarvest;
+
+  /// No description provided for @timelineRest.
+  ///
+  /// In vi, this message translates to:
+  /// **'nghỉ {days} ngày'**
+  String timelineRest(String days);
+
+  /// No description provided for @optionSavedRest.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu cách {key}. Ruộng nghỉ tới {date}.'**
+  String optionSavedRest(String key, String date);
+
+  /// No description provided for @confTapHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm chấm màu để xem vì sao'**
+  String get confTapHint;
+
   /// No description provided for @howSure.
   ///
   /// In vi, this message translates to:
-  /// **'Chắc cỡ nào'**
+  /// **'Độ tin cậy'**
   String get howSure;
 
   /// No description provided for @reason.
@@ -1943,13 +2021,13 @@ abstract class AppLocalizations {
   /// No description provided for @confLegendTitle.
   ///
   /// In vi, this message translates to:
-  /// **'Chấm cạnh số:'**
+  /// **'Chấm độ tin cậy:'**
   String get confLegendTitle;
 
   /// No description provided for @confLegendHigh.
   ///
   /// In vi, this message translates to:
-  /// **'chắc'**
+  /// **'cao'**
   String get confLegendHigh;
 
   /// No description provided for @confLegendMedium.
@@ -1961,7 +2039,7 @@ abstract class AppLocalizations {
   /// No description provided for @confLegendLow.
   ///
   /// In vi, this message translates to:
-  /// **'chưa chắc'**
+  /// **'thấp'**
   String get confLegendLow;
 
   /// No description provided for @cropOther.

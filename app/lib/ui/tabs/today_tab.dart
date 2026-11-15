@@ -833,11 +833,8 @@ class _TaskCardState extends ConsumerState<TaskCard> {
                             children: [for (final i in indices) IndexTag(catalog.indicatorName(i))],
                           ),
                         ],
-                        const SizedBox(height: 8),
-                        Text(
-                          l.confidenceLine(confidenceWord(l, task.confidence.level), task.confidence.reason),
-                          style: AppText.caption,
-                        ),
+                        const SizedBox(height: 4),
+                        ConfidenceMeter(task.confidence),
                         if (task.template.options.isNotEmpty) ...[
                           const SizedBox(height: 12),
                           Text(l.chooseBeforeStart, style: AppText.caption),

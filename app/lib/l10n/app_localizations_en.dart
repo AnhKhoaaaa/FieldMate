@@ -71,7 +71,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String confidenceLine(String level, String reason) {
-    return 'Confidence: $level ($reason)';
+    return 'Confidence $level: $reason';
   }
 
   @override
@@ -325,11 +325,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String confShort(String level) {
-    return 'conf: $level';
+    return 'confidence: $level';
   }
 
   @override
   String get language => 'Language';
+
+  @override
+  String get planWhy => 'Why?';
+
+  @override
+  String get tileWater => 'WATER';
+
+  @override
+  String get tileSalt => 'SALT LIMIT';
+
+  @override
+  String get tileNitrogen => 'NITROGEN';
+
+  @override
+  String get tileProfit => 'PROFIT';
+
+  @override
+  String get unitNitrogenLeft => 'kg/ha left';
+
+  @override
+  String get unitProfit => 'M VND/ha';
+
+  @override
+  String get tileNoIrrigation => 'no irrigation';
+
+  @override
+  String approxValue(String value) {
+    return '~$value';
+  }
+
+  @override
+  String get timelineHarvest => 'harvest';
+
+  @override
+  String timelineRest(String days) {
+    return 'rest $days days';
+  }
+
+  @override
+  String optionSavedRest(String key, String date) {
+    return 'Plan $key saved. Your field rests until $date.';
+  }
+
+  @override
+  String get confTapHint => 'Tap the colored dot to see why';
 
   @override
   String get howSure => 'Confidence';
@@ -1124,7 +1169,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get strawBurnedLegend => 'Straw burned';
 
   @override
-  String get confLegendTitle => 'Dot beside number:';
+  String get confLegendTitle => 'Confidence dot:';
 
   @override
   String get confLegendHigh => 'high';

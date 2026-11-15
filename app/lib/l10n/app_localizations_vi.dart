@@ -71,7 +71,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String confidenceLine(String level, String reason) {
-    return 'Chắc cỡ nào: $level ($reason)';
+    return 'Độ tin cậy $level: $reason';
   }
 
   @override
@@ -325,14 +325,59 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String confShort(String level) {
-    return 'chắc: $level';
+    return 'tin cậy: $level';
   }
 
   @override
   String get language => 'Ngôn ngữ';
 
   @override
-  String get howSure => 'Chắc cỡ nào';
+  String get planWhy => 'Vì sao?';
+
+  @override
+  String get tileWater => 'NƯỚC CẢ VỤ';
+
+  @override
+  String get tileSalt => 'CHỊU MẶN TỚI';
+
+  @override
+  String get tileNitrogen => 'ĐẠM ĐỂ LẠI';
+
+  @override
+  String get tileProfit => 'TIỀN LỜI';
+
+  @override
+  String get unitNitrogenLeft => 'kg N/ha cho đất';
+
+  @override
+  String get unitProfit => 'triệu đồng/ha';
+
+  @override
+  String get tileNoIrrigation => 'không tưới';
+
+  @override
+  String approxValue(String value) {
+    return '~$value';
+  }
+
+  @override
+  String get timelineHarvest => 'gặt';
+
+  @override
+  String timelineRest(String days) {
+    return 'nghỉ $days ngày';
+  }
+
+  @override
+  String optionSavedRest(String key, String date) {
+    return 'Đã lưu cách $key. Ruộng nghỉ tới $date.';
+  }
+
+  @override
+  String get confTapHint => 'Chạm chấm màu để xem vì sao';
+
+  @override
+  String get howSure => 'Độ tin cậy';
 
   @override
   String get reason => 'Lý do';
@@ -1118,16 +1163,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get strawBurnedLegend => 'Có đốt rơm';
 
   @override
-  String get confLegendTitle => 'Chấm cạnh số:';
+  String get confLegendTitle => 'Chấm độ tin cậy:';
 
   @override
-  String get confLegendHigh => 'chắc';
+  String get confLegendHigh => 'cao';
 
   @override
   String get confLegendMedium => 'vừa';
 
   @override
-  String get confLegendLow => 'chưa chắc';
+  String get confLegendLow => 'thấp';
 
   @override
   String get cropOther => 'Cây khác';

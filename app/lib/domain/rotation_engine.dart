@@ -121,6 +121,8 @@ PlanOptions? composeRotationPlan({
   final chosen = [current, ...picks];
   final keys = {for (final (i, c) in chosen.indexed) c: ['A', 'B', 'C'][i]};
   String title(_Candidate c) => c.variant?.title ?? (scoring.genericTitle ?? '{crop}').replaceAll('{crop}', c.crop.name);
+  String? titleEn(_Candidate c) =>
+      c.variant?.titleEn ?? scoring.genericTitleEn?.replaceAll('{crop}', catalog.cropName(c.crop.id, 'en'));
   final window = current.crop.sowWindows.where((w) => w.contains(current.calendar.sow)).firstOrNull;
   return PlanOptions(
     fieldId: data.fieldId,
@@ -135,6 +137,7 @@ PlanOptions? composeRotationPlan({
           strategyId: c.id,
           crop: c.crop.id,
           title: title(c),
+          titleEn: titleEn(c),
           total: c.score.total,
           planKey: keys[c],
           waitUntil: c.late ? c.calendar.sow : null,
@@ -142,7 +145,8 @@ PlanOptions? composeRotationPlan({
           sameNumbersAsCurrent: c.sameNumbersAsCurrent,
         ),
       for (final c in candidates)
-        if (c.locked) RankedStrategy(strategyId: c.id, crop: c.crop.id, title: title(c), lockReasons: c.branch.lockReasons),
+        if (c.locked)
+          RankedStrategy(strategyId: c.id, crop: c.crop.id, title: title(c), titleEn: titleEn(c), lockReasons: c.branch.lockReasons),
     ],
     options: [
       for (final c in chosen) _option(c, keys[c]!, catalog, data, scoring),
@@ -307,6 +311,7 @@ PlanOption _option(_Candidate c, String key, KnowledgeCatalog catalog, DailyIndi
     isCurrentPractice: c.isCurrent,
     crop: c.crop.id,
     title: v?.title ?? (s.genericTitle ?? '{crop}').replaceAll('{crop}', c.crop.name),
+    titleEn: v?.titleEn ?? s.genericTitleEn?.replaceAll('{crop}', catalog.cropName(c.crop.id, 'en')),
     calendar: c.calendar,
     evidence: spec == null ? const [] : _evidence(spec, data, v?.evidence ?? const []),
     // Rotation table: when "Switch when" holds, the plan switching to this crop leads with "What you gain";

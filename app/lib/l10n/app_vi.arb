@@ -42,7 +42,7 @@
     }
   },
   "confidenceUnknown": "chưa rõ",
-  "confidenceLine": "Chắc cỡ nào: {level} ({reason})",
+  "confidenceLine": "Độ tin cậy {level}: {reason}",
   "@confidenceLine": {
     "placeholders": {
       "level": {
@@ -352,7 +352,7 @@
   "confLevelHigh": "cao",
   "confLevelMedium": "vừa",
   "confLevelLow": "thấp",
-  "confShort": "chắc: {level}",
+  "confShort": "tin cậy: {level}",
   "@confShort": {
     "placeholders": {
       "level": {
@@ -361,7 +361,44 @@
     }
   },
   "language": "Ngôn ngữ",
-  "howSure": "Chắc cỡ nào",
+  "planWhy": "Vì sao?",
+  "tileWater": "NƯỚC CẢ VỤ",
+  "tileSalt": "CHỊU MẶN TỚI",
+  "tileNitrogen": "ĐẠM ĐỂ LẠI",
+  "tileProfit": "TIỀN LỜI",
+  "unitNitrogenLeft": "kg N/ha cho đất",
+  "unitProfit": "triệu đồng/ha",
+  "tileNoIrrigation": "không tưới",
+  "approxValue": "~{value}",
+  "@approxValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineHarvest": "gặt",
+  "timelineRest": "nghỉ {days} ngày",
+  "@timelineRest": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "optionSavedRest": "Đã lưu cách {key}. Ruộng nghỉ tới {date}.",
+  "@optionSavedRest": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "confTapHint": "Chạm chấm màu để xem vì sao",
+  "howSure": "Độ tin cậy",
   "reason": "Lý do",
   "why": "Vì sao?",
   "fallowNow": "Ruộng đang nghỉ giữa hai vụ",
@@ -948,10 +985,10 @@
     }
   },
   "strawBurnedLegend": "Có đốt rơm",
-  "confLegendTitle": "Chấm cạnh số:",
-  "confLegendHigh": "chắc",
+  "confLegendTitle": "Chấm độ tin cậy:",
+  "confLegendHigh": "cao",
   "confLegendMedium": "vừa",
-  "confLegendLow": "chưa chắc",
+  "confLegendLow": "thấp",
   "cropOther": "Cây khác",
   "setupPickCropTitle": "Ruộng đang trồng cây gì?",
   "planCheckTitle": "Kiểm cách làm đã chọn: {crop}",

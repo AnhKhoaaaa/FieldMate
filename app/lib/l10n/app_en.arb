@@ -42,7 +42,7 @@
     }
   },
   "confidenceUnknown": "unknown",
-  "confidenceLine": "Confidence: {level} ({reason})",
+  "confidenceLine": "Confidence {level}: {reason}",
   "@confidenceLine": {
     "placeholders": {
       "level": {
@@ -352,7 +352,7 @@
   "confLevelHigh": "high",
   "confLevelMedium": "medium",
   "confLevelLow": "low",
-  "confShort": "conf: {level}",
+  "confShort": "confidence: {level}",
   "@confShort": {
     "placeholders": {
       "level": {
@@ -361,6 +361,43 @@
     }
   },
   "language": "Language",
+  "planWhy": "Why?",
+  "tileWater": "WATER",
+  "tileSalt": "SALT LIMIT",
+  "tileNitrogen": "NITROGEN",
+  "tileProfit": "PROFIT",
+  "unitNitrogenLeft": "kg/ha left",
+  "unitProfit": "M VND/ha",
+  "tileNoIrrigation": "no irrigation",
+  "approxValue": "~{value}",
+  "@approxValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineHarvest": "harvest",
+  "timelineRest": "rest {days} days",
+  "@timelineRest": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "optionSavedRest": "Plan {key} saved. Your field rests until {date}.",
+  "@optionSavedRest": {
+    "placeholders": {
+      "key": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "confTapHint": "Tap the colored dot to see why",
   "howSure": "Confidence",
   "reason": "Reason",
   "why": "WHY?",
@@ -948,7 +985,7 @@
     }
   },
   "strawBurnedLegend": "Straw burned",
-  "confLegendTitle": "Dot beside number:",
+  "confLegendTitle": "Confidence dot:",
   "confLegendHigh": "high",
   "confLegendMedium": "medium",
   "confLegendLow": "low",

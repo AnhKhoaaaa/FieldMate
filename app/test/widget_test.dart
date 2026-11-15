@@ -285,26 +285,32 @@ void main() {
     final title = find.text('Cho nước vào ruộng');
     await _scrollTo(tester, title);
     expect(find.text('Chọn cách làm trước khi bắt đầu. Vệ tinh sẽ tự kiểm.'), findsNothing);
-    expect(find.textContaining('Chắc cỡ nào'), findsNothing);
+    expect(find.byType(ConfidenceMeter), findsNothing);
     expect(find.text('Thiếu nước 7 ngày'), findsNothing);
 
     await tester.tap(title);
     await tester.pumpAndSettle();
     expect(find.text('Chọn cách làm trước khi bắt đầu. Vệ tinh sẽ tự kiểm.'), findsOneWidget);
-    expect(find.textContaining('Chắc cỡ nào'), findsOneWidget);
+    // Confidence as 3 colored dots with the level in words.
+    expect(find.byType(ConfidenceMeter), findsOneWidget);
+    expect(find.text('Độ tin cậy'), findsOneWidget);
     expect(find.text('Thiếu nước 7 ngày'), findsOneWidget);
     // Still on the Today tab, no new screen opened.
     expect(find.text('Thẻ việc'), findsNothing);
 
     // Option buttons in the card still get their taps without collapsing the card.
+    await tester.ensureVisible(find.text('Chờ triều lên, mở cống lấy nước'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Chờ triều lên, mở cống lấy nước'));
     await tester.pumpAndSettle();
     expect(find.text('đã chọn'), findsOneWidget);
-    expect(find.textContaining('Chắc cỡ nào'), findsOneWidget);
+    expect(find.byType(ConfidenceMeter), findsOneWidget);
 
+    await tester.ensureVisible(title);
+    await tester.pumpAndSettle();
     await tester.tap(title);
     await tester.pumpAndSettle();
-    expect(find.textContaining('Chắc cỡ nào'), findsNothing);
+    expect(find.byType(ConfidenceMeter), findsNothing);
   });
 
   testWidgets('mục không có gì vẫn hiện và ghi là không có; chạm dòng ngày thì hiện số liệu tính đến', (tester) async {
@@ -500,14 +506,14 @@ void main() {
 
     await tester.tap(_centerButton);
     await tester.pumpAndSettle();
-    // Sliders beside the comparison table, then the ranking, then the 3 plans side by side.
-    expect(tester.getTopLeft(find.text('So 3 cách làm')).dx, greaterThan(tester.getTopLeft(find.text('Bạn coi trọng điều gì?')).dx));
-    await _scrollTo(tester, find.text('Chọn cách A'));
-    for (final k in ['A', 'B', 'C']) {
-      expect(find.text('Chọn cách $k'), findsOneWidget);
-    }
-    final a = tester.getTopLeft(find.text('Chọn cách A')), b = tester.getTopLeft(find.text('Chọn cách B'));
-    expect(b.dx, greaterThan(a.dx));
+    // Sliders, then the 3 score cards side by side, then the detail of the card picked (A first).
+    expect(find.text('Bạn coi trọng điều gì?'), findsOneWidget);
+    final cardA = find.text('Lúa như cũ').first, cardB = find.text('B').first;
+    expect(tester.getTopLeft(cardB).dx, greaterThan(tester.getTopLeft(cardA).dx));
+    await tester.tap(cardB);
+    await tester.pumpAndSettle();
+    await _scrollTo(tester, find.text('Chọn cách B'));
+    expect(find.text('Chọn cách A'), findsNothing);
   });
 
   testWidgets('demo mở bằng bước cài đặt: bản đồ ở thửa mẫu Trà Cú, tự vẽ khung, vệ tinh đoán cây, xong thì vào 4 tab', (tester) async {
@@ -865,11 +871,11 @@ void main() {
     expect(dots, findsNWidgets(3));
     await tester.tap(dots.first);
     await tester.pump();
-    expect(find.textContaining('Chắc cỡ nào: cao (số mưa vệ tinh đo cho ô rộng chừng 11 km quanh ruộng)'), findsOneWidget);
+    expect(find.textContaining('Độ tin cậy cao: số mưa vệ tinh đo cho ô rộng chừng 11 km quanh ruộng'), findsOneWidget);
     // Tapping the dot does not open Crop Condition like tapping the whole stat row.
     expect(find.text('Tiến độ'), findsNothing);
-    await _scrollTo(tester, find.text('Chấm cạnh số:'));
-    expect(find.text('chưa chắc'), findsOneWidget);
+    await _scrollTo(tester, find.text('Chấm độ tin cậy:'));
+    expect(find.text('thấp'), findsOneWidget);
   });
 
   testWidgets('thẻ tải lần đầu có vệt sáng chạy, không có vòng xoay', (tester) async {

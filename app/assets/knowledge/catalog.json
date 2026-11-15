@@ -84,7 +84,8 @@
           "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): mặn ở kênh cây chịu được; FAO-29, Maas-Hoffman",
           "status": "nguon"
         }
-      }
+      },
+      "name_en": "Rice"
     },
     "dau_xanh": {
       "name": "Đậu xanh",
@@ -153,7 +154,8 @@
           "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): mặn ở kênh cây chịu được; FAO-29, Maas-Hoffman",
           "status": "nguon"
         }
-      }
+      },
+      "name_en": "Mung bean"
     },
     "bap": {
       "name": "Bắp",
@@ -222,7 +224,8 @@
           "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): mặn ở kênh cây chịu được; FAO-29, Maas-Hoffman",
           "status": "nguon"
         }
-      }
+      },
+      "name_en": "Corn"
     },
     "dua_leo": {
       "name": "Dưa leo",
@@ -254,7 +257,8 @@
         60,
         75
       ],
-      "source": "Thu quả từ 34–35 ngày sau gieo, kéo dài khoảng 35 ngày: ĐH Nông Lâm TP.HCM, Tạp chí Nông nghiệp và Phát triển (jad.hcmuaf.edu.vn). Gieo tháng 11–3 hay 5–8: bài hướng dẫn chung, không riêng ĐBSCL [chưa xác minh cho ĐBSCL]."
+      "source": "Thu quả từ 34–35 ngày sau gieo, kéo dài khoảng 35 ngày: ĐH Nông Lâm TP.HCM, Tạp chí Nông nghiệp và Phát triển (jad.hcmuaf.edu.vn). Gieo tháng 11–3 hay 5–8: bài hướng dẫn chung, không riêng ĐBSCL [chưa xác minh cho ĐBSCL].",
+      "name_en": "Cucumber"
     },
     "kho_qua": {
       "name": "Khổ qua",
@@ -281,7 +285,8 @@
         90,
         110
       ],
-      "source": "Thu quả từ 40–45 ngày sau gieo, kéo dài khoảng 60 ngày (bài trồng khổ qua VietGAP ở Gia Lai, nhanongxanh.vn; khoahockythuat.ninhbinh.gov.vn ghi 45–50 ngày). Gieo tháng 10 tới tháng 3 năm sau: một nguồn cho miền Nam, các nguồn chưa thống nhất [chưa xác minh cho ĐBSCL]."
+      "source": "Thu quả từ 40–45 ngày sau gieo, kéo dài khoảng 60 ngày (bài trồng khổ qua VietGAP ở Gia Lai, nhanongxanh.vn; khoahockythuat.ninhbinh.gov.vn ghi 45–50 ngày). Gieo tháng 10 tới tháng 3 năm sau: một nguồn cho miền Nam, các nguồn chưa thống nhất [chưa xác minh cho ĐBSCL].",
+      "name_en": "Bitter melon"
     },
     "dau_phong": {
       "name": "Đậu phộng",
@@ -308,7 +313,8 @@
         90,
         100
       ],
-      "source": "Giống L14: vụ Đông Xuân 98–100 ngày, Hè Thu 90–95 ngày (gap.org.vn, khuyennongdaklak.com.vn; vaas.vn ghi L14 hợp ĐBSCL). Tháng gieo chưa có nguồn cho ĐBSCL, đang để theo mùa khô sau lúa Đông Xuân [chưa xác minh cho ĐBSCL]. Trà Vinh trồng nhiều đậu phộng trên đất giồng cát (Cầu Ngang, Trà Cú)."
+      "source": "Giống L14: vụ Đông Xuân 98–100 ngày, Hè Thu 90–95 ngày (gap.org.vn, khuyennongdaklak.com.vn; vaas.vn ghi L14 hợp ĐBSCL). Tháng gieo chưa có nguồn cho ĐBSCL, đang để theo mùa khô sau lúa Đông Xuân [chưa xác minh cho ĐBSCL]. Trà Vinh trồng nhiều đậu phộng trên đất giồng cát (Cầu Ngang, Trà Cú).",
+      "name_en": "Peanut"
     },
     "me": {
       "name": "Mè",
@@ -335,7 +341,8 @@
         70,
         80
       ],
-      "source": "Giống VDM2, VDM10: 73–75 ngày trên đất xám Đồng Tháp Mười; gieo sớm ngay sau gặt lúa Đông Xuân cho năng suất cao hơn (thí nghiệm Hậu Giang); mô hình 2 vụ lúa 1 vụ mè (Tạp chí Khoa học ĐH Cần Thơ, ctujsvn.ctu.edu.vn) [chưa xác minh cho ĐBSCL]."
+      "source": "Giống VDM2, VDM10: 73–75 ngày trên đất xám Đồng Tháp Mười; gieo sớm ngay sau gặt lúa Đông Xuân cho năng suất cao hơn (thí nghiệm Hậu Giang); mô hình 2 vụ lúa 1 vụ mè (Tạp chí Khoa học ĐH Cần Thơ, ctujsvn.ctu.edu.vn) [chưa xác minh cho ĐBSCL].",
+      "name_en": "Sesame"
     },
     "dua_hau": {
       "name": "Dưa hấu",
@@ -389,7 +396,8 @@
           "status": "chua_xac_minh"
         }
       },
-      "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): lịch gieo 15/11–05/12 để kịp Tết, vụ 70 ngày [chưa xác minh]."
+      "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): lịch gieo 15/11–05/12 để kịp Tết, vụ 70 ngày [chưa xác minh].",
+      "name_en": "Watermelon"
     },
     "nghi_dat": {
       "name": "Nghỉ đất",
@@ -439,7 +447,8 @@
           "status": "chua_xac_minh"
         }
       },
-      "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): nghỉ đất có quản lý (phơi đất, phủ rơm) trong mùa khô, QĐ 4043/QĐ-BNN-TT, khuyến cáo Sở NN&PTNT Trà Vinh mùa hạn mặn 2016 và 2020."
+      "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): nghỉ đất có quản lý (phơi đất, phủ rơm) trong mùa khô, QĐ 4043/QĐ-BNN-TT, khuyến cáo Sở NN&PTNT Trà Vinh mùa hạn mặn 2016 và 2020.",
+      "name_en": "Rest the field"
     }
   },
   "indicators": {
@@ -573,7 +582,8 @@
           ],
           "prep": [
             "Chuẩn bị giống và công làm đất như mọi năm."
-          ]
+          ],
+          "title_en": "Rice as usual"
         },
         {
           "id": "dau_xanh",
@@ -598,7 +608,8 @@
           ],
           "prep": [
             "Giống đậu, công lên liếp."
-          ]
+          ],
+          "title_en": "Mung bean, then back to rice"
         },
         {
           "id": "lua_gieo_som",
@@ -623,7 +634,8 @@
           "prep": [
             "Đặt giống trước khi gặt vụ này.",
             "Làm đất gấp ngay sau gặt."
-          ]
+          ],
+          "title_en": "Early-sown rice"
         },
         {
           "id": "bap",
@@ -647,7 +659,8 @@
           ],
           "prep": [
             "Lên luống, đào rãnh thoát nước."
-          ]
+          ],
+          "title_en": "Corn, then back to rice"
         },
         {
           "id": "lua_chiu_man",
@@ -671,7 +684,8 @@
           ],
           "prep": [
             "Đặt giống chịu mặn trước khi gặt vụ này."
-          ]
+          ],
+          "title_en": "Salt-tolerant rice"
         },
         {
           "id": "dua_leo",
@@ -696,7 +710,8 @@
           ],
           "prep": [
             "Giống dưa, màng phủ, công lên liếp."
-          ]
+          ],
+          "title_en": "Cucumber, then back to rice"
         },
         {
           "id": "me",
@@ -721,7 +736,8 @@
           ],
           "prep": [
             "Giống mè, công làm đất ngay sau gặt."
-          ]
+          ],
+          "title_en": "Sesame after rice"
         },
         {
           "id": "dua_hau",
@@ -748,7 +764,8 @@
           ],
           "prep": [
             "Lên liếp cao, trải màng phủ, chuẩn bị ao hoặc bồn trữ nước ngọt."
-          ]
+          ],
+          "title_en": "Tết watermelon, then back to rice"
         },
         {
           "id": "nghi_dat",
@@ -773,7 +790,8 @@
           "prep": [
             "Rải rơm phủ đều mặt ruộng.",
             "Đất phèn thì không cày sâu phơi nứt, chỉ phơi ẩm và phủ rơm."
-          ]
+          ],
+          "title_en": "Rest the field, straw mulch"
         }
       ]
     }
@@ -1837,6 +1855,7 @@
     "missing_gap": "Chưa có số {axis} để so cách này với các cách khác; nên hỏi cán bộ khuyến nông xã.",
     "salinity_risk": "Độ mặn đo ở cống đã tới mức cây này khó chịu được.",
     "generic_title": "Đổi sang trồng {crop}",
+    "generic_title_en": "Switch to {crop}",
     "source": "Mức mặc định của 4 thanh lấy từ trọng số MCDA của Luồng A (mặn 25%, nước 20%, đất 15% + cắt vòng sâu bệnh 15%, lời 15% + an toàn vốn 10%). Cách gộp 6 tiêu chí của Luồng A thành 4 trục (soil_mix, profit_mix), điểm cộng, mức chờ lịch gieo và các bộ mức là [tham số nhóm] [chưa xác minh]."
   }
 }

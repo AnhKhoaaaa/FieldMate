@@ -62,7 +62,8 @@ class DiseaseScreen extends ConsumerWidget {
                   children: [TermLabel('nguyco', l.diseaseRiskTag, style: AppText.caption.copyWith(color: AppColors.text))],
                 ),
                 FieldLabel(l.howSure),
-                Text(l.confidenceLine(confidenceWord(l, risk.confidence.level), risk.confidence.reason), style: AppText.body),
+                // Three colored dots; tapping shows how sure and why.
+                ConfidenceMeter(risk.confidence, showLabel: false),
               ],
             ],
           ),

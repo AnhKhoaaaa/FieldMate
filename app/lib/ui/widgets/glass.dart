@@ -420,6 +420,67 @@ class ConfidenceDot extends StatelessWidget {
   }
 }
 
+/// "Độ tin cậy ● ● ●": three colored dots (green high, yellow medium, red low) with the level of [confidence] lit
+/// and the others dimmed, plus the level in words so color never stands alone. Tapping shows how sure and why
+/// (the reason, and the data behind it when [source] is given).
+class ConfidenceMeter extends StatelessWidget {
+  const ConfidenceMeter(this.confidence, {super.key, this.source, this.showLabel = true});
+
+  final Confidence confidence;
+  final String? source;
+
+  /// Shows "Độ tin cậy" before the dots; false where the section title already says it.
+  final bool showLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final level = confidence.level;
+    Widget dot(ConfidenceLevel c) {
+      final on = c == level;
+      return Container(
+        width: on ? 14 : 10,
+        height: on ? 14 : 10,
+        margin: const EdgeInsets.symmetric(horizontal: 3),
+        decoration: BoxDecoration(
+          color: on ? confidenceColor(c) : confidenceColor(c).withValues(alpha: 0.22),
+          shape: BoxShape.circle,
+          border: on ? Border.all(color: AppColors.text, width: 1.5) : null,
+        ),
+      );
+    }
+
+    return Semantics(
+      button: true,
+      label: l.confShort(confidenceWord(l, level)),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(99),
+        onTap: () => _showConfidence(context, confidence, source),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+          // Wrap: on a narrow phone with large text the label moves above the dots instead of overflowing.
+          child: Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            runSpacing: 4,
+            children: [
+              if (showLabel) ...[
+                Text(l.howSure, style: AppText.caption.copyWith(color: AppColors.textSecondary)),
+                const SizedBox(width: 6),
+              ],
+              for (final c in const [ConfidenceLevel.cao, ConfidenceLevel.vua, ConfidenceLevel.thap]) dot(c),
+              const SizedBox(width: 6),
+              Text(
+                confidenceWord(l, level),
+                style: AppText.caption.copyWith(color: confidenceColor(level), fontWeight: FontWeight.w700),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Confidence dot legend: "Chấm cạnh số: ● chắc ● vừa ● chưa chắc".
 class ConfidenceLegend extends StatelessWidget {
   const ConfidenceLegend({super.key});

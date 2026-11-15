@@ -60,7 +60,8 @@ class TaskScreen extends ConsumerWidget {
                 const SizedBox(height: 10),
                 Wrap(spacing: 6, runSpacing: 6, children: [for (final i in indices) IndexTag(catalog.indicatorName(i))]),
                 FieldLabel(l.howSure),
-                Text(l.confidenceLine(confidenceWord(l, task.confidence.level), task.confidence.reason), style: AppText.body),
+                // Three colored dots; tapping shows how sure and why.
+                ConfidenceMeter(task.confidence, showLabel: false),
               ],
             ],
           ),

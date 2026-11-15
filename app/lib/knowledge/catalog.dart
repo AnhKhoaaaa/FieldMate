@@ -710,11 +710,15 @@ class FallbackVariant {
     required this.prep,
     this.isCurrent = false,
     this.profile,
+    this.titleEn,
   });
 
   final String id;
   final String crop;
   final String title;
+
+  /// English title for the language switch; null shows [title].
+  final String? titleEn;
   final int fallowDays;
   final int lengthDays;
 
@@ -736,6 +740,7 @@ class FallbackVariant {
       id: m['id'].toString(),
       crop: (m['crop'] ?? '').toString(),
       title: (m['title'] ?? '').toString(),
+      titleEn: m['title_en']?.toString(),
       fallowDays: (m['fallow_days'] as num?)?.toInt() ?? 0,
       lengthDays: (m['length_days'] as num?)?.toInt() ?? 0,
       evidence: strings('evidence'),
