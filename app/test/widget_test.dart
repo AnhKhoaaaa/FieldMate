@@ -276,7 +276,7 @@ void main() {
     expect(find.text('Ruộng nhà mình đang xanh 6,1 trên 10. Mọi năm cùng lúc khoảng 6,6.'), findsOneWidget);
   });
 
-  testWidgets('chạm thẻ việc thì mở ra tại chỗ: lý do đầy đủ, chỉ số, độ tin cậy; không còn nút "Vì sao?"', (tester) async {
+  testWidgets('chạm thẻ việc thì mở ra tại chỗ: lý do đầy đủ, chỉ số; không còn nút "Vì sao?"', (tester) async {
     _phone(tester);
     await tester.pumpWidget(_app(sampleData: false));
     await tester.pumpAndSettle();
@@ -285,15 +285,11 @@ void main() {
     final title = find.text('Cho nước vào ruộng');
     await _scrollTo(tester, title);
     expect(find.text('Chọn cách làm trước khi bắt đầu. Vệ tinh sẽ tự kiểm.'), findsNothing);
-    expect(find.byType(ConfidenceMeter), findsNothing);
     expect(find.text('Thiếu nước 7 ngày'), findsNothing);
 
     await tester.tap(title);
     await tester.pumpAndSettle();
     expect(find.text('Chọn cách làm trước khi bắt đầu. Vệ tinh sẽ tự kiểm.'), findsOneWidget);
-    // Confidence as 3 colored dots with the level in words.
-    expect(find.byType(ConfidenceMeter), findsOneWidget);
-    expect(find.text('Độ tin cậy'), findsOneWidget);
     expect(find.text('Thiếu nước 7 ngày'), findsOneWidget);
     // Still on the Today tab, no new screen opened.
     expect(find.text('Thẻ việc'), findsNothing);
@@ -304,13 +300,12 @@ void main() {
     await tester.tap(find.text('Chờ triều lên, mở cống lấy nước'));
     await tester.pumpAndSettle();
     expect(find.text('đã chọn'), findsOneWidget);
-    expect(find.byType(ConfidenceMeter), findsOneWidget);
 
     await tester.ensureVisible(title);
     await tester.pumpAndSettle();
     await tester.tap(title);
     await tester.pumpAndSettle();
-    expect(find.byType(ConfidenceMeter), findsNothing);
+    expect(find.text('Thiếu nước 7 ngày'), findsNothing);
   });
 
   testWidgets('mục không có gì vẫn hiện và ghi là không có; chạm dòng ngày thì hiện số liệu tính đến', (tester) async {
@@ -461,7 +456,8 @@ void main() {
     // Every strategy of the rotation table is ranked under the table.
     await tester.scrollUntilVisible(find.text('Xếp hạng mọi cách làm'), 300, scrollable: list);
     expect(find.text('Cách A'), findsOneWidget);
-    await tester.scrollUntilVisible(find.textContaining('Chọn được từ 9/11'), 300, scrollable: list);
+    // The card being viewed (A) says when the choice opens, above the ranking.
+    await tester.scrollUntilVisible(find.textContaining('Chọn được từ 9/11'), -300, scrollable: list);
     expect(find.text('Chọn cách A'), findsNothing);
   });
 

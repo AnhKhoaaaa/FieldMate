@@ -45,7 +45,16 @@ class TaskScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(children: [TaskIcon(template.icon, size: 44), const SizedBox(width: 10), LevelChip(template.level)]),
+              Row(
+                children: [
+                  TaskIcon(template.icon, size: 44),
+                  const SizedBox(width: 10),
+                  LevelChip(template.level),
+                  const Spacer(),
+                  // Confidence dot in the corner; tapping shows how sure and why at the bottom of the screen.
+                  if (task != null) ConfidenceDot(task.confidence, size: 16),
+                ],
+              ),
               const SizedBox(height: 10),
               Text(template.localizedTitle, style: AppText.title.copyWith(fontSize: 24)),
               if (task == null) ...[
@@ -59,9 +68,6 @@ class TaskScreen extends ConsumerWidget {
                 if (template.fieldCheck case final f?) ...[FieldLabel(l.fieldCheckLabel), Text(f, style: AppText.body)],
                 const SizedBox(height: 10),
                 Wrap(spacing: 6, runSpacing: 6, children: [for (final i in indices) IndexTag(catalog.indicatorName(i))]),
-                FieldLabel(l.howSure),
-                // Three colored dots; tapping shows how sure and why.
-                ConfidenceMeter(task.confidence, showLabel: false),
               ],
             ],
           ),

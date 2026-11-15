@@ -83,6 +83,7 @@ class GlassCard extends StatelessWidget {
     this.radius = AppRadius.card,
     this.onTap,
     this.borderColor = AppColors.glassBorder,
+    this.borderWidth = 1,
   });
 
   final Widget child;
@@ -91,12 +92,13 @@ class GlassCard extends StatelessWidget {
   final double radius;
   final VoidCallback? onTap;
   final Color borderColor;
+  final double borderWidth;
 
   @override
   Widget build(BuildContext context) {
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(radius),
-      side: BorderSide(color: borderColor),
+      side: BorderSide(color: borderColor, width: borderWidth),
     );
     final card = Material(
       color: color,
@@ -383,7 +385,7 @@ void _showConfidence(BuildContext context, Confidence c, [String? source]) {
 }
 
 /// Small dot next to a number, colored by that number's confidence (hard rule 4).
-/// Color never stands alone: tapping shows "Chắc cỡ nào: … (reason)", and the screen has
+/// Color never stands alone: tapping shows "Độ tin cậy …: reason" at the bottom, and the screen has
 /// a color legend (ConfidenceLegend). The hit area is larger than the dot for big fingers.
 class ConfidenceDot extends StatelessWidget {
   const ConfidenceDot(this.confidence, {super.key, this.size = 10, this.source});
@@ -413,67 +415,6 @@ class ConfidenceDot extends StatelessWidget {
               shape: BoxShape.circle,
               border: Border.all(color: const Color(0x66000000), width: 0.5),
             ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// "Độ tin cậy ● ● ●": three colored dots (green high, yellow medium, red low) with the level of [confidence] lit
-/// and the others dimmed, plus the level in words so color never stands alone. Tapping shows how sure and why
-/// (the reason, and the data behind it when [source] is given).
-class ConfidenceMeter extends StatelessWidget {
-  const ConfidenceMeter(this.confidence, {super.key, this.source, this.showLabel = true});
-
-  final Confidence confidence;
-  final String? source;
-
-  /// Shows "Độ tin cậy" before the dots; false where the section title already says it.
-  final bool showLabel;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final level = confidence.level;
-    Widget dot(ConfidenceLevel c) {
-      final on = c == level;
-      return Container(
-        width: on ? 14 : 10,
-        height: on ? 14 : 10,
-        margin: const EdgeInsets.symmetric(horizontal: 3),
-        decoration: BoxDecoration(
-          color: on ? confidenceColor(c) : confidenceColor(c).withValues(alpha: 0.22),
-          shape: BoxShape.circle,
-          border: on ? Border.all(color: AppColors.text, width: 1.5) : null,
-        ),
-      );
-    }
-
-    return Semantics(
-      button: true,
-      label: l.confShort(confidenceWord(l, level)),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(99),
-        onTap: () => _showConfidence(context, confidence, source),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-          // Wrap: on a narrow phone with large text the label moves above the dots instead of overflowing.
-          child: Wrap(
-            crossAxisAlignment: WrapCrossAlignment.center,
-            runSpacing: 4,
-            children: [
-              if (showLabel) ...[
-                Text(l.howSure, style: AppText.caption.copyWith(color: AppColors.textSecondary)),
-                const SizedBox(width: 6),
-              ],
-              for (final c in const [ConfidenceLevel.cao, ConfidenceLevel.vua, ConfidenceLevel.thap]) dot(c),
-              const SizedBox(width: 6),
-              Text(
-                confidenceWord(l, level),
-                style: AppText.caption.copyWith(color: confidenceColor(level), fontWeight: FontWeight.w700),
-              ),
-            ],
           ),
         ),
       ),

@@ -808,7 +808,8 @@ class _TaskCardState extends ConsumerState<TaskCard> {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    LevelChip(task.template.level),
+                    // Flexible: on a narrow phone with large text the level chip wraps instead of overflowing.
+                    Flexible(child: LevelChip(task.template.level)),
                     const SizedBox(width: 4),
                     ExpandHint(_open),
                   ],
@@ -833,8 +834,6 @@ class _TaskCardState extends ConsumerState<TaskCard> {
                             children: [for (final i in indices) IndexTag(catalog.indicatorName(i))],
                           ),
                         ],
-                        const SizedBox(height: 4),
-                        ConfidenceMeter(task.confidence),
                         if (task.template.options.isNotEmpty) ...[
                           const SizedBox(height: 12),
                           Text(l.chooseBeforeStart, style: AppText.caption),

@@ -104,13 +104,27 @@ class _PlanViewState extends ConsumerState<_PlanView> {
           DotChip(color: AppColors.lime, label: l.planOfficialChip),
         if (plan.priority case final priority?) _PriorityPanel(priority: priority),
         _ScoreCards(
+          detail: _detail(l, option, catalog, recommended, harvestOn, data),
           plan: plan,
+          catalog: catalog,
           selected: option.key,
           decided: decided,
           recommended: recommended,
           onTap: (k) => setState(() => _viewing = k),
+          action: (o) => o.key == decided
+              ? DotChip(color: AppColors.lime, label: l.optionChosen)
+              : !canChoose
+                  ? DotChip(
+                      color: AppColors.info,
+                      label: milestone == null ? l.planPreviewChipNoDate : l.choosePreviewLocked(dm(milestone.opensOn)),
+                    )
+                  : LimeButton(
+                      expand: true,
+                      icon: Icons.check_rounded,
+                      label: l.chooseOption(o.key),
+                      onTap: harvestOn == null ? null : () => _choose(o, harvestOn),
+                    ),
         ),
-        _detail(l, option, catalog, decided, recommended, harvestOn, canChoose, milestone?.opensOn, data),
         if (plan.ranking.isNotEmpty) _RankingCard(plan: plan, catalog: catalog),
         // Tapping the "Code đã kiểm" card expands how it was checked and the 6 rules.
         const _RulesCard(),
@@ -119,17 +133,14 @@ class _PlanViewState extends ConsumerState<_PlanView> {
     );
   }
 
-  /// Detail card of the plan picked in the score cards: score ring and confidence, the 4 numbers behind the score,
-  /// why, the calendar line, then gains, risks and preparation.
+  /// Full detail of the plan picked in the score cards (its 4 numbers stay in the card): why, the calendar line, then
+  /// gains, risks and preparation.
   Widget _detail(
     AppLocalizations l,
     PlanOption option,
     KnowledgeCatalog? catalog,
-    String? decided,
     String? recommended,
     DateTime? harvestOn,
-    bool canChoose,
-    DateTime? opensOn,
     DailyIndices? data,
   ) => GlassCard(
     child: Column(
@@ -137,49 +148,15 @@ class _PlanViewState extends ConsumerState<_PlanView> {
       children: [
         Row(
           children: [
-            _KeyAvatar(option, radius: 22),
+            _KeyAvatar(option, radius: 20),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(_title(l, option.title, option.titleEn), style: AppText.title.copyWith(fontSize: 24)),
+              child: Text(_title(l, option.title, option.titleEn), style: AppText.title.copyWith(fontSize: 22)),
             ),
-            if (option.isCurrentPractice)
-              Flexible(child: _Pill(l.currentPractice))
-            else if (option.key == recommended)
-              Flexible(child: _Pill('★ ${l.scoreBest}', lime: true)),
           ],
         ),
-        const SizedBox(height: 18),
-        Wrap(
-          spacing: 16,
-          runSpacing: 8,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _ScoreRing(option.score?.total, highlight: option.key == recommended),
-                const SizedBox(width: 14),
-                Flexible(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('/100', style: AppText.title.copyWith(color: AppColors.textSecondary)),
-                      Text(l.scoreTotal, style: AppText.body),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            // Three colored dots; tapping shows how sure the plan is and why.
-            ConfidenceMeter(option.confidence),
-          ],
-        ),
-        if (option.score case final score?) ...[
-          const SizedBox(height: 18),
-          _StatTiles(score: score, restsLand: catalog?.crops[option.crop]?.isFallow ?? false),
-        ],
         if (option.evidence.isNotEmpty) ...[
-          const SizedBox(height: 20),
+          const SizedBox(height: 16),
           Text(
             l.planWhy.toUpperCase(),
             style: AppText.title.copyWith(fontSize: 26, color: AppColors.lime, fontWeight: FontWeight.w800),
@@ -221,21 +198,6 @@ class _PlanViewState extends ConsumerState<_PlanView> {
         if (option.risks.isNotEmpty) ...[FieldLabel(l.risks), _TermBullets(option.risks)],
         if (option.prep.isNotEmpty) ...[FieldLabel(l.prep), _TermBullets(option.prep)],
         if (option.infoGaps.isNotEmpty) ...[FieldLabel(l.infoGaps), _TermBullets(option.infoGaps)],
-        const SizedBox(height: 18),
-        if (option.key == decided)
-          DotChip(color: AppColors.lime, label: l.optionChosen)
-        else if (!canChoose)
-          DotChip(
-            color: AppColors.info,
-            label: opensOn == null ? l.planPreviewChipNoDate : l.choosePreviewLocked(dm(opensOn)),
-          )
-        else
-          LimeButton(
-            expand: true,
-            icon: Icons.check_rounded,
-            label: l.chooseOption(option.key),
-            onTap: harvestOn == null ? null : () => _choose(option, harvestOn),
-          ),
       ],
     ),
   );
@@ -451,7 +413,13 @@ class _PriorityPanelState extends ConsumerState<_PriorityPanel> {
             children: [
               Expanded(child: Text(l.weightsTitle, style: AppText.title.copyWith(fontSize: 22))),
               const SizedBox(width: 12),
-              Flexible(child: _AutoButton(on: p.auto, onTap: p.auto ? null : () => _save())),
+              // Right corner of the header; wraps its label on a narrow phone.
+              Flexible(
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: _AutoButton(on: p.auto, onTap: p.auto ? null : () => _save()),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 2),
@@ -570,40 +538,6 @@ class _RankingCard extends StatelessWidget {
   }
 }
 
-/// Short rounded bar for a 0–100 score; dashed-looking empty track when there is no score.
-class _Bar extends StatelessWidget {
-  const _Bar(this.score, {this.thin = false});
-
-  final double? score;
-  final bool thin;
-
-  @override
-  Widget build(BuildContext context) {
-    final h = thin ? 6.0 : 8.0;
-    return Container(
-      height: h,
-      alignment: Alignment.centerLeft,
-      decoration: BoxDecoration(
-        color: score == null ? const Color(0x14FFFFFF) : const Color(0x26FFFFFF),
-        borderRadius: BorderRadius.circular(h),
-      ),
-      child: score == null
-          ? null
-          : FractionallySizedBox(
-              widthFactor: (score! / 100).clamp(0.02, 1.0),
-              child: Container(
-                height: h,
-                decoration: BoxDecoration(
-                  color: const Color(0xB3FFFFFF),
-                  borderRadius: BorderRadius.circular(h),
-                ),
-              ),
-            ),
-    );
-  }
-}
-
-
 /// Letter of a plan on its crop's color.
 class _KeyAvatar extends StatelessWidget {
   const _KeyAvatar(this.option, {this.radius = 18});
@@ -619,24 +553,6 @@ class _KeyAvatar extends StatelessWidget {
       option.key,
       style: AppText.title.copyWith(color: AppColors.textOnLight, fontWeight: FontWeight.w700, fontSize: radius * 0.95),
     ),
-  );
-}
-
-/// Small outlined label in a card corner ("cách đang làm", "★ Hợp nhất").
-class _Pill extends StatelessWidget {
-  const _Pill(this.text, {this.lime = false});
-
-  final String text;
-  final bool lime;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(99),
-      border: Border.all(color: lime ? AppColors.lime : AppColors.glassBorder),
-    ),
-    child: Text(text, style: AppText.caption.copyWith(color: lime ? AppColors.lime : AppColors.text)),
   );
 }
 
@@ -678,128 +594,161 @@ class _AutoButton extends StatelessWidget {
   }
 }
 
-/// The 3 plans as score cards side by side: letter, title, score for the sliders. Tapping one shows its detail below;
-/// the selected card has a lime border, the recommended score is lime.
+/// The 3 plans as cards: letter, title, "cách đang làm" or "★ Hợp nhất", the score ring, the 4 numbers behind it
+/// (the best value of each row has a lime border) and the confidence dot in the corner. The border shows the rank of
+/// the score: lime for the best, softer for the second, faint for the third. Tapping a card shows its full detail below;
+/// the card being viewed carries the choose button.
 class _ScoreCards extends StatelessWidget {
   const _ScoreCards({
     required this.plan,
+    required this.catalog,
     required this.selected,
     required this.decided,
     required this.recommended,
     required this.onTap,
+    required this.action,
+    required this.detail,
   });
 
+  /// Full detail of the card being viewed: under the row of cards on wide screens, right under that card on phones.
+  final Widget detail;
   final PlanOptions plan;
+  final KnowledgeCatalog? catalog;
   final String selected;
   final String? decided;
   final String? recommended;
   final ValueChanged<String> onTap;
+  final Widget Function(PlanOption) action;
+
+  /// Border of the card ranked [rank] (1 = best score).
+  static Color rankColor(int rank) => switch (rank) {
+        1 => AppColors.lime,
+        2 => const Color(0x99D4F26E),
+        _ => const Color(0x40FFFFFF),
+      };
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final narrow = MediaQuery.sizeOf(context).width < 600;
+    final options = plan.options;
+    final totals = [for (final o in options) o.score?.total ?? -1];
+    int rank(PlanOption o) => 1 + totals.where((t) => t > (o.score?.total ?? -1)).length;
+    // Best value per axis among the 3 plans: the axis score, higher is better.
+    final best = {
+      for (final id in ScoreAxisId.values)
+        id: options.map((o) => o.score?.axis(id)?.score).whereType<double>().fold<double?>(null, (a, b) => a == null || b > a ? b : a),
+    };
+    final row = MediaQuery.sizeOf(context).width >= 900;
+
     Widget card(PlanOption o) {
-      final t = o.score?.total;
+      final r = rank(o);
       final on = o.key == selected;
-      return GlassCard(
-        onTap: () => onTap(o.key),
-        radius: AppRadius.tile,
-        padding: EdgeInsets.all(narrow ? 12 : 18),
-        color: on ? AppColors.glassTile : AppColors.glass,
-        borderColor: on ? AppColors.lime : AppColors.glassBorder,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _KeyAvatar(o, radius: narrow ? 14 : 18),
-                if (!narrow) ...[
+      final top = o.key == recommended;
+      return Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(AppRadius.card),
+          boxShadow: r == 1 ? const [BoxShadow(color: Color(0x55D4F26E), blurRadius: 24)] : null,
+        ),
+        child: GlassCard(
+          onTap: () => onTap(o.key),
+          color: on ? AppColors.glassTile : AppColors.glass,
+          borderColor: rankColor(r),
+          borderWidth: r == 1 ? 2.5 : 1.5,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _KeyAvatar(o, radius: 18),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       _title(l, o.title, o.titleEn),
-                      style: AppText.label.copyWith(color: AppColors.text, fontWeight: FontWeight.w600),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                      style: AppText.title.copyWith(fontSize: 19, fontWeight: FontWeight.w600),
                     ),
                   ),
+                  // Confidence dot in the corner; tapping shows how sure and why at the bottom of the screen.
+                  ConfidenceDot(o.confidence, size: 14),
                 ],
-              ],
-            ),
-            if (narrow) ...[
-              const SizedBox(height: 6),
+              ),
+              const SizedBox(height: 4),
               Text(
-                _title(l, o.title, o.titleEn),
-                style: AppText.caption.copyWith(color: AppColors.text, fontWeight: FontWeight.w600),
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
+                top ? '★ ${l.scoreBest}' : (o.isCurrentPractice ? l.currentPractice : ''),
+                style: AppText.label.copyWith(color: top ? AppColors.lime : AppColors.textSecondary, fontWeight: FontWeight.w600),
               ),
+              const SizedBox(height: 12),
+              Center(child: _ScoreRing(o.score?.total, rank: r)),
+              const SizedBox(height: 16),
+              if (o.score case final score?)
+                _StatTiles(score: score, best: best, restsLand: catalog?.crops[o.crop]?.isFallow ?? false),
+              if (row) const Spacer(),
+              if (on) ...[const SizedBox(height: 16), action(o)] else if (o.key == decided) ...[
+                const SizedBox(height: 16),
+                DotChip(color: AppColors.lime, label: l.optionChosen),
+              ],
             ],
-            // Scores on one line across the 3 cards, whatever the title length.
-            const Spacer(),
-            const SizedBox(height: 10),
-            Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(
-                    text: t == null ? '—' : '${t.round()}',
-                    style: AppText.title.copyWith(
-                      fontSize: narrow ? 32 : 48,
-                      fontWeight: FontWeight.w700,
-                      color: o.key == recommended ? AppColors.lime : AppColors.text,
-                    ),
-                  ),
-                  if (t != null) TextSpan(text: ' /100', style: AppText.caption),
-                ],
-              ),
-            ),
-            if (o.key == decided) Text(l.chosen, style: AppText.caption.copyWith(color: AppColors.lime)),
-          ],
+          ),
         ),
       );
     }
 
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+    if (!row) {
+      return Column(
         children: [
-          for (final (i, o) in plan.options.indexed) ...[
-            if (i > 0) SizedBox(width: narrow ? 8 : AppSpace.gap),
-            Expanded(child: card(o)),
+          for (final (i, o) in options.indexed) ...[
+            if (i > 0) const SizedBox(height: AppSpace.gap),
+            card(o),
+            if (o.key == selected) ...[const SizedBox(height: AppSpace.gap), detail],
           ],
         ],
-      ),
+      );
+    }
+    return Column(
+      children: [
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (i, o) in options.indexed) ...[
+                if (i > 0) const SizedBox(width: AppSpace.gap),
+                Expanded(child: card(o)),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: AppSpace.gap),
+        detail,
+      ],
     );
   }
 }
 
-/// Score 0–100 in a ring.
+/// Score 0–100 in a ring; lime for the best of the 3.
 class _ScoreRing extends StatelessWidget {
-  const _ScoreRing(this.total, {this.highlight = false});
+  const _ScoreRing(this.total, {required this.rank});
 
   final double? total;
-  final bool highlight;
+  final int rank;
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    width: 92,
-    height: 92,
+    width: 120,
+    height: 120,
     child: Stack(
       fit: StackFit.expand,
       children: [
         CircularProgressIndicator(
           value: ((total ?? 0) / 100).clamp(0.0, 1.0),
-          strokeWidth: 7,
+          strokeWidth: 8,
           strokeCap: StrokeCap.round,
           backgroundColor: const Color(0x26FFFFFF),
-          color: AppColors.lime,
+          color: rank == 1 ? AppColors.lime : const Color(0xCCD4F26E),
         ),
         Center(
           child: Text(
             total == null ? '—' : '${total!.round()}',
-            style: AppText.title.copyWith(fontSize: 34, fontWeight: FontWeight.w700, color: highlight ? AppColors.lime : AppColors.text),
+            style: AppText.title.copyWith(fontSize: 44, fontWeight: FontWeight.w700, color: rank == 1 ? AppColors.lime : AppColors.text),
           ),
         ),
       ],
@@ -807,12 +756,13 @@ class _ScoreRing extends StatelessWidget {
   );
 }
 
-/// The 4 numbers behind a plan's score (water, salt limit, nitrogen left, profit), each with its bar (the axis score).
-/// Tapping a tile names the source. 4 in a row on wide cards, 2 × 2 on phones.
+/// The 4 numbers behind a plan's score in a 2 × 2 grid: water, salt limit, nitrogen left, profit. The best value of
+/// each among the 3 plans has a lime border. Tapping a tile names the source.
 class _StatTiles extends StatelessWidget {
-  const _StatTiles({required this.score, required this.restsLand});
+  const _StatTiles({required this.score, required this.best, required this.restsLand});
 
   final RotationScore score;
+  final Map<ScoreAxisId, double?> best;
   final bool restsLand;
 
   /// "5.500": Vietnamese thousands separator.
@@ -829,6 +779,7 @@ class _StatTiles extends StatelessWidget {
       final a = score.axis(id);
       final v = a?.value;
       final noWater = id == ScoreAxisId.salinity && restsLand;
+      final isBest = a?.score != null && a!.score == best[id];
       return GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: a?.source == null
@@ -837,26 +788,45 @@ class _StatTiles extends StatelessWidget {
               ..hideCurrentSnackBar()
               ..showSnackBar(SnackBar(content: Text(l.scoreSources(a!.source!)))),
         child: Container(
-          padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
-          decoration: BoxDecoration(color: AppColors.glassTile, borderRadius: BorderRadius.circular(AppRadius.tile)),
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+          decoration: BoxDecoration(
+            color: AppColors.glassTile,
+            borderRadius: BorderRadius.circular(AppRadius.tile),
+            border: Border.all(color: isBest ? AppColors.lime : Colors.transparent, width: 1.5),
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(icon, size: 24, color: AppColors.text),
-              const SizedBox(height: 8),
-              Text(label, style: AppText.caption.copyWith(fontWeight: FontWeight.w700, letterSpacing: 0.6)),
-              const SizedBox(height: 2),
+              Row(
+                children: [
+                  Icon(icon, size: 16, color: isBest ? AppColors.lime : AppColors.text),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(
+                      label,
+                      style: AppText.caption.copyWith(fontWeight: FontWeight.w700, letterSpacing: 0.6),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
-                child: Text(
-                  noWater ? l.tileNoIrrigation : (v == null ? '—' : value(v)),
-                  style: AppText.title.copyWith(fontSize: noWater ? 20 : 30, fontWeight: FontWeight.w700),
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: noWater ? l.tileNoIrrigation : (v == null ? '—' : value(v)),
+                        style: AppText.title.copyWith(fontSize: 22, fontWeight: FontWeight.w700),
+                      ),
+                      if (!noWater && v != null) TextSpan(text: ' $unit', style: AppText.caption),
+                    ],
+                  ),
                 ),
               ),
-              Text(noWater || v == null ? '' : unit, style: AppText.caption),
-              const SizedBox(height: 8),
-              _Bar(a?.score, thin: true),
             ],
           ),
         ),
@@ -866,26 +836,16 @@ class _StatTiles extends StatelessWidget {
     final tiles = [
       tile(ScoreAxisId.water, Icons.water_drop_outlined, l.tileWater, _num, 'm³/ha'),
       tile(ScoreAxisId.salinity, Icons.waves_rounded, l.tileSalt, vnNum, '‰'),
-      tile(ScoreAxisId.soil, Icons.spa_outlined, l.tileNitrogen, _num, l.unitNitrogenLeft),
-      tile(ScoreAxisId.profit, Icons.payments_outlined, l.tileProfit, (v) => l.approxValue(vnNum(v)), l.unitProfit),
+      tile(ScoreAxisId.soil, Icons.spa_outlined, l.tileNitrogen, (v) => v > 0 ? '+${_num(v)}' : _num(v), l.unitNitrogenLeft),
+      tile(ScoreAxisId.profit, Icons.payments_outlined, l.tileProfit, (v) => v == 0 ? '0' : l.approxValue(vnNum(v)), l.unitProfit),
     ];
-    return LayoutBuilder(
-      builder: (context, c) {
-        Widget row(List<Widget> xs) => IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (final (i, t) in xs.indexed) ...[
-                if (i > 0) const SizedBox(width: 10),
-                Expanded(child: t),
-              ],
-            ],
-          ),
-        );
-        if (c.maxWidth >= 560) return row(tiles);
-        return Column(children: [row(tiles.sublist(0, 2)), const SizedBox(height: 10), row(tiles.sublist(2))]);
-      },
+    Widget pair(List<Widget> xs) => IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [Expanded(child: xs[0]), const SizedBox(width: 10), Expanded(child: xs[1])],
+      ),
     );
+    return Column(children: [pair(tiles.sublist(0, 2)), const SizedBox(height: 10), pair(tiles.sublist(2))]);
   }
 }
 
