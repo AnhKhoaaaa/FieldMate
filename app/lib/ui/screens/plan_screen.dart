@@ -112,9 +112,9 @@ class _PlanViewState extends ConsumerState<_PlanView> {
           recommended: recommended,
           onTap: (k) => setState(() => _viewing = k),
           action: (o) => o.key == decided
-              ? DotChip(color: AppColors.lime, label: l.optionChosen)
+              ? _CardNote(color: AppColors.lime, label: l.optionChosen)
               : !canChoose
-                  ? DotChip(
+                  ? _CardNote(
                       color: AppColors.info,
                       label: milestone == null ? l.planPreviewChipNoDate : l.choosePreviewLocked(dm(milestone.opensOn)),
                     )
@@ -713,7 +713,7 @@ class _ScoreCards extends StatelessWidget {
               if (row) const Spacer(),
               if (on) ...[const SizedBox(height: 16), action(o)] else if (o.key == decided) ...[
                 const SizedBox(height: 16),
-                DotChip(color: AppColors.lime, label: l.optionChosen),
+                _CardNote(color: AppColors.lime, label: l.optionChosen),
               ],
             ],
           ),
@@ -930,4 +930,27 @@ class _Timeline extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Dot and text at the bottom of a plan card ("Đã chọn cách này", "Chọn được từ …"). A Row, not DotChip's Wrap: the
+/// cards are sized to the tallest with IntrinsicHeight, and a Wrap under-reports its height there, so the text would
+/// overflow the card.
+class _CardNote extends StatelessWidget {
+  const _CardNote({required this.color, required this.label});
+
+  final Color color;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+    decoration: BoxDecoration(color: AppColors.chip, borderRadius: BorderRadius.circular(AppRadius.tile)),
+    child: Row(
+      children: [
+        Container(width: 9, height: 9, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+        const SizedBox(width: 8),
+        Expanded(child: Text(label, style: AppText.caption.copyWith(color: AppColors.text))),
+      ],
+    ),
+  );
 }
