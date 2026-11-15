@@ -630,7 +630,7 @@ class _AutoButton extends StatelessWidget {
   }
 }
 
-/// The 3 plans as cards: letter, title, "cách đang làm" or "★ Hợp nhất", the score ring, the 4 numbers behind it
+/// The 3 plans as cards: letter, title, "cách đang làm" or a star and "Hợp nhất", the score ring, the 4 numbers behind it
 /// (the best value of each row has a lime border) and the confidence dot in the corner. The card being viewed has the
 /// lime border and glow, shows its full detail below and carries the choose button.
 class _ScoreCards extends StatelessWidget {
@@ -664,7 +664,10 @@ class _ScoreCards extends StatelessWidget {
     // Best value per axis among the 3 plans: the axis score, higher is better.
     final best = {
       for (final id in ScoreAxisId.values)
-        id: options.map((o) => o.score?.axis(id)?.score).whereType<double>().fold<double?>(null, (a, b) => a == null || b > a ? b : a),
+        id: options
+            .map((o) => o.score?.axis(id)?.score)
+            .whereType<double>()
+            .fold<double?>(null, (a, b) => a == null || b > a ? b : a),
     };
     final row = MediaQuery.sizeOf(context).width >= 900;
 
@@ -682,40 +685,62 @@ class _ScoreCards extends StatelessWidget {
           color: on ? AppColors.glassTile : AppColors.glass,
           borderColor: on ? AppColors.lime : AppColors.glassBorder,
           borderWidth: on ? 2.5 : 1,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _KeyAvatar(o, radius: 18),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      _title(l, o.title, o.titleEn),
-                      style: AppText.title.copyWith(fontSize: 19, fontWeight: FontWeight.w600),
+          // The 3 cards share the tallest card's height (IntrinsicHeight). A non-scrolling box around the content keeps a
+          // 1 px rounding gap between that measure and the real layout on the web from showing as an overflow.
+          child: SingleChildScrollView(
+            physics: const NeverScrollableScrollPhysics(),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _KeyAvatar(o, radius: 18),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        _title(l, o.title, o.titleEn),
+                        style: AppText.title.copyWith(fontSize: 19, fontWeight: FontWeight.w600),
+                      ),
                     ),
-                  ),
-                  // Confidence dot in the corner; tapping shows how sure and why at the bottom of the screen.
-                  ConfidenceDot(o.confidence, size: 14),
-                ],
-              ),
-              const SizedBox(height: 4),
-              Text(
-                top ? '★ ${l.scoreBest}' : (o.isCurrentPractice ? l.currentPractice : ''),
-                style: AppText.label.copyWith(color: top ? AppColors.lime : AppColors.textSecondary, fontWeight: FontWeight.w600),
-              ),
-              const SizedBox(height: 12),
-              Center(child: _ScoreRing(o.score?.total, rank: r)),
-              const SizedBox(height: 16),
-              if (o.score case final score?)
-                _StatTiles(score: score, best: best, restsLand: catalog?.crops[o.crop]?.isFallow ?? false),
-              if (row) const Spacer(),
-              if (on) ...[const SizedBox(height: 16), action(o)] else if (o.key == decided) ...[
+                    // Confidence dot in the corner; tapping shows how sure and why at the bottom of the screen.
+                    ConfidenceDot(o.confidence, size: 14),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                // The star is an icon, not the "★" character: the app font has no such glyph, and on the web the
+                // fallback font loads late and changes the line height after the 3 cards were sized alike (1 px overflow).
+                Row(
+                  children: [
+                    if (top) ...[
+                      const Icon(Icons.star_rounded, size: 18, color: AppColors.lime),
+                      const SizedBox(width: 4),
+                    ],
+                    Flexible(
+                      child: Text(
+                        top ? l.scoreBest : (o.isCurrentPractice ? l.currentPractice : ''),
+                        style: AppText.label.copyWith(
+                          color: top ? AppColors.lime : AppColors.textSecondary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Center(child: _ScoreRing(o.score?.total, rank: r)),
                 const SizedBox(height: 16),
-                _CardNote(color: AppColors.lime, label: l.optionChosen),
+                if (o.score case final score?)
+                  _StatTiles(score: score, best: best, restsLand: catalog?.crops[o.crop]?.isFallow ?? false),
+                if (on) ...[
+                  const SizedBox(height: 16),
+                  action(o),
+                ] else if (o.key == decided) ...[
+                  const SizedBox(height: 16),
+                  _CardNote(color: AppColors.lime, label: l.optionChosen),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       );
