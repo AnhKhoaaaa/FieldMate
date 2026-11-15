@@ -257,6 +257,38 @@
         60,
         75
       ],
+"profile": {
+        "water_m3_ha": {
+          "value": 3500,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): nước cả vụ (ETc) 350 mm theo FAO-56 Bảng 12; 1 mm = 10 m³/ha",
+          "status": "nguon"
+        },
+        "nitrogen_kg_ha": {
+          "value": 0,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): đạm để lại cho đất (net N); cây họ Bầu bí không cố định đạm",
+          "status": "nguon"
+        },
+        "profit_million_vnd_ha": {
+          "value": 35,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): lời ròng tham khảo; Sở NN&PTNT Trà Vinh, mô hình rau màu ĐBSCL",
+          "status": "chua_xac_minh"
+        },
+        "cost_million_vnd_ha": {
+          "value": 25,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): tiền đầu tư tham khảo; giống lai F1, màng phủ, giàn cọc và công lao động",
+          "status": "chua_xac_minh"
+        },
+        "pest_break_score": {
+          "value": 85,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): điểm cắt vòng sâu bệnh của lúa do Nông học chấm",
+          "status": "chua_xac_minh"
+        },
+        "salt_tolerance_ppt": {
+          "value": 1.2,
+          "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json, PR #16): mặn ở kênh cây chịu được; FAO-29 Bảng 4, Maas-Hoffman (1977)",
+          "status": "nguon"
+        }
+      },
       "source": "Thu quả từ 34–35 ngày sau gieo, kéo dài khoảng 35 ngày: ĐH Nông Lâm TP.HCM, Tạp chí Nông nghiệp và Phát triển (jad.hcmuaf.edu.vn). Gieo tháng 11–3 hay 5–8: bài hướng dẫn chung, không riêng ĐBSCL [chưa xác minh cho ĐBSCL].",
       "name_en": "Cucumber"
     },
@@ -699,17 +731,20 @@
             "rain_10d"
           ],
           "benefits": [
-            "Thu tiền sớm, dưa cho quả chỉ sau hơn một tháng."
+            "Thu tiền sớm, dưa cho quả chỉ sau hơn một tháng (35 ngày).",
+            "Cắt đứt hoàn toàn nguồn thức ăn của rầy nâu lúa."
           ],
-          "soil_benefit": "Đất được nghỉ lúa một vụ, tơi xốp hơn.",
+          "soil_benefit": "Đất được cày ải lên liếp cao, phá vỡ tầng đế cày, giải tỏa ngộ độc hữu cơ sau vụ lúa.",
           "risks": [
-            "Ruộng úng thì dưa dễ chết rũ."
+            "Ruộng úng thì dưa dễ chết rũ (ngập rễ quá 24h).",
+            "Cần nước ngọt chủ động (< 1,2‰); nước kênh nhiễm mặn quả sẽ bị đắng và cong vẹo."
           ],
           "info_gaps": [
             "Giá dưa lúc thu chưa biết chắc. Nên hỏi thương lái trong xã."
           ],
           "prep": [
-            "Giống dưa, màng phủ, công lên liếp."
+"Lên liếp cao 25–30 cm, đào rãnh thoát nước sâu, trải màng phủ nông nghiệp.",
+            "Cắm giàn chữ A hoặc giăng lưới cho dưa leo bám."
           ],
           "title_en": "Cucumber, then back to rice"
         },
@@ -989,6 +1024,18 @@
           "op": ">=",
           "value": 0.1,
           "reason": "Dưa leo không chịu được ngập. Đất dễ ngập thì dưa chết rũ."
+        },
+        {
+          "index": "neighbor_flooded_pct",
+          "op": ">",
+          "value": 70,
+          "reason": "Ruộng xung quanh còn ngập nhiều: nước thấm sang làm dưa thối rễ."
+        },
+        {
+          "index": "salinity_canal",
+          "op": ">=",
+          "value": 1.5,
+          "reason": "Mặn ở kênh đã từ 1,5‰: tưới vào dưa leo sẽ cháy lá, thối rễ non và đắng quả."
         }
       ],
       "cautions": [
@@ -997,7 +1044,7 @@
           "op": ">=",
           "value": 20,
           "lower_confidence": true,
-          "prep": "Ruộng xung quanh còn giữ nước. Lên liếp cao, đánh rãnh rút nước sâu, trải màng phủ."
+          "prep": "Ruộng xung quanh còn giữ nước. Lên liếp cao 25–30 cm, đánh rãnh rút nước sâu, trải màng phủ."
         }
       ],
       "rotation_hint": {
@@ -1005,9 +1052,9 @@
         "op": ">=",
         "value": 2,
         "text": "Đổi sang dưa leo một vụ để tăng thu nhập, phá tầng đế cày.",
-        "gain": "Phá vỡ tầng đế cày, đất tơi xốp."
+        "gain": "Thu hồi vốn nhanh sau 35 ngày, phá vỡ tầng đế cày, cắt nguồn rầy nâu lúa."
       },
-      "source": "Bảng luân canh của Nông học: dòng 'Lúa → Dưa leo', Tài liệu IPM [chưa xác minh]. Bỏ khóa 'salinity_forecast ≥ 2': app chưa có chỉ số mặn."
+      "source": "Bảng luân canh Luồng A (knowledge/luan-canh/bang-luan-canh.json), dòng Lúa → Dưa leo (IAS, FAO-56, FAO-29)."
     },
     {
       "from": "dua_leo",
