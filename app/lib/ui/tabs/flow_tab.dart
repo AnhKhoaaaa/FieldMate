@@ -263,7 +263,8 @@ class _Legend extends StatelessWidget {
     children: [
       Icon(icon, size: 16, color: color),
       const SizedBox(width: 4),
-      Text(text, style: AppText.caption),
+      // Flexible: a long label (large text, English) wraps instead of overflowing.
+      Flexible(child: Text(text, style: AppText.caption)),
     ],
   );
 }

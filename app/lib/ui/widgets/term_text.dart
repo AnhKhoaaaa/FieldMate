@@ -110,7 +110,8 @@ class _TermSheet extends ConsumerWidget {
         padding: const EdgeInsets.all(AppSpace.gutter),
         child: FrostedGlass(
           color: AppColors.glassDeep,
-          child: Padding(
+          // Scrolls when a long card (large text, narrow phone, English) is taller than the sheet.
+          child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(22, 12, 22, 22),
             child: Column(
               mainAxisSize: MainAxisSize.min,

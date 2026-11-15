@@ -22,6 +22,8 @@ import 'package:app/ui/map/geocoder.dart';
 import 'package:app/ui/app_shell.dart';
 import 'package:app/ui/map/map_config.dart';
 import 'package:app/ui/screens/plan_screen.dart';
+import 'package:app/ui/tabs/tab_frame.dart';
+import 'package:app/ui/widgets/term_text.dart';
 import 'package:app/ui/screens/disease_screen.dart';
 import 'package:app/ui/screens/task_screen.dart';
 import 'package:app/ui/setup/setup_screen.dart';
@@ -110,6 +112,41 @@ Future<void> _tapTextStart(WidgetTester tester, Finder f) => tester.tapAt(tester
 final _centerButton = find.byTooltip('3 cách làm');
 
 final _vi = RegExp(r'[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]', caseSensitive: false);
+
+final _arbVi = _json('lib/l10n/app_vi.arb');
+final _arbEn = _json('lib/l10n/app_en.arb');
+String _en(String vi) => _arbEn[_arbVi.entries.firstWhere((e) => e.value == vi).key] as String;
+
+EnglishText _english() {
+  final j = _json('assets/knowledge/translations_en.json');
+  return EnglishText(
+    phrases: {for (final e in (j['phrases'] as Map).entries) e.key.toString(): e.value.toString()},
+    templates: [for (final t in j['data_templates'] as List) (vi: t['vi'].toString(), en: t['en'].toString())],
+  );
+}
+
+Widget _enApp(EnglishText en, {required DateTime day, required DailyIndices data, bool setupDone = true, bool demo = false, bool big = false}) => ProviderScope(
+  overrides: [
+    demoModeProvider.overrideWithValue(demo),
+    clockProvider.overrideWithValue(FixedClock(day)),
+    catalogProvider.overrideWith((ref) async => KnowledgeCatalog.fromJson(
+        en.translateJson(_json('assets/knowledge/catalog.json')) as Map<String, dynamic>,
+        actionTable: en.translateJson(_json('assets/knowledge/action_rules.json')) as Map<String, dynamic>)),
+    indicesSourceProvider.overrideWithValue(MemoryIndicesSource([data])),
+    choiceStoreProvider.overrideWithValue(MemoryChoiceStore()),
+    decisionStoreProvider.overrideWithValue(MemoryDecisionStore()),
+    taskLogProvider.overrideWithValue(MemoryTaskLog()),
+    notificationServiceProvider.overrideWithValue(RecordingNotificationService()),
+    widgetBridgeProvider.overrideWithValue(RecordingWidgetBridge()),
+    fieldUploaderProvider.overrideWithValue(RecordingFieldUploader()),
+    usingSampleDataProvider.overrideWithValue(false),
+    fieldProfileStoreProvider.overrideWithValue(MemoryFieldProfileStore(FieldProfile(setupDone: setupDone, bigText: big))),
+    mapTilesEnabledProvider.overrideWithValue(false),
+    locateProvider.overrideWithValue(() async => null),
+    geocoderProvider.overrideWithValue(_FakeGeocoder()),
+  ],
+  child: const TroLyMuaVuApp(),
+);
 
 void main() {
   testWidgets('tab Hôm nay: tiến độ vụ, thời tiết, việc, chọn được phương án', (tester) async {
@@ -1058,6 +1095,111 @@ void main() {
     }
     expect(seen, isEmpty, reason: seen.join('\n'));
   });
+  }
+
+  // Language switch over the year's demo days and every sheet: English everywhere, layout as in Vietnamese.
+  {
+  final en = _english();
+  final files = Directory('assets/demo/fields/thua-mau').listSync().whereType<File>().map((f) => f.path).toList()..sort();
+  final picks = [for (var i = 0; i < files.length; i += 60) files[i]];
+  for (final (w, big) in [(320.0, true), (1440.0, false)]) {
+    for (final path in picks) {
+      final d = path.split('/').last.replaceAll('.json', '');
+      testWidgets('tiếng Anh, ngày demo $d, rộng $w: không còn chữ tiếng Việt, không tràn; cả cài đặt nhanh, thẻ giải thích, 3 cách làm, bảng xếp hạng', (tester) async {
+        tester.view.physicalSize = Size(w, 1000);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        activeEnglish = en;
+        addTearDown(() => activeEnglish = null);
+        final data = DailyIndices.fromJson(_json(path));
+        await tester.pumpWidget(_enApp(en, day: DateTime.parse(d), data: data, big: big));
+        await tester.pumpAndSettle();
+        ProviderScope.containerOf(tester.element(find.byType(AppShell))).read(localeProvider.notifier).toggle();
+        await tester.pumpAndSettle();
+        final seen = <String>{};
+        void scan(String where) {
+          for (final x in tester.allWidgets.whereType<RichText>()) {
+            final t = x.text.toPlainText();
+            if (_vi.hasMatch(t.replaceAll('Tết', ''))) seen.add('[$where] $t');
+          }
+        }
+        Future<void> walk(String where) async {
+          for (var i = 0; i < 10; i++) {
+            scan(where);
+            final s = find.byType(Scrollable).hitTestable();
+            if (s.evaluate().isEmpty) break;
+            await tester.drag(s.first, const Offset(0, -400));
+            await tester.pumpAndSettle();
+          }
+        }
+        for (final tab in ['Today', 'Season map', 'Crop', 'Soil ledger']) {
+          ScaffoldMessenger.of(tester.element(find.byType(AppShell))).clearSnackBars();
+          await tester.pumpAndSettle();
+          await tester.tap(find.text(tab).last);
+          await tester.pumpAndSettle();
+          await walk(tab);
+          // Tap every confidence dot and expandable row on screen: snackbars and opened rows.
+          for (final dot in find.byType(ConfidenceDot).hitTestable().evaluate().take(6).toList()) {
+            await tester.tap(find.byWidget(dot.widget), warnIfMissed: false);
+            await tester.pump();
+            scan('$tab dot');
+          }
+        }
+        // Quick settings sheet.
+        ScaffoldMessenger.of(tester.element(find.byType(AppShell))).clearSnackBars();
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Today').last);
+        await tester.pumpAndSettle();
+        unawaited(showSettingsSheet(tester.element(find.byType(AppShell))));
+        await tester.pumpAndSettle();
+        await walk('settings');
+        Navigator.of(tester.element(find.byType(AppShell))).maybePop();
+        await tester.pumpAndSettle();
+        // Every glossary card.
+        final ctx = tester.element(find.byType(AppShell));
+        final catalog = await ProviderScope.containerOf(ctx).read(catalogProvider.future);
+        for (final code in catalog.glossary.keys) {
+          unawaited(showTermSheet(ctx, code));
+          await tester.pumpAndSettle();
+          scan('glossary $code');
+          Navigator.of(ctx).pop();
+          await tester.pumpAndSettle();
+        }
+        // Plan screen: cards, details, rules card, ranking sheet.
+        unawaited(Navigator.of(ctx).push(MaterialPageRoute<void>(builder: (_) => const PlanScreen())));
+        await tester.pumpAndSettle();
+        for (final k in ['A', 'B', 'C']) {
+          final f = find.text(k);
+          if (f.evaluate().isEmpty) continue;
+          await tester.tap(f.first, warnIfMissed: false);
+          await tester.pumpAndSettle();
+          await walk('plan $k');
+          for (var i = 0; i < 10; i++) {
+            await tester.drag(find.byType(Scrollable).hitTestable().first, const Offset(0, 400));
+            await tester.pumpAndSettle();
+          }
+        }
+        final rules = find.text(_en('App đã tự kiểm 6/6 điều'));
+        if (rules.evaluate().isNotEmpty) {
+          await tester.ensureVisible(rules);
+          await tester.tap(rules);
+          await tester.pumpAndSettle();
+          await walk('rules');
+        }
+        final rank = find.text('See all plans ranked');
+        if (rank.evaluate().isNotEmpty) {
+          await tester.ensureVisible(rank);
+          await tester.pumpAndSettle();
+          await tester.tap(rank);
+          await tester.pumpAndSettle();
+          scan('ranking');
+        }
+        await tester.pumpWidget(const SizedBox());
+        expect(seen, isEmpty, reason: seen.join('\n'));
+      });
+    }
+  }
+
   }
 }
 
