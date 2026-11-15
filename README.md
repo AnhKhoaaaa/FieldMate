@@ -1,5 +1,8 @@
 # FieldMate: Space-Powered Cropping Assistant for Climate-Adaptive Agriculture
 
+> ### 🌐 Try the live demo: **[field-mate-71055.web.app](https://field-mate-71055.web.app/?lang=en)**
+> Opens in any browser, no install, no account. It replays one full year (Sep 2019 – Aug 2020) on a real field in Trà Cú, Mekong Delta.
+
 [![NASA Space Apps Challenge](https://img.shields.io/badge/NASA%20Space%20Apps%20Challenge-2026-0B3D91?style=for-the-badge&logo=nasa&logoColor=white)](https://www.spaceappschallenge.org/2026/challenges/adapting-farms-with-nasa-data/)
 [![Challenge](https://img.shields.io/badge/Challenge-Field%20Shift%3A%20Adapting%20Farms%20with%20NASA%20Data-107C41?style=for-the-badge)](https://www.spaceappschallenge.org/2026/challenges/adapting-farms-with-nasa-data/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
@@ -16,7 +19,7 @@
 
 * **Competition:** [NASA Space Apps Challenge 2026](https://www.spaceappschallenge.org/)
 * **Challenge:** [Field Shift: Adapting Farms with NASA Data](https://www.spaceappschallenge.org/2026/challenges/adapting-farms-with-nasa-data/)
-* **Target Users:** Smallholder rice and cash-crop farmers vulnerable to seasonal drought, saltwater intrusion, and climatic volatility.
+* **Target Users:** Smallholder farmers vulnerable to seasonal drought, saltwater intrusion, and climatic volatility. The current demo follows a rice field; the same engine covers other crops in its catalog (mung bean, corn and more).
 * **Core Principle:** *"NASA Data First, Local Knowledge Grounded, Zero-Friction Input for Farmers."* Farmers do not manually enter complex parameters or take leaf photos; they simply drag a polygon boundary over satellite imagery during initial setup and passively receive actionable morning bulletins and lock-screen widget updates.
 
 ---
@@ -54,7 +57,7 @@
 
 ## 🌐 Live Cloud Demo & Deployment
 
-* **Live Web Demonstration:** [`https://field-mate.web.app`](https://field-mate.web.app) (Hosted on Firebase Hosting)
+* **Live Web Demonstration:** [`https://field-mate-71055.web.app/?lang=en`](https://field-mate-71055.web.app/?lang=en) (Hosted on Firebase Hosting)
 * **Access Model:** Instant, browser-based evaluation for NASA Space Apps Challenge judges with zero installation or account requirements. Powered directly by Flutter Web compiled from the unified codebase.
 
 ---
