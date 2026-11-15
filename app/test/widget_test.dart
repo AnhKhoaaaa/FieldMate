@@ -441,7 +441,7 @@ void main() {
     expect(find.byType(Slider), findsNWidgets(4));
     // A new field lets the app set the sliders, and says why with the field's numbers.
     expect(find.text('Đang tự chỉnh theo ruộng'), findsWidgets);
-    expect(find.text('Ruộng đã làm lúa 9 vụ liền.'), findsOneWidget);
+    expect(find.textContaining('Ruộng đã làm lúa 9 vụ liền.'), findsOneWidget);
     expect(find.text('Hạng 1'), findsWidgets);
     // Drag the top slider to 0: the farmer's own levels are saved and the app stops adjusting them.
     await tester.drag(find.byType(Slider).first, const Offset(-600, 0));

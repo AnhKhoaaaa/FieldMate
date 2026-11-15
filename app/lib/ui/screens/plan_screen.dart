@@ -102,7 +102,7 @@ class _PlanViewState extends ConsumerState<_PlanView> {
           )
         else
           DotChip(color: AppColors.lime, label: l.planOfficialChip),
-        if (plan.priority case final priority?) _PriorityPanel(priority: priority),
+        if (plan.priority case final priority?) _PriorityPanel(priority: priority, options: plan.options),
         _ScoreCards(
           detail: _detail(l, option, catalog, recommended, harvestOn, data),
           plan: plan,
@@ -133,7 +133,7 @@ class _PlanViewState extends ConsumerState<_PlanView> {
     );
   }
 
-  /// Full detail of the plan picked in the score cards (its 4 numbers stay in the card): why, the calendar line, then
+  /// Full detail of the plan picked in the score cards (its 4 numbers stay in the card): the calendar line, why, then
   /// gains, risks and preparation.
   Widget _detail(
     AppLocalizations l,
@@ -155,6 +155,14 @@ class _PlanViewState extends ConsumerState<_PlanView> {
             ),
           ],
         ),
+        if (option.calendar != null && harvestOn != null) ...[
+          const SizedBox(height: 16),
+          _Timeline(
+            harvestOn: harvestOn,
+            calendar: option.calendar!,
+            restsLand: catalog?.crops[option.crop]?.isFallow ?? false,
+          ),
+        ],
         if (option.evidence.isNotEmpty) ...[
           const SizedBox(height: 16),
           Text(
@@ -179,14 +187,6 @@ class _PlanViewState extends ConsumerState<_PlanView> {
                 ],
               ),
             ),
-        ],
-        if (option.calendar != null && harvestOn != null) ...[
-          const SizedBox(height: 16),
-          _Timeline(
-            harvestOn: harvestOn,
-            calendar: option.calendar!,
-            restsLand: catalog?.crops[option.crop]?.isFallow ?? false,
-          ),
         ],
         if (option.benefits.isNotEmpty) ...[FieldLabel(l.gains), _TermBullets(option.benefits)],
         if (option.soilBenefit.isNotEmpty) ...[
@@ -312,9 +312,12 @@ Map<ScoreAxisId, String> _axisNames(AppLocalizations l) => {
 /// them); "Tự chỉnh theo ruộng" hands them back to the app, which sets them from the day's indices and says why.
 /// The plans are ranked again at once (domain/rotation_engine.dart).
 class _PriorityPanel extends ConsumerStatefulWidget {
-  const _PriorityPanel({required this.priority});
+  const _PriorityPanel({required this.priority, required this.options});
 
   final PriorityWeights priority;
+
+  /// The 3 plans, for the score strip shown under the sliders on phones (where the cards are stacked below the fold).
+  final List<PlanOption> options;
 
   @override
   ConsumerState<_PriorityPanel> createState() => _PriorityPanelState();
@@ -348,56 +351,64 @@ class _PriorityPanelState extends ConsumerState<_PriorityPanel> {
     // Highest slider first, by the saved levels so a row does not jump while its thumb is held.
     final order = [...names.keys]..sort((a, b) => p.level(b).compareTo(p.level(a)));
 
+    // One line per criterion (rank, name, slider, level) so the 3 cards below stay in view while dragging.
+    final narrow = MediaQuery.sizeOf(context).width < 600;
     Widget slider(ScoreAxisId id) {
       final level = levels[id] ?? 0;
       final rank = p.rankOf(id);
       return Padding(
-        padding: const EdgeInsets.only(top: 10),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        padding: const EdgeInsets.only(top: 4),
+        child: Row(
           children: [
-            Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: rank == 1 ? AppColors.lime : const Color(0x26FFFFFF),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Text(
-                    l.weightsRank(rank.toString()),
-                    style: AppText.caption.copyWith(
-                      color: rank == 1 ? AppColors.onLime : AppColors.text,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(child: Text(names[id]!, style: AppText.label)),
-                Text(
-                  l.weightsLevel(level.toString(), p.maxLevel.toString()),
-                  style: AppText.caption.copyWith(color: AppColors.lime),
-                ),
-              ],
-            ),
-            SliderTheme(
-              data: SliderTheme.of(context).copyWith(
-                activeTrackColor: AppColors.lime,
-                inactiveTrackColor: const Color(0x33FFFFFF),
-                thumbColor: AppColors.lime,
-                overlayColor: const Color(0x33D4F26E),
-                activeTickMarkColor: AppColors.onLime,
-                inactiveTickMarkColor: AppColors.textSecondary,
-                trackHeight: 4,
+            Container(
+              width: 58,
+              padding: const EdgeInsets.symmetric(vertical: 2),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: rank == 1 ? AppColors.lime : const Color(0x26FFFFFF),
+                borderRadius: BorderRadius.circular(10),
               ),
-              child: Slider(
-                value: level.toDouble(),
-                max: p.maxLevel.toDouble(),
-                divisions: p.maxLevel,
-                label: '$level',
-                semanticFormatterCallback: (v) => '${names[id]} ${v.round()}/${p.maxLevel}',
-                onChanged: (v) => setState(() => _dragging = {...levels, id: v.round()}),
-                onChangeEnd: (v) => _save(levels: {...levels, id: v.round()}),
+              child: Text(
+                l.weightsRank(rank.toString()),
+                style: AppText.caption.copyWith(color: rank == 1 ? AppColors.onLime : AppColors.text, fontWeight: FontWeight.w700),
+              ),
+            ),
+            const SizedBox(width: 8),
+            SizedBox(
+              width: narrow ? 96 : 140,
+              child: Text(names[id]!, style: AppText.caption.copyWith(color: AppColors.text), maxLines: 2),
+            ),
+            Expanded(
+              child: SliderTheme(
+                data: SliderTheme.of(context).copyWith(
+                  activeTrackColor: AppColors.lime,
+                  inactiveTrackColor: const Color(0x33FFFFFF),
+                  thumbColor: AppColors.lime,
+                  overlayColor: const Color(0x33D4F26E),
+                  activeTickMarkColor: AppColors.onLime,
+                  inactiveTickMarkColor: AppColors.textSecondary,
+                  trackHeight: 4,
+                  thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8),
+                  overlayShape: const RoundSliderOverlayShape(overlayRadius: 16),
+                ),
+                child: Slider(
+                  value: level.toDouble(),
+                  max: p.maxLevel.toDouble(),
+                  divisions: p.maxLevel,
+                  label: '$level',
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                  semanticFormatterCallback: (v) => '${names[id]} ${v.round()}/${p.maxLevel}',
+                  onChanged: (v) => setState(() => _dragging = {...levels, id: v.round()}),
+                  onChangeEnd: (v) => _save(levels: {...levels, id: v.round()}),
+                ),
+              ),
+            ),
+            SizedBox(
+              width: 40,
+              child: Text(
+                l.weightsLevel(level.toString(), p.maxLevel.toString()),
+                style: AppText.caption.copyWith(color: AppColors.lime, fontWeight: FontWeight.w700),
+                textAlign: TextAlign.end,
               ),
             ),
           ],
@@ -406,12 +417,13 @@ class _PriorityPanelState extends ConsumerState<_PriorityPanel> {
     }
 
     return GlassCard(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Expanded(child: Text(l.weightsTitle, style: AppText.title.copyWith(fontSize: 22))),
+              Expanded(child: Text(l.weightsTitle, style: AppText.title.copyWith(fontSize: 18))),
               const SizedBox(width: 12),
               // Right corner of the header; wraps its label on a narrow phone.
               Flexible(
@@ -425,23 +437,26 @@ class _PriorityPanelState extends ConsumerState<_PriorityPanel> {
           const SizedBox(height: 2),
           Text(l.weightsHint, style: AppText.caption.copyWith(color: AppColors.textSecondary)),
           for (final id in order) slider(id),
+          if (narrow) ...[const SizedBox(height: 8), _ScoreStrip(widget.options)],
           if (p.auto) ...[
-            const SizedBox(height: 12),
-            for (final r in p.reasons.isEmpty ? [l.weightsAutoNothing] : p.reasons)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 4),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Padding(
-                      padding: EdgeInsets.only(top: 2),
-                      child: Icon(Icons.auto_awesome_rounded, size: 14, color: AppColors.lime),
-                    ),
-                    const SizedBox(width: 6),
-                    Expanded(child: Text(r, style: AppText.caption)),
-                  ],
+            const SizedBox(height: 6),
+            // Why the app set the sliders this way, all reasons on one line.
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Padding(
+                  padding: EdgeInsets.only(top: 2),
+                  child: Icon(Icons.auto_awesome_rounded, size: 14, color: AppColors.lime),
                 ),
-              ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    (p.reasons.isEmpty ? [l.weightsAutoNothing] : p.reasons).join(' '),
+                    style: AppText.caption.copyWith(color: AppColors.textSecondary),
+                  ),
+                ),
+              ],
+            ),
           ],
         ],
       ),
@@ -574,16 +589,16 @@ class _AutoButton extends StatelessWidget {
         customBorder: const StadiumBorder(),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.auto_awesome_rounded, size: 18, color: on ? AppColors.onLime : AppColors.lime),
+              Icon(Icons.auto_awesome_rounded, size: 16, color: on ? AppColors.onLime : AppColors.lime),
               const SizedBox(width: 8),
               Flexible(
                 child: Text(
                   on ? l.weightsAutoOn : l.weightsAutoButton,
-                  style: AppText.label.copyWith(color: on ? AppColors.onLime : AppColors.text, fontWeight: FontWeight.w600),
+                  style: AppText.caption.copyWith(color: on ? AppColors.onLime : AppColors.text, fontWeight: FontWeight.w700),
                 ),
               ),
             ],
@@ -651,6 +666,7 @@ class _ScoreCards extends StatelessWidget {
         ),
         child: GlassCard(
           onTap: () => onTap(o.key),
+          padding: const EdgeInsets.all(16),
           color: on ? AppColors.glassTile : AppColors.glass,
           borderColor: rankColor(r),
           borderWidth: r == 1 ? 2.5 : 1.5,
@@ -665,26 +681,26 @@ class _ScoreCards extends StatelessWidget {
                   Expanded(
                     child: Text(
                       _title(l, o.title, o.titleEn),
-                      style: AppText.title.copyWith(fontSize: 19, fontWeight: FontWeight.w600),
+                      style: AppText.title.copyWith(fontSize: 17, fontWeight: FontWeight.w600),
                     ),
                   ),
                   // Confidence dot in the corner; tapping shows how sure and why at the bottom of the screen.
                   ConfidenceDot(o.confidence, size: 14),
                 ],
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: 2),
               Text(
                 top ? '★ ${l.scoreBest}' : (o.isCurrentPractice ? l.currentPractice : ''),
-                style: AppText.label.copyWith(color: top ? AppColors.lime : AppColors.textSecondary, fontWeight: FontWeight.w600),
+                style: AppText.caption.copyWith(color: top ? AppColors.lime : AppColors.textSecondary, fontWeight: FontWeight.w600),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 6),
               Center(child: _ScoreRing(o.score?.total, rank: r)),
-              const SizedBox(height: 16),
+              const SizedBox(height: 10),
               if (o.score case final score?)
                 _StatTiles(score: score, best: best, restsLand: catalog?.crops[o.crop]?.isFallow ?? false),
               if (row) const Spacer(),
-              if (on) ...[const SizedBox(height: 16), action(o)] else if (o.key == decided) ...[
-                const SizedBox(height: 16),
+              if (on) ...[const SizedBox(height: 12), action(o)] else if (o.key == decided) ...[
+                const SizedBox(height: 12),
                 DotChip(color: AppColors.lime, label: l.optionChosen),
               ],
             ],
@@ -733,14 +749,14 @@ class _ScoreRing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    width: 120,
-    height: 120,
+    width: 92,
+    height: 92,
     child: Stack(
       fit: StackFit.expand,
       children: [
         CircularProgressIndicator(
           value: ((total ?? 0) / 100).clamp(0.0, 1.0),
-          strokeWidth: 8,
+          strokeWidth: 7,
           strokeCap: StrokeCap.round,
           backgroundColor: const Color(0x26FFFFFF),
           color: rank == 1 ? AppColors.lime : const Color(0xCCD4F26E),
@@ -748,7 +764,7 @@ class _ScoreRing extends StatelessWidget {
         Center(
           child: Text(
             total == null ? '—' : '${total!.round()}',
-            style: AppText.title.copyWith(fontSize: 44, fontWeight: FontWeight.w700, color: rank == 1 ? AppColors.lime : AppColors.text),
+            style: AppText.title.copyWith(fontSize: 34, fontWeight: FontWeight.w700, color: rank == 1 ? AppColors.lime : AppColors.text),
           ),
         ),
       ],
@@ -788,7 +804,7 @@ class _StatTiles extends StatelessWidget {
               ..hideCurrentSnackBar()
               ..showSnackBar(SnackBar(content: Text(l.scoreSources(a!.source!)))),
         child: Container(
-          padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+          padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
           decoration: BoxDecoration(
             color: AppColors.glassTile,
             borderRadius: BorderRadius.circular(AppRadius.tile),
@@ -811,7 +827,7 @@ class _StatTiles extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 4),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
@@ -820,7 +836,7 @@ class _StatTiles extends StatelessWidget {
                     children: [
                       TextSpan(
                         text: noWater ? l.tileNoIrrigation : (v == null ? '—' : value(v)),
-                        style: AppText.title.copyWith(fontSize: 22, fontWeight: FontWeight.w700),
+                        style: AppText.title.copyWith(fontSize: 19, fontWeight: FontWeight.w700),
                       ),
                       if (!noWater && v != null) TextSpan(text: ' $unit', style: AppText.caption),
                     ],
@@ -842,10 +858,10 @@ class _StatTiles extends StatelessWidget {
     Widget pair(List<Widget> xs) => IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [Expanded(child: xs[0]), const SizedBox(width: 10), Expanded(child: xs[1])],
+        children: [Expanded(child: xs[0]), const SizedBox(width: 8), Expanded(child: xs[1])],
       ),
     );
-    return Column(children: [pair(tiles.sublist(0, 2)), const SizedBox(height: 10), pair(tiles.sublist(2))]);
+    return Column(children: [pair(tiles.sublist(0, 2)), const SizedBox(height: 8), pair(tiles.sublist(2))]);
   }
 }
 
@@ -899,6 +915,57 @@ class _Timeline extends StatelessWidget {
               ),
           ],
         ),
+      ],
+    );
+  }
+}
+
+/// A, B, C with their scores in one line, bordered by rank like the cards: under the sliders on phones, so the farmer
+/// sees the plans re-rank while dragging.
+class _ScoreStrip extends StatelessWidget {
+  const _ScoreStrip(this.options);
+
+  final List<PlanOption> options;
+
+  @override
+  Widget build(BuildContext context) {
+    final totals = [for (final o in options) o.score?.total ?? -1];
+    int rank(PlanOption o) => 1 + totals.where((t) => t > (o.score?.total ?? -1)).length;
+    return Row(
+      children: [
+        for (final (i, o) in options.indexed) ...[
+          if (i > 0) const SizedBox(width: 8),
+          Expanded(
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+              decoration: BoxDecoration(
+                color: AppColors.glassTile,
+                borderRadius: BorderRadius.circular(AppRadius.tile),
+                border: Border.all(color: _ScoreCards.rankColor(rank(o)), width: rank(o) == 1 ? 2 : 1.2),
+              ),
+              child: Row(
+                children: [
+                  _KeyAvatar(o, radius: 11),
+                  const SizedBox(width: 4),
+                  Expanded(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerRight,
+                      child: Text(
+                        o.score?.total == null ? '—' : '${o.score!.total!.round()}',
+                        style: AppText.title.copyWith(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w700,
+                          color: rank(o) == 1 ? AppColors.lime : AppColors.text,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ],
     );
   }
