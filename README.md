@@ -3,13 +3,15 @@
 > ### 🌐 Try the live demo: **[field-mate-71055.web.app](https://field-mate-71055.web.app/?lang=en)**
 > Opens in any browser, no install, no account. It replays one full year (Sep 2019 – Aug 2020) on a real field in Trà Cú, Mekong Delta.
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Firebase%20Web-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://field-mate-71055.web.app/?lang=en)
+[![CI](https://github.com/AnhKhoaaaa/FieldMate/actions/workflows/ci.yml/badge.svg)](https://github.com/AnhKhoaaaa/FieldMate/actions/workflows/ci.yml)
+[![Deploy Web](https://github.com/AnhKhoaaaa/FieldMate/actions/workflows/web-deploy.yml/badge.svg)](https://github.com/AnhKhoaaaa/FieldMate/actions/workflows/web-deploy.yml)
 [![NASA Space Apps Challenge](https://img.shields.io/badge/NASA%20Space%20Apps%20Challenge-2026-0B3D91?style=for-the-badge&logo=nasa&logoColor=white)](https://www.spaceappschallenge.org/2026/challenges/adapting-farms-with-nasa-data/)
 [![Challenge](https://img.shields.io/badge/Challenge-Field%20Shift%3A%20Adapting%20Farms%20with%20NASA%20Data-107C41?style=for-the-badge)](https://www.spaceappschallenge.org/2026/challenges/adapting-farms-with-nasa-data/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 [![Flutter](https://img.shields.io/badge/Flutter-3.44+-02569B?style=for-the-badge&logo=flutter&logoColor=white)](app/)
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](pipeline/)
 [![NASA Earthdata](https://img.shields.io/badge/NASA-Earthdata%20Integrated-0B3D91?style=for-the-badge&logo=nasa&logoColor=white)](https://earthdata.nasa.gov/)
-[![CI Status](https://img.shields.io/badge/CI-Automated%20Validation-green?style=for-the-badge&logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
 
 > **FieldMate** is a proactive mobile assistant tailored for smallholder farmers in vulnerable agricultural deltas (demonstrated across the Mekong Delta, Vietnam). By synthesizing multi-mission NASA Earth observation data with local agronomic bulletins, FieldMate autonomously tracks crop phenology, issues early warnings for weather extremes and plant disease outbreaks, maintains a multi-season "Soil Health Ledger", and recommends 3 climate-adaptive crop rotation pathways before the end of each season.
 
